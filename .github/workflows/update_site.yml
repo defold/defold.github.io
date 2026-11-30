@@ -2,8 +2,6 @@ name: Update generated site
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
 
 on:
   repository_dispatch: {}
@@ -21,6 +19,8 @@ concurrency:
 jobs:
   update_site:
     runs-on: ubuntu-latest
+    outputs:
+      artifact_id: ${{ steps.upload.outputs.artifact_id }}
     if: ${{ !contains(github.event.head_commit.message || '', 'skip-ci') }}
     env:
       ACTION: ${{ github.event.action || github.event.inputs.action }}
@@ -137,11 +137,18 @@ jobs:
 
       - if: github.ref == 'refs/heads/master'
         name: Upload Pages artifact
+        id: upload
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9
         with:
           path: _site
 
-      - if: github.ref == 'refs/heads/master'
-        name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
+  deploy:
+    needs: update_site
+    if: github.ref == 'refs/heads/master'
+    permissions:
+      actions: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/deploy_pages.yml
+    with:
+      artifact_id: ${{ needs.update_site.outputs.artifact_id }}
