@@ -84,6 +84,17 @@ You can learn more about these properties [in the GUI manual](https://defold.com
 
 Defold supports GUIs that automatically adapt to screen orientation changes on mobile devices. By using this feature you can design a GUI that can adapt to the orientation and aspect ratio of a range of screen sizes. It is also possible to create layouts that match particular device models. You can learn more about this system in the [GUI Layouts manual](https://defold.com/llms/manuals/gui-layouts.md)
 
+### Display density
+
+Use [`window.get_display_density()`](https://defold.com/ref/window/#window.get_display_density) for a platform-specific estimate in dots per inch. It returns `96` on platforms without an estimate. To scale a size designed for a reference density, use [`window.get_display_density_scale(reference_dpi)`](https://defold.com/ref/window/#window.get_display_density_scale). The reference must be positive. For example, to scale a size designed for Android's 160 dpi baseline:
+```lua
+local size = 48 * window.get_display_density_scale(160)
+```
+
+This estimate is intended for UI sizing. Use `window.get_display_scale()` for the ratio of framebuffer pixels to logical window pixels.
+
 ## Testing different screen sizes
 
 The *Debug* menu contains an option to simulate the resolution of either a certain device model resolution or a custom resolution. While the application is running you can select `Debug->Simulate Resolution` and pick one of the device models from the list. The running application window will resize and you'll be able to see how your game looks in a different resolution or with a different aspect ratio.
+
+When you switch or rotate the simulated device, Defold resizes the window without changing the design resolution from *game.project*. GUI layouts and stretch projection will still be calculated based on those original dimensions. External tools can resize a debug window through the [engine service](https://defold.com/llms/manuals/engine-service.md).

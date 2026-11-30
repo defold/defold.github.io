@@ -76,7 +76,7 @@ If running more than one instance from the editor the file will be named *instan
 Specify the minimum log level for the logging system. Only logs at or above this level will be shown.
 
 #### Compress Archive
-Enables compression of archives when bundling. Note that this currently applies to all platforms except Android where the apk already contains all data compressed.
+Enables archive compression in the legacy workflow. Projects using an [archive manifest](https://defold.com/llms/manuals/live-update.md) set file compression on Base and each named package.
 
 #### Dependencies
 A list of URLs to the project *Library URL*s. Refer to the [Libraries manual](https://defold.com/llms/manuals/libraries.md) for more information.
@@ -122,341 +122,369 @@ Loading bundle resources is covered in more detail in the [File Access manual](h
 `bundle_exclude_resources`
 A comma separated list of resources that should not be included in the bundle. That is, they're removed from the result of the collection of the `bundle_resources` step.
 
-### Library
+### Archive
 
-#### Include Dirs
-A space separated list of directories that should be shared from your project via library sharing. Refer to the [Libraries manual](https://defold.com/llms/manuals/libraries.md) for more information.
+#### Manifest {#archive-manifest}
+Select an `.archivemanifest` source file to configure Base, named packages, compression, and the package output directory. Clear **Live Update → Settings** before assigning a manifest. See [archive manifests](https://defold.com/llms/manuals/live-update.md).
 
-#### Defold Min Version
-`library.defold_min_version` specifies the minimum Defold/Bob version required to use this project as a library, for example `1.11.2`. Leave empty to specify no minimum version.
+### Engine
 
-### Display
+#### Run While Iconified
+Allow the engine to continue running while the application window is iconified (desktop platforms only).
 
-On desktop platforms, engine windows opened from the editor can restore a size saved during an earlier run. Choose `Debug ▸ Reset Simulated Resolution` to clear remembered sizes and return to the configured size while keeping saved window positions. See [engine window placement and reset](https://defold.com/llms/manuals/editor.md) for details.
+#### Fixed Update Frequency
+The update frequency of the `fixed_update(self, dt)` lifecycle function. In Hertz.
 
-#### Width
-The width in pixels of the application window.
+#### Max Time Step
+If the time step becomes too large during a single frame, it will be capped to this max value. Seconds.
 
-#### Height
-The height in pixels of the application window.
+### Render
 
-#### High Dpi
-Creates a high dpi back buffer on displays that support it. Typically the game will render in double the resolution than what is set in the *Width* and *Height* settings, which will still be the logical resolution used in scripts and properties.
+#### Clear Color Red
+Clear color red channel, used by the render script and when the window is created.
 
-On HTML5, use [Min Pixel Ratio](#min-pixel-ratio) and [Max Pixel Ratio](#max-pixel-ratio) to bound the rendering scale when this setting is enabled.
+#### Clear Color Green
+Clear color green channel, used by the render script and when the window is created.
 
-#### Samples
-How many samples to use for super sampling anti-aliasing. It sets the `GLFW_FSAA_SAMPLES` window hint. A value of `0` means that anti-aliasing is turned off.
+#### Clear Color Blue
+Clear color blue channel, used by the render script and when the window is created.
 
-This setting controls the window. Offscreen [multisampled render targets](https://defold.com/llms/manuals/render.md) have their own sample count.
+#### Clear Color Alpha
+Clear color alpha channel, used by the render script and when the window is created.
 
-#### Fullscreen
-Check if the application should start full screen. If unchecked, the application runs windowed.
+### Graphics
 
-#### Update Frequency
-The desired frame rate in Hertz. Set to 0 for variable frame rate. A value larger than 0 will result in a fixed frame rate capped at runtime towards the actual frame rate (which means that you cannot update the game loop twice in an engine frame). Use [`sys.set_update_frequency(hz)`](https://defold.com/ref/sys/?q=set_update_frequency#sys.set_update_frequency:frequency) to change this value at runtime. This setting also works in headless builds.
+#### Default Texture Min Filter
+Specifies which filtering to use for minification filtering.
 
-#### Swap interval
-This integer value controls how the application deals with vsync. 0 disables vsync, and the default value is 1. When using an OpenGL adapter, this value sets the number of frames the window should [update between buffer swaps](https://www.khronos.org/opengl/wiki/Swap_Interval). For Vulkan, there is no built-in concept of swap interval, the value instead controls if vsync should be enabled or not.
+#### Default Texture Mag Filter
+Specifies which filtering to use for magnification filtering.
 
-#### Vsync
-Legacy compatibility setting. This setting is deprecated; use **Swap Interval** for new projects. If disabled, it forces the effective swap interval to `0`. If enabled, **Swap Interval** determines the effective value.
+#### Max Draw Calls
+The max number of render calls.
 
-#### Display Profiles
-Specifies which display profiles file to use, `/builtins/render/default.display_profilesc` by default. Learn more in the [GUI Layouts manual](https://defold.com/llms/manuals/gui-layouts.md).
+#### Max Characters:
+The number of characters preallocated in the text rendering buffer, i.e. the number of characters that can be displayed each frame.
 
-#### Dynamic Orientation
-Check if the app should dynamically switch between portrait and landscape on device rotation. Note that the development app does not currently respect this setting.
+#### Max Font Batches
+The maximum number of text batches that can be displayed each frame.
 
-#### Display Device Info
-Output GPU info to console at startup.
+#### Max Debug Vertices
+The maximum number of debug vertices. Used for physics shape rendering among other things.
 
-### Physics
+#### Texture Profiles
+The texture profiles file to use for this project, `/builtins/graphics/default.texture_profiles` by default.
 
-#### Max Collision Object Count
-Max number of collision objects.
+#### Verify Graphics Calls
+Verify the return value after each graphics call and report any errors in the log.
 
-#### Type
-Which type of physics to use, `2D` or `3D`.
+#### WebGL Version Hint
+`graphics.webgl_version_hint` selects the WebGL context version to request for HTML5. Valid values are `1` (WebGL 1) and `2` (WebGL 2, the default). Set it to `1` to target or test WebGL 1 even on a browser that supports WebGL 2. Disable [Exclude GLES 2.0](#exclude-gles-20) when targeting WebGL 1 so the required shaders are included.
 
-#### Gravity X
-World gravity along x-axis. In meters per second.
+#### OpenGL Version Hint
+OpenGL context version hint. If a specific version is selected, this will be used as the minimum version required (does not apply to OpenGL ES).
 
-#### Gravity Y
-World gravity along y-axis. In meters per second.
+#### OpenGL Core Profile Hint
+Set the 'core' OpenGL profile hint when creating the context. The core profile removes all deprecated features from OpenGL, such as immediate mode rendering. Does not apply to OpenGL ES.
 
-#### Gravity Z
-World gravity along z-axis. In meters per second.
+#### Vulkan Version Major
+`graphics.vulkan_version_major` is the Vulkan context/API major version hint. This applies only when the Vulkan graphics backend is selected. The default is `1`.
 
-#### Debug
-Check if physics should be visualized for debugging.
+#### Vulkan Version Minor
+`graphics.vulkan_version_minor` is the Vulkan context/API minor version hint. This applies only when the Vulkan graphics backend is selected. The default is `0`.
 
-#### Debug Alpha
-Alpha component value for visualized physics, `0`--`1`.
+### Input
 
-#### World Count
-Max number of concurrent physics worlds, `4` by default. If you load more than 4 worlds simultaneously through collection proxies you need to increase this value. Be aware that each physics world allocates a fair amount of memory.
+#### Repeat Delay
+Seconds to wait before a held down input should start repeating itself.
 
-#### Scale
-Tells the physics engine how to scale the physics worlds in relation to the game world for numerical precision, `0.01`--`1.0`. If the value is set to `0.02`, it means that the physics engine will view 50 units as 1 meter ($1 / 0.02$).
+#### Repeat Interval
+Seconds to wait between each repetition of a held down input.
 
-#### Allow Dynamic Transforms
-Check if the physics engine should apply the transform of a game object to any attached collision object components. This can be used to move, scale and rotate collision shapes, even those that are dynamic.
+#### Gamepads
+File reference of the gamepads config file, which maps gamepad signals to OS, `/builtins/input/default.gamepads` by default.
 
-#### Use Fixed Timestep
-Check if the physics engine should use fixed and framerate independent updates. Use this setting in combination with the `fixed_update(self, dt)` lifecycle function and the `engine.fixed_update_frequency` project setting to interact with the physics engine at regular intervals. For new projects the recommended setting is `true`.
+#### Gamepad Database
+`input.gamepad_database` selects an SDL-format gamepad mapping database (`.txt`). The default is `/builtins/input/gamecontrollerdb.txt`. Its mappings are combined with the *Gamepads* file when building the project.
 
-#### Debug Scale
-How big to draw unit objects in physics, like triads and normals.
+#### Gamepad Deadzone
+`input.gamepad_deadzone` sets the runtime dead zone applied to mappings from the SDL gamepad database. The default is `0.2`.
 
-#### Max Collisions
-How many collisions that will be reported back to the scripts.
+#### Game Binding
+File reference of the input config file, which maps hardware inputs to actions, `/input/game.input_binding` by default.
 
-#### Max Contacts
-How many contact points that will be reported back to the scripts.
+#### Use Accelerometer
+Check to make the engine receive accelerator input events each frame. Disabling accelerometer input may give some performance benefit.
 
-#### Contact Impulse Limit
-Ignore contact impulses with values less than this setting.
+### Network
 
-#### Ray Cast Limit 2d
-The max number of 2d ray cast requests per frame.
+#### Http Timeout
+The HTTP timeout in seconds. Set to `0` to disable timeout.
 
-#### Ray Cast Limit 3d
-The max number of 3d ray cast requests per frame.
+#### Http Thread Count
+The number of worker threads for the HTTP service.
 
-#### Trigger Overlap Capacity
-The maximum number of overlapping physics triggers.
+#### Http Cache Enabled
+Check to enable the HTTP cache for network requests (using `http.request()`. The HTTP cache will store the response associated with a request and reuse the stored response for subsequent requests. The HTTP cache supports the `ETag` and `Cache-Control: max-age` HTTP response headers.
 
-#### Velocity Threshold
-Minimum velocity that will result in elastic collisions.
+#### SSL Certificates
+File containing SSL root certificates to use when verifying the certificate chain during SSL handshakes.
 
-#### Max Fixed Timesteps
-Max number of steps in the simulation when using fixed timestep (3D only).
+### Sound
 
-### Shader
+#### Gain
+Global gain (volume), `0`--`1`.
 
-#### Exclude GLES 2.0
-`shader.exclude_gles_sm100` excludes shaders for OpenGLES 2.0 and WebGL 1.0. Enabled by default (`1`).
+#### Use Linear Gain
+If enabled, gain is linear. If disabled, uses an exponential curve.
 
-To target these graphics APIs or allow fallback to them, uncheck **Shader ▸ Exclude GLES 2.0** in *game.project*, or set:
-```ini
-[shader]
-exclude_gles_sm100 = 0
-```
+#### Max Sound Data
+Max number of sound resources, i.e the number of unique sound files at runtime.
 
-Projects that do not explicitly set this option use the default. Set it to `0` explicitly if the project needs OpenGLES 2.0 or WebGL 1.0 support.
+#### Max Sound Buffers
+(Currently not used) Max number of concurrent sound buffers.
 
-#### GLSL ES Default Precision Float
-`shader.glsl_es_default_precision_float` sets the default global precision qualifier for floating-point values in cross-compiled GLSL ES shaders. Valid values are `mediump` and `highp`; the default is `mediump`.
+#### Max Sound Sources
+(Currently not used) Max number of concurrently playing sounds.
 
-#### GLSL ES Default Precision Int
-`shader.glsl_es_default_precision_int` sets the default global precision qualifier for integer values in cross-compiled GLSL ES shaders. Valid values are `mediump` and `highp`; the default is `highp`.
+#### Max Sound Instances
+Max number of concurrent sound instances, i.e. actual sounds played at the same time.
 
-### Resource
+#### Max Component Count
+Max number of sound components per collection.
 
-#### Http Cache
-If checked, a HTTP cache is enabled for faster loading of resources over the network to the running engine on device.
+#### Sample Frame Count
+Number of samples used for each audio update. 0 means automatic (1024 for 48 kHz, 768 for 44.1 kHz).
 
-#### Uri
-Where to find the project build data, in URI format.
+#### Use Thread
+If checked, the sound system will use threads for sound playback to reduce risk of stutter when the main thread is under heavy load.
 
-#### Max Resources
-The max number of resources that can be loaded at the same time.
+#### Stream Enabled
+If checked, the sound system will use streaming to load source files.
 
-#### Profile
-`resource.profile` enables resource loading timings and INFO-level logs for each completed or failed load. Disabled by default (`0`). Enable it (`1`) before launching the game to measure startup loads. The resource profiler shows retained initial-load measurements for currently loaded resources; click **Capture**, then **Show load times** to inspect them. See [Resource loading times](https://defold.com/llms/manuals/profiling.md) for the timing columns and how to interpret them.
+#### Stream Cache Size
+The max size of the sound chunk cache containing _all_ chunks. `2097152` bytes by default.
+This number should be larger than the number of loaded sound files times the stream chunk size.
+Otherwise, you risk evicting new chunks each frame.
 
-### Collection
+#### Stream Chunk Size
+The size in bytes of each streamed chunk.
 
-#### Max Instances
-Max number of game object instances in a collection, `1024` by default. [(See information about component max count optimizations)](#component-max-count-optimizations).
+#### Stream Preload Size
+Determines the size in bytes of the initial chunk for sound files read from the archive.
 
-#### Max Input Stack Entries
-Max number of game objects in the input stack.
-
-### Sprite
+### Tilemap
 
 #### Max Count
-Max number of sprites per collection. [(See information about component max count optimizations)](#component-max-count-optimizations).
+Max number of tile maps per collection. [(See information about component max count optimizations)](#component-max-count-optimizations).
+
+#### Max Tile Count
+Max number of concurrent visible tiles per collection.
+
+### Mesh
+
+#### Max Count
+Max number of mesh components per collection. [(See information about component max count optimizations)](#component-max-count-optimizations).
+
+### Light
+
+#### Max Count {#light-max-count}
+`light.max_count` sets the maximum number of light components, `64` by default. [(See information about component max count optimizations)](#component-max-count-optimizations).
+
+### Label
+
+#### Max Count
+Max number of labels. [(See information about component max count optimizations)](#component-max-count-optimizations).
 
 #### Subpixels
-Check to allow sprites to appear unaligned with respect to pixels.
+Check to allow labels to appear unaligned with respect to pixels.
 
-### Spine
+### Box2D
 
-#### Max Count
-Max number of spine model components. [(See information about component max count optimizations)](#component-max-count-optimizations).
+#### Velocity Iterations
+Number of velocity iterations for the Box2D 2.2 physics solver.
 
-### Model
+#### Position Iterations
+Number of position iterations for the Box2D 2.2 physics solver.
 
-#### Max Count
-Max number of model components per collection. [(See information about component max count optimizations)](#component-max-count-optimizations).
+#### Sub Step Count
+Number of sub-steps for the Box2D 3.x physics solver.
 
-#### Split Meshes
-Split meshes with more than 65536 vertices into new meshes.
-
-#### Max Bone Matrix Texture Width
-Maximum width of the bone matrix texture. Only the size needed for animations is used, rounded up to nearest power-of-two.
-
-#### Max Bone Matrix Texture Height
-Maximum height of the bone matrix texture. Only the size needed for animations is used, rounded up to nearest power-of-two.
-
-#### Max Morph Target Texture Width
-`model.max_morph_target_texture_width` sets the maximum width in pixels of the texture generated per mesh for morph target position, normal, and tangent deltas. The default is `1024`.
-
-#### Max Morph Target Texture Height
-`model.max_morph_target_texture_height` sets the maximum height in pixels of the texture generated per mesh for morph target position, normal, and tangent deltas. The default is `1024`.
-
-### GUI
+### Collection factory
 
 #### Max Count
-Max number of GUI components. [(See information about component max count optimizations)](#component-max-count-optimizations).
+Max number of collection factories. [(See information about component max count optimizations)](#component-max-count-optimizations).
 
-#### Max Particle Count
-The max number of concurrent particles in GUI.
+### iOS
 
-#### Max Particlefx Count
-`gui.max_particlefx_count` sets the maximum number of particle FX nodes per collection. The default is `64`.
+#### Use High Refresh Rate
+`ios.use_high_refresh_rate` lets the game request refresh rates above 60 Hz on supported displays. It is disabled by default. The engine requests [Display → Update Frequency](#update-frequency), or the display maximum when that value is `0`. See [high refresh rates on iOS](https://defold.com/llms/manuals/ios.md).
 
-#### Max Animation Count
-The max number of active animations in gui.
+#### Home Indicator Mode
+`ios.home_indicator_mode` controls system gestures at the screen edges and whether the game requests automatic hiding of the Home Indicator.
 
-#### Safe Area Mode
-`gui.safe_area_mode` selects which safe-area insets affect GUI adjustment:
+| Value | System gestures | Request automatic hiding |
+|-------|-----------------|--------------------------|
+| `deferred` (default) | Protects all screen edges by deferring system gestures. Returning Home requires two swipes. | No |
+| `system` | Uses normal system gestures, allowing a single swipe to return Home. | No |
+| `auto_hide` | Uses normal system gestures, allowing a single swipe to return Home. | Yes |
 
-- `none` (default): Ignore the insets.
-- `long`: Apply left/right insets in landscape and top/bottom insets in portrait.
-- `short`: Apply top/bottom insets in landscape and left/right insets in portrait.
-- `both`: Apply all four insets.
+iOS controls the indicator's actual visibility. Automatic hiding is a request, and on iOS 26 and later the system may hide the indicator in both `system` and `auto_hide` modes. See [Home Indicator behavior](https://defold.com/llms/manuals/ios.md) for a configuration example.
 
-A GUI script can override the mode for its scene with [`gui.set_safe_area_mode()`](https://defold.com/ref/gui/#gui.set_safe_area_mode). See the [safe area guidance](https://defold.com/llms/manuals/porting-guidelines.md) for platform support and custom layouts.
-
-### Particle FX
-
-#### Max Count
-`particle_fx.max_count` sets the maximum number of particle FX components, `64` by default. [(See information about component max count optimizations)](#component-max-count-optimizations).
-
-#### Max Emitter Count
-`particle_fx.max_emitter_count` sets the maximum number of concurrent particle FX emitters. The default is `64`.
-
-#### Max Particle Count
-The max number of concurrent particles. This limits the GPU vertex buffer size, `1024` particles by default.
-
-#### Max Particle Buffer Count
-`particle_fx.max_particle_buffer_count` sets the maximum number of particles per upload to the GPU. This limits the CPU buffer used to generate particle vertices. The default is `1024`.
-
-### Collection proxy
-
-#### Max Count
-Max number of collection proxies. [(See information about component max count optimizations)](#component-max-count-optimizations).
-
-### Factory
-
-#### Max Count
-Max number of game object factories. [(See information about component max count optimizations)](#component-max-count-optimizations).
-
-### Android
-
-#### App Icon 36x36--192x192
+#### App Icon 57x57--180x180
 Image file (.png) to use as application icon at given width and height dimensions `W` &times; `H`.
 
-#### Push Icon Small--LargeXxxhdpi
-Image files (.png) to be used as custom push notification icon on Android. The icons will automatically be used for both local or remote push notifications. If not set the application icon will be used by default.
+#### Launch Screen
+Storyboard file (.storyboard). Learn more about how to create one in the [iOS manual](https://defold.com/llms/manuals/ios.md).
 
-#### Push Field Title
-Specifies which payload JSON field should be used as notification title. Leaving this setting empty makes the pushes default to the application name as title.
+#### Icons Asset
+The icons asset file (.car) containing app icons.
 
-#### Push Field Text
-Specifies which payload JSON field should be used as notification text. If left empty, the text in the field `alert` is used, just as on iOS.
+#### Prerendered Icons
+(iOS 6 and earlier) Check if your icons are prerendered. If this is unchecked the icons will get a glossy highlight added automatically.
 
-#### Version Code
-An integer value indicating the version of the app. Increase the value for each subsequent update.
+#### Bundle Identifier
+The bundle identifier lets iOS recognize any updates to your app. Your bundle ID must be registered with Apple and be unique to your app. You cannot use the same identifier for both iOS and macOS apps. Must consist of two or more segments separated by a dot. Each segment must start with a letter. Each segment must only consist of alphanumeric letters, the underscore or hyphen (-) character (see [`CFBundleIdentifier`](https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html#//apple_ref/doc/uid/20001431-130430))
 
-#### Minimum SDK Version
-The minimum API Level required for the application to run (`android:minSdkVersion`).
+#### Bundle Name
+The bundle short name (15 characters) (see [`CFBundleName`](https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html#//apple_ref/doc/uid/20001431-130430)).
 
-#### Target SDK Version
-The API Level that the application targets (`android:targetSdkVersion`).
+#### Bundle Version
+The bundle version, either a number or x.y.z. (see [`CFBundleVersion`](https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html#//apple_ref/doc/uid/20001431-130430))
 
-#### Package
-Package identifier. Must consist of two or more segments separated by a dot. Each segment must start with a letter. Each segment must only consist of alphanumeric letters or the underscore character.
+#### Info.plist
+If specified, use this *`Info.plist`* file instead of the built-in iOS base manifest, `/builtins/manifests/ios/Info.plist`, when bundling your app. Projects using the built-in template receive manifest updates automatically; custom files need to be updated explicitly.
 
-#### GCM Sender Id
-Google Cloud Messaging Sender Id. Set this to the string assigned by Google to enable push notifications.
+#### Privacy Manifest
+The Apple Privacy Manifest for the application. The field will default to `/builtins/manifests/ios/PrivacyInfo.xcprivacy`.
 
-#### FCM Application Id
-Firebase Cloud Messaging Application Id.
+#### Custom Entitlements
+If specified, the entitlements in the supplied provisioning profile (`.entitlements`, `.xcent`, `.plist`) will be merged with the entitlements from the provisioning profile supplied when bundling the application.
 
-#### Manifest
-If set, use the specified Android manifest XML file when bundling. A custom manifest replaces Defold's built-in base manifest. Native-extension manifest fragments are still merged into it, but later changes to the built-in base manifest are not inherited automatically, so compare custom manifests with the current built-in manifest when upgrading. For games, set `android:appCategory="game"` on the `` element. For non-game applications, set `android:appCategory` only if one of Android's defined [application categories](https://developer.android.com/guide/topics/manifest/application-element#appCategory) accurately describes the app.
+#### Default Language
+The language used if the application doesn't have user's preferred language in `Localizations` list (see [`CFBundleDevelopmentRegion`](https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html#//apple_ref/doc/uid/20001431-130430)). Use the two-letter ISO 639-1 standard if preferred language is available there or the three-letter ISO 639-2.
 
-#### Iap Provider
-Specifies which store to use. Valid options are `Amazon` and `GooglePlay`. Refer to [extension-iap](/extension-iap/) for more information.
+#### Localizations
+This field contains comma-separated strings identifying the language name or ISO language designator of the supported localizations (see [`CFBundleLocalizations`](https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html#//apple_ref/doc/uid/20001431-109552)).
 
-#### Input Method
-Specifies which method to use to get keyboard input on Android devices. Valid options are `KeyEvent` (old method) and `HiddenInputField` (new).
-
-#### Immersive Mode
-If set, hides the navigation and status bars and lets your app capture all touch events on the screen.
-
-#### Display Cutout
-Extend to display cutout.
-
-#### Debuggable
-Whether or not the application can be debugged using tools such as [GAPID](https://github.com/google/gapid) or [Android Studio](https://developer.android.com/studio/profile/android-profiler). This will set the `android:debuggable` flag in the Android manifest ([official documentation](https://developer.android.com/guide/topics/manifest/application-element#debug)).
-
-#### R8 Keep Rules
-`android.r8_keep_rules` selects a `.keep` file to enable R8 shrinking, optimization and obfuscation of Java code in Android builds. Leave the setting empty to use D8 without shrinking.
-
-With a compatible Extender build server, this also removes unused Android resources. Resources loaded dynamically may need separate [XML keep rules](https://defold.com/llms/manuals/android.md).
-
-Select `/builtins/manifests/android/dmengine.keep` to use Defold's default rules directly. Extensions supply their own [keep rules](https://defold.com/llms/manuals/extensions.md), which are combined with this file.
-
-Only copy the built-in file into your project if you need to add project-specific rules. Preserve the built-in rules in the copy: selecting a custom file replaces the complete project rule set.
-
-See the [Android manual](https://defold.com/llms/manuals/android.md) for enabling R8 and retaining its obfuscation mapping with a release bundle.
-
-#### Extract Native Libraries
-Specifies whether the package installer extracts native libraries from the APK to the file system. If set to `false`, your native libraries are stored uncompressed in the APK. Although your APK might be larger, your application loads faster because the libraries load directly from the APK at runtime. This will set the `android:extractNativeLibs` flag in the Android Manifest ([official documentation](https://developer.android.com/guide/topics/manifest/application-element#extractNativeLibs)).
-
-### Windows
+### macOS
 
 #### App Icon
-Image file (.ico) to use as application icon on Windows. Read more about how to create a .ico file in the [Windows manual](https://defold.com/llms/manuals/windows.md).
+Bundle icon file (.icns) to use as application icon on macOS.
 
-### IAP
+#### Info.plist
+If set, use the specified info.plist file when bundling.
 
-#### Auto Finish Transactions
-Check to automatically finish IAP transactions. If unchecked, you need to explicitly call `iap.finish()` after a successful transaction.
+#### Privacy Manifest
+The Apple Privacy Manifest for the application. The field will default to `/builtins/manifests/osx/PrivacyInfo.xcprivacy`.
 
-### Native extension
+#### Bundle Identifier
+The bundle identifier lets macOS recognize updates to your app. Your bundle ID must be registered with Apple and be unique to your app. You cannot use the same identifier for both iOS and macOS apps. Must consist of two or more segments separated by a dot. Each segment must start with a letter. Each segment must only consist of alphanumeric letters, the underscore or hyphen (-) character.
 
-#### _App Manifest_
-If set, use the app manifest to customize the engine build. This allows you to remove unused parts from the engine to decrease the final binary size. Learn how to exclude unused feature [in the application manifest manual](https://defold.com/llms/manuals/app-manifest.md).
+#### Bundle Name {#osx-bundle-name}
+`osx.bundle_name` specifies the short bundle name (`CFBundleName`), limited to 15 characters.
 
-### Profiler
+#### Bundle Version {#osx-bundle-version}
+`osx.bundle_version` specifies the build number (`CFBundleVersion`), either a number or `x.y.z`. The default is `1`.
 
-The App Manifest **Profiler** setting controls whether profiler code is linked into debug and release builds. The settings below control the runtime behavior of profiler code that is present in the selected build. See the [Profiling manual](https://defold.com/llms/manuals/profiling.md) for details.
+#### Default Language
+The language used if the application doesn't have user's preferred language in `Localizations` list (see [`CFBundleDevelopmentRegion`](https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html#//apple_ref/doc/uid/20001431-130430)). Use the two-letter ISO 639-1 standard if preferred language is available there or the three-letter ISO 639-2.
 
-#### Enabled
-Enable the in-game profiler.
+#### Localizations
+This field contains comma-separated strings identifying the language name or ISO language designator of the supported localizations (see [`CFBundleLocalizations`](https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html#//apple_ref/doc/uid/20001431-109552)).
 
-#### Track Cpu
-CPU usage sampling is enabled by default in debug builds. Enable this setting when CPU sampling is also needed in a release build that includes profiler support through the App Manifest.
+### HTML5
 
-#### Track Detailed Memory
-`profiler.track_detailed_memory` enables detailed memory sampling in the profiler. Disabled by default. This can be expensive on HTML5.
+Refer to the [HTML5 platform manual](https://defold.com/llms/manuals/html5.md) for more information about many of these options.
 
-#### Sleep Between Server Updates
-Number of milliseconds to sleep between server updates.
+#### Heap Size
+Heap size in megabytes for Emscripten to use.
 
-#### Performance Timeline Enabled
-Enable in-browser performance timeline (HTML5 only).
+#### .html Shell
+Use the specified template HTML file when bundling. By default `/builtins/manifests/web/engine_template.html`.
 
-#### Max Sample Count
-`profiler.max_sample_count` is the maximum number of profiler samples recorded per thread per frame. The default is `4096` and the minimum is `128`. Increase this only when a legitimate profile exceeds the limit; first check native-extension profiling code for mismatched scope begin/end calls.
+#### Custom .css
+Use the specified theme CSS file when bundling. By default `/builtins/manifests/web/light_theme.css`.
 
----
+#### Splash Image
+If set, use the specified splash image on startup when bundling instead of Defold logo.
+
+#### Archive Location Prefix
+When bundling for HTML5 game data is split up into one or more archive data files. When the engine starts the game, these archive files are read into memory. Use this setting to specify the location of the data.
+
+#### Archive Location Suffix
+Suffix to be appended to the archive files. Useful to, for instance, force non-cached content from a CDN (`?version2` for example).
+
+#### Engine Arguments
+List of arguments that will be passed to the engine.
+
+#### Wasm Streaming
+Enable streaming of the wasm file (faster and uses less memory, but requires the `application/wasm` MIME type).
+
+#### Show Fullscreen Button
+Enables Fullscreen Button in `index.html` file.
+
+#### Show Made With Defold
+Enables Made With Defold link in `index.html` file.
+
+#### Show Console Banner
+When enabled this option will print information about the engine and engine version in the browser console (using `console.log()`) when the engine starts.
+
+#### Scale Mode
+Specifies which method to use to scale the game canvas.
+
+#### Min Pixel Ratio
+`html5.min_pixel_ratio` sets the minimum number of canvas render pixels per CSS pixel when [High Dpi](#high-dpi) is enabled. The default is `0`, which disables the lower bound. Positive fractional values are supported, including values below `1`.
+
+#### Max Pixel Ratio
+`html5.max_pixel_ratio` sets the maximum number of canvas render pixels per CSS pixel when [High Dpi](#high-dpi) is enabled. The default is `0`, which disables the upper bound. Positive fractional values are supported, including values below `1`.
+
+Both limits must be finite, non-negative numbers. When both bounds are enabled, the minimum must not exceed the maximum. With *High Dpi* disabled, the ratio is `1` and neither bound is applied. These limits affect rendering resolution while preserving the canvas's CSS display size. See [Pixel ratio limits](https://defold.com/llms/manuals/html5.md) for a configuration example.
+
+#### Retry Count
+The number of retries after a failed download during startup, including network errors, failed HTTP statuses and size mismatches in the engine's JavaScript or WebAssembly file. The initial request is separate. Archive-file verification has its own retry limit; see [download verification](https://defold.com/llms/manuals/html5.md) and `Retry Time`.
+
+#### Retry Time
+The number of seconds to wait between attempts to download a file when the download failed (see `Retry Count`).
+
+#### Verify Downloaded File Size
+`html5.verify_downloaded_file_size` checks downloaded engine and archive files against their expected sizes. Enabled by default (`true`). Set it to `false` only if a server, proxy or CDN intentionally rewrites files and changes their sizes. Failed verification causes download retries before startup fails. The retry limits differ for engine downloads and archive-file verification; see [download verification](https://defold.com/llms/manuals/html5.md).
+
+#### Transparent Graphics Context
+Check if you want the graphics context to have a transparent backdrop.
+
+### Live update
+
+#### Enabled {#liveupdate-enabled}
+`liveupdate.enabled` enables the Live update system at runtime. Enabled by default. See the [Live update manual](https://defold.com/llms/manuals/live-update.md) for how to exclude, download, and mount resources.
+
+#### Settings
+Deprecated. Select a legacy Live Update settings file for content selected by collection proxy **Exclude** properties. Use [Archive → Manifest](#archive-manifest) to configure named packages. Assign only one of these settings.
+
+### Debugger
+
+These settings control [debugger connections](https://defold.com/llms/manuals/debugging-game-logic.md) in native debug and headless builds. Release and Web builds do not support attaching the debugger. Add these settings by editing *game.project* as text, or use [configuration overrides on engine startup](#setting-config-values-on-engine-startup). They are not shown in the project settings form. The editor configures the connection automatically when you use `Debug ▸ Start/Attach`.
+
+For example, to start a local listener and wait for a client to configure breakpoints before startup scripts run:
+```ini
+[debugger]
+enabled = 1
+address = 127.0.0.1
+port = 8172
+wait = 1
+```
+
+#### Enabled {#debugger-enabled}
+`debugger.enabled` starts the listener during engine startup when set to `1`. Disabled by default (`0`). A running game can also start the listener with [`debugger.start()`](https://defold.com/llms/manuals/debugging-game-logic.md).
+
+#### Address {#debugger-address}
+`debugger.address` is the IPv4 address on which the listener accepts connections. The default, `127.0.0.1`, accepts local connections only. Use a device interface address or `0.0.0.0` for [remote connections](https://defold.com/llms/manuals/debugging-game-logic.md).
+
+#### Port {#debugger-port}
+`debugger.port` is the TCP listening port, from `0` to `65535`. The default is `8172`. Set it to `0` to select an available port, which the engine reports in its log.
+
+#### Wait {#debugger-wait}
+`debugger.wait` makes the engine wait for the client to finish configuring the debug session, including breakpoints, before running startup scripts. Disabled by default (`0`). Set it to `1` together with `debugger.enabled=1` to debug startup code. Starting the listener later with `debugger.start()` does not wait or pause the game. See the [startup and attach guide](https://defold.com/llms/manuals/debugging-game-logic.md).
 
 ## Setting config values on engine startup
 

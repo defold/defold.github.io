@@ -12,9 +12,7 @@ Selecting any of the menu options will bring up the Bundle dialog for that speci
 
 ### Build reports
 
-When bundling your game there is an option to create a build report. This is very useful to get a grip on the size of all the assets that are part of your game bundle. Simply check the *Generate build report* checkbox when bundling the game.
-
-To learn more about build reports please refer to the [Profiling manual](https://defold.com/llms/manuals/profiling.md).
+Enable **Generate bundle report** in the bundle dialog to inspect the resources and sizes of Base and any exported [Live Update packages](https://defold.com/llms/manuals/live-update.md). See [build and bundle reports](https://defold.com/llms/manuals/profiling.md).
 
 ### Android
 
@@ -62,8 +60,8 @@ Apart from the executable files, our bundling process also collects the required
 Using the [bundle_resources](https://defold.com/llms/manuals/project-settings.md) setting, you can configure assets that should be placed within the bundle as-is.
 You can control this per platform.
 
-The game assets are located in the `game.arcd` file, and they are individually compressed using LZ4 compression.
-Using the [custom_resources](https://defold.com/llms/manuals/project-settings.md) setting, you can configure assets that should be placed (with compression) within the `game.arcd`.
+The Base archive stores game assets in `game.arcd`. File compression is controlled by the [archive manifest](https://defold.com/llms/manuals/live-update.md) or the legacy [Compress Archive setting](https://defold.com/llms/manuals/project-settings.md).
+Use the [Custom Resources setting](https://defold.com/llms/manuals/project-settings.md) to include raw files in the archive.
 These assets can be accessed via the [`sys.load_resource()`](https://defold.com/ref/sys/#sys.load_resource) function.
 
 ## Release vs Debug

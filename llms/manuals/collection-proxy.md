@@ -10,9 +10,7 @@ Collection proxies differ from [collection factory components](https://defold.co
 
 1. Add a collection proxy component to a game object by `right-clicking` a game object and selecting `Add Component ▸ Collection Proxy` from the context menu.
 
-2. Set the *Collection* property to reference a collection that you wish to dynamically load into the runtime at a later point. This is a static build-time dependency: the referenced collection and its dependencies are compiled. Unless *Exclude* is checked, they are included in the main bundle. With *Exclude* checked, resources referenced only through excluded proxies can be omitted from the main bundle for Live Update, and the unloaded proxy can be redirected to another compiled collection at runtime as described below.
-
-(You can exclude the content in the build and download it with code instead by checking the *Exclude* box and using the [Live update feature](https://defold.com/llms/manuals/live-update.md).)
+2. Set the *Collection* property to reference a collection that you wish to load at runtime. The reference is a build-time dependency, so Defold compiles the collection and its dependencies. To distribute them separately, assign the collection to a package in an [archive manifest](https://defold.com/llms/manuals/live-update.md), or check *Exclude* when using [legacy Live Update settings](https://defold.com/llms/manuals/live-update.md).
 
 ## Bootstrap
 

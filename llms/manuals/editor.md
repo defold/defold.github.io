@@ -190,6 +190,8 @@ You will see the download progress in the bottom status bar:
 
 After update is downloaded the blue link will change to `Restart to Update`. Click it to restart and open the updated Editor.
 
+When a new beta is available, a download link will be displayed in the editor. You can also get it anytime from `Help ▸ Try the Beta Version…`.
+
 ## Preferences
 
 You can modify the settings of the Editor in the `Preferences` window. To open it click `File ▸ Preferences…` or shortcut `Ctrl`/`⌘ Cmd` + `,`

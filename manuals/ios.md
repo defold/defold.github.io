@@ -9,6 +9,7 @@ toc:
 - Apples code signing process
 - Developing using a free Apple developer account
 - Creating an iOS application bundle
+- High refresh rates
 - Home Indicator behavior
 - Reserved areas and rotation
 - Custom Info.plist and local target discovery
@@ -119,6 +120,19 @@ Press *Create Bundle* and you will then be prompted to specify where on your com
 ![ipa iOS application bundle](../images/ios/ipa_file.png)
 
 You specify what icon to use for the app, the launch screen storyboard and so forth in the *game.project* project settings file in the [iOS section](/manuals/project-settings/#ios).
+
+### High refresh rates
+
+Enable **iOS → Use High Refresh Rate** in *game.project* to render above 60 Hz on supported displays, up to 120 Hz on ProMotion devices. Defold requests **Display → Update Frequency**. Set it to `0` to request the display maximum. iOS may use a nearby supported rate, such as 80 Hz for a 90 Hz request.
+
+Defold's default *Info.plist* sets the iPhone opt-in when the setting is enabled. If you supply a custom *Info.plist*, add the following inside its main dictionary:
+
+```xml
+<key>CADisableMinimumFrameDurationOnPhone</key>
+<true/>
+```
+
+The setting is disabled by default. Higher frame rates can increase power use.
 
 ### Home Indicator behavior
 

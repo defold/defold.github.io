@@ -9,6 +9,7 @@ toc:
 - Adding a script to a GUI
 - Input
 - The gui namespace
+- Sizing and ordering nodes
 - Message passing
 - Addressing nodes
 - Dynamically created nodes
@@ -85,6 +86,12 @@ stack traceback:
    [C]: in function 'get_id'
    /main/my_gui.gui_script:2: in function </main/my_gui.gui_script:1>
 ```
+
+### Sizing and ordering nodes
+
+To set a node's size from a script, use manual size mode. Calling `gui.set_size()` on an auto-sized node leaves its size unchanged and logs the node identity, GUI component URL, and Lua source location.
+
+Use `gui.move_above()` or `gui.move_below()` to change node order. If you try to move a node relative to one of its descendants, Defold raises a Lua error and leaves the hierarchy unchanged.
 
 ## Message passing
 

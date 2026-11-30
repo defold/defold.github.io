@@ -66,6 +66,24 @@ The `/post` route is used by development operations such as hot reload, reboot, 
 
 These routes are development infrastructure, and additional profiler and resource-inspection routes exist in the engine implementation.
 
+## Window metrics and resizing
+
+On debug engines with the window service, `GET /window` returns the client size, drawable size in pixels, and display scale. Check `/openapi.json` for availability. For a running application with a window, submit a size in client units with `POST /window/resize`:
+```sh
+curl -i "$ENGINE_URL/window/resize" \
+  -H 'Content-Type: application/json' \
+  -d '{"width":640,"height":360}'
+```
+
+Resizing the window this way keeps the design resolution from *game.project* unchanged. If the request succeeds, you'll get a `202 Accepted` response with a receipt URL in the `Location`.
+
+To track when the window is resized:
+1. Fetch the `engine_instance_id` from `GET /state`.
+2. Include it in the `X-Engine-Instance` header when you send the resize request (optional if you don't need to track it).
+3. Poll the receipt URL using that same header (required here).
+
+Once the receipt shows `state: "complete"`, the client dimensions match your request. If you send an outdated instance ID, the server responds with `410 (stale_instance)`.
+
 ## Recording endpoints
 
 Desktop debug engines also expose native MP4 recording through the following routes. They are omitted from release, headless, mobile and web builds, and when **Exclude Record** is enabled in the [App Manifest](https://defold.com/llms/manuals/app-manifest.md).
@@ -94,6 +112,10 @@ On macOS, debug engines expose `/profiler/gputrace` for capturing Metal GPU trac
 | `DELETE /profiler/gputrace` | Cancel a pending capture or finish an active capture after the current rendered frame; retain the trace on disk. |
 
 Accepted requests return HTTP 200 with `ok: true` and a `data` object. Capture progresses asynchronously: poll `GET` until `data.state` is `complete`, `canceled` or `failed`. Native startup failures are reported in `data.error`. The trace is written on the engine host. See the [Metal GPU trace capture guide](https://defold.com/llms/manuals/profiling.md) for launch commands, support discovery, capture examples and opening the result in Xcode.
+
+## Android Perfetto endpoints
+
+On Android debug builds, you can send a `POST /profiler/perfetto` request to prepare a system trace or trigger a prepared capture. The preparation response provides a configuration URL and the host ADB command you'll need. You can also send `GET /profiler/perfetto` to inspect the current plan and trigger status. For full steps on recording and opening a trace, see the  [Perfetto capture workflow](https://defold.com/llms/manuals/profiling.md).
 
 ## Extension-defined runtime routes
 
