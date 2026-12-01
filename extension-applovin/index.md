@@ -67,7 +67,7 @@ listeners weakly, so the subscribing extension must retain its listener.
 | Defold | 1.13.2 |
 | Android | API 24 |
 | iOS | iOS 15 |
-| AppLovin MAX | 13.7.0 |
+| AppLovin MAX | 13.7.1 |
 
 ## Install
 
