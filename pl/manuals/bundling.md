@@ -37,11 +37,7 @@ Wybranie dowolnej z tych opcji otworzy okno dialogowe Bundle dla tej konkretnej 
 
 ### Raporty budowania {#build-reports}
 
-Podczas tworzenia pakietu gry możesz utworzyć raport budowania. To bardzo przydatne, gdy chcesz lepiej ocenić rozmiar wszystkich zasobów wchodzących w skład pakietu gry. Po prostu zaznacz pole wyboru *Generate build report* podczas tworzenia pakietu.
-
-![raport budowania](/manuals/images/profiling/build_report.png)
-
-Więcej informacji o raportach budowania znajdziesz w [podręczniku profilowania](/pl/manuals/profiling/#build-reports).
+Włącz **Generate bundle report** w oknie pakowania, aby sprawdzić zasoby i rozmiary Base oraz wyeksportowanych [pakietów Live Update](/pl/manuals/live-update/). Zobacz [raporty budowania i pakowania](/pl/manuals/profiling/#build-reports).
 
 ### Android
 
@@ -89,8 +85,8 @@ Oprócz plików wykonywalnych proces tworzenia pakietu zbiera również wymagane
 
 Za pomocą ustawienia [bundle_resources](https://defold.com/pl/manuals/project-settings/#bundle-resources) możesz skonfigurować zasoby, które powinny zostać umieszczone w pakiecie bez zmian. Możesz to kontrolować osobno dla każdej platformy.
 
-Zasoby gry znajdują się w pliku `game.arcd` i są indywidualnie kompresowane algorytmem LZ4.
-Za pomocą ustawienia [custom_resources](https://defold.com/pl/manuals/project-settings/#custom-resources) możesz skonfigurować zasoby, które powinny zostać umieszczone w `game.arcd` z kompresją.
+Archiwum Base przechowuje zasoby gry w `game.arcd`. Kompresją plików steruje [manifest archiwów](/pl/manuals/archive-manifest/#container-and-file-compression) lub starsze [ustawienie Compress Archive](/pl/manuals/project-settings/#compress-archive).
+Użyj [ustawienia Custom Resources](/pl/manuals/project-settings/#custom-resources), aby dołączyć do archiwum pliki w oryginalnej postaci.
 Możesz uzyskać do nich dostęp za pomocą funkcji [`sys.load_resource()`](https://defold.com/ref/sys/#sys.load_resource).
 
 ## Wersje release i debug {#release-vs-debug}

@@ -12,6 +12,8 @@ toc:
 - Input
 - anchor: the-gui-namespace
   title: El namespace gui
+- anchor: sizing-and-ordering-nodes
+  title: Ajustar el tamaño y el orden de los nodos
 - anchor: message-passing
   title: Paso de mensajes
 - anchor: addressing-nodes
@@ -92,6 +94,12 @@ stack traceback:
    [C]: in function 'get_id'
    /main/my_gui.gui_script:2: in function </main/my_gui.gui_script:1>
 ```
+
+### Ajustar el tamaño y el orden de los nodos {#sizing-and-ordering-nodes}
+
+Para establecer el tamaño de un nodo desde un script, usa el modo de tamaño manual. Si llamas a `gui.set_size()` en un nodo con tamaño automático, su tamaño se mantiene y Defold registra el identificador del nodo, la URL del componente GUI y la ubicación en el código Lua.
+
+Usa `gui.move_above()` o `gui.move_below()` para cambiar el orden de los nodos. Si intentas mover un nodo con respecto a uno de sus descendientes, Defold genera un error de Lua y mantiene la jerarquía.
 
 ## Paso de mensajes {#message-passing}
 

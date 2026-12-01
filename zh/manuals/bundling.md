@@ -41,11 +41,7 @@ toc:
 
 ### 构建报告 {#build-reports}
 
-打包游戏时，有一个选项可以创建构建报告。这对于了解构成游戏包的所有资源的大小非常有用。只需在打包游戏时勾选*Generate build report*复选框即可。
-
-![build report](/manuals/images/profiling/build_report.png)
-
-要了解更多关于构建报告的信息，请参考[性能分析手册](/zh/manuals/profiling/#build-reports)。
+在打包对话框中启用 **Generate bundle report**，可查看 Base 和已导出的 [Live Update 资源包](/zh/manuals/live-update/)各自包含的资源和大小。参见[构建和打包报告](/zh/manuals/profiling/#build-reports)。
 
 ### Android
 
@@ -95,8 +91,8 @@ toc:
 使用[bundle_resources](https://defold.com/zh/manuals/project-settings/#bundle-resources)设置，您可以配置应原样放置在包中的资源。
 您可以按平台控制这一点。
 
-游戏资源位于`game.arcd`文件中，它们使用LZ4压缩单独压缩。
-使用[custom_resources](https://defold.com/zh/manuals/project-settings/#custom-resources)设置，您可以配置应放置（并压缩）在`game.arcd`中的资源。
+Base 归档将游戏资源存放在 `game.arcd` 中。文件压缩由[归档清单](/zh/manuals/archive-manifest/#container-and-file-compression)或旧版 [Compress Archive 设置](/zh/manuals/project-settings/#compress-archive)控制。
+使用 [Custom Resources 设置](/zh/manuals/project-settings/#custom-resources)将原始文件包含在归档中。
 这些资源可以通过[`sys.load_resource()`](https://defold.com/ref/sys/#sys.load_resource)函数访问。
 
 ## Release 与 Debug {#release-vs-debug}

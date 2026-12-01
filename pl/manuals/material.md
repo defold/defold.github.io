@@ -12,7 +12,8 @@ toc:
 - Domyślne semantyki atrybutów
 - Ustawianie własnych danych atrybutów wierzchołka
 - Przykłady użycia własnych atrybutów wierzchołków
-- Instancjonowanie
+- anchor: instancing
+  title: Instancjonowanie
 - anchor: vertex-and-fragment-constants
   title: Stałe wierzchołków i fragmentów
 - Stałe materiału węzłów GUI
@@ -227,7 +228,7 @@ void main()
 }
 ```
 
-### Instancjonowanie
+### Instancjonowanie {#instancing}
 
 Instancjonowanie (instancing) to technika używana do wydajnego rysowania wielu kopii tego samego obiektu w scenie. Zamiast tworzyć osobną kopię obiektu za każdym razem, gdy jest używany, instancjonowanie pozwala silnikowi graficznemu utworzyć jeden obiekt, a następnie wielokrotnie go wykorzystywać. Na przykład w grze z dużym lasem, zamiast tworzyć osobny model drzewa dla każdego drzewa, instancjonowanie pozwala utworzyć jeden model drzewa i umieścić go setki lub tysiące razy w różnych pozycjach i skalach. Las można wtedy wyrenderować jednym wywołaniem rysowania zamiast osobnymi wywołaniami dla każdego drzewa.
 

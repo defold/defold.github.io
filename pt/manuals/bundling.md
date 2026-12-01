@@ -36,11 +36,7 @@ Selecionar qualquer uma das opções de menu abrirá a caixa de diálogo Bundle 
 
 ### Relatórios de build {#build-reports}
 
-Ao empacotar seu jogo, há uma opção para criar um relatório de build. Isso é muito útil para entender o tamanho de todos os assets que fazem parte do pacote do seu jogo. Basta marcar a caixa *Generate build report* ao empacotar o jogo.
-
-![relatório de build](/manuals/images/profiling/build_report.png)
-
-Para saber mais sobre relatórios de build, consulte o [manual de profiling](/pt/manuals/profiling/#build-reports).
+Habilite **Generate bundle report** na caixa de diálogo de empacotamento para examinar os recursos e tamanhos de Base e de quaisquer [pacotes de Live Update](/pt/manuals/live-update/) exportados. Consulte [Relatórios de build e empacotamento](/pt/manuals/profiling/#build-reports).
 
 ### Android
 
@@ -90,8 +86,8 @@ Além dos arquivos executáveis, nosso processo de empacotamento também coleta 
 Usando a configuração [bundle_resources](https://defold.com/pt/manuals/project-settings/#bundle-resources), você pode configurar assets que devem ser colocados dentro do pacote como estão.
 Você pode controlar isso por plataforma.
 
-Os assets do jogo ficam no arquivo `game.arcd`, e são compactados individualmente usando compressão LZ4.
-Usando a configuração [custom_resources](https://defold.com/pt/manuals/project-settings/#custom-resources), você pode configurar assets que devem ser colocados (com compressão) dentro de `game.arcd`.
+O arquivo de dados de Base armazena os assets do jogo em `game.arcd`. O [manifesto de arquivo](/pt/manuals/archive-manifest/#container-and-file-compression) ou a configuração legada [Compress Archive](/pt/manuals/project-settings/#compress-archive) controla a compressão de arquivos.
+Use a configuração [Custom Resources](/pt/manuals/project-settings/#custom-resources) para incluir arquivos brutos no arquivo de dados.
 Esses assets podem ser acessados pela função [`sys.load_resource()`](https://defold.com/ref/sys/#sys.load_resource).
 
 ## Release vs Debug

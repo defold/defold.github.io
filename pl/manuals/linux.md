@@ -6,12 +6,24 @@ locale: pl
 title: Tworzenie aplikacji Defold na platformie Linux
 toc:
 - Tworzenie dla platformy Linux
+- anchor: graphics-backends
+  title: Backendy graficzne
 - FAQ
 ---
 
 # Tworzenie dla platformy Linux
 
 Tworzenie aplikacji Defold na platformie Linux jest prostym procesem i wymaga bardzo niewielu dodatkowych uwag.
+
+## Backendy graficzne {#graphics-backends}
+
+Od wersji 1.14.2 kompilacje na Linux domyślnie zawierają Vulkan oraz zapasowy backend OpenGL. Silnik próbuje najpierw użyć Vulkan. Jeśli Vulkan jest niedostępny lub uruchomienie grafiki się nie powiedzie, silnik próbuje użyć OpenGL na x86-64 albo OpenGL ES na ARM64. W wersji 1.14.1 domyślny backend to OpenGL na x86-64 i OpenGL ES na ARM64.
+
+W polu **Graphics (Linux)** w [manifeście aplikacji](/pl/manuals/app-manifest/#graphics) wybierz **OpenGL & Vulkan**, **Vulkan** lub **OpenGL**. Silnik z jednym backendem nie może przełączyć się na inny. Jawny argument silnika, np. `--graphics-adapter=vulkan`, również wyłącza automatyczne przełączanie.
+
+W wersji 1.14.2 środowisko Vulkan jest ładowane dynamicznie. Brak programu ładującego Vulkan nie uniemożliwia uruchomienia silnika z oboma backendami przy użyciu zapasowego OpenGL. Do uruchomienia Vulkan nadal potrzebny jest działający program ładujący i zgodny sterownik. W dzienniku silnika sprawdzisz wybrany backend i przyczynę niepowodzenia inicjalizacji.
+
+Te ustawienia domyślne dotyczą silnika gry. Sam edytor ma osobne wymagania graficzne. Wskazówki dotyczące problemów z edytorem znajdziesz w poniższej sekcji pytań i odpowiedzi.
 
 ## FAQ
 {% include shared/pl/linux-faq.md %}

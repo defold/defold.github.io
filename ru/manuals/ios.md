@@ -10,6 +10,8 @@ toc:
 - Разработка с использованием бесплатного аккаунта Apple developer
 - anchor: creating-an-ios-application-bundle
   title: Создание iOS application bundle
+- anchor: high-refresh-rates
+  title: Высокая частота обновления экрана
 - anchor: home-indicator-behavior
   title: Поведение Home Indicator
 - anchor: reserved-areas-and-rotation
@@ -123,6 +125,19 @@ Device identifier (UDID)
 ![ipa iOS application bundle](/manuals/images/ios/ipa_file.png)
 
 Иконку приложения, launch screen storyboard и другие параметры вы задаете в файле настроек проекта *game.project* в [разделе iOS](/ru/manuals/project-settings/#ios).
+
+### Высокая частота обновления экрана {#high-refresh-rates}
+
+Включите **iOS → Use High Refresh Rate** в *game.project* для отрисовки с частотой выше 60 Гц на поддерживаемых дисплеях, вплоть до 120 Гц на устройствах с ProMotion. Defold запрашивает частоту из **Display → Update Frequency**. Чтобы запросить максимальную частоту дисплея, укажите `0`. iOS может выбрать ближайшую поддерживаемую частоту, например 80 Гц при запросе 90 Гц.
+
+Если настройка включена, стандартный файл *Info.plist* Defold разрешает высокую частоту обновления на iPhone. Если вы используете собственный *Info.plist*, добавьте в его основной словарь следующие строки:
+
+```xml
+<key>CADisableMinimumFrameDurationOnPhone</key>
+<true/>
+```
+
+По умолчанию эта настройка выключена. Повышение частоты кадров может увеличить энергопотребление.
 
 ### Поведение Home Indicator {#home-indicator-behavior}
 

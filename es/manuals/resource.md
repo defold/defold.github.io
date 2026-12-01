@@ -69,8 +69,4 @@ Para las factories marcadas con *Load Dynamically*, puedes llamar a la función 
 
 ## Excluir recursos del bundle
 
-Con proxies de colección, es posible dejar fuera del proceso de creación del bundle todos los recursos a los que hace referencia el componente. Esto es útil si necesitas mantener el tamaño del bundle al mínimo. Por ejemplo, al ejecutar juegos en la web como HTML5, el navegador descargará todo el bundle antes de ejecutar el juego.
-
-![Excluir](/manuals/images/resource/exclude.png)
-
-Al marcar un proxy de colección como *Exclude*, el recurso referenciado quedará fuera del bundle del juego. En su lugar, puedes almacenar las colecciones excluidas en un servicio de almacenamiento en la nube seleccionado. El [manual de Live update](/es/manuals/live-update/) explica cómo funciona esta funcionalidad.
+Usa [paquetes de Live Update](/es/manuals/archive-manifest/) para distribuir recursos por separado de la aplicación. Por ejemplo, coloca niveles opcionales en paquetes con nombre para reducir la descarga inicial en HTML5 y monta el paquete correspondiente antes de cargar su proxy de colección. El [flujo de trabajo antiguo](/es/manuals/live-update/#legacy-live-update-settings) selecciona el contenido mediante la propiedad *Exclude* del proxy.

@@ -14,6 +14,8 @@ toc:
 - anchor: estimating-the-google-play-download-size
   title: Оценка размера загрузки из Google Play
 - Установка пакета приложений для Android
+- anchor: system-performance-traces
+  title: Системная трассировка производительности
 - anchor: display-cutouts
   title: Вырезы в дисплее
 - anchor: shrinking-java-code-with-r8
@@ -119,7 +121,7 @@ Estimated Play Store download size: 18.2 MB - 25.0 MB (arm64-v8a: 25.0 MB, armea
 
 ### Установка пакета приложений для Android
 
-#### Установка APK
+#### Установка APK {#installing-an-apk}
 
 Файл *`.apk`* можно скопировать на устройство с помощью инструмента `adb` или загрузить в Google Play через [консоль разработчика Google Play](https://play.google.com/apps/publish/) (см. ниже).
 
@@ -143,6 +145,10 @@ Success
 #### Установка AAB
 
 Файл *.aab* можно загрузить в Google Play через [консоль разработчика Google Play](https://play.google.com/apps/publish/). Также можно сгенерировать *`.apk`* файл из *.aab* файла для локальной установки с помощью [Android bundletool](https://developer.android.com/studio/command-line/bundletool).
+
+## Системная трассировка производительности {#system-performance-traces}
+
+В отладочной сборке для Android можно [записать системную трассу Perfetto](/ru/manuals/profiling/#android-perfetto-system-traces) и изучить планирование задач на CPU, графические события и доступные данные GPU.
 
 ## Вырезы в дисплее {#display-cutouts}
 
@@ -188,7 +194,7 @@ r8_keep_rules = /builtins/manifests/android/dmengine.keep
 
 ```sh
 java -jar bob.jar --platform arm64-android --variant release \
-  --archive --with-symbols --bundle-output build/android \
+  --with-symbols --bundle-output build/android \
   resolve build bundle
 ```
 

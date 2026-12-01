@@ -13,6 +13,8 @@ toc:
   title: 使用免费的 Apple 开发者账户进行开发
 - anchor: creating-an-ios-application-bundle
   title: 创建 iOS 应用包
+- anchor: high-refresh-rates
+  title: 高刷新率
 - anchor: home-indicator-behavior
   title: Home Indicator 行为
 - anchor: reserved-areas-and-rotation
@@ -132,6 +134,19 @@ iOS 要求 _所有_ 你想要在手机或平板电脑上运行的应用 _必须_
 ![ipa iOS application bundle](/manuals/images/ios/ipa_file.png)
 
 你在 *game.project* 项目设置文件的 [iOS 部分](/zh/manuals/project-settings/#ios) 中指定要使用的图标、启动屏幕故事板等。
+
+### 高刷新率 {#high-refresh-rates}
+
+在 *game.project* 中启用 **iOS → Use High Refresh Rate**，即可在支持的显示屏上以高于 60 Hz 的刷新率渲染，ProMotion 设备上最高可达 120 Hz。Defold 会请求 **Display → Update Frequency** 指定的频率；设为 `0` 表示请求显示屏的最高刷新率。iOS 可能采用一个接近且受支持的频率，例如请求 90 Hz 时使用 80 Hz。
+
+启用该设置时，Defold 默认的 *Info.plist* 会为 iPhone 启用高刷新率。如果使用自定义 *Info.plist*，请在主字典中添加以下内容：
+
+```xml
+<key>CADisableMinimumFrameDurationOnPhone</key>
+<true/>
+```
+
+该设置默认关闭。较高的帧率可能增加耗电量。
 
 ### Home Indicator 行为 {#home-indicator-behavior}
 

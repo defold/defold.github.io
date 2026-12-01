@@ -13,6 +13,8 @@ toc:
   title: 無料の Apple 開発者アカウントを使った開発
 - anchor: creating-an-ios-application-bundle
   title: iOS アプリケーションバンドルの作成
+- anchor: high-refresh-rates
+  title: 高リフレッシュレート
 - anchor: home-indicator-behavior
   title: ホームインジケーターの動作
 - anchor: reserved-areas-and-rotation
@@ -132,6 +134,19 @@ Defold プロジェクトで同じバンドル識別子を使用する必要が�
 ![ipa 形式の iOS アプリケーションバンドル](/manuals/images/ios/ipa_file.png)
 
 アプリに使用するアイコンや起動画面のストーリーボードなどは、プロジェクト設定ファイル *game.project* の [iOS セクション](/ja/manuals/project-settings/#ios) で指定します。
+
+### 高リフレッシュレート {#high-refresh-rates}
+
+*game.project* で **iOS → Use High Refresh Rate** を有効にすると、対応ディスプレイで 60 Hz を超えるレートで描画できます。ProMotion デバイスでは最大 120 Hz です。Defold は **Display → Update Frequency** の値を要求します。ディスプレイの最大値を要求するには `0` を指定します。90 Hz を要求した場合に 80 Hz が使われるなど、iOS が近い対応レートを選択することがあります。
+
+Defold の既定の *Info.plist* は、この設定が有効な場合に iPhone での高リフレッシュレートを許可します。カスタム *Info.plist* を使う場合は、そのメイン辞書に次の項目を追加してください。
+
+```xml
+<key>CADisableMinimumFrameDurationOnPhone</key>
+<true/>
+```
+
+既定では無効です。フレームレートを高くすると消費電力が増えることがあります。
 
 ### ホームインジケーターの動作 {#home-indicator-behavior}
 

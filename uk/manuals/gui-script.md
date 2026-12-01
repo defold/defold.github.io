@@ -13,6 +13,8 @@ toc:
   title: Введення
 - anchor: the-gui-namespace
   title: Простір імен «gui»
+- anchor: sizing-and-ordering-nodes
+  title: Розміри й порядок вузлів
 - anchor: message-passing
   title: Передавання повідомлень
 - anchor: addressing-nodes
@@ -93,6 +95,12 @@ stack traceback:
    [C]: in function 'get_id'
    /main/my_gui.gui_script:2: in function </main/my_gui.gui_script:1>
 ```
+
+### Розміри й порядок вузлів {#sizing-and-ordering-nodes}
+
+Щоб задати розмір вузла зі скрипту, виберіть ручний режим визначення розміру. Якщо викликати `gui.set_size()` для вузла з автоматичним розміром, його розмір не зміниться, а в журнал буде записано ідентифікатор вузла, URL компонента GUI та місце виклику у вихідному коді Lua.
+
+Використовуйте `gui.move_above()` або `gui.move_below()`, щоб змінити порядок вузлів. Якщо спробувати перемістити вузол відносно одного з його нащадків, Defold повідомить про помилку Lua та збереже поточну ієрархію.
 
 ## Передавання повідомлень {#message-passing}
 

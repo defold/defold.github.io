@@ -10,6 +10,8 @@ toc:
 - Tworzenie przy użyciu bezpłatnego konta Apple Developer
 - anchor: creating-an-ios-application-bundle
   title: Tworzenie pakietu aplikacji iOS
+- anchor: high-refresh-rates
+  title: Wysoka częstotliwość odświeżania
 - anchor: home-indicator-behavior
   title: Zachowanie wskaźnika Home Indicator
 - anchor: reserved-areas-and-rotation
@@ -123,6 +125,19 @@ Naciśnij *Create Bundle*, a potem zostaniesz poproszony o wskazanie miejsca na 
 ![plik aplikacji ipa iOS](/manuals/images/ios/ipa_file.png)
 
 Ikonę aplikacji, storyboard ekranu startowego i inne ustawienia określasz w pliku ustawień projektu *game.project* w [sekcji iOS](/pl/manuals/project-settings/#ios).
+
+### Wysoka częstotliwość odświeżania {#high-refresh-rates}
+
+Włącz **iOS → Use High Refresh Rate** w *game.project*, aby renderować z częstotliwością powyżej 60 Hz na obsługiwanych ekranach, do 120 Hz na urządzeniach z ProMotion. Defold żąda częstotliwości wskazanej w **Display → Update Frequency**. Ustaw `0`, aby zażądać maksymalnej częstotliwości ekranu. iOS może wybrać zbliżoną obsługiwaną częstotliwość, np. 80 Hz przy żądanych 90 Hz.
+
+Przy włączonej opcji domyślny plik *Info.plist* w Defold ustawia wymagany klucz dla iPhone’a. Jeśli używasz własnego *Info.plist*, dodaj poniższy wpis do jego głównego słownika:
+
+```xml
+<key>CADisableMinimumFrameDurationOnPhone</key>
+<true/>
+```
+
+Opcja jest domyślnie wyłączona. Większa liczba klatek na sekundę może zwiększyć zużycie energii.
 
 ### Zachowanie wskaźnika Home Indicator {#home-indicator-behavior}
 

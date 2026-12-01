@@ -10,6 +10,8 @@ toc:
 - anchor: input
   title: Entrada
 - O namespace gui
+- anchor: sizing-and-ordering-nodes
+  title: Tamanho e ordem dos nós
 - Passagem de mensagens
 - Endereçando nodes
 - Nodes criados dinamicamente
@@ -86,6 +88,12 @@ stack traceback:
    [C]: in function 'get_id'
    /main/my_gui.gui_script:2: in function </main/my_gui.gui_script:1>
 ```
+
+### Tamanho e ordem dos nós {#sizing-and-ordering-nodes}
+
+Para definir o tamanho de um nó por script, use o modo de tamanho manual. Chamar `gui.set_size()` em um nó de tamanho automático mantém o tamanho atual e registra a identificação do nó, o URL do componente GUI e o local da chamada no código Lua.
+
+Use `gui.move_above()` ou `gui.move_below()` para alterar a ordem dos nós. Se você tentar mover um nó em relação a um de seus descendentes, o Defold gerará um erro Lua e manterá a hierarquia atual.
 
 ## Passagem de mensagens
 

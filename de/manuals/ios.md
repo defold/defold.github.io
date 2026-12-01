@@ -13,6 +13,8 @@ toc:
   title: Mit einem kostenlosen Apple-Entwicklerkonto entwickeln
 - anchor: creating-an-ios-application-bundle
   title: Ein iOS-Anwendungsbundle erstellen
+- anchor: high-refresh-rates
+  title: Hohe Bildwiederholraten
 - anchor: home-indicator-behavior
   title: Verhalten des Home-Indikators
 - anchor: reserved-areas-and-rotation
@@ -131,6 +133,19 @@ Klicke auf *Create Bundle*. Anschließend wirst du aufgefordert, den Speicherort
 ![iOS-Anwendungsbundle im IPA-Format](/manuals/images/ios/ipa_file.png)
 
 Das Symbol für die App, das Storyboard für den Startbildschirm und weitere Angaben legst du in der Projekteinstellungsdatei *game.project* im [Abschnitt iOS](/de/manuals/project-settings/#ios) fest.
+
+### Hohe Bildwiederholraten {#high-refresh-rates}
+
+Aktiviere unter **iOS → Use High Refresh Rate** in *game.project* Bildwiederholraten über 60 Hz für unterstützte Displays. ProMotion-Geräte erreichen bis zu 120 Hz. Defold fordert den Wert aus **Display → Update Frequency** an. Setze ihn auf `0`, um die maximale Bildwiederholrate des Displays anzufordern. iOS kann eine nahe gelegene unterstützte Rate verwenden, etwa 80 Hz bei angeforderten 90 Hz.
+
+Defolds Standarddatei *Info.plist* setzt bei aktivierter Einstellung den für das iPhone erforderlichen Eintrag. Wenn du eine eigene *Info.plist* verwendest, füge Folgendes in ihr Haupt-Dictionary ein:
+
+```xml
+<key>CADisableMinimumFrameDurationOnPhone</key>
+<true/>
+```
+
+Die Einstellung ist standardmäßig deaktiviert. Höhere Bildraten können den Energieverbrauch erhöhen.
 
 ### Verhalten des Home-Indikators {#home-indicator-behavior}
 

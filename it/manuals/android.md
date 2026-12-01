@@ -17,6 +17,8 @@ toc:
   title: Stimare le dimensioni del download da Google Play
 - anchor: installing-an-android-application-bundle
   title: Installazione di un bundle di unapplicazione Android
+- anchor: system-performance-traces
+  title: Tracce di sistema
 - anchor: display-cutouts
   title: Ritagli dello schermo
 - anchor: shrinking-java-code-with-r8
@@ -151,6 +153,10 @@ Per utilizzare questa funzionalità, devi avere *ADB* installato e *USB debuggin
 
 Un file *.aab* può essere caricato su Google Play tramite la [console per sviluppatori di Google Play](https://play.google.com/apps/publish/). Puoi anche generare un file *`.apk`* da un file *.aab* per installarlo localmente utilizzando [Android bundletool](https://developer.android.com/studio/command-line/bundletool).
 
+## Tracce di sistema {#system-performance-traces}
+
+Usa una build di debug per Android per [registrare una traccia di sistema con Perfetto](/it/manuals/profiling/#android-perfetto-system-traces) ed esaminare la pianificazione della CPU, gli eventi grafici e i dati disponibili per la GPU.
+
 ## Ritagli dello schermo {#display-cutouts}
 
 `window.get_reserved_areas()` restituisce i rettangoli dei ritagli dello schermo su Android 9 (livello API 28) e versioni successive. Usa `window.get_safe_area()` quando ti serve un rettangolo sicuro per il layout. Consulta [Aree riservate dello schermo](/it/manuals/porting-guidelines/#reserved-screen-areas) per le unità delle coordinate, il comportamento sulle piattaforme non supportate e come aggiornare il layout quando cambiano le aree riportate.
@@ -195,7 +201,7 @@ Abilita **Generate debug symbols** nella finestra di creazione dei bundle Androi
 
 ```sh
 java -jar bob.jar --platform arm64-android --variant release \
-  --archive --with-symbols --bundle-output build/android \
+  --with-symbols --bundle-output build/android \
   resolve build bundle
 ```
 

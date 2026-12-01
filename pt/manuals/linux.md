@@ -6,12 +6,24 @@ locale: pt
 title: Desenvolvimento Defold para a plataforma Linux
 toc:
 - Desenvolvimento para Linux
+- anchor: graphics-backends
+  title: Backends gráficos
 - FAQ
 ---
 
 # Desenvolvimento para Linux
 
 Desenvolver aplicações Defold para a plataforma Linux é um processo direto, com pouquíssimas considerações.
+
+## Backends gráficos {#graphics-backends}
+
+A partir do Defold 1.14.2, as builds para Linux incluem por padrão o Vulkan e uma alternativa OpenGL. A engine tenta primeiro o Vulkan. Se ele não estiver disponível ou a inicialização gráfica falhar, ela tenta OpenGL em x86-64 ou OpenGL ES em ARM64. Na versão 1.14.1, o padrão é OpenGL em x86-64 e OpenGL ES em ARM64.
+
+Use **Graphics (Linux)** em um [manifesto da aplicação](/pt/manuals/app-manifest/#graphics) para selecionar **OpenGL & Vulkan**, **Vulkan** ou **OpenGL**. Uma engine com um único backend só pode usar o backend que inclui. Um argumento explícito como `--graphics-adapter=vulkan` também desativa a seleção automática de alternativas.
+
+Na versão 1.14.2, a engine carrega o runtime Vulkan dinamicamente. A ausência do carregador Vulkan, por si só, não impede a engine combinada de iniciar com OpenGL. Para executar com Vulkan, o sistema ainda precisa de um carregador Vulkan funcional e um driver compatível. Consulte o log da engine para ver qual backend foi selecionado e o motivo de uma eventual falha de inicialização.
+
+Esses padrões se aplicam à engine do jogo. O editor tem requisitos gráficos próprios. Consulte as perguntas frequentes abaixo para solucionar problemas do editor.
 
 ## FAQ
 {% include shared/pt/linux-faq.md %}

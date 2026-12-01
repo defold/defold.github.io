@@ -13,6 +13,8 @@ toc:
   title: Entrées
 - anchor: the-gui-namespace
   title: Lespace de noms « gui »
+- anchor: sizing-and-ordering-nodes
+  title: Dimensionner et ordonner les nœuds
 - anchor: message-passing
   title: Échange de messages
 - anchor: addressing-nodes
@@ -93,6 +95,12 @@ stack traceback:
    [C]: in function 'get_id'
    /main/my_gui.gui_script:2: in function </main/my_gui.gui_script:1>
 ```
+
+### Dimensionner et ordonner les nœuds {#sizing-and-ordering-nodes}
+
+Pour définir la taille d’un nœud depuis un script, utilisez le mode de dimensionnement manuel. Un appel à `gui.set_size()` sur un nœud à taille automatique conserve sa taille et consigne dans le journal l’identité du nœud, l’URL du composant GUI et l’emplacement dans le code source Lua.
+
+Utilisez `gui.move_above()` ou `gui.move_below()` pour changer l’ordre des nœuds. Si vous tentez de déplacer un nœud par rapport à l’un de ses descendants, Defold signale une erreur Lua et conserve la hiérarchie existante.
 
 ## Échange de messages {#message-passing}
 

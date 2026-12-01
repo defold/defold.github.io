@@ -13,6 +13,8 @@ toc:
   title: Ücretsiz Apple geliştirici hesabıyla geliştirme
 - anchor: creating-an-ios-application-bundle
   title: iOS uygulama dağıtım paketi oluşturma
+- anchor: high-refresh-rates
+  title: Yüksek yenileme hızları
 - anchor: home-indicator-behavior
   title: Ana ekran göstergesinin davranışı
 - anchor: reserved-areas-and-rotation
@@ -132,6 +134,19 @@ Simülatör dağıtım paketleri yalnızca Apple Silicon Mac'lerdeki iOS Simulat
 ![ipa iOS uygulama dağıtım paketi](/manuals/images/ios/ipa_file.png)
 
 Uygulamada kullanılacak simgeyi, açılış ekranının arayüz taslağını (storyboard) ve benzeri ayarları *game.project* proje ayarları dosyasının [iOS bölümünde](/tr/manuals/project-settings/#ios) belirtirsiniz.
+
+### Yüksek yenileme hızları {#high-refresh-rates}
+
+Desteklenen ekranlarda 60 Hz'in üzerinde, ProMotion cihazlarda ise 120 Hz'e kadar görüntü oluşturmak için *game.project* dosyasında **iOS → Use High Refresh Rate** seçeneğini etkinleştirin. Defold, **Display → Update Frequency** ile belirlenen hızı ister. Ekranın en yüksek hızını istemek için değeri `0` olarak ayarlayın. iOS yakın bir desteklenen hızı seçebilir. Örneğin 90 Hz istendiğinde 80 Hz kullanabilir.
+
+Bu ayar etkin olduğunda Defold'un varsayılan *Info.plist* dosyası iPhone'da yüksek yenileme hızını etkinleştiren anahtarı ayarlar. Özel bir *Info.plist* sağlıyorsanız ana sözlüğüne şunu ekleyin:
+
+```xml
+<key>CADisableMinimumFrameDurationOnPhone</key>
+<true/>
+```
+
+Ayar varsayılan olarak kapalıdır. Daha yüksek kare hızları güç tüketimini artırabilir.
 
 ### Ana ekran göstergesinin davranışı {#home-indicator-behavior}
 

@@ -13,6 +13,8 @@ toc:
   title: Eingabe
 - anchor: the-gui-namespace
   title: Der Namensraum „gui“
+- anchor: sizing-and-ordering-nodes
+  title: Größe und Reihenfolge von Knoten
 - anchor: message-passing
   title: Nachrichtenübermittlung
 - anchor: addressing-nodes
@@ -93,6 +95,12 @@ stack traceback:
    [C]: in function 'get_id'
    /main/my_gui.gui_script:2: in function </main/my_gui.gui_script:1>
 ```
+
+### Größe und Reihenfolge von Knoten {#sizing-and-ordering-nodes}
+
+Um die Größe eines Knotens per Skript festzulegen, verwende den manuellen Größenmodus. Beim Aufruf von `gui.set_size()` für einen Knoten mit automatischer Größe bleibt seine Größe unverändert. Defold protokolliert die Kennung des Knotens, die URL der GUI-Komponente und die Stelle im Lua-Quelltext.
+
+Mit `gui.move_above()` und `gui.move_below()` kannst du die Reihenfolge der Knoten ändern. Versuchst du einen Knoten relativ zu einem seiner Nachfahren zu verschieben, löst Defold einen Lua-Fehler aus und lässt die Hierarchie unverändert.
 
 ## Nachrichtenübermittlung {#message-passing}
 

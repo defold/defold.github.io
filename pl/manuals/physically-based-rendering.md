@@ -18,6 +18,10 @@ toc:
   title: Przykładowy shader
 - anchor: raw-material-data
   title: Surowe dane materiału
+- anchor: uniform-buffers-and-custom-layouts
+  title: Bufory zmiennych jednorodnych i własne układy danych
+- anchor: batching
+  title: Grupowanie wywołań rysowania
 - anchor: constants
   title: Stałe
 - anchor: next-steps
@@ -291,6 +295,20 @@ uniform PbrMaterial
 ```
 
 Pomiń nieużywane pola funkcji w bloku. Jeśli brakuje bloku lub rozpoznawanych pól danej funkcji, odpowiadające im dane nie są dostarczane. Flagi obecności tekstur opisują odwołania do tekstur materiału źródłowego; własny materiał nadal wymaga pasujących deklaracji samplerów i powiązań tekstur dla próbkowanych map.
+
+### Bufory zmiennych jednorodnych i własne układy danych {#uniform-buffers-and-custom-layouts}
+
+Od wersji 1.14.2 zgodne bloki `PbrMaterial` używają trwałych buforów zmiennych jednorodnych (uniform buffers) na backendach graficznych, które je obsługują. Wartości zaimportowanych materiałów można wtedy przesłać raz i wykorzystywać w kolejnych wywołaniach rysowania. Wbudowany układ PBR i pełne deklaracje funkcji przedstawione powyżej zostały zaprojektowane z myślą o tej metodzie.
+
+Aby zachować zoptymalizowany układ we własnym shaderze, umieść cztery wspólne pola `vec4` na początku, w pokazanej wyżej kolejności. W każdej dołączanej strukturze danej funkcji zachowaj rozpoznawane nazwy, typy i kolejność pól. Użyj odpowiedniej nazwy pola bloku, np. `pbrMetallicRoughness`. Całe nieużywane struktury możesz pominąć. Dodatkowe własne parametry umieść w osobnym bloku zmiennych jednorodnych.
+
+Własne układy PBR, które nie spełniają tych warunków, nadal otrzymują rozpoznawane wartości przez nazwane stałe. Silnik stosuje tę metodę również wtedy, gdy backend graficzny nie obsługuje buforów zmiennych jednorodnych. Istniejące własne shadery pozostają zgodne bez zmiany układu danych.
+
+Jeśli zmienisz układ bloku PBR podczas przeładowywania na gorąco, przebuduj i przeładuj materiał wraz z jego shaderami. Przeładowanie samego shadera z niezgodnym układem może sprawić, że silnik pominie rysowanie i zapisze w dzienniku prośbę o przebudowanie materiału.
+
+### Grupowanie wywołań rysowania {#batching}
+
+Samo współdzielenie zasobu `.material` w Defold nie gwarantuje grupowania modeli w jednym wywołaniu rysowania. Różne wartości zaimportowanych materiałów glTF lub ich indeksy mogą rozdzielić grupy, nawet gdy siatki używają tego samego shadera. Jedno wywołanie rysowania używa jednego zaimportowanego materiału PBR. Nadal obowiązują pozostałe [wymagania instancjonowania modeli](/pl/manuals/material/#instancing), w tym zgodność tekstur i stałych.
 
 ### Stałe {#constants}
 

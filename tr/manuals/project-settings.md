@@ -15,6 +15,7 @@ toc:
   title: Bölümler ve ayarlar
 - Project
 - Bootstrap
+- Archive
 - Library
 - Engine
 - Display
@@ -144,7 +145,7 @@ Düzenleyiciden birden fazla örnek (instance) çalıştırılıyorsa dosyanın 
 Günlüğe kaydetme sistemi için en düşük günlük düzeyini belirtin. Yalnızca bu düzeydeki veya daha üst düzeylerdeki günlük kayıtları gösterilir.
 
 #### Compress Archive
-Paketleme sırasında arşivlerin sıkıştırılmasını etkinleştirir. Bunun şu anda, apk dosyasının tüm verileri zaten sıkıştırılmış olarak içerdiği Android dışındaki tüm platformlar için geçerli olduğunu unutmayın.
+Eski iş akışında arşiv sıkıştırmasını etkinleştirir. [Arşiv bildirimi](/tr/manuals/archive-manifest/) kullanan projelerde dosya sıkıştırması Base ve her adlandırılmış paket için ayrı ayarlanır.
 
 #### Dependencies
 Projenin *Library URL* adreslerinin listesi. Daha fazla bilgi için [Kütüphaneler kılavuzuna](/tr/manuals/libraries/) bakın.
@@ -179,6 +180,13 @@ Uygulamayı başlatmak için kullanılacak koleksiyonun (collection) dosya başv
 
 #### Render
 Görüntü oluşturma hattını tanımlayan işleme (rendering) yapılandırma dosyası; varsayılan olarak `/builtins/render/default.render`.
+
+---
+
+### Archive
+
+#### Manifest {#archive-manifest}
+`archive.manifest`, paket kurallarını, sıkıştırma hazır ayarlarını ve harici paketlerin çıktı dizinini içeren bir `.archivemanifest` kaynağı seçer. Kurulum ve paketleme için [Arşiv bildirimleri kılavuzuna](/tr/manuals/archive-manifest/) bakın. Bir bildirim atamadan önce açıkça seçilmiş bir `liveupdate.settings` dosyası varsa bu seçimi temizleyin.
 
 ---
 
@@ -656,6 +664,9 @@ En fazla oyun nesnesi fabrikası (factory) sayısı. [(Bileşen sayısı üst s�
 
 ### iOS
 
+#### Use High Refresh Rate
+`ios.use_high_refresh_rate`, desteklenen ekranlarda oyunun 60 Hz'in üzerinde yenileme hızı istemesini sağlar. Varsayılan olarak kapalıdır. Motor [Display → Update Frequency](#update-frequency) ayarındaki hızı, değer `0` olduğunda ise ekranın desteklediği en yüksek hızı ister. [iOS'ta yüksek yenileme hızları](/tr/manuals/ios/#high-refresh-rates) bölümüne bakın.
+
 #### Home Indicator Mode
 `ios.home_indicator_mode`, ekran kenarlarındaki sistem hareketlerini ve oyunun ana ekran göstergesinin otomatik gizlenmesini isteyip istemediğini kontrol eder.
 
@@ -878,10 +889,10 @@ IAP işlemlerini otomatik olarak tamamlamak için işaretleyin. İşaretli deği
 ### Live update
 
 #### Enabled {#liveupdate-enabled}
-`liveupdate.enabled`, çalışma sırasında Live Update sistemini etkinleştirir. Varsayılan olarak etkindir. Kaynakları paket dışında bırakma, indirme ve bağlama hakkında [Live Update kılavuzuna](/tr/manuals/live-update/) bakın.
+`liveupdate.enabled`, çalışma sırasında Live Update sistemini etkinleştirir. Varsayılan olarak açıktır. İçeriği paketlemek için [arşiv bildirimlerini](/tr/manuals/archive-manifest/), indirip bağlamak için [Live Update betiklerini](/tr/manuals/live-update-scripting/) kullanın.
 
 #### Settings
-Paketleme sırasında kullanılacak Live Update ayarları kaynak dosyası.
+Kullanımdan kaldırılmıştır. `liveupdate.settings`, koleksiyon vekillerinin **Exclude** özellikleriyle seçilen içerik için eski bir ayarlar kaynağı belirtir. Paketleri yapılandırmak için [Archive → Manifest](#archive-manifest) kullanın. Hem `liveupdate.settings` hem de `archive.manifest` açıkça seçilirse hata oluşur.
 
 ---
 

@@ -13,6 +13,8 @@ toc:
   title: Développement avec un compte développeur Apple gratuit
 - anchor: creating-an-ios-application-bundle
   title: Création dun bundle dapplication iOS
+- anchor: high-refresh-rates
+  title: Fréquences de rafraîchissement élevées
 - anchor: home-indicator-behavior
   title: Comportement de lindicateur daccueil
 - anchor: reserved-areas-and-rotation
@@ -132,6 +134,19 @@ Cliquez sur *Create Bundle*. Vous serez alors invité à préciser l'emplacement
 ![Bundle d'application iOS au format ipa](/manuals/images/ios/ipa_file.png)
 
 Vous définissez l'icône de l'application, le storyboard de l'écran de lancement, etc. dans la [section iOS](/fr/manuals/project-settings/#ios) du fichier de paramètres du projet *game.project*.
+
+### Fréquences de rafraîchissement élevées {#high-refresh-rates}
+
+Activez **iOS → Use High Refresh Rate** dans *game.project* pour dépasser 60 Hz sur les écrans compatibles, jusqu’à 120 Hz sur les appareils ProMotion. Defold demande la fréquence définie par **Display → Update Frequency**. Réglez-la sur `0` pour demander la fréquence maximale de l’écran. iOS peut utiliser une fréquence prise en charge voisine, par exemple 80 Hz pour une demande de 90 Hz.
+
+Lorsque cette option est activée, le fichier *Info.plist* par défaut de Defold active la prise en charge sur iPhone. Si vous fournissez votre propre *Info.plist*, ajoutez ce qui suit dans son dictionnaire principal :
+
+```xml
+<key>CADisableMinimumFrameDurationOnPhone</key>
+<true/>
+```
+
+L’option est désactivée par défaut. Une fréquence d’images plus élevée peut augmenter la consommation d’énergie.
 
 ### Comportement de l'indicateur d'accueil {#home-indicator-behavior}
 

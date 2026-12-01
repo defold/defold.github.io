@@ -10,6 +10,8 @@ toc:
 - anchor: input
   title: 입력
 - gui 네임스페이스
+- anchor: sizing-and-ordering-nodes
+  title: 노드의 크기와 순서 조정
 - 메세지 전달
 - 노드 주소 지정
 - 동적으로 생성한 노드
@@ -86,6 +88,12 @@ stack traceback:
    [C]: in function 'get_id'
    /main/my_gui.gui_script:2: in function </main/my_gui.gui_script:1>
 ```
+
+### 노드의 크기와 순서 조정 {#sizing-and-ordering-nodes}
+
+스크립트로 노드 크기를 설정하려면 수동 크기 모드를 사용하세요. 자동 크기 모드인 노드에서 `gui.set_size()`를 호출하면 크기는 바뀌지 않으며 노드 식별자, GUI 컴포넌트 URL, Lua 소스 위치가 로그에 기록됩니다.
+
+노드 순서는 `gui.move_above()` 또는 `gui.move_below()`로 바꿉니다. 노드를 자신의 하위 노드를 기준으로 이동하려 하면 Defold가 Lua 오류를 발생시키고 기존 계층 구조를 유지합니다.
 
 ## 메세지 전달
 

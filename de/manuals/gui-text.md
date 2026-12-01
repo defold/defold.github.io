@@ -13,6 +13,8 @@ toc:
   title: Vektorschriftarten und farbige Emojis
 - anchor: alignment
   title: Ausrichtung
+- anchor: text-on-an-arc-or-curve
+  title: Text auf einem Bogen oder einer Kurve
 - anchor: modifying-text-nodes-in-runtime
   title: Textknoten zur Laufzeit ändern
 ---
@@ -38,7 +40,10 @@ Textknoten haben eine Reihe besonderer Eigenschaften:
 : Diese Eigenschaft enthält den angezeigten Text.
 
 *Line Break*
-: Die Textausrichtung richtet sich nach der Einstellung des Bezugspunkts (pivot). Wenn du diese Eigenschaft aktivierst, kann der Text über mehrere Zeilen fließen. Die Breite des Knotens bestimmt, wo der Text umgebrochen wird.
+: Erlaubt einen Umbruch auf mehrere Zeilen, wenn der Text die verfügbare Breite überschreitet. Diese ergibt sich aus der Knotengröße oder der Länge des aktiven Bogens bzw. der aktiven Kurve.
+
+*Blend Mode*
+: Steuert, wie der Text mit dem Hintergrund überblendet wird. Textknoten unterstützen **Alpha**, **Add**, **Multiply** und **Screen**.
 
 ## Vektorschriftarten und farbige Emojis {#vector-fonts-and-color-emoji}
 
@@ -79,6 +84,21 @@ Indem du den Bezugspunkt des Knotens festlegst, kannst du den Ausrichtungsmodus 
 : Wenn der Bezugspunkt auf einen der `East`-Modi eingestellt ist, wird der Text rechtsbündig ausgerichtet.
 
 ![Textausrichtung](/manuals/images/gui-text/align.png)
+
+## Text auf einem Bogen oder einer Kurve {#text-on-an-arc-or-curve}
+
+Lege am Textknoten im Editor **Arc Radius** und **Arc Angle** fest oder setze die Eigenschaften in einem GUI-Skript:
+
+```lua
+local node = gui.get_node("text")
+gui.set(node, "arc_radius", 160)
+gui.set(node, "arc_angle", 90)
+```
+
+Der Knotenursprung liegt im Kreismittelpunkt. Um Text entlang eines eigenen Pfads zu krümmen, rufe [`gui.set_curve(node, knots, options)`](/ref/gui/#gui.set_curve) mit Positionen in lokalen Knotenkoordinaten auf.
+Rufe `gui.set_curve(node, nil)` auf, um den Pfad zu entfernen.
+
+Einzelheiten zum Format der Kurvenknoten, zum Zeilenumbruch und zum Vorrang der Layouts findest du im [Handbuch zu Beschriftungen](/de/manuals/label/#text-on-an-arc-or-curve).
 
 ## Textknoten zur Laufzeit ändern {#modifying-text-nodes-in-runtime}
 

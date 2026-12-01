@@ -13,10 +13,14 @@ toc:
   title: OpenAPI による操作の検出
 - anchor: built-in-endpoints
   title: 組み込みエンドポイント
+- anchor: window-metrics-and-resizing
+  title: ウィンドウの寸法の取得とサイズ変更
 - anchor: recording-endpoints
   title: 録画用エンドポイント
 - anchor: metal-gpu-trace-endpoint
   title: Metal GPU トレース用エンドポイント
+- anchor: android-perfetto-endpoints
+  title: Android の Perfetto エンドポイント
 - anchor: extension-defined-runtime-routes
   title: 拡張機能で定義するランタイムルート
 - anchor: publishing-extension-operations-in-openapi
@@ -104,6 +108,25 @@ curl -sS "$ENGINE_URL/state" | jq
 
 これらのルートは開発の基盤であり、エンジンの実装にはプロファイラーやリソースの調査用のルートもあります。
 
+## ウィンドウの寸法の取得とサイズ変更 {#window-metrics-and-resizing}
+
+ウィンドウサービスを備えたデバッグエンジンでは、`GET /window` がクライアント領域のサイズ、描画領域のサイズ（ピクセル単位）、ディスプレイのスケールを返します。利用できるかどうかは `/openapi.json` で確認してください。実行中のアプリケーションにウィンドウがある場合、`POST /window/resize` を使ってクライアント領域の単位でサイズを指定できます。
+
+```sh
+curl -i "$ENGINE_URL/window/resize" \
+  -H 'Content-Type: application/json' \
+  -d '{"width":640,"height":360}'
+```
+
+この方法でウィンドウのサイズを変更しても、*game.project* の設計解像度は変わりません。リクエストが成功すると `202 Accepted` が返り、`Location` ヘッダーに処理状況を確認するための受領 URL が含まれます。
+
+サイズ変更が完了したタイミングを追跡するには、次の手順を実行します。
+1. `GET /state` で `engine_instance_id` を取得します。
+2. サイズ変更をリクエストする際に、その値を `X-Engine-Instance` ヘッダーに含めます（完了の追跡が不要なら省略できます）。
+3. 同じヘッダーを付けて受領 URL をポーリングします（この場合はヘッダーが必須です）。
+
+受領 URL の応答が `state: "complete"` になれば、クライアント領域の寸法は指定どおりに変更されています。古いインスタンス ID を送信すると、サーバーは `410 (stale_instance)` を返します。
+
 ## 録画用エンドポイント {#recording-endpoints}
 
 デスクトップのデバッグエンジンでは、次のルートを通じてネイティブ MP4 録画も利用できます。リリース、ヘッドレス、モバイル、Web の各ビルドと、[App Manifest](/ja/manuals/app-manifest/#exclude-record) で **Exclude Record** が有効な場合には含まれません。
@@ -132,6 +155,10 @@ macOS では、デバッグエンジンが Metal GPU トレースをキャプチ
 | `DELETE /profiler/gputrace` | 保留中のキャプチャを取り消すか、実行中なら現在のレンダリングフレーム後に終了します。トレースはディスクに保持します。 |
 
 受理したリクエストには、`ok: true` と `data` オブジェクトを含む HTTP 200 を返します。キャプチャは非同期で進むため、`data.state` が `complete`、`canceled`、`failed` のいずれかになるまで `GET` をポーリングします。ネイティブ側の起動失敗は `data.error` で報告します。トレースはエンジンのホストに書き込みます。起動コマンド、対応状況の検出、キャプチャの例、結果を Xcode で開く方法は、[Metal GPU トレースのキャプチャガイド](/ja/manuals/profiling/#metal-gpu-trace-capture)を参照してください。
+
+## Android の Perfetto エンドポイント {#android-perfetto-endpoints}
+
+Android のデバッグビルドでは、`POST /profiler/perfetto` リクエストでシステムトレースを準備したり、準備済みのキャプチャを開始したりできます。準備リクエストへの応答には設定用 URL とホストで実行する ADB コマンドが含まれます。`GET /profiler/perfetto` で現在のプランとトリガーの状態も確認できます。トレースの記録と表示の詳しい手順は [Perfetto によるキャプチャ](/ja/manuals/profiling/#android-perfetto-system-traces)を参照してください。
 
 ## 拡張機能で定義するランタイムルート {#extension-defined-runtime-routes}
 

@@ -17,6 +17,8 @@ toc:
   title: Оцінювання розміру завантаження з Google Play
 - anchor: installing-an-android-application-bundle
   title: Установлення пакета застосунку Android
+- anchor: system-performance-traces
+  title: Системні трасування продуктивності
 - anchor: display-cutouts
   title: Вирізи дисплея
 - anchor: shrinking-java-code-with-r8
@@ -152,6 +154,10 @@ Success
 
 Файл *.aab* можна завантажити в Google Play через [консоль розробника Google Play](https://play.google.com/apps/publish/). Також можна створити файл *`.apk`* із файлу *.aab* для локального встановлення за допомогою [Android bundletool](https://developer.android.com/studio/command-line/bundletool).
 
+## Системні трасування продуктивності {#system-performance-traces}
+
+У налагоджувальній збірці для Android можна [записати системне трасування Perfetto](/uk/manuals/profiling/#android-perfetto-system-traces) та дослідити планування завдань на процесорі, графічні події та доступні дані GPU.
+
 ## Вирізи дисплея {#display-cutouts}
 
 `window.get_reserved_areas()` повертає прямокутники вирізів дисплея на Android 9 (API level 28) і новіших версіях. Якщо потрібен безпечний прямокутник для компонування, використовуйте `window.get_safe_area()`. Про одиниці координат, поведінку на непідтримуваних платформах і оновлення компонування після зміни цих областей див. розділ [Зарезервовані області екрана](/uk/manuals/porting-guidelines/#reserved-screen-areas).
@@ -196,7 +202,7 @@ r8_keep_rules = /builtins/manifests/android/dmengine.keep
 
 ```sh
 java -jar bob.jar --platform arm64-android --variant release \
-  --archive --with-symbols --bundle-output build/android \
+  --with-symbols --bundle-output build/android \
   resolve build bundle
 ```
 

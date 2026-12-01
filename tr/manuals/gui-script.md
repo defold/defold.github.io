@@ -13,6 +13,8 @@ toc:
   title: Girdi
 - anchor: the-gui-namespace
   title: gui ad alanı
+- anchor: sizing-and-ordering-nodes
+  title: Düğümleri boyutlandırma ve sıralama
 - anchor: message-passing
   title: İleti aktarımı
 - anchor: addressing-nodes
@@ -93,6 +95,12 @@ stack traceback:
    [C]: in function 'get_id'
    /main/my_gui.gui_script:2: in function </main/my_gui.gui_script:1>
 ```
+
+### Düğümleri boyutlandırma ve sıralama {#sizing-and-ordering-nodes}
+
+Bir düğümün boyutunu betikten ayarlamak için elle boyutlandırma modunu kullanın. Otomatik boyutlandırılan bir düğümde `gui.set_size()` çağrısı boyutu değiştirmez. Düğümün kimliği, GUI bileşeninin URL'si ve Lua kaynak kodundaki çağrı konumu günlüğe yazılır.
+
+Düğüm sırasını değiştirmek için `gui.move_above()` veya `gui.move_below()` kullanın. Bir düğümü kendi alt düğümlerinden birine göre taşımayı denerseniz Defold bir Lua hatası verir ve hiyerarşi değişmez.
 
 ## İleti aktarımı {#message-passing}
 

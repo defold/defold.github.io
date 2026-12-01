@@ -15,6 +15,7 @@ toc:
   title: Розділи та налаштування
 - Project
 - Bootstrap
+- Archive
 - Library
 - Engine
 - Display
@@ -144,7 +145,7 @@ local fullscreen = sys.get_config_boolean("display.fullscreen", false)
 Задає мінімальний рівень журналювання. Показуватимуться лише записи цього рівня або вище.
 
 #### Compress Archive
-Вмикає стиснення архівів під час пакування. Зауважте, що наразі це застосовується до всіх платформ, окрім Android, де apk уже містить усі дані в стисненому вигляді.
+Вмикає стиснення архіву в застарілому способі пакування. У проєктах із [маніфестом архівів](/uk/manuals/archive-manifest/) стиснення файлів задається для Base й кожного іменованого пакета окремо.
 
 #### Dependencies
 Список URL-адрес *Library URL* бібліотек проєкту. Докладніше див. у [посібнику з бібліотек](/uk/manuals/libraries/).
@@ -179,6 +180,13 @@ local fullscreen = sys.get_config_boolean("display.fullscreen", false)
 
 #### Render
 Файл налаштувань рендерингу, який визначає конвеєр рендерингу; типово `/builtins/render/default.render`.
+
+---
+
+### Archive
+
+#### Manifest {#archive-manifest}
+Параметр `archive.manifest` вибирає ресурс `.archivemanifest`, що містить правила пакетів, профілі стиснення та каталог виведення зовнішніх пакетів. Налаштування й пакування описано в [посібнику з маніфестів архівів](/uk/manuals/archive-manifest/). Перед призначенням маніфесту очистьте явно вибране значення `liveupdate.settings`.
 
 ---
 
@@ -656,6 +664,9 @@ exclude_gles_sm100 = 0
 
 ### iOS
 
+#### Use High Refresh Rate
+Параметр `ios.use_high_refresh_rate` дає грі змогу запитувати частоту оновлення понад 60 Гц на підтримуваних екранах. Типово вимкнено. Рушій запитує частоту з [Display → Update Frequency](#update-frequency) або максимальну частоту екрана, якщо значення дорівнює `0`. Див. [висока частота оновлення на iOS](/uk/manuals/ios/#high-refresh-rates).
+
 #### Home Indicator Mode
 `ios.home_indicator_mode` керує системними жестами на краях екрана й тим, чи запитує гра автоматичне приховування індикатора Home.
 
@@ -878,10 +889,10 @@ iOS керує фактичною видимістю індикатора. Ав�
 ### Live update
 
 #### Enabled {#liveupdate-enabled}
-`liveupdate.enabled` вмикає систему Live update під час виконання. Увімкнено за замовчуванням. Про виключення, завантаження й монтування ресурсів див. у [посібнику з Live update](/uk/manuals/live-update/).
+Параметр `liveupdate.enabled` вмикає систему Live Update під час виконання. Типово ввімкнено. Для пакування вмісту використовуйте [маніфести архівів](/uk/manuals/archive-manifest/), а для його завантаження та монтування — [Live Update у скриптах](/uk/manuals/live-update-scripting/).
 
 #### Settings
-Файл ресурсу налаштувань Liveupdate, який використовується під час пакування.
+Застаріло. Параметр `liveupdate.settings` вибирає застарілий ресурс налаштувань для вмісту, позначеного за допомогою властивості **Exclude** у проксі колекцій. Для налаштування пакетів використовуйте [Archive → Manifest](#archive-manifest). Явний вибір одночасно `liveupdate.settings` і `archive.manifest` спричиняє помилку.
 
 ---
 

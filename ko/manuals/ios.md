@@ -10,6 +10,8 @@ toc:
 - 무료 Apple 개발자 계정으로 개발하기
 - anchor: creating-an-ios-application-bundle
   title: iOS 어플리케이션 번들 생성하기
+- anchor: high-refresh-rates
+  title: 높은 화면 재생률
 - anchor: home-indicator-behavior
   title: 홈 인디케이터 동작
 - anchor: reserved-areas-and-rotation
@@ -123,6 +125,19 @@ Simulator 번들은 Apple Silicon Mac의 iOS Simulator에서만 실행됩니다.
 ![ipa iOS application bundle](/manuals/images/ios/ipa_file.png)
 
 앱에서 사용할 아이콘, launch screen storyboard 등은 [iOS section](/ko/manuals/project-settings/#ios)의 *game.project* 프로젝트 설정 파일에서 지정합니다.
+
+### 높은 화면 재생률 {#high-refresh-rates}
+
+*game.project*에서 **iOS → Use High Refresh Rate**를 켜면 지원되는 디스플레이에서 60 Hz를 초과해 렌더링할 수 있습니다. ProMotion 디바이스에서는 최대 120 Hz까지 지원합니다. Defold는 **Display → Update Frequency**의 값을 요청하며, `0`으로 설정하면 디스플레이의 최대 재생률을 요청합니다. iOS는 90 Hz 요청에 80 Hz를 적용하는 것처럼 가까운 지원 재생률을 사용할 수 있습니다.
+
+이 설정을 켜면 Defold 기본 *Info.plist*에 iPhone용 활성화 항목이 설정됩니다. 커스텀 *Info.plist*를 사용한다면 최상위 딕셔너리에 다음 항목을 추가하세요.
+
+```xml
+<key>CADisableMinimumFrameDurationOnPhone</key>
+<true/>
+```
+
+이 설정은 기본적으로 꺼져 있습니다. 프레임 레이트가 높을수록 전력 소비가 늘어날 수 있습니다.
 
 ### 홈 인디케이터 동작 {#home-indicator-behavior}
 

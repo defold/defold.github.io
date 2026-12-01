@@ -13,6 +13,8 @@ toc:
   title: 入力
 - anchor: the-gui-namespace
   title: 「gui」名前空間
+- anchor: sizing-and-ordering-nodes
+  title: ノードのサイズと順序の変更
 - anchor: message-passing
   title: メッセージパッシング
 - anchor: addressing-nodes
@@ -93,6 +95,12 @@ stack traceback:
    [C]: in function 'get_id'
    /main/my_gui.gui_script:2: in function </main/my_gui.gui_script:1>
 ```
+
+### ノードのサイズと順序の変更 {#sizing-and-ordering-nodes}
+
+スクリプトからノードのサイズを設定するには、手動サイズモードを使います。自動サイズのノードに対して `gui.set_size()` を呼び出すと、サイズは変わらず、ノードの識別情報、GUI コンポーネントの URL、Lua ソース内の呼び出し位置がログに記録されます。
+
+ノードの順序を変えるには `gui.move_above()` または `gui.move_below()` を使います。あるノードをその子孫ノードを基準に移動しようとすると、Defold は Lua エラーを発生させ、階層は変更しません。
 
 ## メッセージパッシング {#message-passing}
 
