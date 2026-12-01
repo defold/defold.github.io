@@ -76,7 +76,7 @@ If running more than one instance from the editor the file will be named *instan
 Specify the minimum log level for the logging system. Only logs at or above this level will be shown.
 
 #### Compress Archive
-Enables archive compression in the legacy workflow. Projects using an [archive manifest](https://defold.com/llms/manuals/live-update.md) set file compression on Base and each named package.
+Enables archive compression in the legacy workflow. Projects using an [archive manifest](https://defold.com/llms/manuals/archive-manifest.md) set file compression on Base and each named package.
 
 #### Dependencies
 A list of URLs to the project *Library URL*s. Refer to the [Libraries manual](https://defold.com/llms/manuals/libraries.md) for more information.
@@ -125,7 +125,7 @@ A comma separated list of resources that should not be included in the bundle. T
 ### Archive
 
 #### Manifest {#archive-manifest}
-Select an `.archivemanifest` source file to configure Base, named packages, compression, and the package output directory. Clear **Live Update → Settings** before assigning a manifest. See [archive manifests](https://defold.com/llms/manuals/live-update.md).
+`archive.manifest` selects an `.archivemanifest` resource containing package rules, compression presets, and the external package output directory. See the [Archive manifests manual](https://defold.com/llms/manuals/archive-manifest.md) for setup and bundling. Clear any explicit `liveupdate.settings` selection before assigning a manifest.
 
 ### Engine
 
@@ -456,10 +456,10 @@ Check if you want the graphics context to have a transparent backdrop.
 ### Live update
 
 #### Enabled {#liveupdate-enabled}
-`liveupdate.enabled` enables the Live update system at runtime. Enabled by default. See the [Live update manual](https://defold.com/llms/manuals/live-update.md) for how to exclude, download, and mount resources.
+`liveupdate.enabled` enables the Live update system at runtime. Enabled by default. Use [archive manifests](https://defold.com/llms/manuals/archive-manifest.md) to package content and [Live update scripting](https://defold.com/llms/manuals/live-update-scripting.md) to download and mount it.
 
 #### Settings
-Deprecated. Select a legacy Live Update settings file for content selected by collection proxy **Exclude** properties. Use [Archive → Manifest](#archive-manifest) to configure named packages. Assign only one of these settings.
+Deprecated. `liveupdate.settings` selects a legacy settings resource for content selected by collection proxy **Exclude** properties. Use [Archive → Manifest](#archive-manifest) to configure packages. Explicitly selecting both `liveupdate.settings` and `archive.manifest` is an error.
 
 ### Debugger
 
