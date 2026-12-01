@@ -1,8 +1,8 @@
-Bundle resources are additional files and folders located as a part of your application bundle using the [*Bundle Resources* field](/manuals/project-settings/#bundle-resources) in *game.project*.
+Μπορείτε να προσθέσετε αρχεία και φακέλους στο πακέτο διανομής της εφαρμογής σας με το [πεδίο *Bundle Resources*](/manuals/project-settings/#bundle-resources) στο *game.project*.
 
-The *Bundle Resources* field should contain a comma separated list of directories containing resource files and folders that should be copied as-is into the resulting package when bundling. The directories must be specified with an absolute path from the project root, for example `/res`. The resource directory must contain subfolders named by `platform`, or `architecture-platform`.
+Στο πεδίο *Bundle Resources* καταχωρίστε, χωρισμένους με κόμμα, τους καταλόγους που περιέχουν τα αρχεία και τους φακέλους πόρων που θέλετε να αντιγραφούν αυτούσια στο τελικό πακέτο. Δώστε για κάθε κατάλογο την απόλυτη διαδρομή του από τη ρίζα του έργου, για παράδειγμα `/res`. Ο κατάλογος πόρων πρέπει να έχει υποφακέλους με ονόματα της μορφής `platform` ή `architecture-platform`.
 
-Supported platforms are `ios`, `android`, `osx`, `win32`, `linux`, `web`, `switch` A subfolder named `common` is also allowed, containing resource files common for all platforms. Example:
+Οι υποστηριζόμενες πλατφόρμες είναι `ios`, `android`, `osx`, `win32`, `linux`, `web` και `switch`. Μπορείτε επίσης να προσθέσετε έναν υποφάκελο `common` για τους πόρους που χρησιμοποιούνται σε όλες τις πλατφόρμες. Το παρακάτω παράδειγμα δείχνει τη διάταξη των αρχείων.
 
 ```
 res
@@ -17,4 +17,4 @@ res
             └── filepaths.xml
 ```
 
-You can use [`sys.get_application_path()`](/ref/sys/#sys.get_application_path:) to get the path to where the application is stored. Use this application base path to create the final absolute path to the files you need access to. Once you have the absolute path of these files you can use the `io.*` and `os.*` functions to access the files.
+Η [`sys.get_application_path()`](/ref/sys/#sys.get_application_path:) επιστρέφει τη διαδρομή στην οποία είναι αποθηκευμένη η εφαρμογή. Χρησιμοποιήστε την ως βάση για να σχηματίσετε την απόλυτη διαδρομή κάθε αρχείου που χρειάζεστε. Στη συνέχεια μπορείτε να προσπελάσετε το αρχείο με τις συναρτήσεις `io.*` και `os.*`.

@@ -1,10 +1,10 @@
-## Component max count optimizations
-The *game.project* settings file contains many values specifying the maximum number of a certain resource that can exist at the same time, often counted per loaded collection (also called world). The Defold engine will use these max values to preallocate memory for this amount of memory to avoid dynamic allocations and memory fragmentation while the game is running.
+## Βελτιστοποίηση των ανώτατων ορίων στοιχείων {#component-max-count-optimizations}
+Πολλές ρυθμίσεις στο *game.project* ορίζουν πόσοι πόροι συγκεκριμένου τύπου μπορούν να υπάρχουν ταυτόχρονα, συχνά ανά φορτωμένη συλλογή (ή κόσμο). Με βάση αυτά τα όρια, η μηχανή του Defold δεσμεύει εκ των προτέρων την απαιτούμενη μνήμη. Έτσι αποφεύγει τις δυναμικές δεσμεύσεις και τον κατακερματισμό της μνήμης όσο εκτελείται το παιχνίδι.
 
-The Defold data structures used to represent components and other resources are optimized to use as little memory as possible but care should still be taken when setting the values to avoid allocating more memory than is actually necessary.
+Οι δομές δεδομένων που χρησιμοποιεί το Defold για τα στοιχεία και τους άλλους πόρους καταλαμβάνουν όσο το δυνατόν λιγότερη μνήμη. Όταν ορίζετε τα όρια, λάβετε υπόψη τις πραγματικές ανάγκες του παιχνιδιού ώστε να μη δεσμεύεται περιττή μνήμη.
 
-To further optimize memory usage the Defold build process will analyse the content of the game and override the max counts if it is possible to know for certain the exact amount:
+Για να μειώσει ακόμη περισσότερο τη χρήση μνήμης, το Defold αναλύει το περιεχόμενο του παιχνιδιού κατά τη δημιουργία του έργου. Αν μπορεί να προσδιορίσει με βεβαιότητα το ακριβές πλήθος, το χρησιμοποιεί στη θέση των ανώτατων ορίων.
 
-* If a collection doesn't contain any factory components the exact amount of each component and Game Object will be allocated and the max count values will be ignored.
-* If a collection contains a factory component the spawned objects will be analysed and the max count will be used for components that can be spawned from the factories and for Game Objects.
-* If a collection contains a factory or a collection factory with activated "Dynamic Prototype" option, this collection will use the max counters.
+* Αν η συλλογή δεν περιέχει στοιχεία factory, το Defold δεσμεύει χώρο για το ακριβές πλήθος αντικειμένων παιχνιδιού και στοιχείων κάθε τύπου. Τα ανώτατα όρια αγνοούνται.
+* Αν η συλλογή περιέχει στοιχείο factory, το Defold αναλύει τα αντικείμενα που μπορεί να δημιουργήσει. Χρησιμοποιεί τα ανώτατα όρια για τα αντικείμενα παιχνιδιού και για τους τύπους στοιχείων που μπορούν να δημιουργηθούν από τα factory.
+* Αν η συλλογή περιέχει factory ή factory συλλογής με ενεργή την επιλογή «Dynamic Prototype», για τη συλλογή αυτή χρησιμοποιούνται τα ανώτατα όρια.
