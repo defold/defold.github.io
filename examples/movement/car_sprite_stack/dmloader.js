@@ -403,18 +403,18 @@ var FileLoader = {
 var EngineLoader = {
     arc_sha1: "",
     wasm_sha1: "",
-    wasm_size: 3777008,
+    wasm_size: 3645580,
     wasmjs_sha1: "",
-    wasmjs_size: 270009,
+    wasmjs_size: 268955,
     wasm_pthread_sha1: "",
-    wasm_pthread_size: 3777008,
+    wasm_pthread_size: 3645580,
     wasmjs_pthread_sha1: "",
-    wasmjs_pthread_size: 270009,
+    wasmjs_pthread_size: 268955,
 
-    wasm_file: "/examples/wasm/819ea269cca159d08727dca319215a56.wasm",
-    wasm_pthread_file: "/examples/wasm/819ea269cca159d08727dca319215a56.wasm",
-    wasmjs_file: "/examples/wasm/6cde30009fbf7e78af6ea80233421581.wasm.js",
-    wasmjs_pthread_file: "/examples/wasm/6cde30009fbf7e78af6ea80233421581.wasm.js",
+    wasm_file: "/examples/wasm/b725c4b9adc62dcdc9d8078d9ba6f53a.wasm",
+    wasm_pthread_file: "/examples/wasm/b725c4b9adc62dcdc9d8078d9ba6f53a.wasm",
+    wasmjs_file: "/examples/wasm/e4dd9c51642328dc86598a5db329c6b7.wasm.js",
+    wasmjs_pthread_file: "/examples/wasm/e4dd9c51642328dc86598a5db329c6b7.wasm.js",
     stream_wasm: "false" === "true",
 
     // Capture the variant once so every request and verification uses the same metadata.
@@ -738,8 +738,7 @@ var GameStartup = {
 // finishes a destination. Disposing an unfinished DMFS file removes partial data.
 var ArchiveStorage = {
     readCached: async function(file, scope) {
-        // Equal size does not identify cached content from a previous build.
-        if (!Module['isDMFSSupported'] || !file.sha1) return false;
+        if (!Module['isDMFSSupported']) return false;
         const path = `${DMSYS.GetUserPersistentDataRoot()}/${file.name}`;
         var stream = null;
         var valid = false;
@@ -754,6 +753,8 @@ var ArchiveStorage = {
             
             if (stat.size != file.size) return false;
             
+            
+            if (!file.sha1) return true;
             stream = FS.open(path, "r");
             const data = FS.mmap(stream, stat.size, 0, 0x01, 0x01); // PROT_READ, MAP_SHARED
             if (data) {
@@ -1126,8 +1127,8 @@ var Progress = {
 /* ********************************************************************* */
 
 var Module = {
-    engineVersion: "1.14.2",
-    engineSdkSha1: "d5f81637a61945c2a5f316f477aeb43f2420ebc7",
+    engineVersion: "1.14.1",
+    engineSdkSha1: "ee283d4dad9fa451dd6399d83602e1dc25133681",
     noInitialRun: true,
 
     // Shared with the browser backend so fullscreen and display scale use the same rendering ratio.
@@ -1263,29 +1264,6 @@ var Module = {
         return Module.canvas;
     },
 
-    onCanvasContextLost: function(event) {
-        event.preventDefault();
-        dmRenderer.rendererContextEvent(dmRenderer.CONTEXT_LOST_EVENT);
-    },
-
-    onCanvasContextRestored: function(event) {
-        dmRenderer.rendererContextEvent(dmRenderer.CONTEXT_RESTORED_EVENT);
-    },
-
-    onCanvasContextMenu: function(event) {
-        event.preventDefault();
-    },
-
-    // The native browser backend rebinds these when graphics fallback replaces the canvas.
-    setCanvasEventListeners: function(canvas, enabled) {
-        var method = enabled ? 'addEventListener' : 'removeEventListener';
-        canvas[method]("webglcontextlost", Module.onCanvasContextLost, false);
-        canvas[method]("webglcontextrestored", Module.onCanvasContextRestored, false);
-        if (CUSTOM_PARAMETERS["disable_context_menu"]) {
-            canvas.oncontextmenu = enabled ? Module.onCanvasContextMenu : null;
-        }
-    },
-
 
     /**
     * Module.runApp - Starts the application given a canvas element id
@@ -1311,7 +1289,20 @@ var Module = {
             if (Module.hasWebGLSupport()) {
                 Module.canvas.focus();
 
-                Module.setCanvasEventListeners(Module.canvas, true);
+                Module.canvas.addEventListener("webglcontextlost", function(event) {
+                    event.preventDefault();
+                    dmRenderer.rendererContextEvent(dmRenderer.CONTEXT_LOST_EVENT);
+                }, false);
+                Module.canvas.addEventListener("webglcontextrestored", function(event) {
+                    dmRenderer.rendererContextEvent(dmRenderer.CONTEXT_RESTORED_EVENT);
+                }, false);
+                // Add context menu hide-handler if requested
+                if (CUSTOM_PARAMETERS["disable_context_menu"])
+                {
+                    Module.canvas.oncontextmenu = function(e) {
+                        e.preventDefault();
+                    };
+                }
                 if (session) session.runtime.resolve();
             } else {
                 // "Unable to start game, WebGL not supported"
