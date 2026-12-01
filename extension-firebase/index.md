@@ -20,7 +20,7 @@ This extension allows you to interact with Firebase in a uniform way for games o
 * [Firebase Analytics](https://github.com/defold/extension-firebase-analytics)
 * [Firebase Remote Config](https://github.com/defold/extension-firebase-remoteconfig)
 
-Firebase Android SDK 34.x requires Android API level 23 or newer. Firebase Apple SDK 12.x requires iOS 15.0 or newer; the macOS extension manifest targets macOS 11.0 or newer.
+The SDKs in Firebase Android BoM 35.x require Android API level 24 or newer. Firebase Apple SDK 13.x requires iOS 15.0 or newer. The macOS extension manifest targets macOS 11.0 or newer.
 
 
 ## Setup
