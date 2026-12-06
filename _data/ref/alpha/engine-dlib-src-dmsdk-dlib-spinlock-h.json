@@ -2,7 +2,7 @@
     "elements": [
         {
             "brief": "macro for using a spinlock during a scope",
-            "description": "Will lock a Spinlock and automatically unlock it at the end of the scope.",
+            "description": "Will lock a Spinlock and automatically unlock it at the end of the scope.\nWeb builds without pthreads omit the lock and skip evaluation of the argument.",
             "error": "",
             "examples": "",
             "language": "",
@@ -13,7 +13,7 @@
                 {
                     "doc": "Spinlock reference to lock.",
                     "is_optional": "False",
-                    "name": "mutex",
+                    "name": "spinlock",
                     "types": [
                         "dmSpinlock::Spinlock"
                     ]

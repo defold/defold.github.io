@@ -337,7 +337,7 @@
                     "type": "const char*"
                 },
                 {
-                    "doc": "number of worker threads (set to 0 to spawn no threads)",
+                    "doc": "number of worker threads to create. A count of zero or a build without thread support runs jobs on update.",
                     "name": "m_ThreadCount",
                     "type": "uint8_t"
                 }
@@ -358,7 +358,9 @@
             "language": "",
             "members": [],
             "name": "JobSystemDestroy",
-            "notes": [],
+            "notes": [
+                "This joins the workers. On Web, keep the browser main thread available\nwhile workers start or make synchronous calls to it."
+            ],
             "parameters": [
                 {
                     "doc": "job system context",

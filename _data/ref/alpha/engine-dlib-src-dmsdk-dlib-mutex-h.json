@@ -2,7 +2,7 @@
     "elements": [
         {
             "brief": "macro for scope lifetime optional mutex locking",
-            "description": "If mutex is not null, Will lock the mutex and automatically unlock it at the end of the scope.\nSince using threads is optional, we want to make it easy to switch on/off the mutex behavior",
+            "description": "If mutex is not null, Will lock the mutex and automatically unlock it at the end of the scope.\nSince using threads is optional, we want to make it easy to switch on/off the mutex behavior\nWeb builds without pthreads omit the lock and skip evaluation of the argument.",
             "error": "",
             "examples": "",
             "language": "",
@@ -26,7 +26,7 @@
         },
         {
             "brief": "macro for scope lifetime Mutex locking",
-            "description": "Will lock a Mutex and automatically unlock it at the end of the scope.",
+            "description": "Will lock a Mutex and automatically unlock it at the end of the scope.\nWeb builds without pthreads omit the lock and skip evaluation of the argument.",
             "error": "",
             "examples": "",
             "language": "",
