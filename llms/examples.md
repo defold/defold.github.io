@@ -155,6 +155,7 @@ These are per-example files generated for LLM usage.
 - [Knockback](https://defold.com/llms/examples/physics/knockback.md) - This example shows how to create a knockback effect when hit
 - [Pendulum physics](https://defold.com/llms/examples/physics/pendulum.md) - This example shows a simple setup with a static pivot and two dynamic weights - physics objects joined together with a joint of type "fixed" and "spring"
 - [Raycast](https://defold.com/llms/examples/physics/raycast.md) - This example shows how to use physics raycasts to detect collisions along a straight line from a start point to an end point
+- [Rotating Boxes with multithreading](https://defold.com/llms/examples/physics/rotating_box.md) - Stress test Box2D with thousands of boxes inside a rotating drum
 - [Trigger](https://defold.com/llms/examples/physics/trigger.md) - This example shows how a physics trigger is used to trigger an event
 
 ## Render
