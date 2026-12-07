@@ -59,6 +59,7 @@ These are per-example files generated for LLM usage.
 - [Get and set a gui material resource](https://defold.com/llms/examples/gui/get_set_material.md) - This example shows how to get and set a material resource on a gui component
 - [Get and set a gui texture resource](https://defold.com/llms/examples/gui/get_set_texture.md) - This example shows how to get and set a texture resource on a gui component
 - [GUI color](https://defold.com/llms/examples/gui/color.md) - This example shows how change the color of GUI nodes at run-time
+- [GUI material constant](https://defold.com/llms/examples/gui/material_color.md) - Animate a damage flash and highlight with GUI material constants
 - [GUI progress indicators](https://defold.com/llms/examples/gui/progress.md) - This example shows how to create various types of progress indicators
 - [Health Bar](https://defold.com/llms/examples/gui/healthbar.md) - This example demonstrates how to add different health bars
 - [Layouts](https://defold.com/llms/examples/gui/layouts.md) - This example demonstrates the use of layouts
