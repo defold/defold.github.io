@@ -528,6 +528,54 @@ html.theme-dark .learn-detail-shell.theme-page-bg-dark {
 	padding: 0;
 }
 
+.learn-detail-languages label {
+	margin: 0 0 0.8rem;
+	color: var(--theme-heading-color);
+	font-size: 1.32rem;
+	font-weight: 400;
+	line-height: 1.23;
+	letter-spacing: 0.01em;
+}
+
+.learn-detail-language-select {
+	position: relative;
+}
+
+.learn-detail-language-select::after {
+	content: "";
+	position: absolute;
+	top: 50%;
+	right: 1.2rem;
+	width: 0.7rem;
+	height: 0.7rem;
+	border-right: 1.5px solid var(--input-color);
+	border-bottom: 1.5px solid var(--input-color);
+	transform: translateY(-70%) rotate(45deg);
+	pointer-events: none;
+}
+
+.learn-detail-languages select {
+	display: block;
+	width: 100%;
+	margin-bottom: 0;
+	padding-right: 3rem;
+	border-color: var(--input-border);
+	background: var(--input-bg);
+	color: var(--input-color);
+	appearance: none;
+	-webkit-appearance: none;
+}
+
+.learn-detail-languages select:focus-visible {
+	border-color: var(--input-focus-border);
+	box-shadow: var(--input-focus-shadow);
+}
+
+.learn-detail-languages option {
+	background: var(--theme-page-bg);
+	color: var(--input-color);
+}
+
 .learn-sidebar-panel li {
 	margin: 0;
 	padding-left: 0 !important;
