@@ -81914,7 +81914,17 @@ Get a list of all avaliable iap products.
         - `billing_period` (string) - Billing period of the payment cycle, specified in ISO 8601 format
         - `billing_cycle_count` (number) - Number of cycles for which the billing period is applied.
         - `recurrence_mode` (string) - FINITE, INFINITE or NONE
-  - `error` (table) - a table containing error information. `nil` if there is no error. - `error` (the error message)
+  - `error` (table) - A table containing error information. `nil` if there is no error.
+
+- `error` - the error message.
+- `reason` - one of `iap.REASON_UNSPECIFIED`, `iap.REASON_USER_CANCELED`, or `iap.REASON_ITEM_ALREADY_OWNED`.
+- `billing_code` - optional raw Google Play `BillingClient.BillingResponseCode` number. Google Play only.
+- `billing_message` - optional Google Play debug message for diagnostics, which may be empty. Google Play only.
+
+The billing fields are present when the error includes a Google Play billing result.
+They are absent for other providers and errors generated without a Google Play billing result.
+Use `billing_code` for programmatic handling; `billing_message` is intended for logging,
+not display to players.
 
 **Examples**
 
@@ -81976,6 +81986,7 @@ Set the callback function to receive purchase transaction events.
 - `iap.REASON_UNSPECIFIED`
 - `iap.REASON_USER_CANCELED`
 - `iap.REASON_ITEM_ALREADY_OWNED`
+On Google Play, errors with a billing result also include `billing_code` (the raw `BillingClient.BillingResponseCode` number) and `billing_message` (the debug message, which may be empty). These fields are absent for other providers and errors generated without a Google Play billing result. Use `billing_code` for programmatic handling; `billing_message` is intended for logging, not display to players.
 
 ### PROVIDER_ID_AMAZON
 *Type:* VARIABLE

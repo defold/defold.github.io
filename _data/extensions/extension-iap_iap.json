@@ -263,7 +263,7 @@
                             ]
                         },
                         {
-                            "doc": "a table containing error information. `nil` if there is no error. - `error` (the error message)",
+                            "doc": "A table containing error information. `nil` if there is no error.\n\n- `error` - the error message.\n- `reason` - one of `iap.REASON_UNSPECIFIED`, `iap.REASON_USER_CANCELED`, or `iap.REASON_ITEM_ALREADY_OWNED`.\n- `billing_code` - optional raw Google Play `BillingClient.BillingResponseCode` number. Google Play only.\n- `billing_message` - optional Google Play debug message for diagnostics, which may be empty. Google Play only.\n\nThe billing fields are present when the error includes a Google Play billing result.\nThey are absent for other providers and errors generated without a Google Play billing result.\nUse `billing_code` for programmatic handling; `billing_message` is intended for logging,\nnot display to players.",
                             "name": "error",
                             "types": [
                                 "table"
@@ -408,7 +408,7 @@
                             ]
                         },
                         {
-                            "doc": "a table containing error information. `nil` if there is no error. `error` - the error message. `reason` - the reason for the error, value can be one of the following constants\n- `iap.REASON_UNSPECIFIED`\n- `iap.REASON_USER_CANCELED`\n- `iap.REASON_ITEM_ALREADY_OWNED`",
+                            "doc": "a table containing error information. `nil` if there is no error. `error` - the error message. `reason` - the reason for the error, value can be one of the following constants\n- `iap.REASON_UNSPECIFIED`\n- `iap.REASON_USER_CANCELED`\n- `iap.REASON_ITEM_ALREADY_OWNED`\nOn Google Play, errors with a billing result also include `billing_code` (the raw `BillingClient.BillingResponseCode` number) and `billing_message` (the debug message, which may be empty). These fields are absent for other providers and errors generated without a Google Play billing result. Use `billing_code` for programmatic handling; `billing_message` is intended for logging, not display to players.",
                             "name": "error",
                             "types": [
                                 "table"
