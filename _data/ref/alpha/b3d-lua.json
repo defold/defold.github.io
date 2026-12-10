@@ -1,0 +1,287 @@
+{
+    "elements": [
+        {
+            "brief": "Box3D body owned by a collision component",
+            "description": "Box3D body owned by a collision component",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "b3Body",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "handle valid for the lifetime of the body and its world",
+                    "is_optional": "False",
+                    "name": "value",
+                    "types": [
+                        "userdata"
+                    ],
+                    "types_html": [
+                        "<a href=\"../../../manuals/lua/#variables-and-data-types\">userdata</a>"
+                    ],
+                    "types_table_html": [
+                        "<a href=\"../../../manuals/lua/#variables-and-data-types\">userdata</a>"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [],
+            "target_type": "userdata",
+            "target_type_html": "<a href=\"../../../manuals/lua/#variables-and-data-types\">userdata</a>",
+            "tparams": [],
+            "type": "TYPEDEF"
+        },
+        {
+            "brief": "get the native body of a collision component",
+            "description": "Raises a Lua error if the collection uses a different physics backend.",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "b3d.get_body",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "address of the collision component",
+                    "is_optional": "False",
+                    "name": "url",
+                    "types": [
+                        "string",
+                        "hash",
+                        "url"
+                    ],
+                    "types_html": [
+                        "<a href=\"../../../manuals/lua/#variables-and-data-types\">string</a>",
+                        "<a href=\"../builtins-lua/#hash\">hash</a>",
+                        "<a href=\"../msg-lua/#url\">url</a>"
+                    ],
+                    "types_table_html": [
+                        "<a href=\"../../../manuals/lua/#variables-and-data-types\">string</a>",
+                        "<a href=\"../builtins-lua/#hash\">hash</a>",
+                        "<a href=\"../msg-lua/#url\">url</a>"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [
+                {
+                    "doc": "body handle, or nil if the component has no body",
+                    "name": "body",
+                    "types": [
+                        "b3Body",
+                        "nil"
+                    ],
+                    "types_html": [
+                        "<a href=\"#b3Body\">b3Body</a>",
+                        "<a href=\"../../../manuals/lua/#variables-and-data-types\">nil</a>"
+                    ],
+                    "types_table_html": [
+                        "<a href=\"#b3Body\">b3Body</a>",
+                        "<a href=\"../../../manuals/lua/#variables-and-data-types\">nil</a>"
+                    ]
+                }
+            ],
+            "tparams": [],
+            "type": "FUNCTION"
+        },
+        {
+            "brief": "Get the ID of the game object that owns a Box3D body.",
+            "description": "Raises a Lua error if the body or its world has been destroyed.",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "b3d.get_gameobject_id",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "body handle from <a href=\"/ref/b3d#b3d.get_body\">b3d.get_body</a>",
+                    "is_optional": "False",
+                    "name": "body",
+                    "types": [
+                        "b3Body"
+                    ],
+                    "types_html": [
+                        "<a href=\"#b3Body\">b3Body</a>"
+                    ],
+                    "types_table_html": [
+                        "<a href=\"#b3Body\">b3Body</a>"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [
+                {
+                    "doc": "the owning game object's ID",
+                    "name": "id",
+                    "types": [
+                        "hash"
+                    ],
+                    "types_html": [
+                        "<a href=\"../builtins-lua/#hash\">hash</a>"
+                    ],
+                    "types_table_html": [
+                        "<a href=\"../builtins-lua/#hash\">hash</a>"
+                    ]
+                }
+            ],
+            "tparams": [],
+            "type": "FUNCTION"
+        },
+        {
+            "brief": "Get the version of the active Box3D library.",
+            "description": "Get the version of the active Box3D library.",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "b3d.get_version",
+            "notes": [],
+            "parameters": [],
+            "replaces": "",
+            "returnvalues": [
+                {
+                    "doc": "version information",
+                    "name": "info",
+                    "types": [
+                        "b3d.version_info"
+                    ],
+                    "types_html": [
+                        "<a href=\"#b3d.version_info\">b3d.version_info</a>"
+                    ],
+                    "types_table_html": [
+                        "<a href=\"#b3d.version_info\">b3d.version_info</a>"
+                    ]
+                }
+            ],
+            "tparams": [],
+            "type": "FUNCTION"
+        },
+        {
+            "brief": "get the Box3D world of the calling script's collection",
+            "description": "Raises a Lua error if the collection uses a different physics backend.",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "b3d.get_world",
+            "notes": [],
+            "parameters": [],
+            "replaces": "",
+            "returnvalues": [
+                {
+                    "doc": "engine-owned world, or nil if the collection has no collision world",
+                    "name": "world",
+                    "types": [
+                        "b3World",
+                        "nil"
+                    ],
+                    "types_html": [
+                        "<a href=\"#b3World\">b3World</a>",
+                        "<a href=\"../../../manuals/lua/#variables-and-data-types\">nil</a>"
+                    ],
+                    "types_table_html": [
+                        "<a href=\"#b3World\">b3World</a>",
+                        "<a href=\"../../../manuals/lua/#variables-and-data-types\">nil</a>"
+                    ]
+                }
+            ],
+            "tparams": [],
+            "type": "FUNCTION"
+        },
+        {
+            "brief": "Box3D version information",
+            "description": "Box3D version information",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [
+                {
+                    "display_name": "version",
+                    "doc": "full Box3D version string",
+                    "is_optional": false,
+                    "name": "version",
+                    "type": "string",
+                    "type_html": "<a href=\"../../../manuals/lua/#variables-and-data-types\">string</a>"
+                },
+                {
+                    "display_name": "major",
+                    "doc": "first version number",
+                    "is_optional": false,
+                    "name": "major",
+                    "type": "integer",
+                    "type_html": "<a href=\"../../../manuals/lua/#variables-and-data-types\">integer</a>"
+                },
+                {
+                    "display_name": "middle",
+                    "doc": "second version number",
+                    "is_optional": false,
+                    "name": "middle",
+                    "type": "integer",
+                    "type_html": "<a href=\"../../../manuals/lua/#variables-and-data-types\">integer</a>"
+                },
+                {
+                    "display_name": "minor",
+                    "doc": "third version number",
+                    "is_optional": false,
+                    "name": "minor",
+                    "type": "integer",
+                    "type_html": "<a href=\"../../../manuals/lua/#variables-and-data-types\">integer</a>"
+                }
+            ],
+            "name": "b3d.version_info",
+            "notes": [],
+            "parameters": [],
+            "replaces": "",
+            "returnvalues": [],
+            "tparams": [],
+            "type": "STRUCT"
+        },
+        {
+            "brief": "Box3D world owned by a collection",
+            "description": "Box3D world owned by a collection",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "b3World",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "world handle",
+                    "is_optional": "False",
+                    "name": "value",
+                    "types": [
+                        "userdata"
+                    ],
+                    "types_html": [
+                        "<a href=\"../../../manuals/lua/#variables-and-data-types\">userdata</a>"
+                    ],
+                    "types_table_html": [
+                        "<a href=\"../../../manuals/lua/#variables-and-data-types\">userdata</a>"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [],
+            "target_type": "userdata",
+            "target_type_html": "<a href=\"../../../manuals/lua/#variables-and-data-types\">userdata</a>",
+            "tparams": [],
+            "type": "TYPEDEF"
+        }
+    ],
+    "format_version": 2,
+    "info": {
+        "api_language": "Lua",
+        "brief": "Box3D physics",
+        "description": "Manipulate the bodies of collision components in the calling collection's Box3D world.",
+        "description_html": "<p>Manipulate the bodies of collision components in the calling collection's Box3D world.</p>",
+        "file": "script_box3d.cpp",
+        "name": "Box3D",
+        "namespace": "b3d",
+        "notes": [],
+        "path": "engine/gamesys/src/gamesys/scripts/box3d/script_box3d.cpp",
+        "type": "Defold Lua"
+    }
+}
