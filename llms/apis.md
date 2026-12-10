@@ -40,6 +40,8 @@ These are per-namespace API reference files generated for LLM usage.
 - [dmUtf8 (Utf8)](https://defold.com/llms/apis/engine-dlib-src-dmsdk-dlib-utf8-h.md) - Utf8 API documentation
 - [dmVMath (Vector Math)](https://defold.com/llms/apis/engine-dlib-src-dmsdk-dlib-vmath-h.md) - Vector Math functions
 - [dmWebServer (WebServer)](https://defold.com/llms/apis/engine-dlib-src-dmsdk-dlib-webserver-h.md) - Simple high-level single-threaded Web server based on dmHttpServer The web-server has a handler concept similar to servlets in Java
+- [dmEngine (EngineEvent)](https://defold.com/llms/apis/engine-engine-src-dmsdk-engine-engine_event_gen-hpp.md) - Built-in event identifiers and payloads published through the generic extension event transport in `<dmsdk/extension/extension
+- [dmEngine (Engine)](https://defold.com/llms/apis/engine-engine-src-dmsdk-engine-engine_gen-hpp.md) - Engine instance handles and access to the engine-owned window
 - [dmEngine (Engine)](https://defold.com/llms/apis/engine-engine-src-dmsdk-engine-extension-hpp.md) - SDK Engine extension API documentation
 - [engine (Engine runtime)](https://defold.com/llms/apis/engine-engine-src-engine_doc-h.md) - Engine runtime documentation
 - [dmExtension (Extension)](https://defold.com/llms/apis/engine-extension-src-dmsdk-extension-extension_gen-hpp.md) - Functions for creating and controlling engine native extension libraries
@@ -66,7 +68,9 @@ These are per-namespace API reference files generated for LLM usage.
 - [dmGraphics (Graphics Vulkan)](https://defold.com/llms/apis/engine-graphics-src-dmsdk-graphics-graphics_vulkan-h.md) - Graphics Vulkan API
 - [dmGui (Gui)](https://defold.com/llms/apis/engine-gui-src-dmsdk-gui-gui-h.md) - Defold GUI system
 - [dmHid (Hid)](https://defold.com/llms/apis/engine-hid-src-dmsdk-hid-hid-h.md) - Used to add input to the engine
+- [dmInput (Input)](https://defold.com/llms/apis/engine-input-src-dmsdk-input-input_gen-hpp.md) - Iterate the resolved actions from the most recent binding update
 - [dmPhysics (Physics)](https://defold.com/llms/apis/engine-physics-src-dmsdk-physics-physics-h.md) - Physics related structs and functions
+- [dmPhysics (Physics events)](https://defold.com/llms/apis/engine-physics-src-dmsdk-physics-physics_event_gen-hpp.md) - Native physics-world notifications delivered through the extension broadcast
 - [dmRender (Render)](https://defold.com/llms/apis/engine-render-src-dmsdk-render-render-h.md) - Api for render specific data
 - [dmResource (Resource)](https://defold.com/llms/apis/engine-resource-src-dmsdk-resource-resource-hpp.md) - Functions for managing resource and resource types
 - [dmResource (Resource)](https://defold.com/llms/apis/engine-resource-src-dmsdk-resource-resource_gen-hpp.md) - Functions for managing resource types

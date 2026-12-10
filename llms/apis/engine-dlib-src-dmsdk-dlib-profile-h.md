@@ -519,6 +519,10 @@ Finalize the profiling system
 *Type:* STRUCT
 Structure for registering a profile listener
 
+**Members**
+
+- `m_ThreadExited` (ProfileThreadExitedFn) - Optional thread-exit callback. Release the current thread's data and allow repeated notifications.
+
 ### ProfileLogText
 *Type:* FUNCTION
 Log text via the registered profilers
@@ -626,6 +630,31 @@ Set the current thread name to each registered profiler
 **Returns**
 
 - `result` (ProfileResult) - Status for the thread name operation
+
+### ProfileThreadEntered
+*Type:* FUNCTION
+Registers the current thread's name with each profiler. Called automatically
+for dmThread threads. Other threads may call this before their profiling work.
+Sample storage is allocated by the profiler as needed.
+
+**Parameters**
+
+- `name` (const char*) - Name of the current thread
+
+**Returns**
+
+- `result` (ProfileResult) - Status for the thread entry operation
+
+### ProfileThreadExited
+*Type:* FUNCTION
+Releases the current thread's data in profilers supporting thread cleanup.
+Close profiling scopes before calling. Called automatically when a dmThread
+worker returns. Threads created outside dmThread must call this before exiting
+to release their data. Repeated calls without intervening profiling work are safe.
+
+**Returns**
+
+- `result` (ProfileResult) - Status for the thread exit operation
 
 ### ProfileUnregisterProfiler
 *Type:* FUNCTION

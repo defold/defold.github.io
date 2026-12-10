@@ -229,8 +229,10 @@ Box2D distance-joint definition
 
 **Members**
 
-- `local_anchor_a?` (vector3) - Local anchor on the first body.
-- `local_anchor_b?` (vector3) - Local anchor on the second body.
+- `local_anchor_a?` (vector3) - Local anchor on the first body (Box2D v2).
+- `local_anchor_b?` (vector3) - Local anchor on the second body (Box2D v2).
+- `local_frame_a?` (b2d.transform) - Local joint frame on the first body (Box2D v3).
+- `local_frame_b?` (b2d.transform) - Local joint frame on the second body (Box2D v3).
 - `length?` (number) - Rest length.
 - `min_length?` (number) - Minimum length.
 - `max_length?` (number) - Maximum length.
@@ -291,16 +293,23 @@ Box2D motor-joint definition
 
 **Members**
 
-- `linear_offset?` (vector3) - Linear target offset.
-- `angular_offset?` (number) - Angular target offset.
-- `max_force?` (number) - Maximum motor force.
-- `max_torque?` (number) - Maximum motor torque.
-- `correction_factor?` (number) - Position correction factor.
+- `local_frame_a?` (b2d.transform) - Local joint frame on the first body.
+- `local_frame_b?` (b2d.transform) - Local joint frame on the second body.
+- `linear_velocity?` (vector3) - Target relative linear velocity.
+- `angular_velocity?` (number) - Target relative angular velocity in radians per second.
+- `max_velocity_force?` (number) - Maximum velocity motor force. Defaults to zero.
+- `max_velocity_torque?` (number) - Maximum velocity motor torque. Defaults to zero.
+- `linear_hertz?` (number) - Linear spring frequency.
+- `linear_damping_ratio?` (number) - Linear spring damping ratio.
+- `max_spring_force?` (number) - Maximum spring force. Defaults to zero.
+- `angular_hertz?` (number) - Angular spring frequency.
+- `angular_damping_ratio?` (number) - Angular spring damping ratio.
+- `max_spring_torque?` (number) - Maximum spring torque. Defaults to zero.
 - `collide_connected?` (boolean) - Whether connected bodies collide.
 
 ### b2d.joint.mouse_definition
 *Type:* STRUCT
-Box2D mouse-joint definition
+Box2D v2 mouse-joint definition
 
 **Members**
 
@@ -318,10 +327,12 @@ Box2D prismatic-joint definition
 
 **Members**
 
-- `local_anchor_a?` (vector3) - Local anchor on the first body.
-- `local_anchor_b?` (vector3) - Local anchor on the second body.
-- `local_axis_a?` (vector3) - Local translation axis on the first body.
-- `reference_angle?` (number) - Reference angle.
+- `local_anchor_a?` (vector3) - Local anchor on the first body (Box2D v2).
+- `local_anchor_b?` (vector3) - Local anchor on the second body (Box2D v2).
+- `local_frame_a?` (b2d.transform) - Local joint frame on the first body (Box2D v3). Its x-axis defines the translation or suspension axis.
+- `local_frame_b?` (b2d.transform) - Local joint frame on the second body (Box2D v3). Relative frame angles replace reference_angle.
+- `local_axis_a?` (vector3) - Local translation axis on the first body (Box2D v2).
+- `reference_angle?` (number) - Reference angle (Box2D v2).
 - `enable_spring?` (boolean) - Whether the spring is enabled.
 - `hertz?` (number) - Spring frequency in hertz.
 - `frequency?` (number) - Legacy spring frequency alias.
@@ -356,9 +367,11 @@ Box2D revolute-joint definition
 
 **Members**
 
-- `local_anchor_a?` (vector3) - Local anchor on the first body.
-- `local_anchor_b?` (vector3) - Local anchor on the second body.
-- `reference_angle?` (number) - Reference angle.
+- `local_anchor_a?` (vector3) - Local anchor on the first body (Box2D v2).
+- `local_anchor_b?` (vector3) - Local anchor on the second body (Box2D v2).
+- `local_frame_a?` (b2d.transform) - Local joint frame on the first body (Box2D v3).
+- `local_frame_b?` (b2d.transform) - Local joint frame on the second body (Box2D v3). Relative frame angles replace reference_angle.
+- `reference_angle?` (number) - Reference angle (Box2D v2).
 - `enable_spring?` (boolean) - Whether the spring is enabled.
 - `hertz?` (number) - Spring frequency in hertz.
 - `frequency?` (number) - Legacy spring frequency alias.
@@ -389,9 +402,11 @@ Box2D weld-joint definition
 
 **Members**
 
-- `local_anchor_a?` (vector3) - Local anchor on the first body.
-- `local_anchor_b?` (vector3) - Local anchor on the second body.
-- `reference_angle?` (number) - Reference angle.
+- `local_anchor_a?` (vector3) - Local anchor on the first body (Box2D v2).
+- `local_anchor_b?` (vector3) - Local anchor on the second body (Box2D v2).
+- `local_frame_a?` (b2d.transform) - Local joint frame on the first body (Box2D v3).
+- `local_frame_b?` (b2d.transform) - Local joint frame on the second body (Box2D v3). Relative frame angles replace reference_angle.
+- `reference_angle?` (number) - Reference angle (Box2D v2).
 - `hertz?` (number) - Legacy spring frequency in hertz.
 - `frequency?` (number) - Legacy spring frequency.
 - `damping_ratio?` (number) - Legacy spring damping ratio.
@@ -408,9 +423,11 @@ Box2D wheel-joint definition
 
 **Members**
 
-- `local_anchor_a?` (vector3) - Local anchor on the first body.
-- `local_anchor_b?` (vector3) - Local anchor on the second body.
-- `local_axis_a?` (vector3) - Local suspension axis on the first body.
+- `local_anchor_a?` (vector3) - Local anchor on the first body (Box2D v2).
+- `local_anchor_b?` (vector3) - Local anchor on the second body (Box2D v2).
+- `local_frame_a?` (b2d.transform) - Local joint frame on the first body (Box2D v3). Its x-axis defines the translation or suspension axis.
+- `local_frame_b?` (b2d.transform) - Local joint frame on the second body (Box2D v3).
+- `local_axis_a?` (vector3) - Local suspension axis on the first body (Box2D v2).
 - `enable_spring?` (boolean) - Whether the spring is enabled.
 - `hertz?` (number) - Spring frequency in hertz.
 - `frequency?` (number) - Legacy spring frequency alias.
@@ -533,12 +550,12 @@ Box2D 3.x shape information
 
 ### b2d.transform
 *Type:* STRUCT
-World transform for a Box2D body.
+Transform for a Box2D body or local joint frame.
 
 **Members**
 
-- `position` (vector3) - World position of the body origin.
-- `angle` (number) - World rotation angle in radians.
+- `position` (vector3) - Position of the body origin or local joint anchor.
+- `angle` (number) - Rotation angle in radians.
 
 ### b2d.tree_stats
 *Type:* STRUCT
@@ -588,16 +605,15 @@ Box2D world profiling data
 - `pairs` (number) - Pair update time.
 - `collide` (number) - Collision time.
 - `solve` (number) - Solver time.
-- `merge_islands` (number) - Island merge time.
-- `prepare_stages` (number) - Stage preparation time.
-- `solve_constraints` (number) - Constraint solver time.
+- `solver_setup` (number) - Stage preparation time.
+- `constraints` (number) - Constraint solver time.
 - `prepare_constraints` (number) - Constraint preparation time.
 - `integrate_velocities` (number) - Velocity integration time.
 - `warm_start` (number) - Warm-start time.
 - `solve_impulses` (number) - Impulse solver time.
 - `integrate_positions` (number) - Position integration time.
 - `relax_impulses` (number) - Impulse relaxation time.
-- `apply_restitution` (number) - Restitution time.
+- `restitution` (number) - Restitution time.
 - `store_impulses` (number) - Impulse storage time.
 - `split_islands` (number) - Island splitting time.
 - `transforms` (number) - Transform update time.

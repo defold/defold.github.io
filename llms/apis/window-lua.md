@@ -41,6 +41,38 @@ On platforms that does not support dimming, window.DIMMING_UNKNOWN is always ret
 
 - `mode` (window.DIMMING) - The mode for screen dimming
 
+### window.get_display_density
+*Type:* FUNCTION
+Returns a platform specific estimate of the display density, in dots per inch. Returns 96 on
+platforms that do not support it. This is not the same value as window.get_display_scale(),
+which reports the ratio between framebuffer pixels and logical pixels and is therefore 1 on most
+mobile devices.
+The value is a logical density used for pixel scaling rather than a measurement of the display:
+the density bucket on Android, which a user or an OEM can override and which densityDpi reports,
+the native scale of the screen expressed as dpi on iOS, the device pixel ratio expressed as dpi on
+HTML5 and the monitor size on desktop platforms.
+Use it together with window.get_display_density_scale() to scale sizes against a reference
+density rather than to measure the display.
+
+**Returns**
+
+- `density` (number) - platform specific display density estimate in dots per inch
+
+### window.get_display_density_scale
+*Type:* FUNCTION
+Returns the display density divided by a reference density, which is the multiplier UI code
+multiplies its sizes with. A common reference is 160 dots per inch, the Android mdpi baseline that
+density values are normally expressed against; a project tuned against another baseline passes
+that one instead.
+
+**Parameters**
+
+- `reference_dpi` (number) - reference density in dots per inch
+
+**Returns**
+
+- `scale` (number) - display density divided by the reference density
+
 ### window.get_display_scale
 *Type:* FUNCTION
 This returns the content scale of the current display.

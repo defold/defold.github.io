@@ -40,6 +40,7 @@ or use references to paths in the resulting document.
 The server retains the JSON pointer without copying it. Keep the string
 unchanged and valid until the handler is removed or the server is deleted;
 a static const char array is recommended.
+Equivalent to calling the five-argument overload with flags set to 0.
 
 **Parameters**
 
@@ -47,6 +48,29 @@ a static const char array is recommended.
 - `prefix` (const char*) - Location prefix for which locations this handler should handle
 - `handler_params` (HandlerParams) - Handler parameters
 - `openapi_json` (const char*) - OpenAPI 3.0.3 Paths Object encoded as a JSON string, or 0 to omit metadata
+
+**Returns**
+
+- `return` (Result) - RESULT_OK on success, RESULT_ERROR_INVAL for invalid or conflicting metadata
+
+### AddHandler
+*Type:* FUNCTION
+Flags are a bitwise combination of HandlerFlags; 0 preserves prefix matching
+and leaves method and body handling to the callback. Among matching handlers,
+the longest prefix wins. Method and body constraints are then checked before
+invoking its callback; rejected requests do not fall back to another handler.
+Body rejection takes precedence over method rejection. These errors use
+application/json with an error object containing code and message fields.
+Rejected requests with a body close the connection without waiting for the upload.
+OpenAPI metadata has the same format and lifetime as in the four-argument overload.
+
+**Parameters**
+
+- `server` (HServer) - Server handle
+- `prefix` (const char*) - Location prefix, or exact path with MATCH_EXACT_PATH
+- `handler_params` (HandlerParams) - Handler parameters
+- `openapi_json` (const char*) - OpenAPI 3.0.3 Paths Object encoded as a JSON string, or 0 to omit metadata
+- `flags` (uint32_t) - Bitwise combination of HandlerFlags
 
 **Returns**
 
@@ -77,6 +101,16 @@ Web request handler callback
 **Returns**
 
 - `return` (void)
+
+### HandlerFlags
+*Type:* ENUM
+optional handler constraints
+
+**Members**
+
+- `MATCH_EXACT_PATH` - Match the entire path, ignoring the query string. The request resource retains the query string.
+- `GET_ONLY` - Reject methods other than GET with status 405 and Allow: GET.
+- `NO_REQUEST_BODY` - Reject non-empty request bodies with status 400 and close the connection without waiting for the upload.
 
 ### HandlerParams
 *Type:* STRUCT

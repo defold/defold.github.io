@@ -831,6 +831,20 @@ The color specified by setting the blendcolor is referred to as (Rc,Gc,Bc,Ac).
 The source scale factor is referred to as (sR,sG,sB,sA).
 The destination scale factor is referred to as (dR,dG,dB,dA).
 The color values have integer values between 0 and (kR,kG,kB,kA), where kc = 2mc - 1 and mc is the number of bitplanes for that color. I.e for 8 bit color depth, color values are between 0 and 255.
+/*# sets the blending function
+Specifies the arithmetic used when computing pixel values that are written to the frame
+buffer. In RGBA mode, pixels can be drawn using a function that blends the source RGBA
+pixel values with the destination pixel values already in the frame buffer.
+Blending is initially disabled.
+source_factor specifies which method is used to scale the source color components.
+destination_factor specifies which method is used to scale the destination color
+components.
+Source color components are referred to as (Rs,Gs,Bs,As).
+Destination color components are referred to as (Rd,Gd,Bd,Ad).
+The color specified by setting the blendcolor is referred to as (Rc,Gc,Bc,Ac).
+The source scale factor is referred to as (sR,sG,sB,sA).
+The destination scale factor is referred to as (dR,dG,dB,dA).
+The color values have integer values between 0 and (kR,kG,kB,kA), where kc = 2mc - 1 and mc is the number of bitplanes for that color. I.e for 8 bit color depth, color values are between 0 and 255.
 The blended RGBA values of a pixel comes from the following equations:
 
 Rd = min(kR, Rs * sR + Rd * dR)

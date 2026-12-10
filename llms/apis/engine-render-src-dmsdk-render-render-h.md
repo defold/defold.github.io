@@ -114,6 +114,10 @@ Get the vertex space (local or world)
 *Type:* CONSTANT
 The maximum number of textures the render object can hold (16)
 
+### dmRender::RenderObject::MAX_UNIFORM_BUFFER_COUNT
+*Type:* CONSTANT
+The maximum number of uniform buffer bindings the render object can hold (4)
+
 ### Enable
 *Type:* FUNCTION
 Changes draw eligibility without releasing the handle or its data. Repeating
@@ -353,6 +357,10 @@ Render dispatch function handle.
 *Type:* TYPEDEF
 Sampler handle
 
+### HUniformBufferBinding
+*Type:* TYPEDEF
+Uniform buffer binding handle
+
 ### IterateNamedConstants
 *Type:* FUNCTION
 Iterates over the constants
@@ -490,6 +498,9 @@ can also invalidate the returned range.
 ### RenderListDispatchFn
 *Type:* TYPEDEF
 Render dispatch function callback.
+Each draw calls BEGIN once before any batches and END once after all batches
+for dispatches with entries matching the predicate and frustum. Dispatches
+with no selected entries receive no operations.
 
 **Parameters**
 
@@ -602,6 +613,7 @@ Render objects represent an actual draw call
 - `m_IndexBuffer` (dmGraphics::HIndexBuffer) - the index buffer
 - `m_Material` (dmRender::HMaterial) - the material
 - `m_Textures` (dmGraphics::HTexture[]) - the textures
+- `m_UniformBuffers` (dmRender::HUniformBufferBinding[]) - the uniform buffer bindings; zero marks an unused slot
 - `m_PrimitiveType` (dmGraphics::PrimitiveType) - the primitive type
 - `m_IndexType` (dmGraphics::Type) - the index type (16/32 bit)
 - `m_SourceBlendFactor` (dmGraphics::BlendFactor) - the source blend factor
@@ -872,7 +884,8 @@ preserve this ordering.
 Copies the local-to-world affine transform. Its translation supplies the sort
 position, and it transforms local OBB bounds. World-space sphere and AABB
 bounds are unaffected. Every call invalidates cached visibility; also call
-when callback-owned visibility data changes without a transform change.
+when callback-owned visibility data changes between draws within a frame,
+even without a transform change.
 
 **Parameters**
 
@@ -907,6 +920,9 @@ RenderListBegin() and RenderListEnd(), before render-script draws. Repeated
 submission in one frame has no effect. Only submitted registrations consume
 frame dispatch IDs; at most 255 are available, shared with legacy dispatches.
 If that limit is reached, an error is logged and this submission is skipped.
+Custom visibility is rechecked on the first draw with a frustum each frame,
+since callback data may have changed. Typed bounds keep their cached result
+until their bounds, transform or the view changes.
 
 **Parameters**
 

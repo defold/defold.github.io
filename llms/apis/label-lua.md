@@ -10,6 +10,36 @@ Label API documentation
 
 ## API
 
+### arc_angle
+*Type:* PROPERTY
+Angular span available for text, between 0 and 360 degrees, inclusive.
+360 forms a full circle. Defaults to 0, which selects ordinary textbox layout. Arc layout ignores size. When
+line_break is enabled, text wraps at the arc length (absolute radius times the absolute
+angle in radians). Each line preserves its laid-out character spacing along
+its own radius. A zero-radius baseline follows a straight tangent through the origin.
+Explicit newlines and glyph-cluster size are preserved.
+
+**Examples**
+
+```
+go.set("#label", "arc_angle", 360)
+local angle = go.get("#label", "arc_angle")
+
+```
+
+### arc_radius
+*Type:* PROPERTY
+Signed radius of the first text baseline in local units, default 100.
+The arc is centered on the component origin. Later lines retain their layout baseline spacing.
+
+**Examples**
+
+```
+go.set("#label", "arc_radius", 200)
+local radius = go.get("#label", "arc_radius")
+
+```
+
 ### color
 *Type:* PROPERTY
 The color of the label. The type of the property is vector4.
@@ -46,9 +76,10 @@ end
 *Type:* FUNCTION
 Returns the sprites and links found in the label's current layout.
 Each entry contains type, id, the zero-based UTF-32 text_offset,
-text_length, resolved x, y, width
+text_length, resolved x, y, z, width
 and height, and an attributes table. The position is the lower-left
-object corner relative to the label's pivot, before applying scale and rotation.
+object corner after arc/curve mapping, before applying component scale and rotation.
+Flat text coordinates remain relative to the label's pivot. Width and height are layout dimensions.
 Inline resource rendering is not part of this MVP; sprites use their explicit
 dimensions or a one-em square fallback.
 
@@ -107,11 +138,41 @@ Rich-text layout object
 - `id` (hash) - the object's <code>id</code> attribute, or its generated layout object id
 - `text_offset` (integer) - zero-based UTF-32 offset in the visible text
 - `text_length` (integer) - visible UTF-32 text length covered by the object
-- `x` (number) - unscaled lower-left x-coordinate relative to the label's pivot
-- `y` (number) - unscaled lower-left y-coordinate relative to the label's pivot
+- `x` (number) - local lower-left x-coordinate after arc/curve mapping
+- `y` (number) - local lower-left y-coordinate after arc/curve mapping
+- `z` (number) - local lower-left z-coordinate after curve mapping; zero for flat text and arcs
 - `width` (number) - resolved object width
 - `height` (number) - resolved object height
 - `attributes` (table<string, string>) - markup attributes keyed by name
+
+### label.set_curve
+*Type:* FUNCTION
+Maps each glyph cluster onto an ordered cubic Bezier chain in local space.
+All text lines use the same curve, offset by their baseline distance along up.
+Each knot has position, optional in_handle/out_handle offsets, roll_degrees
+(default zero), and positive uniform scale (default one).
+Only the first knot accepts up, the initial direction to transport along the
+curve. It defaults to {0, 1, 0}; its length does not affect scale. Vectors can
+be vector3 values or {x, y, z} tables. Handles default to zero offsets.
+A curve overrides arc and size. Line Break wraps at the curve's length.
+Open endpoints extrapolate their tangents. Passing nil restores arc/textbox mapping.
+Each call copies and bakes the knots; call again when the path changes.
+
+**Parameters**
+
+- `url` (string | hash | url) - label component
+- `knots` ({ position:vector3|number[], in_handle?:vector3|number[], out_handle?:vector3|number[], up?:vector3|number[], roll_degrees?:number, scale?:number }[] | nil) - ordered array of at least two knots, or nil to clear
+- `options` ({ closed?:boolean }) (optional) - optional table with closed (boolean, default false)
+
+**Examples**
+
+```
+label.set_curve("#label", {
+    {position = {0, 0, 0}, out_handle = {80, 80, 0}, up = {0, 1, 0}},
+    {position = {240, 0, 0}, in_handle = {-80, -80, 0}, roll_degrees = 30, scale = 1.2},
+})
+
+```
 
 ### label.set_text
 *Type:* FUNCTION
@@ -156,6 +217,7 @@ end
 ### line_break
 *Type:* PROPERTY
 The line break of the label.
+In arc layout, automatic wrapping uses the arc length instead of size.x.
 This value is used to adjust the vertical spacing of characters in the text.
 The type of the property is boolean.
 

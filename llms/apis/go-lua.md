@@ -172,7 +172,7 @@ them.
 <li><code>go.PLAYBACK_LOOP_PINGPONG</code></li>
 </ul>
 - `to` (number | vector3 | vector4 | quaternion) - target property value
-- `easing` (vector | go.EASING) - easing to use during animation. Either specify a constant, see the <a href="/manuals/animation#_easing">animation guide</a> for a complete list, or a vmath.vector with a curve
+- `easing` (vector | go.EASING) - easing to use during animation. Either specify a constant, see the <a href="/manuals/property-animation/#easing">animation guide</a> for a complete list, or a vmath.vector with a curve
 - `duration` (number) - duration of the animation in seconds
 - `delay` (number) (optional) - delay before the animation starts in seconds
 - `complete_function` (fun(self:script_instance, url:url, property:hash)) (optional) - optional function to call when the animation has completed

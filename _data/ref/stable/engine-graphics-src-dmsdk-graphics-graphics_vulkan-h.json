@@ -79,8 +79,8 @@
             "type": "FUNCTION"
         },
         {
-            "brief": "Get the current swap chain texture",
-            "description": "Get the current swap chain texture",
+            "brief": "Get the acquired swapchain texture for the active ...",
+            "description": "Get the acquired swapchain texture for the active frame. Its native image\nand view are available only until the frame is presented.",
             "error": "",
             "examples": "",
             "language": "",
@@ -100,7 +100,7 @@
             "replaces": "",
             "returnvalues": [
                 {
-                    "doc": "the swap chain texture for the current frame",
+                    "doc": "the active swapchain texture, or 0 outside an active frame",
                     "name": "swapchain",
                     "types": [
                         "dmGraphics::HTexture"
@@ -111,8 +111,8 @@
             "type": "FUNCTION"
         },
         {
-            "brief": "Get Vulkan command buffer which used at the curren...",
-            "description": "Get Vulkan command buffer which used at the current frame. Only available when using Mac/iOS.",
+            "brief": "Get the Vulkan command buffer for the active frame",
+            "description": "Get the Vulkan command buffer for the active frame.\nReturns VK_NULL_HANDLE outside an active frame, including when acquisition or\nswapchain recreation was deferred or failed. Extensions must check this result\nbefore recording commands and must not retain the buffer across frames.",
             "error": "",
             "examples": "",
             "language": "",
@@ -132,7 +132,7 @@
             "replaces": "",
             "returnvalues": [
                 {
-                    "doc": "the Vulkan command buffer",
+                    "doc": "the active Vulkan command buffer, or VK_NULL_HANDLE",
                     "name": "command_buffer",
                     "types": [
                         "VkCommandBuffer"

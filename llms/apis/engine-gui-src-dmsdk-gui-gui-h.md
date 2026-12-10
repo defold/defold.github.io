@@ -304,7 +304,7 @@ This enum denotes what kind of texture type the m_Texture pointer is referencing
 - `PROPERTY_SLICE9` - <div class="codehilite"><pre><span></span><code> //!&lt; 7
 </code></pre></div>
 - `PROPERTY_PIE_PARAMS` - //!&lt; 8
-- `PROPERTY_TEXT_PARAMS` - //!&lt; 9
+- `PROPERTY_TEXT_PARAMS` - //!&lt; 9: leading, tracking, arc radius, arc degrees
 - `PROPERTY_COUNT` - <div class="codehilite"><pre><span></span><code>  //!&lt; 10
 </code></pre></div>
 

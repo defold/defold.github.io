@@ -35,7 +35,8 @@ Only available when using Mac/iOS.
 
 ### VulkanGetActiveSwapChainTexture
 *Type:* FUNCTION
-Get the current swap chain texture
+Get the acquired swapchain texture for the active frame. Its native image
+and view are available only until the frame is presented.
 
 **Parameters**
 
@@ -43,11 +44,14 @@ Get the current swap chain texture
 
 **Returns**
 
-- `swapchain` (dmGraphics::HTexture) - the swap chain texture for the current frame
+- `swapchain` (dmGraphics::HTexture) - the active swapchain texture, or 0 outside an active frame
 
 ### VulkanGetCurrentFrameCommandBuffer
 *Type:* FUNCTION
-Get Vulkan command buffer which used at the current frame. Only available when using Mac/iOS.
+Get the Vulkan command buffer for the active frame.
+Returns VK_NULL_HANDLE outside an active frame, including when acquisition or
+swapchain recreation was deferred or failed. Extensions must check this result
+before recording commands and must not retain the buffer across frames.
 
 **Parameters**
 
@@ -55,7 +59,7 @@ Get Vulkan command buffer which used at the current frame. Only available when u
 
 **Returns**
 
-- `command_buffer` (VkCommandBuffer) - the Vulkan command buffer
+- `command_buffer` (VkCommandBuffer) - the active Vulkan command buffer, or VK_NULL_HANDLE
 
 ### VulkanGetDevice
 *Type:* FUNCTION

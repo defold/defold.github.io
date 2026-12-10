@@ -502,8 +502,8 @@ The declaration defines how vertex data is interpreted and laid out in memory.
 ### Finalize
 *Type:* FUNCTION
 Finalizes the graphics system.
-Cleans up global graphics resources and shuts down the graphics system.
-This should be called when the application is exiting.
+Cleans up global graphics resources and clears the installed adapter.
+Delete any graphics context before calling this when the application is exiting.
 
 ### FindUniformLocation
 *Type:* FUNCTION
@@ -1060,9 +1060,11 @@ Defines the integer size used for vertex indices
 
 ### InstallAdapter
 *Type:* FUNCTION
-Installs a graphics adapter.
-Initializes the specified graphics backend (OpenGL, Vulkan, etc.).
-This must be called before creating any graphics context.
+Installs a specific graphics adapter.
+Only the requested family is considered; this function never falls back to another family.
+Reinstalling the current adapter succeeds without reinitializing it. Delete any graphics
+context before changing adapters. ADAPTER_FAMILY_NONE does not request automatic selection;
+use the overload without arguments instead.
 
 **Parameters**
 
@@ -1070,7 +1072,17 @@ This must be called before creating any graphics context.
 
 **Returns**
 
-- `success` (bool) - True if the adapter was successfully installed, false otherwise
+- `result` (dmGraphics::Result) - RESULT_OK, RESULT_ADAPTER_UNAVAILABLE, or RESULT_ADAPTER_UNSUPPORTED
+
+### InstallAdapter
+*Type:* FUNCTION
+Installs the highest-priority supported graphics adapter.
+Tries registered adapters in priority order until one is supported. Delete any graphics
+context before changing adapters. This checks support; it does not create a window or context.
+
+**Returns**
+
+- `result` (dmGraphics::Result) - RESULT_OK on success, RESULT_ADAPTER_UNAVAILABLE if no adapters are registered, or RESULT_ADAPTER_UNSUPPORTED if none are supported
 
 ### INVALID_PROGRAM_HANDLE
 *Type:* CONSTANT
@@ -1359,6 +1371,16 @@ Render target binding parameters.
 - `num_pixels` (uint32_t)
 - `rgb` (uint8_t*)
 - `rgba` (uint8_t*)
+
+### Result
+*Type:* ENUM
+Graphics adapter installation results.
+
+**Members**
+
+- `RESULT_ADAPTER_UNAVAILABLE` - No matching graphics adapter is registered
+- `RESULT_ADAPTER_UNSUPPORTED` - A matching graphics adapter is registered but unsupported on this client
+- `RESULT_OK` - The graphics adapter was successfully installed
 
 ### SetBlendEquationSeparate
 *Type:* FUNCTION

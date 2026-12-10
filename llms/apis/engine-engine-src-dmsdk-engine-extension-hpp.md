@@ -57,6 +57,10 @@ Only enable code in release builds
 *Type:* FUNCTION
 get the config file
 
+**Notes**
+
+- Deprecated. Use dmExtension::AppParamsGetContextRegistry and ContextRegistryGet with CONFIGFILE_CONTEXT_NAME.
+
 **Parameters**
 
 - `app_params` (dmExtension::AppParams*) - The app params sent to the extension dmExtension::AppInitialize / dmExtension::AppInitialize
@@ -69,6 +73,10 @@ get the config file
 *Type:* FUNCTION
 get the game object register
 
+**Notes**
+
+- Deprecated. Use dmExtension::AppParamsGetContextRegistry and ContextRegistryGet with GAMEOBJECT_CONTEXT_NAME.
+
 **Parameters**
 
 - `app_params` (dmExtension::AppParams*) - The app params sent to the extension dmExtension::AppInitialize / dmExtension::AppInitialize
@@ -80,6 +88,10 @@ get the game object register
 ### GetHIDContext
 *Type:* FUNCTION
 get the hid context
+
+**Notes**
+
+- Deprecated. Use dmExtension::AppParamsGetContextRegistry and ContextRegistryGet with HID_CONTEXT_NAME.
 
 **Parameters**
 
@@ -96,6 +108,7 @@ get the web server handle
 **Notes**
 
 - Only valid in debug builds
+- Deprecated. Use dmExtension::AppParamsGetContextRegistry and ContextRegistryGet with WEBSERVER_CONTEXT_NAME.
 
 **Parameters**
 

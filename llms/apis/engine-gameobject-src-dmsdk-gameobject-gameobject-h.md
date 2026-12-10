@@ -124,7 +124,7 @@ Retrieve a collection from the specified instance
 ### GetCollectionByHash
 *Type:* FUNCTION
 Retrieve a collection by socket name hash
-Note: in native extensions, the register can be retrieved during init using dmEngine::GetGameObjectRegister(dmExtension::AppParams *params)
+Note: in native extensions, retrieve the register from the extension context registry using GAMEOBJECT_CONTEXT_NAME.
 
 **Parameters**
 
@@ -1110,7 +1110,7 @@ Gets the top node of the whole game (the main collection)
 
 **Notes**
 
-- The dmGameObject::HRegister is obtained from the `dmEngine::GetGameObjectRegister(dmExtension::AppParams)`
+- Obtain dmGameObject::HRegister from the extension context registry using GAMEOBJECT_CONTEXT_NAME.
 - Traversing the scene like this is not efficient. These functions are here for inspection and testing purposes only.
 
 **Parameters**

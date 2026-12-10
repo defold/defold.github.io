@@ -45,6 +45,18 @@ Clamp function
 
 - `v` (T) - Value closest to v inside the range [min, max]
 
+### DegToRad
+*Type:* FUNCTION
+Convert degrees to radians
+
+**Parameters**
+
+- `degrees` (float) - Angle in degrees
+
+**Returns**
+
+- `radians` (float) - Angle in radians
+
 ### Max
 *Type:* FUNCTION
 Max function
@@ -78,6 +90,18 @@ Min function
 **Returns**
 
 - `v` (T) - Min of a and b
+
+### RadToDeg
+*Type:* FUNCTION
+Convert radians to degrees
+
+**Parameters**
+
+- `radians` (float) - Angle in radians
+
+**Returns**
+
+- `degrees` (float) - Angle in degrees
 
 ### Select
 *Type:* FUNCTION

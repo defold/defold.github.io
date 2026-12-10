@@ -13,6 +13,10 @@ Model API documentation
 ### animation
 *Type:* PROPERTY
 The current animation set on the component. The type of the property is hash.
+Pass { key = hash("layer_name") } in the go.get
+options to address a layer on this model. Omit the key to address base playback.
+The name remains usable while the model retains the layer, even after its handle is destroyed.
+This property is read-only; use model.play_anim to change the animation.
 
 **Examples**
 
@@ -31,9 +35,20 @@ end
 ### cursor
 *Type:* PROPERTY
 The normalized animation cursor. The type of the property is number.
+Pass { key = hash("layer_name") } in the go.get
+options to address a layer on this model. Omit the key to address base playback.
+The name remains usable while the model retains the layer, even after its handle is destroyed.
  Please note that model events may not fire as expected when the cursor is manipulated directly.
+go.set accepts the same selector. Changes affect only this model's layer playback.
 
 **Examples**
+
+How to read and change a layer's cursor by name:
+```
+local cursor = go.get("#model", "cursor", { key = hash("upper_body") })
+go.set("#model", "cursor", cursor, { key = hash("upper_body") })
+
+```
 
 How to get the normalized cursor value:
 ```
@@ -64,13 +79,94 @@ Axis-aligned bounding box
 - `min` (vector3) - minimum local-space bounds
 - `max` (vector3) - maximum local-space bounds
 
+### model.animation_layer
+*Type:* FUNCTION
+Creates an immutable layer definition, independent of any model component.
+Reuse the returned handle in the layer property of model.play_anim.
+Each model keeps its own playback cursor, crossfade and completion callback.
+Release the definition with model.destroy_animation_layer when it is no longer
+needed. Storing or discarding the numeric handle does not affect its lifetime.
+Destroying a handle prevents reuse but leaves existing playback undisturbed.
+The base animation is evaluated first, followed by layers in increasing order.
+Layers override the pose beneath them with their weight; weights are not normalized.
+Masks select local bone transforms, including descendants of each listed bone.
+Bones still inherit movement from their parents. Missing animation channels use
+the skeleton's rest transforms. Additional layers only affect skeletal animation.
+
+**Parameters**
+
+- `name` (string | hash) - non-empty layer name
+- `options` (model.animation_layer_options) - layer configuration, copied at creation
+
+**Returns**
+
+- `layer_id` (number) - opaque layer handle
+
+**Examples**
+
+```
+local upper_body = model.animation_layer("upper_body", {
+    order = 1, weight = 0.8, bones = { "spine" }
+})
+function init(self)
+    model.play_anim("#model", "run", go.PLAYBACK_LOOP_FORWARD)
+    model.play_anim("#model", "wave", go.PLAYBACK_ONCE_FORWARD, { layer = upper_body })
+end
+
+```
+
+### model.animation_layer_options
+*Type:* STRUCT
+Model animation layer options
+
+**Members**
+
+- `order` (integer) - positive evaluation order; names and orders must be unique among layers on a model
+- `weight?` (number) - influence in [0, 1], defaults to 1; a zero-weight layer still advances and completes
+- `bones?` ((string|hash)[]) - bone names whose subtrees are selected; omit or pass an empty array to select all bones; names must exist on each target model
+
 ### model.cancel
 *Type:* FUNCTION
-Cancels all animation on a model component.
+Without a layer, cancels all animation, freezes the base pose and releases
+additional layers, without invoking their completion callbacks.
+With a layer, removes only that layer from this model. Its contribution disappears
+on the next pose update, revealing the base and remaining layers. Their playback
+is unaffected. The cancelled layer's completion callback is not invoked.
+Cancelling a layer that is not attached to the model has no effect.
+The handle remains reusable and other models using it are unaffected.
 
 **Parameters**
 
 - `url` (string | hash | url) - the model for which to cancel the animation
+- `options` (model.cancel_options) (optional) - optional cancellation properties
+
+**Examples**
+
+```
+model.cancel("#model", { layer = upper_body })
+
+```
+
+### model.cancel_options
+*Type:* STRUCT
+Model animation cancellation options
+
+**Members**
+
+- `layer?` (number) - handle returned by <a href="/ref/model#model.animation_layer">model.animation_layer</a>; omit to cancel all animation
+
+### model.destroy_animation_layer
+*Type:* FUNCTION
+Invalidates a handle returned by model.animation_layer. Further use of the
+handle, including another destroy, raises an error. Existing animations continue
+and keep the definition alive until cancelled or their model is destroyed/reloaded.
+Once-mode animations retain their final pose. Cancel individual layers before
+destroying their handle if their contribution should be removed immediately.
+Remaining definitions are released when the script context is finalized.
+
+**Parameters**
+
+- `layer_id` (number) - opaque animation layer handle
 
 ### model.get_aabb
 *Type:* FUNCTION
@@ -195,6 +291,12 @@ end
 *Type:* FUNCTION
 Plays an animation on a model component with specified playback
 mode and parameters.
+With play_properties.layer, only playback on that layer is replaced. Other
+layers and base playback continue independently. blend_duration crossfades
+within the selected layer, or fades its influence in on first use. Once-mode
+animations hold their final pose until replaced or cancelled. Layered completion
+callbacks and messages include the layer name hash in message.layer.
+Base playback omits this field. Callback arguments are unchanged.
 An optional completion callback function can be provided that will be called when
 the animation has completed playing. If no function is provided,
 a model_animation_done message is sent to the script that started the animation.
@@ -256,6 +358,7 @@ Model animation playback properties
 
 - `blend_duration?` (number) - duration of a linear blend from the current animation
 - `offset?` (number) - normalized initial animation cursor
+- `layer?` (number) - animation layer returned by <a href="/ref/model#model.animation_layer">model.animation_layer</a>; omit to play on the base layer
 - `playback_rate?` (number) - positive animation playback rate
 
 ### model.reset_constant
@@ -342,6 +445,7 @@ go.PLAYBACK_ONCE_PINGPONG
 
 - `animation_id` (hash) - the id of the completed animation
 - `playback` (go.PLAYBACK) - the playback mode of the completed animation
+- `layer` (hash) - the layer name for layered playback; absent for base playback
 
 **Examples**
 
@@ -359,6 +463,10 @@ end
 ### playback_rate
 *Type:* PROPERTY
 The animation playback rate. A multiplier to the animation playback rate. The type of the property is number.
+Pass { key = hash("layer_name") } in the go.get
+options to address a layer on this model. Omit the key to address base playback.
+The name remains usable while the model retains the layer, even after its handle is destroyed.
+go.set accepts the same selector. Changes affect only this model's layer playback.
 
 **Examples**
 

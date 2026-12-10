@@ -334,6 +334,8 @@ This document contains the Defold API reference, grouped by language.
 - [dmUtf8 (Utf8)](#apis:engine-dlib-src-dmsdk-dlib-utf8-h) - Utf8 API documentation
 - [dmVMath (Vector Math)](#apis:engine-dlib-src-dmsdk-dlib-vmath-h) - Vector Math functions
 - [dmWebServer (WebServer)](#apis:engine-dlib-src-dmsdk-dlib-webserver-h) - Simple high-level single-threaded Web server based on dmHttpServer The web-server has a handler concept similar to servlets in Java
+- [dmEngine (EngineEvent)](#apis:engine-engine-src-dmsdk-engine-engine_event_gen-hpp) - Built-in event identifiers and payloads published through the generic extension event transport in `<dmsdk/extension/extension
+- [dmEngine (Engine)](#apis:engine-engine-src-dmsdk-engine-engine_gen-hpp) - Engine instance handles and access to the engine-owned window
 - [dmEngine (Engine)](#apis:engine-engine-src-dmsdk-engine-extension-hpp) - SDK Engine extension API documentation
 - [engine (Engine runtime)](#apis:engine-engine-src-engine_doc-h) - Engine runtime documentation
 - [dmExtension (Extension)](#apis:engine-extension-src-dmsdk-extension-extension_gen-hpp) - Functions for creating and controlling engine native extension libraries
@@ -360,7 +362,9 @@ This document contains the Defold API reference, grouped by language.
 - [dmGraphics (Graphics Vulkan)](#apis:engine-graphics-src-dmsdk-graphics-graphics_vulkan-h) - Graphics Vulkan API
 - [dmGui (Gui)](#apis:engine-gui-src-dmsdk-gui-gui-h) - Defold GUI system
 - [dmHid (Hid)](#apis:engine-hid-src-dmsdk-hid-hid-h) - Used to add input to the engine
+- [dmInput (Input)](#apis:engine-input-src-dmsdk-input-input_gen-hpp) - Iterate the resolved actions from the most recent binding update
 - [dmPhysics (Physics)](#apis:engine-physics-src-dmsdk-physics-physics-h) - Physics related structs and functions
+- [dmPhysics (Physics events)](#apis:engine-physics-src-dmsdk-physics-physics_event_gen-hpp) - Native physics-world notifications delivered through the extension broadcast
 - [dmRender (Render)](#apis:engine-render-src-dmsdk-render-render-h) - Api for render specific data
 - [dmResource (Resource)](#apis:engine-resource-src-dmsdk-resource-resource-hpp) - Functions for managing resource and resource types
 - [dmResource (Resource)](#apis:engine-resource-src-dmsdk-resource-resource_gen-hpp) - Functions for managing resource types
@@ -26077,6 +26081,18 @@ Clamp function
 
 - `v` (T) - Value closest to v inside the range [min, max]
 
+### DegToRad
+*Type:* FUNCTION
+Convert degrees to radians
+
+**Parameters**
+
+- `degrees` (float) - Angle in degrees
+
+**Returns**
+
+- `radians` (float) - Angle in radians
+
 ### Max
 *Type:* FUNCTION
 Max function
@@ -26110,6 +26126,18 @@ Min function
 **Returns**
 
 - `v` (T) - Min of a and b
+
+### RadToDeg
+*Type:* FUNCTION
+Convert radians to degrees
+
+**Parameters**
+
+- `radians` (float) - Angle in radians
+
+**Returns**
+
+- `degrees` (float) - Angle in degrees
 
 ### Select
 *Type:* FUNCTION
@@ -27206,6 +27234,10 @@ Finalize the profiling system
 *Type:* STRUCT
 Structure for registering a profile listener
 
+**Members**
+
+- `m_ThreadExited` (ProfileThreadExitedFn) - Optional thread-exit callback. Release the current thread's data and allow repeated notifications.
+
 ### ProfileLogText
 *Type:* FUNCTION
 Log text via the registered profilers
@@ -27313,6 +27345,31 @@ Set the current thread name to each registered profiler
 **Returns**
 
 - `result` (ProfileResult) - Status for the thread name operation
+
+### ProfileThreadEntered
+*Type:* FUNCTION
+Registers the current thread's name with each profiler. Called automatically
+for dmThread threads. Other threads may call this before their profiling work.
+Sample storage is allocated by the profiler as needed.
+
+**Parameters**
+
+- `name` (const char*) - Name of the current thread
+
+**Returns**
+
+- `result` (ProfileResult) - Status for the thread entry operation
+
+### ProfileThreadExited
+*Type:* FUNCTION
+Releases the current thread's data in profilers supporting thread cleanup.
+Close profiling scopes before calling. Called automatically when a dmThread
+worker returns. Threads created outside dmThread must call this before exiting
+to release their data. Repeated calls without intervening profiling work are safe.
+
+**Returns**
+
+- `result` (ProfileResult) - Status for the thread exit operation
 
 ### ProfileUnregisterProfiler
 *Type:* FUNCTION
@@ -28056,6 +28113,18 @@ Sys allocation functions
 
 ## API
 
+### ChDir
+*Type:* FUNCTION
+Change the process current working directory for all threads.
+
+**Parameters**
+
+- `path` (const char*) - directory to change to
+
+**Returns**
+
+- `result` (dmSys::Result) - RESULT_OK on success, or a filesystem error
+
 ### Exists
 *Type:* FUNCTION
 Checks if a path exists
@@ -28067,6 +28136,35 @@ Checks if a path exists
 **Returns**
 
 - `result` (bool) - true on success
+
+### GetAbsolutePath
+*Type:* FUNCTION
+Resolve a path against the current working directory without requiring it to exist.
+Buffer contents are unspecified on failure.
+
+**Parameters**
+
+- `path` (const char*) - null-terminated input path, which must not overlap path_out
+- `path_out` (char*) - caller-owned output buffer
+- `path_len` (uint32_t) - output buffer size, including the terminating null
+
+**Returns**
+
+- `result` (dmSys::Result) - RESULT_OK on success, RESULT_INVAL if the buffer is too small, or another filesystem error
+
+### GetCwd
+*Type:* FUNCTION
+Get the current working directory of the process.
+Buffer contents are unspecified on failure.
+
+**Parameters**
+
+- `path` (char*) - caller-owned output buffer
+- `path_len` (uint32_t) - output buffer size, including the terminating null
+
+**Returns**
+
+- `result` (dmSys::Result) - RESULT_OK on success, RESULT_INVAL if the buffer size is invalid or too small, or another filesystem error
 
 ### Rename
 *Type:* FUNCTION
@@ -28722,11 +28820,11 @@ Parse URI and split in three parts. (scheme, location, path)
 **Parameters**
 
 - `uri` (const char*) - URI to parse
-- `parts` (dmURI::Parts) - Result
+- `parts` (dmURI::Parts) - Result, valid only when RESULT_OK is returned
 
 **Returns**
 
-- `RESULT_OK` - on success
+- `RESULT_OK` - on success, RESULT_TOO_SMALL_BUFFER if a URI component does not fit including its null terminator
 
 ### dmURI::Parts
 *Type:* STRUCT
@@ -29448,6 +29546,7 @@ or use references to paths in the resulting document.
 The server retains the JSON pointer without copying it. Keep the string
 unchanged and valid until the handler is removed or the server is deleted;
 a static const char array is recommended.
+Equivalent to calling the five-argument overload with flags set to 0.
 
 **Parameters**
 
@@ -29455,6 +29554,29 @@ a static const char array is recommended.
 - `prefix` (const char*) - Location prefix for which locations this handler should handle
 - `handler_params` (HandlerParams) - Handler parameters
 - `openapi_json` (const char*) - OpenAPI 3.0.3 Paths Object encoded as a JSON string, or 0 to omit metadata
+
+**Returns**
+
+- `return` (Result) - RESULT_OK on success, RESULT_ERROR_INVAL for invalid or conflicting metadata
+
+### AddHandler
+*Type:* FUNCTION
+Flags are a bitwise combination of HandlerFlags; 0 preserves prefix matching
+and leaves method and body handling to the callback. Among matching handlers,
+the longest prefix wins. Method and body constraints are then checked before
+invoking its callback; rejected requests do not fall back to another handler.
+Body rejection takes precedence over method rejection. These errors use
+application/json with an error object containing code and message fields.
+Rejected requests with a body close the connection without waiting for the upload.
+OpenAPI metadata has the same format and lifetime as in the four-argument overload.
+
+**Parameters**
+
+- `server` (HServer) - Server handle
+- `prefix` (const char*) - Location prefix, or exact path with MATCH_EXACT_PATH
+- `handler_params` (HandlerParams) - Handler parameters
+- `openapi_json` (const char*) - OpenAPI 3.0.3 Paths Object encoded as a JSON string, or 0 to omit metadata
+- `flags` (uint32_t) - Bitwise combination of HandlerFlags
 
 **Returns**
 
@@ -29485,6 +29607,16 @@ Web request handler callback
 **Returns**
 
 - `return` (void)
+
+### HandlerFlags
+*Type:* ENUM
+optional handler constraints
+
+**Members**
+
+- `MATCH_EXACT_PATH` - Match the entire path, ignoring the query string. The request resource retains the query string.
+- `GET_ONLY` - Reject methods other than GET with status 405 and Allow: GET.
+- `NO_REQUEST_BODY` - Reject non-empty request bodies with status 400 and close the connection without waiting for the upload.
 
 ### HandlerParams
 *Type:* STRUCT
@@ -29604,6 +29736,276 @@ Set response status code.
 *Type:* CONSTANT
 Name used when registering the web server with the engine context registry.
 
+<!-- engine-engine-src-dmsdk-engine-engine_event_gen-hpp -->
+
+# EngineEvent {#apis:engine-engine-src-dmsdk-engine-engine_event_gen-hpp}
+
+**Namespace:** `dmEngine`
+**Language:** C++
+**Type:** Defold C++
+**File:** `engine_event_gen.hpp`
+**Source:** `engine/engine/src/dmsdk/engine/engine_event_gen.hpp`
+**Include:** `dmsdk/engine/engine_event_gen.hpp`
+
+Built-in event identifiers and payloads published through the generic extension
+event transport in ``. Custom events may use
+their own identifiers and payloads without central registration.
+
+Payloads and their handles are borrowed for the synchronous callback. Obtain
+the source engine from the callback registry using ENGINE_CONTEXT_NAME.
+Get the registry with dmExtension::ParamsGetContextRegistry, then use ContextRegistryGet
+and cast the result to HEngine. Use dmEngine::GetWindow for its current window.
+Window payloads identify the source window directly. A window
+handle may be null during early startup or failure cleanup.
+Window notifications retain the backend focus/minimize semantics. Minimization
+is distinct from hide/show visibility; platform callback availability is unchanged.
+
+## API
+
+### ENGINE_EVENT_INPUT_ACTIONS
+*Type:* CONSTANT
+Event identifier for EngineInputActionsEvent notifications.
+
+### ENGINE_STATE_EVENT
+*Type:* CONSTANT
+Identifier for EngineStateEvent notifications.
+
+### ENGINE_WINDOW_EVENT
+*Type:* CONSTANT
+Identifier for EngineWindowEvent notifications.
+
+### ENGINE_WINDOW_EVENT_INITIALIZER
+*Type:* MACRO
+Brace initializer for an EngineWindowEvent declaration, with zeroed event data.
+Each argument is evaluated once. Available with the same name in C and C++.
+
+**Examples**
+
+```
+EngineWindowEvent event = ENGINE_WINDOW_EVENT_INITIALIZER(window, ENGINE_WINDOW_EVENT_FOCUS_GAINED);
+
+```
+
+### ENGINE_WINDOW_EVENT_RESIZED_INITIALIZER
+*Type:* MACRO
+Brace initializer for an EngineWindowEvent declaration with type ENGINE_WINDOW_EVENT_RESIZED.
+Each argument is evaluated once. Available with the same name in C and C++.
+
+**Examples**
+
+```
+EngineWindowEvent event = ENGINE_WINDOW_EVENT_RESIZED_INITIALIZER(window, 800, 600);
+
+```
+
+### EngineInputActionsEvent
+*Type:* STRUCT
+Published once per completed input update after application bindings are
+resolved, coordinates converted and text/marked-text ordered last, before
+focused game-object dispatch. Empty updates are published; skipped input
+updates are not. This is independent of extension Update and rendered-frame
+count. Input events use the generic handler's application lifetime.
+Iterate the current resolved batch through InputIterateActions and the iterator
+getters. The batch belongs to input and remains valid until the next binding
+update starts or the context is destroyed. Iteration cannot consume input or
+change focused dispatch. Obtain the source engine from the extension context
+registry using ENGINE_CONTEXT_NAME. Focused gameplay should use native
+component input/update callbacks.
+
+**Members**
+
+- `m_Input` (HInputContext) - valid borrowed input context, including empty updates
+
+### EngineState
+*Type:* ENUM
+Identifies the initialization or deletion notification in EngineStateEvent.
+
+**Members**
+
+- `ENGINE_STATE_INITIALIZED` - Successful engine initialization has completed.
+- `ENGINE_STATE_DELETE_BEGIN` - Engine deletion begins, before collections and systems are torn down. Also delivered after initialization failure if AppInitialize succeeded.
+
+### EngineStateEvent
+*Type:* STRUCT
+Payload for ENGINE_STATE_EVENT with data_size equal to sizeof(EngineStateEvent).
+Obtain the source engine from the extension context registry using ENGINE_CONTEXT_NAME.
+
+**Members**
+
+- `m_State` (EngineState) - notification being delivered
+
+### EngineWindowEvent
+*Type:* STRUCT
+Payload for ENGINE_WINDOW_EVENT with data_size equal to sizeof(EngineWindowEvent).
+m_Type selects the valid union member. Only ENGINE_WINDOW_EVENT_RESIZED has
+event-specific data: m_Data.m_Resized contains the physical framebuffer dimensions.
+Do not read that member for other notification types.
+Resize delivery follows the existing window state updates and notifications,
+once per native resize callback with no initial-size replay. Window events may
+arrive before engine Initialize; m_Window can be null during early startup.
+Obtain the source engine from the extension context registry using ENGINE_CONTEXT_NAME.
+
+**Members**
+
+- `m_Window` (HWindow) - borrowed source window, or null if not yet available
+- `m_Type` (EngineWindowEventType) - notification selecting the valid payload
+- `m_Data.m_Resized.m_Width` (uint32_t) - physical framebuffer width; valid only for ENGINE_WINDOW_EVENT_RESIZED
+- `m_Data.m_Resized.m_Height` (uint32_t) - physical framebuffer height; valid only for ENGINE_WINDOW_EVENT_RESIZED
+
+### EngineWindowEventType
+*Type:* ENUM
+Identifies the active payload in EngineWindowEvent.
+
+**Members**
+
+- `ENGINE_WINDOW_EVENT_RESIZED` - Resize notification. Read physical dimensions from m_Data.m_Resized.
+- `ENGINE_WINDOW_EVENT_MINIMIZED` - The window was minimized; not a hide notification.
+- `ENGINE_WINDOW_EVENT_RESTORED` - The window was restored from minimization; not a show notification.
+- `ENGINE_WINDOW_EVENT_FOCUS_GAINED` - The window or app screen gained focus.
+- `ENGINE_WINDOW_EVENT_FOCUS_LOST` - The window or app screen lost focus.
+
+### EVENT_INPUT_ACTIONS
+*Type:* CONSTANT
+Event identifier for InputActionsEvent notifications.
+
+### EVENT_STATE
+*Type:* CONSTANT
+Identifier for StateEvent notifications.
+
+### EVENT_WINDOW
+*Type:* CONSTANT
+Identifier for WindowEvent notifications.
+
+### InputActionsEvent
+*Type:* STRUCT
+Published once per completed input update after application bindings are
+resolved, coordinates converted and text/marked-text ordered last, before
+focused game-object dispatch. Empty updates are published; skipped input
+updates are not. This is independent of extension Update and rendered-frame
+count. Input events use the generic handler's application lifetime.
+Iterate the current resolved batch through dmInput::IterateActions and the iterator
+getters. The batch belongs to input and remains valid until the next binding
+update starts or the context is destroyed. Iteration cannot consume input or
+change focused dispatch. Obtain the source engine from the extension context
+registry using ENGINE_CONTEXT_NAME. Focused gameplay should use native
+component input/update callbacks.
+
+**Members**
+
+- `m_Input` (dmInput::HContext) - valid borrowed input context, including empty updates
+
+### State
+*Type:* ENUM
+Identifies the initialization or deletion notification in StateEvent.
+
+**Members**
+
+- `STATE_INITIALIZED` - Successful engine initialization has completed.
+- `STATE_DELETE_BEGIN` - Engine deletion begins, before collections and systems are torn down. Also delivered after initialization failure if AppInitialize succeeded.
+
+### StateEvent
+*Type:* STRUCT
+Payload for EVENT_STATE with data_size equal to sizeof(StateEvent).
+Obtain the source engine from the extension context registry using ENGINE_CONTEXT_NAME.
+
+**Members**
+
+- `m_State` (State) - notification being delivered
+
+### WindowEvent
+*Type:* STRUCT
+Payload for EVENT_WINDOW with data_size equal to sizeof(WindowEvent).
+m_Type selects the valid union member. Only WINDOW_EVENT_RESIZED has
+event-specific data: m_Data.m_Resized contains the physical framebuffer dimensions.
+Do not read that member for other notification types.
+Resize delivery follows the existing window state updates and notifications,
+once per native resize callback with no initial-size replay. Window events may
+arrive before engine Initialize; m_Window can be null during early startup.
+Obtain the source engine from the extension context registry using ENGINE_CONTEXT_NAME.
+
+**Members**
+
+- `m_Window` (HWindow) - borrowed source window, or null if not yet available
+- `m_Type` (WindowEventType) - notification selecting the valid payload
+- `m_Data.m_Resized.m_Width` (uint32_t) - physical framebuffer width; valid only for WINDOW_EVENT_RESIZED
+- `m_Data.m_Resized.m_Height` (uint32_t) - physical framebuffer height; valid only for WINDOW_EVENT_RESIZED
+
+### WindowEventType
+*Type:* ENUM
+Identifies the active payload in WindowEvent.
+
+**Members**
+
+- `WINDOW_EVENT_RESIZED` - Resize notification. Read physical dimensions from m_Data.m_Resized.
+- `WINDOW_EVENT_MINIMIZED` - The window was minimized; not a hide notification.
+- `WINDOW_EVENT_RESTORED` - The window was restored from minimization; not a show notification.
+- `WINDOW_EVENT_FOCUS_GAINED` - The window or app screen gained focus.
+- `WINDOW_EVENT_FOCUS_LOST` - The window or app screen lost focus.
+
+<!-- engine-engine-src-dmsdk-engine-engine_gen-hpp -->
+
+# Engine {#apis:engine-engine-src-dmsdk-engine-engine_gen-hpp}
+
+**Namespace:** `dmEngine`
+**Language:** C++
+**Type:** Defold C++
+**File:** `engine_gen.hpp`
+**Source:** `engine/engine/src/dmsdk/engine/engine_gen.hpp`
+**Include:** `dmsdk/engine/engine_gen.hpp`
+
+Engine instance handles and access to the engine-owned window.
+
+## API
+
+### ENGINE_CONTEXT_NAME
+*Type:* CONSTANT
+Engine-owned entry in the extension context registry, containing a borrowed
+HEngine. Available from engine creation through application finalization,
+including early events and cleanup after initialization failure.
+Obtain the registry with ExtensionAppParamsGetContextRegistry or
+ExtensionParamsGetContextRegistry, then look up this name with ContextRegistryGet.
+A standalone host may have no registry or no engine entry.
+
+### EngineGetWindow
+*Type:* FUNCTION
+The engine owns the returned window. Do not destroy it or retain it across
+engine deletion or reboot. Call only on the engine thread with a live engine.
+
+**Parameters**
+
+- `engine` (HEngine) - live engine instance
+
+**Returns**
+
+- `window` (HWindow) - borrowed window, or null if the engine has no window
+
+### GetWindow
+*Type:* FUNCTION
+The engine owns the returned window. Do not destroy it or retain it across
+engine deletion or reboot. Call only on the engine thread with a live engine.
+
+**Parameters**
+
+- `engine` (HEngine) - live engine instance
+
+**Returns**
+
+- `window` (HWindow) - borrowed window, or null if the engine has no window
+
+### HEngine
+*Type:* TYPEDEF
+Identifies an engine instance. Extension callbacks borrow the handle for the
+callback; do not destroy the engine or retain the handle after engine deletion.
+Engine initialization may be incomplete when handling events during startup
+or cleanup after an initialization failure. Reboot creates a new instance.
+
+### HEngine
+*Type:* TYPEDEF
+Identifies an engine instance. Extension callbacks borrow the handle for the
+callback; do not destroy the engine or retain the handle after engine deletion.
+Engine initialization may be incomplete when handling events during startup
+or cleanup after an initialization failure. Reboot creates a new instance.
+
 <!-- engine-engine-src-dmsdk-engine-extension-hpp -->
 
 # Engine {#apis:engine-engine-src-dmsdk-engine-extension-hpp}
@@ -29665,6 +30067,10 @@ Only enable code in release builds
 *Type:* FUNCTION
 get the config file
 
+**Notes**
+
+- Deprecated. Use dmExtension::AppParamsGetContextRegistry and ContextRegistryGet with CONFIGFILE_CONTEXT_NAME.
+
 **Parameters**
 
 - `app_params` (dmExtension::AppParams*) - The app params sent to the extension dmExtension::AppInitialize / dmExtension::AppInitialize
@@ -29677,6 +30083,10 @@ get the config file
 *Type:* FUNCTION
 get the game object register
 
+**Notes**
+
+- Deprecated. Use dmExtension::AppParamsGetContextRegistry and ContextRegistryGet with GAMEOBJECT_CONTEXT_NAME.
+
 **Parameters**
 
 - `app_params` (dmExtension::AppParams*) - The app params sent to the extension dmExtension::AppInitialize / dmExtension::AppInitialize
@@ -29688,6 +30098,10 @@ get the game object register
 ### GetHIDContext
 *Type:* FUNCTION
 get the hid context
+
+**Notes**
+
+- Deprecated. Use dmExtension::AppParamsGetContextRegistry and ContextRegistryGet with HID_CONTEXT_NAME.
 
 **Parameters**
 
@@ -29704,6 +30118,7 @@ get the web server handle
 **Notes**
 
 - Only valid in debug builds
+- Deprecated. Use dmExtension::AppParamsGetContextRegistry and ContextRegistryGet with WEBSERVER_CONTEXT_NAME.
 
 **Parameters**
 
@@ -29810,9 +30225,9 @@ Engine exit code.
 
 **Members**
 
-- `EXTENSION_APP_EXIT_CODE_NONE`
-- `EXTENSION_APP_EXIT_CODE_REBOOT`
-- `EXTENSION_APP_EXIT_CODE_EXIT`
+- `APP_EXIT_CODE_NONE`
+- `APP_EXIT_CODE_REBOOT`
+- `APP_EXIT_CODE_EXIT`
 
 ### AppParams
 *Type:* STRUCT
@@ -29821,7 +30236,7 @@ The extension app parameters
 **Members**
 
 - `m_ConfigFile` (HConfigFile) - Deprecated
-- `m_ExitStatus` (ExtensionAppExitCode) - App exit code
+- `m_ExitStatus` (AppExitCode) - App exit code
 
 ### AppParamsFinalize
 *Type:* FUNCTION
@@ -29829,7 +30244,7 @@ Finalizes an extension app params struct (deallocates internal memory)
 
 **Parameters**
 
-- `app_params` (ExtensionAppParams*) - the params
+- `app_params` (AppParams*) - the params
 
 ### AppParamsGetAppExitCode
 *Type:* FUNCTION
@@ -29841,15 +30256,19 @@ get the app exit code
 
 **Returns**
 
-- `code` (ExtensionAppExitCode) - engine exit code
+- `code` (AppExitCode) - engine exit code
 
 ### AppParamsGetContext
 *Type:* FUNCTION
 Gets a context using a specified name hash
 
+**Notes**
+
+- Deprecated. Use [ref:ContextRegistryGetByHash] on [ref:HContextRegistry] instead.
+
 **Parameters**
 
-- `params` (ExtensionAppParams) - the params
+- `params` (AppParams) - the params
 - `name_hash` (dmhash_t) - the context name hash
 
 **Returns**
@@ -29860,14 +30279,45 @@ Gets a context using a specified name hash
 *Type:* FUNCTION
 Gets a context using a specified name
 
+**Notes**
+
+- Deprecated. Use [ref:ContextRegistryGet] on [ref:HContextRegistry] instead.
+
 **Parameters**
 
-- `params` (ExtensionAppParams) - the params
+- `params` (AppParams) - the params
 - `name` (const char*) - the context name
 
 **Returns**
 
 - `context` (void*) - The context, if it exists
+
+### AppParamsGetContextRegistry
+*Type:* FUNCTION
+Gets the context registry used by the extension app params.
+
+**Parameters**
+
+- `params` (AppParams*) - the params
+
+**Returns**
+
+- `context_registry` (HContextRegistry) - the context registry
+
+### AppParamsGetUserData
+*Type:* FUNCTION
+Returns the pointer associated with this extension by SetUserData.
+Available during AppInitialize and AppFinalize, including failed initialization
+cleanup. Returns null if no pointer was set or outside an extension callback.
+The extension owns the memory; do not retain the borrowed parameters.
+
+**Parameters**
+
+- `params` (const AppParams*) - valid application callback parameters
+
+**Returns**
+
+- `user_data` (void*) - this extension's user data, or null
 
 ### AppParamsInitialize
 *Type:* FUNCTION
@@ -29876,15 +30326,19 @@ NOTE: this is an opaque struct, do not use it's members directly!
 
 **Parameters**
 
-- `app_params` (ExtensionAppParams*) - the params
+- `app_params` (AppParams*) - the params
 
 ### AppParamsSetContext
 *Type:* FUNCTION
 Sets a context using a specified name
 
+**Notes**
+
+- Deprecated. Use [ref:ContextRegistrySet] on [ref:HContextRegistry] instead.
+
 **Parameters**
 
-- `params` (ExtensionAppParams) - the params
+- `params` (AppParams) - the params
 - `name` (const char*) - the context name
 - `context` (void*) - the context
 
@@ -29892,25 +30346,68 @@ Sets a context using a specified name
 
 - `result` (int) - 0 if successful
 
+### BroadcastEvent
+*Type:* FUNCTION
+Synchronously delivers an event to every eligible generic extension handler.
+The engine accepts arbitrary event hashes and opaque payloads without event
+or payload registration. Receivers ignore event ids they do not recognize.
+Use extension-specific names for custom events; names beginning with _dm_event_
+are reserved for engine events.
+This function is not thread-safe. Call only on the engine thread. Callbacks run
+on the calling thread; no queuing or worker-thread marshalling occurs. Nested
+dispatch is supported. Delivery order is unspecified; events cannot be consumed.
+The context registry and payload are borrowed until return. Each broadcast
+supplies callback parameters using the registry's contexts and each receiver's
+user data. Event parameters have a delta time of zero.
+The sender retains ownership. Data is read-only to receivers. Passing null
+data with data_size zero sends a payload-free event. The engine forwards
+the payload without interpreting its contents.
+
+**Parameters**
+
+- `context_registry` (HContextRegistry) - borrowed engine context registry, or null for no contexts
+- `event_id` (dmhash_t) - hash of the event name
+- `data` (const void*) - borrowed payload, or null for a payload-free event
+- `data_size` (uint32_t) - payload size in bytes; zero for a payload-free event
+
+**Examples**
+
+```
+HContextRegistry context_registry = ParamsGetContextRegistry(params);
+uint32_t value = 42;
+BroadcastEvent(context_registry, dmHashString64("my_extension.changed"), &value, sizeof(value));
+
+```
+
 ### CallbackType
 *Type:* ENUM
 Extra callback type for RegisterCallback function.
 
 **Members**
 
-- `EXTENSION_CALLBACK_PRE_RENDER`
-- `EXTENSION_CALLBACK_POST_RENDER`
+- `CALLBACK_PRE_RENDER`
+- `CALLBACK_POST_RENDER`
 
 ### DM_DECLARE_EXTENSION
 *Type:* MACRO
-Declare and register new extension to the engine.
-This macro is used to declare the extension callback functions used by the engine to communicate with the extension.
+Declare an extension using its identifier and register/unregister
+callbacks. The identifier is also its exported registration symbol and name.
+Register configures lifecycle callbacks on the opaque extension handle, before
+AppInitialize. Unregister runs after AppFinalize. Both repeat on engine reboot.
+The legacy eight-argument form remains supported and emits a compiler
+deprecation warning: DM_DECLARE_EXTENSION(symbol, name, app_init, app_final,
+init, update, on_event, final). It keeps its callbacks and ABI. Do not add new
+callbacks to that form; use setters through the three-argument form.
 
 **Examples**
 
-Register a new extension:
 ```
-DM_DECLARE_EXTENSION(MyExt, "MyExt", AppInitializeMyExt, AppFinalizeMyExt, InitializeMyExt, UpdateMyExt, OnEventMyExt, FinalizeMyExt);
+static ExtensionResult RegisterMyExtension(HExtension extension)
+{
+    ExtensionSetUpdateFn(extension, UpdateMyExtension);
+    return EXTENSION_RESULT_OK;
+}
+DM_DECLARE_EXTENSION(MyExtension, RegisterMyExtension, 0);
 
 ```
 
@@ -29942,6 +30439,14 @@ Set if the platform is Windows  (on both x86 and x86_64)
 *Type:* STRUCT
 Extension event
 
+**Notes**
+
+- Deprecated. Use FEventCallback with SetEventFn.
+
+**Members**
+
+- `m_Event` (EventID)
+
 ### EventID
 *Type:* ENUM
 Event id enumeration.
@@ -29949,12 +30454,12 @@ EVENT_ID_ICONIFYAPP and EVENT_ID_DEICONIFYAPP only available on
 
 **Members**
 
-- `EXTENSION_EVENT_ID_ACTIVATEAPP`
-- `EXTENSION_EVENT_ID_DEACTIVATEAPP`
-- `EXTENSION_EVENT_ID_ICONIFYAPP`
-- `EXTENSION_EVENT_ID_DEICONIFYAPP`
-- `EXTENSION_EVENT_ID_ENGINE_INITIALIZED`
-- `EXTENSION_EVENT_ID_ENGINE_DELETE`
+- `EVENT_ID_ACTIVATEAPP`
+- `EVENT_ID_DEACTIVATEAPP`
+- `EVENT_ID_ICONIFYAPP`
+- `EVENT_ID_DEICONIFYAPP`
+- `EVENT_ID_ENGINE_INITIALIZED`
+- `EVENT_ID_ENGINE_DELETE`
 
 ### ExtensionAppExitCode
 *Type:* ENUM
@@ -29999,6 +30504,10 @@ get the app exit code
 *Type:* FUNCTION
 Gets a context using a specified name hash
 
+**Notes**
+
+- Deprecated. Use [ref:ContextRegistryGetByHash] on [ref:HContextRegistry] instead.
+
 **Parameters**
 
 - `params` (ExtensionAppParams) - the params
@@ -30012,6 +30521,10 @@ Gets a context using a specified name hash
 *Type:* FUNCTION
 Gets a context using a specified name
 
+**Notes**
+
+- Deprecated. Use [ref:ContextRegistryGet] on [ref:HContextRegistry] instead.
+
 **Parameters**
 
 - `params` (ExtensionAppParams) - the params
@@ -30020,6 +30533,33 @@ Gets a context using a specified name
 **Returns**
 
 - `context` (void*) - The context, if it exists
+
+### ExtensionAppParamsGetContextRegistry
+*Type:* FUNCTION
+Gets the context registry used by the extension app params.
+
+**Parameters**
+
+- `params` (ExtensionAppParams*) - the params
+
+**Returns**
+
+- `context_registry` (HContextRegistry) - the context registry
+
+### ExtensionAppParamsGetUserData
+*Type:* FUNCTION
+Returns the pointer associated with this extension by ExtensionSetUserData.
+Available during AppInitialize and AppFinalize, including failed initialization
+cleanup. Returns null if no pointer was set or outside an extension callback.
+The extension owns the memory; do not retain the borrowed parameters.
+
+**Parameters**
+
+- `params` (const ExtensionAppParams*) - valid application callback parameters
+
+**Returns**
+
+- `user_data` (void*) - this extension's user data, or null
 
 ### ExtensionAppParamsInitialize
 *Type:* FUNCTION
@@ -30034,6 +30574,10 @@ NOTE: this is an opaque struct, do not use it's members directly!
 *Type:* FUNCTION
 Sets a context using a specified name
 
+**Notes**
+
+- Deprecated. Use [ref:ContextRegistrySet] on [ref:HContextRegistry] instead.
+
 **Parameters**
 
 - `params` (ExtensionAppParams) - the params
@@ -30043,6 +30587,39 @@ Sets a context using a specified name
 **Returns**
 
 - `result` (int) - 0 if successful
+
+### ExtensionBroadcastEvent
+*Type:* FUNCTION
+Synchronously delivers an event to every eligible generic extension handler.
+The engine accepts arbitrary event hashes and opaque payloads without event
+or payload registration. Receivers ignore event ids they do not recognize.
+Use extension-specific names for custom events; names beginning with _dm_event_
+are reserved for engine events.
+This function is not thread-safe. Call only on the engine thread. Callbacks run
+on the calling thread; no queuing or worker-thread marshalling occurs. Nested
+dispatch is supported. Delivery order is unspecified; events cannot be consumed.
+The context registry and payload are borrowed until return. Each broadcast
+supplies callback parameters using the registry's contexts and each receiver's
+user data. Event parameters have a delta time of zero.
+The sender retains ownership. Data is read-only to receivers. Passing null
+data with data_size zero sends a payload-free event. The engine forwards
+the payload without interpreting its contents.
+
+**Parameters**
+
+- `context_registry` (HContextRegistry) - borrowed engine context registry, or null for no contexts
+- `event_id` (dmhash_t) - hash of the event name
+- `data` (const void*) - borrowed payload, or null for a payload-free event
+- `data_size` (uint32_t) - payload size in bytes; zero for a payload-free event
+
+**Examples**
+
+```
+HContextRegistry context_registry = ExtensionParamsGetContextRegistry(params);
+uint32_t value = 42;
+ExtensionBroadcastEvent(context_registry, dmHashString64("my_extension.changed"), &value, sizeof(value));
+
+```
 
 ### ExtensionCallbackType
 *Type:* ENUM
@@ -30054,12 +30631,20 @@ Extra callback type for RegisterCallback function.
 - `EXTENSION_CALLBACK_POST_RENDER`
 
 ### ExtensionDescBufferSize
-*Type:* FUNCTION
+*Type:* CONSTANT
 Used when registering new extensions
 
 ### ExtensionEvent
 *Type:* STRUCT
 Extension event
+
+**Notes**
+
+- Deprecated. Use FExtensionEventCallback with ExtensionSetEventFn.
+
+**Members**
+
+- `m_Event` (ExtensionEventID)
 
 ### ExtensionEventID
 *Type:* ENUM
@@ -30075,9 +30660,30 @@ EVENT_ID_ICONIFYAPP and EVENT_ID_DEICONIFYAPP only available on
 - `EXTENSION_EVENT_ID_ENGINE_INITIALIZED`
 - `EXTENSION_EVENT_ID_ENGINE_DELETE`
 
+### ExtensionGetUserData
+*Type:* FUNCTION
+Use during register or unregister to retrieve the pointer associated with
+this extension by ExtensionSetUserData. The extension owns the memory.
+
+**Parameters**
+
+- `extension` (HExtension) - borrowed extension configuration handle
+
+**Returns**
+
+- `user_data` (void*) - this extension's user data, or null
+
+### ExtensionParam
+*Type:* ENUM
+Parameters available through ExtensionParamsGetFloat.
+
+**Members**
+
+- `EXTENSION_PARAM_DT` - engine update delta time
+
 ### ExtensionParams
 *Type:* STRUCT
-The global parameters avalable when registering and unregistering an extension
+Parameters for an extension's engine lifecycle, update, render and event callbacks.
 
 **Members**
 
@@ -30097,6 +30703,10 @@ Finalizes an extension  params struct (deallocates internal memory)
 *Type:* FUNCTION
 Gets a context using a specified name hash
 
+**Notes**
+
+- Deprecated. Use [ref:ContextRegistryGetByHash] on [ref:HContextRegistry] instead.
+
 **Parameters**
 
 - `params` (ExtensionParams) - the params
@@ -30110,6 +30720,10 @@ Gets a context using a specified name hash
 *Type:* FUNCTION
 Gets a context using a specified name
 
+**Notes**
+
+- Deprecated. Use [ref:ContextRegistryGet] on [ref:HContextRegistry] instead.
+
 **Parameters**
 
 - `params` (ExtensionParams) - the params
@@ -30118,6 +30732,55 @@ Gets a context using a specified name
 **Returns**
 
 - `context` (void*) - The context, if it exists
+
+### ExtensionParamsGetContextRegistry
+*Type:* FUNCTION
+Gets the context registry used by the extension params.
+
+**Parameters**
+
+- `params` (ExtensionParams*) - the params
+
+**Returns**
+
+- `context_registry` (HContextRegistry) - the context registry
+
+### ExtensionParamsGetFloat
+*Type:* FUNCTION
+Gets a float from the extension callback parameters.
+Supported parameters:
+
+Parameter
+Description
+
+EXTENSION_PARAM_DT
+Current engine update delta in seconds, before collection-proxy time scaling. Zero outside the extension update callback.
+
+**Parameters**
+
+- `params` (const ExtensionParams*) - valid parameters for the current callback
+- `param` (ExtensionParam) - parameter to read, for example <code>EXTENSION_PARAM_DT</code>
+- `out_value` (float*) - output value; left unchanged if the parameter is unsupported
+
+**Returns**
+
+- `result` (bool) - true if the parameter is supported, otherwise false
+
+### ExtensionParamsGetUserData
+*Type:* FUNCTION
+Returns the pointer associated with this extension by ExtensionSetUserData
+during Initialize, Update, Finalize, pre/post-render and event callbacks.
+Nested callback delivery restores the outer callback's pointer on return.
+Returns null if no pointer was set or outside an extension callback.
+The extension owns the memory; do not retain the borrowed parameters.
+
+**Parameters**
+
+- `params` (const ExtensionParams*) - valid callback parameters
+
+**Returns**
+
+- `user_data` (void*) - this extension's user data, or null
 
 ### ExtensionParamsInitialize
 *Type:* FUNCTION
@@ -30132,9 +30795,13 @@ NOTE: this is an opaque struct, do not use it's members directly!
 *Type:* FUNCTION
 Sets a context using a specified name
 
+**Notes**
+
+- Deprecated. Use [ref:ContextRegistrySet] on [ref:HContextRegistry] instead.
+
 **Parameters**
 
-- `params` (ExtensionAppParams) - the params
+- `params` (ExtensionParams) - the params
 - `name` (const char*) - the context name
 - `context` (void*) - the context
 
@@ -30146,17 +30813,34 @@ Sets a context using a specified name
 *Type:* FUNCTION
 Extension declaration helper. Internal function. Use DM_DECLARE_EXTENSION
 
+**Notes**
+
+- Deprecated. Use the three-argument declaration and setters instead.
+
 **Parameters**
 
 - `desc` (void*) - A persistent buffer of at least 128 bytes.
 - `desc_size` (const char*) - size of buffer holding desc. in bytes
-- `name` (const char*) - extension name. human readble. max 16 characters long.
+- `name` (const char*) - extension name. Copied for the process lifetime, retaining at most 15 bytes plus NUL.
 - `app_initialize` (FExtensionAppInitialize) - app-init function. May be null
 - `app_finalize` (FExtensionAppFinalize) - app-final function. May be null
 - `initialize` (FExtensionInitialize) - init function. May not be 0
 - `finalize` (FExtensionFinalize) - finalize function. May not be 0
 - `update` (FExtensionUpdate) - update function. May be null
 - `on_event` (FExtensionOnEvent) - event callback function. May be null
+
+### ExtensionRegisterDesc
+*Type:* FUNCTION
+Internal function used by the three-argument DM_DECLARE_EXTENSION macro.
+The descriptor storage and name must remain valid for the process lifetime.
+
+**Parameters**
+
+- `desc` (void*) - aligned descriptor buffer
+- `desc_size` (uint32_t) - descriptor buffer size in bytes
+- `name` (const char*) - extension name
+- `register_fn` (FExtensionRegister) - configuration callback
+- `unregister_fn` (FExtensionUnregister) - cleanup callback, or null
 
 ### ExtensionRegisteriOSUIApplicationDelegate
 *Type:* FUNCTION
@@ -30263,6 +30947,103 @@ Result enumeration.
 - `EXTENSION_RESULT_OK`
 - `EXTENSION_RESULT_INIT_ERROR`
 
+### ExtensionSetAppFinalizeFn
+*Type:* FUNCTION
+Call only from the register callback. Passing null clears the callback.
+
+**Parameters**
+
+- `extension` (HExtension) - extension configuration handle
+- `fn` (FExtensionAppFinalize) - callback, or null
+
+### ExtensionSetAppInitializeFn
+*Type:* FUNCTION
+Call only from the register callback. Passing null clears the callback.
+
+**Parameters**
+
+- `extension` (HExtension) - extension configuration handle
+- `fn` (FExtensionAppInitialize) - callback, or null
+
+### ExtensionSetEventFn
+*Type:* FUNCTION
+Call only from the register callback. One handler receives all generic
+events; use the callback's event_id to select events. No event-name argument
+or per-event registration is needed. Passing null clears it.
+Registration resets on engine reboot; no event is replayed to a late receiver.
+
+**Parameters**
+
+- `extension` (HExtension) - extension configuration handle
+- `fn` (FExtensionEventCallback) - callback, or null
+
+### ExtensionSetFinalizeFn
+*Type:* FUNCTION
+Call only from the register callback. Passing null clears the callback.
+
+**Parameters**
+
+- `extension` (HExtension) - extension configuration handle
+- `fn` (FExtensionFinalize) - callback, or null
+
+### ExtensionSetInitializeFn
+*Type:* FUNCTION
+Call only from the register callback. Passing null clears the callback.
+
+**Parameters**
+
+- `extension` (HExtension) - extension configuration handle
+- `fn` (FExtensionInitialize) - callback, or null
+
+### ExtensionSetPostRenderFn
+*Type:* FUNCTION
+Call only from the register callback. Passing null clears the callback.
+Delivery requires successful AppInitialize, or no AppInitialize callback, and
+stops before AppFinalize. It does not require an Initialize callback.
+
+**Parameters**
+
+- `extension` (HExtension) - extension configuration handle
+- `fn` (FExtensionCallback) - callback, or null
+
+### ExtensionSetPreRenderFn
+*Type:* FUNCTION
+Call only from the register callback. Passing null clears the callback.
+Delivery requires successful AppInitialize, or no AppInitialize callback, and
+stops before AppFinalize. It does not require an Initialize callback.
+
+**Parameters**
+
+- `extension` (HExtension) - extension configuration handle
+- `fn` (FExtensionCallback) - callback, or null
+
+### ExtensionSetUpdateFn
+*Type:* FUNCTION
+Call only from the register callback. Passing null clears the callback.
+Updates begin after successful engine initialization and stop before Finalize,
+even when no Initialize or Finalize callback is configured.
+
+**Parameters**
+
+- `extension` (HExtension) - extension configuration handle
+- `fn` (FExtensionUpdate) - callback, or null
+
+### ExtensionSetUserData
+*Type:* FUNCTION
+Call only from the register callback. The engine borrows this pointer;
+it does not allocate, copy or free the memory. Passing null clears it.
+Retrieve it from callback parameters with ExtensionParamsGetUserData or
+ExtensionAppParamsGetUserData, and from the unregister callback with
+ExtensionGetUserData. Keep it valid through all callbacks, then release
+it in unregister. If registration fails, release it before returning because
+unregister is not called. The pointer resets to null before each registration
+and after unregister, including engine reboot.
+
+**Parameters**
+
+- `extension` (HExtension) - borrowed extension configuration handle
+- `user_data` (void*) - extension-owned pointer, or null
+
 ### ExtensionUnregisteriOSUIApplicationDelegate
 *Type:* FUNCTION
 Deregister a previously registered iOS application delegate.
@@ -30287,11 +31068,40 @@ Callback typedef for functions passed to RegisterCallback().
 
 **Parameters**
 
-- `params` (ExtensionParams)
+- `params` (Params)
 
 **Returns**
 
-- `return` (ExtensionResult)
+- `return` (Result)
+
+### FEventCallback
+*Type:* TYPEDEF
+Synchronous delivery on the engine thread, after successful AppInitialize (or
+when it is omitted) until that extension's AppFinalize begins. Engine Initialize is not required:
+window events and cleanup after a failed initialization may have partial contexts.
+Engine-owned registry entries are cleared as their contexts are destroyed;
+Lua and resource-factory parameters can be null during application finalization.
+Event dispatch is not thread-safe. Publish events only on the engine thread.
+Callbacks run synchronously on the calling thread; dispatch
+does not marshal calls from worker threads. Nested dispatch on the same
+engine thread is supported.
+One catch-all callback receives every generic event. Parameters and data are
+borrowed for this call only. Inspect event_id to choose which events to handle;
+no per-event registration is required. Payload-free events pass null data and
+data_size zero. Receivers interpret data according to the event's documented
+payload type and size. Delivery order between extensions is unspecified.
+All events are broadcasts; every eligible handler is called
+and events cannot be consumed. Extensions can publish custom events through
+BroadcastEvent. Ignore ids you do not recognize.
+Built-in engine event definitions are available in
+.
+
+**Parameters**
+
+- `params` (Params*) - callback parameters; available contexts depend on lifecycle phase
+- `event_id` (dmhash_t) - event name hash
+- `data` (const void*) - immutable borrowed payload, or null
+- `data_size` (uint32_t) - payload size in bytes; zero for payload-free events
 
 ### FExtensionAppFinalize
 *Type:* TYPEDEF
@@ -30334,6 +31144,35 @@ Callback typedef for functions passed to RegisterCallback().
 
 - `return` (ExtensionResult)
 
+### FExtensionEventCallback
+*Type:* TYPEDEF
+Synchronous delivery on the engine thread, after successful AppInitialize (or
+when it is omitted) until that extension's AppFinalize begins. Engine Initialize is not required:
+window events and cleanup after a failed initialization may have partial contexts.
+Engine-owned registry entries are cleared as their contexts are destroyed;
+Lua and resource-factory parameters can be null during application finalization.
+Event dispatch is not thread-safe. Publish events only on the engine thread.
+Callbacks run synchronously on the calling thread; dispatch
+does not marshal calls from worker threads. Nested dispatch on the same
+engine thread is supported.
+One catch-all callback receives every generic event. Parameters and data are
+borrowed for this call only. Inspect event_id to choose which events to handle;
+no per-event registration is required. Payload-free events pass null data and
+data_size zero. Receivers interpret data according to the event's documented
+payload type and size. Delivery order between extensions is unspecified.
+All events are broadcasts; every eligible handler is called
+and events cannot be consumed. Extensions can publish custom events through
+ExtensionBroadcastEvent. Ignore ids you do not recognize.
+Built-in engine event definitions are available in
+.
+
+**Parameters**
+
+- `params` (ExtensionParams*) - callback parameters; available contexts depend on lifecycle phase
+- `event_id` (dmhash_t) - event name hash
+- `data` (const void*) - immutable borrowed payload, or null
+- `data_size` (uint32_t) - payload size in bytes; zero for payload-free events
+
 ### FExtensionFinalize
 *Type:* TYPEDEF
 Calls for the finalization of an extension
@@ -30352,11 +31191,11 @@ Calls for the finalization of an extension
 
 ### FExtensionInitialize
 *Type:* TYPEDEF
-Callback when the app is being finalized
+Callback after all extensions have been called with FExtensionAppInitialize
 
 **Parameters**
 
-- `params` (ExtensionAppParams)
+- `params` (ExtensionParams)
 
 **Returns**
 
@@ -30366,10 +31205,44 @@ Callback when the app is being finalized
 *Type:* TYPEDEF
 Receives an event from the engine
 
+**Notes**
+
+- Deprecated. Use FExtensionEventCallback with ExtensionSetEventFn. A warning is logged once per registered legacy handler.
+
 **Parameters**
 
 - `params` (ExtensionParams)
 - `event` (ExtensionEvent) - The current event
+
+### FExtensionRegister
+*Type:* TYPEDEF
+Called before any AppInitialize on each engine creation. Set the extension's
+lifecycle callbacks through the ExtensionSet*Fn functions. Callbacks not
+set are optional. An update-only extension does not need an Initialize callback.
+If registration fails, release any partially created state
+before returning; unregister is called only after successful registration.
+
+**Parameters**
+
+- `extension` (HExtension) - borrowed extension configuration handle
+
+**Returns**
+
+- `result` (ExtensionResult) - EXTENSION_RESULT_OK on success
+
+### FExtensionUnregister
+*Type:* TYPEDEF
+Called after all AppFinalize callbacks for each successfully registered extension,
+including when a later initialization callback failed. The handle remains
+valid for this call. Release registration-owned state here.
+
+**Parameters**
+
+- `extension` (HExtension) - borrowed extension configuration handle
+
+**Returns**
+
+- `result` (ExtensionResult) - EXTENSION_RESULT_OK on success
 
 ### FExtensionUpdate
 *Type:* TYPEDEF
@@ -30383,9 +31256,70 @@ Updates an extension. Called for each game frame.
 
 - `result` (ExtensionResult) - EXTENSION_RESULT_OK if all went ok
 
+### FRegister
+*Type:* TYPEDEF
+Called before any AppInitialize on each engine creation. Set the extension's
+lifecycle callbacks through the Set*Fn functions. Callbacks not
+set are optional. An update-only extension does not need an Initialize callback.
+If registration fails, release any partially created state
+before returning; unregister is called only after successful registration.
+
+**Parameters**
+
+- `extension` (HExtension) - borrowed extension configuration handle
+
+**Returns**
+
+- `result` (Result) - RESULT_OK on success
+
+### FUnregister
+*Type:* TYPEDEF
+Called after all AppFinalize callbacks for each successfully registered extension,
+including when a later initialization callback failed. The handle remains
+valid for this call. Release registration-owned state here.
+
+**Parameters**
+
+- `extension` (HExtension) - borrowed extension configuration handle
+
+**Returns**
+
+- `result` (Result) - RESULT_OK on success
+
+### GetUserData
+*Type:* FUNCTION
+Use during register or unregister to retrieve the pointer associated with
+this extension by SetUserData. The extension owns the memory.
+
+**Parameters**
+
+- `extension` (HExtension) - borrowed extension configuration handle
+
+**Returns**
+
+- `user_data` (void*) - this extension's user data, or null
+
+### HExtension
+*Type:* TYPEDEF
+Opaque extension configuration handle. Borrowed during the register and
+unregister callbacks; do not retain it. Configure callbacks only in register.
+
+### HExtension
+*Type:* TYPEDEF
+Opaque extension configuration handle. Borrowed during the register and
+unregister callbacks; do not retain it. Configure callbacks only in register.
+
+### Param
+*Type:* ENUM
+Parameters available through ParamsGetFloat.
+
+**Members**
+
+- `PARAM_DT` - engine update delta time
+
 ### Params
 *Type:* STRUCT
-The global parameters avalable when registering and unregistering an extension
+Parameters for an extension's engine lifecycle, update, render and event callbacks.
 
 **Members**
 
@@ -30399,15 +31333,19 @@ Finalizes an extension  params struct (deallocates internal memory)
 
 **Parameters**
 
-- `app_params` (ExtensionParams*) - the params
+- `app_params` (Params*) - the params
 
 ### ParamsGetContext
 *Type:* FUNCTION
 Gets a context using a specified name hash
 
+**Notes**
+
+- Deprecated. Use [ref:ContextRegistryGetByHash] on [ref:HContextRegistry] instead.
+
 **Parameters**
 
-- `params` (ExtensionParams) - the params
+- `params` (Params) - the params
 - `name_hash` (dmhash_t) - the context name hash
 
 **Returns**
@@ -30418,14 +31356,67 @@ Gets a context using a specified name hash
 *Type:* FUNCTION
 Gets a context using a specified name
 
+**Notes**
+
+- Deprecated. Use [ref:ContextRegistryGet] on [ref:HContextRegistry] instead.
+
 **Parameters**
 
-- `params` (ExtensionParams) - the params
+- `params` (Params) - the params
 - `name` (const char*) - the context name
 
 **Returns**
 
 - `context` (void*) - The context, if it exists
+
+### ParamsGetContextRegistry
+*Type:* FUNCTION
+Gets the context registry used by the extension params.
+
+**Parameters**
+
+- `params` (Params*) - the params
+
+**Returns**
+
+- `context_registry` (HContextRegistry) - the context registry
+
+### ParamsGetFloat
+*Type:* FUNCTION
+Gets a float from the extension callback parameters.
+Supported parameters:
+
+Parameter
+Description
+
+PARAM_DT
+Current engine update delta in seconds, before collection-proxy time scaling. Zero outside the extension update callback.
+
+**Parameters**
+
+- `params` (const Params*) - valid parameters for the current callback
+- `param` (Param) - parameter to read, for example <code>PARAM_DT</code>
+- `out_value` (float*) - output value; left unchanged if the parameter is unsupported
+
+**Returns**
+
+- `result` (bool) - true if the parameter is supported, otherwise false
+
+### ParamsGetUserData
+*Type:* FUNCTION
+Returns the pointer associated with this extension by SetUserData
+during Initialize, Update, Finalize, pre/post-render and event callbacks.
+Nested callback delivery restores the outer callback's pointer on return.
+Returns null if no pointer was set or outside an extension callback.
+The extension owns the memory; do not retain the borrowed parameters.
+
+**Parameters**
+
+- `params` (const Params*) - valid callback parameters
+
+**Returns**
+
+- `user_data` (void*) - this extension's user data, or null
 
 ### ParamsInitialize
 *Type:* FUNCTION
@@ -30434,15 +31425,19 @@ NOTE: this is an opaque struct, do not use it's members directly!
 
 **Parameters**
 
-- `app_params` (ExtensionParams*) - the params
+- `app_params` (Params*) - the params
 
 ### ParamsSetContext
 *Type:* FUNCTION
 Sets a context using a specified name
 
+**Notes**
+
+- Deprecated. Use [ref:ContextRegistrySet] on [ref:HContextRegistry] instead.
+
 **Parameters**
 
-- `params` (ExtensionAppParams) - the params
+- `params` (Params) - the params
 - `name` (const char*) - the context name
 - `context` (void*) - the context
 
@@ -30462,7 +31457,7 @@ Use application:willFinishLaunchingWithOptions: and
 application:didFinishLaunchingWithOptions: for launch. The older
 applicationDidFinishLaunching: callback is not synthesized.
 Defold uses the UIScene lifecycle. Application activity, URL and user activity
-callbacks are not forwarded from scenes; use ExtensionRegisteriOSUISceneDelegate.
+callbacks are not forwarded from scenes; use RegisteriOSUISceneDelegate.
 The game window is created after application launch. Use scene connection to
 access it, and scene connection options for cold-launch URLs and user activities.
 application:supportedInterfaceOrientationsForWindow: can override the game's
@@ -30556,8 +31551,105 @@ Result enumeration.
 
 **Members**
 
-- `EXTENSION_RESULT_OK`
-- `EXTENSION_RESULT_INIT_ERROR`
+- `RESULT_OK`
+- `RESULT_INIT_ERROR`
+
+### SetAppFinalizeFn
+*Type:* FUNCTION
+Call only from the register callback. Passing null clears the callback.
+
+**Parameters**
+
+- `extension` (HExtension) - extension configuration handle
+- `fn` (FExtensionAppFinalize) - callback, or null
+
+### SetAppInitializeFn
+*Type:* FUNCTION
+Call only from the register callback. Passing null clears the callback.
+
+**Parameters**
+
+- `extension` (HExtension) - extension configuration handle
+- `fn` (FExtensionAppInitialize) - callback, or null
+
+### SetEventFn
+*Type:* FUNCTION
+Call only from the register callback. One handler receives all generic
+events; use the callback's event_id to select events. No event-name argument
+or per-event registration is needed. Passing null clears it.
+Registration resets on engine reboot; no event is replayed to a late receiver.
+
+**Parameters**
+
+- `extension` (HExtension) - extension configuration handle
+- `fn` (FEventCallback) - callback, or null
+
+### SetFinalizeFn
+*Type:* FUNCTION
+Call only from the register callback. Passing null clears the callback.
+
+**Parameters**
+
+- `extension` (HExtension) - extension configuration handle
+- `fn` (FExtensionFinalize) - callback, or null
+
+### SetInitializeFn
+*Type:* FUNCTION
+Call only from the register callback. Passing null clears the callback.
+
+**Parameters**
+
+- `extension` (HExtension) - extension configuration handle
+- `fn` (FExtensionInitialize) - callback, or null
+
+### SetPostRenderFn
+*Type:* FUNCTION
+Call only from the register callback. Passing null clears the callback.
+Delivery requires successful AppInitialize, or no AppInitialize callback, and
+stops before AppFinalize. It does not require an Initialize callback.
+
+**Parameters**
+
+- `extension` (HExtension) - extension configuration handle
+- `fn` (FCallback) - callback, or null
+
+### SetPreRenderFn
+*Type:* FUNCTION
+Call only from the register callback. Passing null clears the callback.
+Delivery requires successful AppInitialize, or no AppInitialize callback, and
+stops before AppFinalize. It does not require an Initialize callback.
+
+**Parameters**
+
+- `extension` (HExtension) - extension configuration handle
+- `fn` (FCallback) - callback, or null
+
+### SetUpdateFn
+*Type:* FUNCTION
+Call only from the register callback. Passing null clears the callback.
+Updates begin after successful engine initialization and stop before Finalize,
+even when no Initialize or Finalize callback is configured.
+
+**Parameters**
+
+- `extension` (HExtension) - extension configuration handle
+- `fn` (FExtensionUpdate) - callback, or null
+
+### SetUserData
+*Type:* FUNCTION
+Call only from the register callback. The engine borrows this pointer;
+it does not allocate, copy or free the memory. Passing null clears it.
+Retrieve it from callback parameters with ParamsGetUserData or
+AppParamsGetUserData, and from the unregister callback with
+GetUserData. Keep it valid through all callbacks, then release
+it in unregister. If registration fails, release it before returning because
+unregister is not called. The pointer resets to null before each registration
+and after unregister, including engine reboot.
+
+**Parameters**
+
+- `extension` (HExtension) - borrowed extension configuration handle
+- `user_data` (void*) - extension-owned pointer, or null
 
 ### UnregisteriOSUIApplicationDelegate
 *Type:* FUNCTION
@@ -31548,7 +32640,7 @@ Retrieve a collection from the specified instance
 ### GetCollectionByHash
 *Type:* FUNCTION
 Retrieve a collection by socket name hash
-Note: in native extensions, the register can be retrieved during init using dmEngine::GetGameObjectRegister(dmExtension::AppParams *params)
+Note: in native extensions, retrieve the register from the extension context registry using GAMEOBJECT_CONTEXT_NAME.
 
 **Parameters**
 
@@ -32534,7 +33626,7 @@ Gets the top node of the whole game (the main collection)
 
 **Notes**
 
-- The dmGameObject::HRegister is obtained from the `dmEngine::GetGameObjectRegister(dmExtension::AppParams)`
+- Obtain dmGameObject::HRegister from the extension context registry using GAMEOBJECT_CONTEXT_NAME.
 - Traversing the scene like this is not efficient. These functions are here for inspection and testing purposes only.
 
 **Parameters**
@@ -34494,8 +35586,8 @@ The declaration defines how vertex data is interpreted and laid out in memory.
 ### Finalize
 *Type:* FUNCTION
 Finalizes the graphics system.
-Cleans up global graphics resources and shuts down the graphics system.
-This should be called when the application is exiting.
+Cleans up global graphics resources and clears the installed adapter.
+Delete any graphics context before calling this when the application is exiting.
 
 ### FindUniformLocation
 *Type:* FUNCTION
@@ -35052,9 +36144,11 @@ Defines the integer size used for vertex indices
 
 ### InstallAdapter
 *Type:* FUNCTION
-Installs a graphics adapter.
-Initializes the specified graphics backend (OpenGL, Vulkan, etc.).
-This must be called before creating any graphics context.
+Installs a specific graphics adapter.
+Only the requested family is considered; this function never falls back to another family.
+Reinstalling the current adapter succeeds without reinitializing it. Delete any graphics
+context before changing adapters. ADAPTER_FAMILY_NONE does not request automatic selection;
+use the overload without arguments instead.
 
 **Parameters**
 
@@ -35062,7 +36156,17 @@ This must be called before creating any graphics context.
 
 **Returns**
 
-- `success` (bool) - True if the adapter was successfully installed, false otherwise
+- `result` (dmGraphics::Result) - RESULT_OK, RESULT_ADAPTER_UNAVAILABLE, or RESULT_ADAPTER_UNSUPPORTED
+
+### InstallAdapter
+*Type:* FUNCTION
+Installs the highest-priority supported graphics adapter.
+Tries registered adapters in priority order until one is supported. Delete any graphics
+context before changing adapters. This checks support; it does not create a window or context.
+
+**Returns**
+
+- `result` (dmGraphics::Result) - RESULT_OK on success, RESULT_ADAPTER_UNAVAILABLE if no adapters are registered, or RESULT_ADAPTER_UNSUPPORTED if none are supported
 
 ### INVALID_PROGRAM_HANDLE
 *Type:* CONSTANT
@@ -35351,6 +36455,16 @@ Render target binding parameters.
 - `num_pixels` (uint32_t)
 - `rgb` (uint8_t*)
 - `rgba` (uint8_t*)
+
+### Result
+*Type:* ENUM
+Graphics adapter installation results.
+
+**Members**
+
+- `RESULT_ADAPTER_UNAVAILABLE` - No matching graphics adapter is registered
+- `RESULT_ADAPTER_UNSUPPORTED` - A matching graphics adapter is registered but unsupported on this client
+- `RESULT_OK` - The graphics adapter was successfully installed
 
 ### SetBlendEquationSeparate
 *Type:* FUNCTION
@@ -36200,7 +37314,8 @@ Only available when using Mac/iOS.
 
 ### VulkanGetActiveSwapChainTexture
 *Type:* FUNCTION
-Get the current swap chain texture
+Get the acquired swapchain texture for the active frame. Its native image
+and view are available only until the frame is presented.
 
 **Parameters**
 
@@ -36208,11 +37323,14 @@ Get the current swap chain texture
 
 **Returns**
 
-- `swapchain` (dmGraphics::HTexture) - the swap chain texture for the current frame
+- `swapchain` (dmGraphics::HTexture) - the active swapchain texture, or 0 outside an active frame
 
 ### VulkanGetCurrentFrameCommandBuffer
 *Type:* FUNCTION
-Get Vulkan command buffer which used at the current frame. Only available when using Mac/iOS.
+Get the Vulkan command buffer for the active frame.
+Returns VK_NULL_HANDLE outside an active frame, including when acquisition or
+swapchain recreation was deferred or failed. Extensions must check this result
+before recording commands and must not retain the buffer across frames.
 
 **Parameters**
 
@@ -36220,7 +37338,7 @@ Get Vulkan command buffer which used at the current frame. Only available when u
 
 **Returns**
 
-- `command_buffer` (VkCommandBuffer) - the Vulkan command buffer
+- `command_buffer` (VkCommandBuffer) - the active Vulkan command buffer, or VK_NULL_HANDLE
 
 ### VulkanGetDevice
 *Type:* FUNCTION
@@ -36652,7 +37770,7 @@ This enum denotes what kind of texture type the m_Texture pointer is referencing
 - `PROPERTY_SLICE9` - <div class="codehilite"><pre><span></span><code> //!&lt; 7
 </code></pre></div>
 - `PROPERTY_PIE_PARAMS` - //!&lt; 8
-- `PROPERTY_TEXT_PARAMS` - //!&lt; 9
+- `PROPERTY_TEXT_PARAMS` - //!&lt; 9: leading, tracking, arc radius, arc degrees
 - `PROPERTY_COUNT` - <div class="codehilite"><pre><span></span><code>  //!&lt; 10
 </code></pre></div>
 
@@ -37368,6 +38486,382 @@ Data for a single touch, e.g. finger
 - `m_Id` (int32_t) - Touch id
 - `m_Phase` (Phase) - Begin, end, etc
 
+<!-- engine-input-src-dmsdk-input-input_gen-hpp -->
+
+# Input {#apis:engine-input-src-dmsdk-input-input_gen-hpp}
+
+**Namespace:** `dmInput`
+**Language:** C++
+**Type:** Defold C++
+**File:** `input_gen.hpp`
+**Source:** `engine/input/src/dmsdk/input/input_gen.hpp`
+**Include:** `dmsdk/input/input_gen.hpp`
+
+Iterate the resolved actions from the most recent binding update. Action
+storage is private; getters read the iterator's current action. Getters require
+the last ActionIterateNext call to have returned true.
+
+Call only on the engine thread. Iterators and actions are borrowed until
+the next binding update starts or the context is destroyed. Reloading bindings
+preserves the completed batch.
+Iteration is read-only, allocation-free and independent between listeners.
+
+## API
+
+### ActionGetGamepadIndex
+*Type:* FUNCTION
+read the gamepad index
+
+**Parameters**
+
+- `iterator` (const ActionIterator*) - iterator positioned by a successful ActionIterateNext
+- `out_index` (uint32_t*) - non-null output; unchanged for a non-gamepad action
+
+**Returns**
+
+- `result` (bool) - true if the current action belongs to a gamepad
+
+### ActionGetGamepadNameHash
+*Type:* FUNCTION
+Hash of the input mapping's device name, retained on disconnect.
+Identical names have the same hash; use the gamepad index to distinguish devices.
+The value can be retained; reverse lookup of the name is not guaranteed.
+
+**Parameters**
+
+- `iterator` (const ActionIterator*) - iterator positioned by a successful ActionIterateNext
+
+**Returns**
+
+- `hash` (dmhash_t) - dmHashString64 of the name, or zero for a non-gamepad action or unavailable name
+
+### ActionGetId
+*Type:* FUNCTION
+read the action identifier
+
+**Parameters**
+
+- `iterator` (const ActionIterator*) - iterator positioned by a successful ActionIterateNext
+
+**Returns**
+
+- `id` (dmhash_t) - hashed binding name; zero for unnamed pointer or acceleration samples
+
+### ActionGetSource
+*Type:* FUNCTION
+read the device category
+
+**Parameters**
+
+- `iterator` (const ActionIterator*) - iterator positioned by a successful ActionIterateNext
+
+**Returns**
+
+- `source` (ActionSource) - device category, or ACTION_SOURCE_UNKNOWN
+
+### ActionGetValue
+*Type:* FUNCTION
+read the scalar binding value
+
+**Parameters**
+
+- `iterator` (const ActionIterator*) - iterator positioned by a successful ActionIterateNext
+
+**Returns**
+
+- `value` (float) - resolved scalar value, including zero on release
+
+### ActionIsGamepadConnected
+*Type:* FUNCTION
+True only when this action reports a connection transition, not while the
+device remains connected. Requires a GAMEPAD_CONNECTED input binding.
+
+**Parameters**
+
+- `iterator` (const ActionIterator*) - iterator positioned by a successful ActionIterateNext
+
+**Returns**
+
+- `connected` (bool) - true for a connection notification; false for other actions
+
+### ActionIsGamepadDisconnected
+*Type:* FUNCTION
+True only when this action reports a disconnection transition. Requires a
+GAMEPAD_DISCONNECTED input binding. The gamepad index may later be reused.
+
+**Parameters**
+
+- `iterator` (const ActionIterator*) - iterator positioned by a successful ActionIterateNext
+
+**Returns**
+
+- `disconnected` (bool) - true for a disconnection notification; false for other actions
+
+### ActionIsPressed
+*Type:* FUNCTION
+test the press transition
+
+**Parameters**
+
+- `iterator` (const ActionIterator*) - iterator positioned by a successful ActionIterateNext
+
+**Returns**
+
+- `pressed` (bool) - true if the binding became active this input update
+
+### ActionIsReleased
+*Type:* FUNCTION
+test the release transition
+
+**Parameters**
+
+- `iterator` (const ActionIterator*) - iterator positioned by a successful ActionIterateNext
+
+**Returns**
+
+- `released` (bool) - true if the binding became inactive this input update
+
+### ActionIsRepeated
+*Type:* FUNCTION
+test binding repeat
+
+**Parameters**
+
+- `iterator` (const ActionIterator*) - iterator positioned by a successful ActionIterateNext
+
+**Returns**
+
+- `repeated` (bool) - true if repeat was triggered this input update
+
+### ActionIterateNext
+*Type:* FUNCTION
+A false result invalidates the current action. Further advances remain false.
+
+**Parameters**
+
+- `iterator` (ActionIterator*) - iterator initialized by IterateActions
+
+**Returns**
+
+- `result` (bool) - true when positioned on an action; false when exhausted or empty
+
+### ActionIterator
+*Type:* STRUCT
+Small value-type cursor with reserved opaque state. Do not access its members;
+initialize it with IterateActions and advance with ActionIterateNext.
+Its ABI occupies two uintptr_t words and requires no allocation or destruction.
+
+### ActionSource
+*Type:* ENUM
+resolved action source
+
+**Members**
+
+- `ACTION_SOURCE_UNKNOWN` - Unrecognized device category.
+- `ACTION_SOURCE_KEYBOARD` - Keyboard binding.
+- `ACTION_SOURCE_TEXT` - Text or marked-text binding.
+- `ACTION_SOURCE_MOUSE` - Mouse binding or pointer movement.
+- `ACTION_SOURCE_TOUCH` - Touch binding.
+- `ACTION_SOURCE_GAMEPAD` - Gamepad binding or connectivity notification.
+- `ACTION_SOURCE_ACCELEROMETER` - Accelerometer sample.
+
+### HContext
+*Type:* TYPEDEF
+Borrowed engine-owned input context. Do not destroy it. Actions are empty
+before the first binding update.
+
+### HInputContext
+*Type:* TYPEDEF
+Borrowed engine-owned input context. Do not destroy it. Actions are empty
+before the first binding update.
+
+### InputActionGetGamepadIndex
+*Type:* FUNCTION
+read the gamepad index
+
+**Parameters**
+
+- `iterator` (const InputActionIterator*) - iterator positioned by a successful InputActionIterateNext
+- `out_index` (uint32_t*) - non-null output; unchanged for a non-gamepad action
+
+**Returns**
+
+- `result` (bool) - true if the current action belongs to a gamepad
+
+### InputActionGetGamepadNameHash
+*Type:* FUNCTION
+Hash of the input mapping's device name, retained on disconnect.
+Identical names have the same hash; use the gamepad index to distinguish devices.
+The value can be retained; reverse lookup of the name is not guaranteed.
+
+**Parameters**
+
+- `iterator` (const InputActionIterator*) - iterator positioned by a successful InputActionIterateNext
+
+**Returns**
+
+- `hash` (dmhash_t) - dmHashString64 of the name, or zero for a non-gamepad action or unavailable name
+
+### InputActionGetId
+*Type:* FUNCTION
+read the action identifier
+
+**Parameters**
+
+- `iterator` (const InputActionIterator*) - iterator positioned by a successful InputActionIterateNext
+
+**Returns**
+
+- `id` (dmhash_t) - hashed binding name; zero for unnamed pointer or acceleration samples
+
+### InputActionGetSource
+*Type:* FUNCTION
+read the device category
+
+**Parameters**
+
+- `iterator` (const InputActionIterator*) - iterator positioned by a successful InputActionIterateNext
+
+**Returns**
+
+- `source` (InputActionSource) - device category, or INPUT_ACTION_SOURCE_UNKNOWN
+
+### InputActionGetValue
+*Type:* FUNCTION
+read the scalar binding value
+
+**Parameters**
+
+- `iterator` (const InputActionIterator*) - iterator positioned by a successful InputActionIterateNext
+
+**Returns**
+
+- `value` (float) - resolved scalar value, including zero on release
+
+### InputActionIsGamepadConnected
+*Type:* FUNCTION
+True only when this action reports a connection transition, not while the
+device remains connected. Requires a GAMEPAD_CONNECTED input binding.
+
+**Parameters**
+
+- `iterator` (const InputActionIterator*) - iterator positioned by a successful InputActionIterateNext
+
+**Returns**
+
+- `connected` (bool) - true for a connection notification; false for other actions
+
+### InputActionIsGamepadDisconnected
+*Type:* FUNCTION
+True only when this action reports a disconnection transition. Requires a
+GAMEPAD_DISCONNECTED input binding. The gamepad index may later be reused.
+
+**Parameters**
+
+- `iterator` (const InputActionIterator*) - iterator positioned by a successful InputActionIterateNext
+
+**Returns**
+
+- `disconnected` (bool) - true for a disconnection notification; false for other actions
+
+### InputActionIsPressed
+*Type:* FUNCTION
+test the press transition
+
+**Parameters**
+
+- `iterator` (const InputActionIterator*) - iterator positioned by a successful InputActionIterateNext
+
+**Returns**
+
+- `pressed` (bool) - true if the binding became active this input update
+
+### InputActionIsReleased
+*Type:* FUNCTION
+test the release transition
+
+**Parameters**
+
+- `iterator` (const InputActionIterator*) - iterator positioned by a successful InputActionIterateNext
+
+**Returns**
+
+- `released` (bool) - true if the binding became inactive this input update
+
+### InputActionIsRepeated
+*Type:* FUNCTION
+test binding repeat
+
+**Parameters**
+
+- `iterator` (const InputActionIterator*) - iterator positioned by a successful InputActionIterateNext
+
+**Returns**
+
+- `repeated` (bool) - true if repeat was triggered this input update
+
+### InputActionIterateNext
+*Type:* FUNCTION
+A false result invalidates the current action. Further advances remain false.
+
+**Parameters**
+
+- `iterator` (InputActionIterator*) - iterator initialized by InputIterateActions
+
+**Returns**
+
+- `result` (bool) - true when positioned on an action; false when exhausted or empty
+
+### InputActionIterator
+*Type:* STRUCT
+Small value-type cursor with reserved opaque state. Do not access its members;
+initialize it with InputIterateActions and advance with InputActionIterateNext.
+Its ABI occupies two uintptr_t words and requires no allocation or destruction.
+
+### InputActionSource
+*Type:* ENUM
+resolved action source
+
+**Members**
+
+- `INPUT_ACTION_SOURCE_UNKNOWN` - Unrecognized device category.
+- `INPUT_ACTION_SOURCE_KEYBOARD` - Keyboard binding.
+- `INPUT_ACTION_SOURCE_TEXT` - Text or marked-text binding.
+- `INPUT_ACTION_SOURCE_MOUSE` - Mouse binding or pointer movement.
+- `INPUT_ACTION_SOURCE_TOUCH` - Touch binding.
+- `INPUT_ACTION_SOURCE_GAMEPAD` - Gamepad binding or connectivity notification.
+- `INPUT_ACTION_SOURCE_ACCELEROMETER` - Accelerometer sample.
+
+### InputIterateActions
+*Type:* FUNCTION
+Iterates the latest completed binding update, with text actions last.
+The iterator starts before the first action. Multiple iterators advance
+independently. The next binding update invalidates existing iterators and
+current actions.
+
+**Parameters**
+
+- `context` (HInputContext) - live borrowed input context
+
+**Returns**
+
+- `iterator` (InputActionIterator) - cursor positioned before the first action
+
+### IterateActions
+*Type:* FUNCTION
+Iterates the latest completed binding update, with text actions last.
+The iterator starts before the first action. Multiple iterators advance
+independently. The next binding update invalidates existing iterators and
+current actions.
+
+**Parameters**
+
+- `context` (HContext) - live borrowed input context
+
+**Returns**
+
+- `iterator` (ActionIterator) - cursor positioned before the first action
+
 <!-- engine-physics-src-dmsdk-physics-physics-h -->
 
 # Physics {#apis:engine-physics-src-dmsdk-physics-physics-h}
@@ -37390,6 +38884,86 @@ Physics related structs and functions
 ### HHullSet2D
 *Type:* TYPEDEF
 2D Hull set handle
+
+<!-- engine-physics-src-dmsdk-physics-physics_event_gen-hpp -->
+
+# Physics events {#apis:engine-physics-src-dmsdk-physics-physics_event_gen-hpp}
+
+**Namespace:** `dmPhysics`
+**Language:** C++
+**Type:** Defold C++
+**File:** `physics_event_gen.hpp`
+**Source:** `engine/physics/src/dmsdk/physics/physics_event_gen.hpp`
+**Include:** `dmsdk/physics/physics_event_gen.hpp`
+
+Native physics-world notifications delivered through the extension broadcast.
+Defold owns simulation, collision objects and transform synchronization.
+
+## API
+
+### Event
+*Type:* STRUCT
+Payload for EVENT_POST_STEP with data_size equal to sizeof(Event).
+Interpret m_World using the physics backend configured for the project and build.
+Legacy Defold Box2D supplies a b2World pointer, Box2D 3 a pointer to a b2WorldId
+value, and Bullet a btDiscreteDynamicsWorld pointer. For Box2D 3, copy the
+b2WorldId value from the supplied pointer. Native headers and libraries must
+match the backend bundled with this SDK.
+The payload and native world access are borrowed only during the callback.
+Read native event buffers and perform queries using that backend's own API.
+Do not step or destroy the world, destroy Defold-managed bodies, replace reserved
+user data or callbacks, or invalidate event buffers for other listeners. Defer
+destructive changes through Defold's normal lifecycle operations. Delivery order
+between extensions is unspecified. This event cannot change contact response
+for the completed step; that requires the backend's own pre-solve mechanism.
+
+**Members**
+
+- `m_World` (const void*) - borrowed native world access for the configured physics backend
+- `m_Dt` (float) - time-scaled world update interval in seconds; native simulated time can differ
+
+### EVENT_POST_STEP
+*Type:* CONSTANT
+Event identifier for Event notifications after each Defold physics-world
+update. Delivery is synchronous on the engine thread after native stepping and
+game-object world-transform propagation, before the collection's queued message
+dispatch. Fixed updates publish once per completed world update; paused or skipped
+world updates do not publish. A backend can perform zero or multiple internal
+simulation substeps in one world update, as Bullet does with fixed substeps.
+These substeps do not publish separate events. m_Dt carries the supplied world
+update interval; the amount of native simulation time advanced can differ.
+
+### PHYSICS_EVENT_POST_STEP
+*Type:* CONSTANT
+Event identifier for PhysicsEvent notifications after each Defold physics-world
+update. Delivery is synchronous on the engine thread after native stepping and
+game-object world-transform propagation, before the collection's queued message
+dispatch. Fixed updates publish once per completed world update; paused or skipped
+world updates do not publish. A backend can perform zero or multiple internal
+simulation substeps in one world update, as Bullet does with fixed substeps.
+These substeps do not publish separate events. m_Dt carries the supplied world
+update interval; the amount of native simulation time advanced can differ.
+
+### PhysicsEvent
+*Type:* STRUCT
+Payload for PHYSICS_EVENT_POST_STEP with data_size equal to sizeof(PhysicsEvent).
+Interpret m_World using the physics backend configured for the project and build.
+Legacy Defold Box2D supplies a b2World pointer, Box2D 3 a pointer to a b2WorldId
+value, and Bullet a btDiscreteDynamicsWorld pointer. For Box2D 3, copy the
+b2WorldId value from the supplied pointer. Native headers and libraries must
+match the backend bundled with this SDK.
+The payload and native world access are borrowed only during the callback.
+Read native event buffers and perform queries using that backend's own API.
+Do not step or destroy the world, destroy Defold-managed bodies, replace reserved
+user data or callbacks, or invalidate event buffers for other listeners. Defer
+destructive changes through Defold's normal lifecycle operations. Delivery order
+between extensions is unspecified. This event cannot change contact response
+for the completed step; that requires the backend's own pre-solve mechanism.
+
+**Members**
+
+- `m_World` (const void*) - borrowed native world access for the configured physics backend
+- `m_Dt` (float) - time-scaled world update interval in seconds; native simulated time can differ
 
 <!-- engine-render-src-dmsdk-render-render-h -->
 
@@ -37508,6 +39082,10 @@ Get the vertex space (local or world)
 ### dmRender::RenderObject::MAX_TEXTURE_COUNT
 *Type:* CONSTANT
 The maximum number of textures the render object can hold (16)
+
+### dmRender::RenderObject::MAX_UNIFORM_BUFFER_COUNT
+*Type:* CONSTANT
+The maximum number of uniform buffer bindings the render object can hold (4)
 
 ### Enable
 *Type:* FUNCTION
@@ -37748,6 +39326,10 @@ Render dispatch function handle.
 *Type:* TYPEDEF
 Sampler handle
 
+### HUniformBufferBinding
+*Type:* TYPEDEF
+Uniform buffer binding handle
+
 ### IterateNamedConstants
 *Type:* FUNCTION
 Iterates over the constants
@@ -37885,6 +39467,9 @@ can also invalidate the returned range.
 ### RenderListDispatchFn
 *Type:* TYPEDEF
 Render dispatch function callback.
+Each draw calls BEGIN once before any batches and END once after all batches
+for dispatches with entries matching the predicate and frustum. Dispatches
+with no selected entries receive no operations.
 
 **Parameters**
 
@@ -37997,6 +39582,7 @@ Render objects represent an actual draw call
 - `m_IndexBuffer` (dmGraphics::HIndexBuffer) - the index buffer
 - `m_Material` (dmRender::HMaterial) - the material
 - `m_Textures` (dmGraphics::HTexture[]) - the textures
+- `m_UniformBuffers` (dmRender::HUniformBufferBinding[]) - the uniform buffer bindings; zero marks an unused slot
 - `m_PrimitiveType` (dmGraphics::PrimitiveType) - the primitive type
 - `m_IndexType` (dmGraphics::Type) - the index type (16/32 bit)
 - `m_SourceBlendFactor` (dmGraphics::BlendFactor) - the source blend factor
@@ -38267,7 +39853,8 @@ preserve this ordering.
 Copies the local-to-world affine transform. Its translation supplies the sort
 position, and it transforms local OBB bounds. World-space sphere and AABB
 bounds are unaffected. Every call invalidates cached visibility; also call
-when callback-owned visibility data changes without a transform change.
+when callback-owned visibility data changes between draws within a frame,
+even without a transform change.
 
 **Parameters**
 
@@ -38302,6 +39889,9 @@ RenderListBegin() and RenderListEnd(), before render-script draws. Repeated
 submission in one frame has no effect. Only submitted registrations consume
 frame dispatch IDs; at most 255 are available, shared with legacy dispatches.
 If that limit is reached, an error is logged and this submission is skipped.
+Custom visibility is rechecked on the first draw with a frustum each frame,
+since callback data may have changed. Typed bounds keep their cached result
+until their bounds, transform or the view changes.
 
 **Parameters**
 
@@ -39506,7 +41096,7 @@ static void InvokeCallback(dmScript::LuaCallbackInfo* cbk)
 
     if (!dmScript::SetupCallback(cbk))
     {
-        dmLogError("Failed to setup callback");
+        dmLogError("Failed to set up callback.");
         return;
     }
 
@@ -40342,8 +41932,10 @@ Box2D distance-joint definition
 
 **Members**
 
-- `local_anchor_a?` (vector3) - Local anchor on the first body.
-- `local_anchor_b?` (vector3) - Local anchor on the second body.
+- `local_anchor_a?` (vector3) - Local anchor on the first body (Box2D v2).
+- `local_anchor_b?` (vector3) - Local anchor on the second body (Box2D v2).
+- `local_frame_a?` (b2d.transform) - Local joint frame on the first body (Box2D v3).
+- `local_frame_b?` (b2d.transform) - Local joint frame on the second body (Box2D v3).
 - `length?` (number) - Rest length.
 - `min_length?` (number) - Minimum length.
 - `max_length?` (number) - Maximum length.
@@ -40404,16 +41996,23 @@ Box2D motor-joint definition
 
 **Members**
 
-- `linear_offset?` (vector3) - Linear target offset.
-- `angular_offset?` (number) - Angular target offset.
-- `max_force?` (number) - Maximum motor force.
-- `max_torque?` (number) - Maximum motor torque.
-- `correction_factor?` (number) - Position correction factor.
+- `local_frame_a?` (b2d.transform) - Local joint frame on the first body.
+- `local_frame_b?` (b2d.transform) - Local joint frame on the second body.
+- `linear_velocity?` (vector3) - Target relative linear velocity.
+- `angular_velocity?` (number) - Target relative angular velocity in radians per second.
+- `max_velocity_force?` (number) - Maximum velocity motor force. Defaults to zero.
+- `max_velocity_torque?` (number) - Maximum velocity motor torque. Defaults to zero.
+- `linear_hertz?` (number) - Linear spring frequency.
+- `linear_damping_ratio?` (number) - Linear spring damping ratio.
+- `max_spring_force?` (number) - Maximum spring force. Defaults to zero.
+- `angular_hertz?` (number) - Angular spring frequency.
+- `angular_damping_ratio?` (number) - Angular spring damping ratio.
+- `max_spring_torque?` (number) - Maximum spring torque. Defaults to zero.
 - `collide_connected?` (boolean) - Whether connected bodies collide.
 
 ### b2d.joint.mouse_definition
 *Type:* STRUCT
-Box2D mouse-joint definition
+Box2D v2 mouse-joint definition
 
 **Members**
 
@@ -40431,10 +42030,12 @@ Box2D prismatic-joint definition
 
 **Members**
 
-- `local_anchor_a?` (vector3) - Local anchor on the first body.
-- `local_anchor_b?` (vector3) - Local anchor on the second body.
-- `local_axis_a?` (vector3) - Local translation axis on the first body.
-- `reference_angle?` (number) - Reference angle.
+- `local_anchor_a?` (vector3) - Local anchor on the first body (Box2D v2).
+- `local_anchor_b?` (vector3) - Local anchor on the second body (Box2D v2).
+- `local_frame_a?` (b2d.transform) - Local joint frame on the first body (Box2D v3). Its x-axis defines the translation or suspension axis.
+- `local_frame_b?` (b2d.transform) - Local joint frame on the second body (Box2D v3). Relative frame angles replace reference_angle.
+- `local_axis_a?` (vector3) - Local translation axis on the first body (Box2D v2).
+- `reference_angle?` (number) - Reference angle (Box2D v2).
 - `enable_spring?` (boolean) - Whether the spring is enabled.
 - `hertz?` (number) - Spring frequency in hertz.
 - `frequency?` (number) - Legacy spring frequency alias.
@@ -40469,9 +42070,11 @@ Box2D revolute-joint definition
 
 **Members**
 
-- `local_anchor_a?` (vector3) - Local anchor on the first body.
-- `local_anchor_b?` (vector3) - Local anchor on the second body.
-- `reference_angle?` (number) - Reference angle.
+- `local_anchor_a?` (vector3) - Local anchor on the first body (Box2D v2).
+- `local_anchor_b?` (vector3) - Local anchor on the second body (Box2D v2).
+- `local_frame_a?` (b2d.transform) - Local joint frame on the first body (Box2D v3).
+- `local_frame_b?` (b2d.transform) - Local joint frame on the second body (Box2D v3). Relative frame angles replace reference_angle.
+- `reference_angle?` (number) - Reference angle (Box2D v2).
 - `enable_spring?` (boolean) - Whether the spring is enabled.
 - `hertz?` (number) - Spring frequency in hertz.
 - `frequency?` (number) - Legacy spring frequency alias.
@@ -40502,9 +42105,11 @@ Box2D weld-joint definition
 
 **Members**
 
-- `local_anchor_a?` (vector3) - Local anchor on the first body.
-- `local_anchor_b?` (vector3) - Local anchor on the second body.
-- `reference_angle?` (number) - Reference angle.
+- `local_anchor_a?` (vector3) - Local anchor on the first body (Box2D v2).
+- `local_anchor_b?` (vector3) - Local anchor on the second body (Box2D v2).
+- `local_frame_a?` (b2d.transform) - Local joint frame on the first body (Box2D v3).
+- `local_frame_b?` (b2d.transform) - Local joint frame on the second body (Box2D v3). Relative frame angles replace reference_angle.
+- `reference_angle?` (number) - Reference angle (Box2D v2).
 - `hertz?` (number) - Legacy spring frequency in hertz.
 - `frequency?` (number) - Legacy spring frequency.
 - `damping_ratio?` (number) - Legacy spring damping ratio.
@@ -40521,9 +42126,11 @@ Box2D wheel-joint definition
 
 **Members**
 
-- `local_anchor_a?` (vector3) - Local anchor on the first body.
-- `local_anchor_b?` (vector3) - Local anchor on the second body.
-- `local_axis_a?` (vector3) - Local suspension axis on the first body.
+- `local_anchor_a?` (vector3) - Local anchor on the first body (Box2D v2).
+- `local_anchor_b?` (vector3) - Local anchor on the second body (Box2D v2).
+- `local_frame_a?` (b2d.transform) - Local joint frame on the first body (Box2D v3). Its x-axis defines the translation or suspension axis.
+- `local_frame_b?` (b2d.transform) - Local joint frame on the second body (Box2D v3).
+- `local_axis_a?` (vector3) - Local suspension axis on the first body (Box2D v2).
 - `enable_spring?` (boolean) - Whether the spring is enabled.
 - `hertz?` (number) - Spring frequency in hertz.
 - `frequency?` (number) - Legacy spring frequency alias.
@@ -40646,12 +42253,12 @@ Box2D 3.x shape information
 
 ### b2d.transform
 *Type:* STRUCT
-World transform for a Box2D body.
+Transform for a Box2D body or local joint frame.
 
 **Members**
 
-- `position` (vector3) - World position of the body origin.
-- `angle` (number) - World rotation angle in radians.
+- `position` (vector3) - Position of the body origin or local joint anchor.
+- `angle` (number) - Rotation angle in radians.
 
 ### b2d.tree_stats
 *Type:* STRUCT
@@ -40701,16 +42308,15 @@ Box2D world profiling data
 - `pairs` (number) - Pair update time.
 - `collide` (number) - Collision time.
 - `solve` (number) - Solver time.
-- `merge_islands` (number) - Island merge time.
-- `prepare_stages` (number) - Stage preparation time.
-- `solve_constraints` (number) - Constraint solver time.
+- `solver_setup` (number) - Stage preparation time.
+- `constraints` (number) - Constraint solver time.
 - `prepare_constraints` (number) - Constraint preparation time.
 - `integrate_velocities` (number) - Velocity integration time.
 - `warm_start` (number) - Warm-start time.
 - `solve_impulses` (number) - Impulse solver time.
 - `integrate_positions` (number) - Position integration time.
 - `relax_impulses` (number) - Impulse relaxation time.
-- `apply_restitution` (number) - Restitution time.
+- `restitution` (number) - Restitution time.
 - `store_impulses` (number) - Impulse storage time.
 - `split_islands` (number) - Island splitting time.
 - `transforms` (number) - Transform update time.
@@ -42092,7 +43698,7 @@ Set the body name.
 **Parameters**
 
 - `body` (b2Body) - body
-- `name` (string) - body name
+- `name` (string) - body name, truncated to 10 characters
 
 ### b2d.body.set_sleep_threshold
 *Type:* FUNCTION
@@ -42733,20 +44339,6 @@ Create a mouse joint.
 
 - `joint` (b2Joint) - created joint
 
-### b2d.joint.create_mouse
-*Type:* FUNCTION
-Create a mouse joint.
-
-**Parameters**
-
-- `body_a` (b2Body) - first body
-- `body_b` (b2Body) - second body
-- `definition` (b2d.joint.mouse_definition) (optional) - optional joint definition
-
-**Returns**
-
-- `joint` (b2Joint) - created joint
-
 ### b2d.joint.create_prismatic
 *Type:* FUNCTION
 Create a prismatic joint.
@@ -42998,11 +44590,11 @@ Get the world anchor on body B.
 
 ### b2d.joint.get_angular_damping_ratio
 *Type:* FUNCTION
-Get weld joint angular damping ratio.
+Get weld or motor joint angular damping ratio.
 
 **Parameters**
 
-- `joint` (b2Joint) - weld joint
+- `joint` (b2Joint) - weld or motor joint
 
 **Returns**
 
@@ -43010,19 +44602,19 @@ Get weld joint angular damping ratio.
 
 ### b2d.joint.get_angular_hertz
 *Type:* FUNCTION
-Get weld joint angular frequency.
+Get weld or motor joint angular frequency.
 
 **Parameters**
 
-- `joint` (b2Joint) - weld joint
+- `joint` (b2Joint) - weld or motor joint
 
 **Returns**
 
 - `hertz` (number) - frequency in hertz
 
-### b2d.joint.get_angular_offset
+### b2d.joint.get_angular_velocity
 *Type:* FUNCTION
-Get motor joint angular offset.
+Get motor joint angular velocity.
 
 **Parameters**
 
@@ -43030,7 +44622,7 @@ Get motor joint angular offset.
 
 **Returns**
 
-- `offset` (number) - angular offset in radians
+- `value` (number) - angular velocity
 
 ### b2d.joint.get_body_a
 *Type:* FUNCTION
@@ -43104,17 +44696,18 @@ Get whether connected bodies can collide.
 
 - `collide` (boolean) - true if connected bodies can collide
 
-### b2d.joint.get_correction_factor
+### b2d.joint.get_constraint_tuning
 *Type:* FUNCTION
-Get motor joint correction factor.
+Get the stiffness of an individual joint constraint (Box2D v3).
 
 **Parameters**
 
-- `joint` (b2Joint) - motor joint
+- `joint` (b2Joint) - joint
 
 **Returns**
 
-- `factor` (number) - correction factor
+- `hertz` (number) - constraint frequency in hertz
+- `damping_ratio` (number) - constraint damping ratio
 
 ### b2d.joint.get_current_length
 *Type:* FUNCTION
@@ -43146,7 +44739,7 @@ Alias for b2d.joint.get_spring_damping_ratio.
 
 **Parameters**
 
-- `joint` (b2Joint) - distance, mouse, prismatic, revolute, or wheel joint
+- `joint` (b2Joint) - distance, prismatic, revolute, or wheel joint
 
 **Returns**
 
@@ -43170,7 +44763,7 @@ Alias for b2d.joint.get_spring_hertz.
 
 **Parameters**
 
-- `joint` (b2Joint) - distance, mouse, prismatic, revolute, or wheel joint
+- `joint` (b2Joint) - distance, prismatic, revolute, or wheel joint
 
 **Returns**
 
@@ -43218,7 +44811,7 @@ Alias for b2d.joint.get_spring_hertz.
 
 **Parameters**
 
-- `joint` (b2Joint) - distance, mouse, prismatic, revolute, or wheel joint
+- `joint` (b2Joint) - distance, prismatic, revolute, or wheel joint
 
 **Returns**
 
@@ -43382,11 +44975,11 @@ Get rope limit state.
 
 ### b2d.joint.get_linear_damping_ratio
 *Type:* FUNCTION
-Get weld joint linear damping ratio.
+Get weld or motor joint linear damping ratio.
 
 **Parameters**
 
-- `joint` (b2Joint) - weld joint
+- `joint` (b2Joint) - weld or motor joint
 
 **Returns**
 
@@ -43394,19 +44987,19 @@ Get weld joint linear damping ratio.
 
 ### b2d.joint.get_linear_hertz
 *Type:* FUNCTION
-Get weld joint linear frequency.
+Get weld or motor joint linear frequency.
 
 **Parameters**
 
-- `joint` (b2Joint) - weld joint
+- `joint` (b2Joint) - weld or motor joint
 
 **Returns**
 
 - `hertz` (number) - frequency in hertz
 
-### b2d.joint.get_linear_offset
+### b2d.joint.get_linear_velocity
 *Type:* FUNCTION
-Get motor joint linear offset.
+Get motor joint linear velocity.
 
 **Parameters**
 
@@ -43414,35 +45007,11 @@ Get motor joint linear offset.
 
 **Returns**
 
-- `offset` (vector3) - linear offset in project units
+- `value` (vector3) - linear velocity
 
 ### b2d.joint.get_local_anchor_a
 *Type:* FUNCTION
 Get the local anchor on body A.
-
-**Parameters**
-
-- `joint` (b2Joint) - joint
-
-**Returns**
-
-- `anchor` (vector3) - local anchor
-
-### b2d.joint.get_local_anchor_a
-*Type:* FUNCTION
-Get the local anchor on body A.
-
-**Parameters**
-
-- `joint` (b2Joint) - joint
-
-**Returns**
-
-- `anchor` (vector3) - local anchor
-
-### b2d.joint.get_local_anchor_b
-*Type:* FUNCTION
-Get the local anchor on body B.
 
 **Parameters**
 
@@ -43476,6 +45045,30 @@ Get the local axis on body A.
 
 - `axis` (vector3) - local axis
 
+### b2d.joint.get_local_frame_a
+*Type:* FUNCTION
+Get the local frame on body A.
+
+**Parameters**
+
+- `joint` (b2Joint) - joint
+
+**Returns**
+
+- `frame` (b2d.transform) - Local frame with position (vector3) and angle (radians).
+
+### b2d.joint.get_local_frame_b
+*Type:* FUNCTION
+Get the local frame on body B.
+
+**Parameters**
+
+- `joint` (b2Joint) - joint
+
+**Returns**
+
+- `frame` (b2d.transform) - Local frame with position (vector3) and angle (radians).
+
 ### b2d.joint.get_lower_limit
 *Type:* FUNCTION
 Get the lower joint limit.
@@ -43507,18 +45100,6 @@ Get maximum force.
 **Parameters**
 
 - `joint` (b2Joint) - mouse or friction joint
-
-**Returns**
-
-- `force` (number) - maximum force
-
-### b2d.joint.get_max_force
-*Type:* FUNCTION
-Get maximum force.
-
-**Parameters**
-
-- `joint` (b2Joint) - mouse or motor joint
 
 **Returns**
 
@@ -43596,6 +45177,30 @@ Get maximum motor torque.
 
 - `torque` (number) - maximum motor torque
 
+### b2d.joint.get_max_spring_force
+*Type:* FUNCTION
+Get motor joint max spring force.
+
+**Parameters**
+
+- `joint` (b2Joint) - motor joint
+
+**Returns**
+
+- `value` (number) - max spring force
+
+### b2d.joint.get_max_spring_torque
+*Type:* FUNCTION
+Get motor joint max spring torque.
+
+**Parameters**
+
+- `joint` (b2Joint) - motor joint
+
+**Returns**
+
+- `value` (number) - max spring torque
+
 ### b2d.joint.get_max_torque
 *Type:* FUNCTION
 Get maximum torque.
@@ -43608,7 +45213,19 @@ Get maximum torque.
 
 - `torque` (number) - maximum torque
 
-### b2d.joint.get_max_torque
+### b2d.joint.get_max_velocity_force
+*Type:* FUNCTION
+Get motor joint max velocity force.
+
+**Parameters**
+
+- `joint` (b2Joint) - motor joint
+
+**Returns**
+
+- `value` (number) - max velocity force
+
+### b2d.joint.get_max_velocity_torque
 *Type:* FUNCTION
 Get maximum torque.
 
@@ -43718,18 +45335,6 @@ Get the target for a mouse joint.
 
 - `target` (vector3) - world target
 
-### b2d.joint.get_mouse_target
-*Type:* FUNCTION
-Get the target for a mouse joint.
-
-**Parameters**
-
-- `joint` (b2Joint) - mouse joint
-
-**Returns**
-
-- `target` (vector3) - world target
-
 ### b2d.joint.get_ratio
 *Type:* FUNCTION
 Get joint ratio.
@@ -43804,18 +45409,6 @@ Get the reference angle.
 
 - `angle` (number) - reference angle in radians
 
-### b2d.joint.get_reference_angle
-*Type:* FUNCTION
-Get weld joint reference angle.
-
-**Parameters**
-
-- `joint` (b2Joint) - weld joint
-
-**Returns**
-
-- `angle` (number) - reference angle in radians
-
 ### b2d.joint.get_spring_damping_ratio
 *Type:* FUNCTION
 Alias for b2d.joint.get_damping_ratio.
@@ -43834,7 +45427,7 @@ Get spring damping ratio.
 
 **Parameters**
 
-- `joint` (b2Joint) - distance, mouse, prismatic, revolute, or wheel joint
+- `joint` (b2Joint) - distance, prismatic, revolute, or wheel joint
 
 **Returns**
 
@@ -43846,7 +45439,7 @@ Get spring frequency.
 
 **Parameters**
 
-- `joint` (b2Joint) - distance, mouse, prismatic, revolute, or wheel joint
+- `joint` (b2Joint) - distance, prismatic, revolute, or wheel joint
 
 **Returns**
 
@@ -44029,30 +45622,30 @@ Box2D joint limit states.
 
 ### b2d.joint.set_angular_damping_ratio
 *Type:* FUNCTION
-Set weld joint angular damping ratio.
+Set weld or motor joint angular damping ratio.
 
 **Parameters**
 
-- `joint` (b2Joint) - weld joint
+- `joint` (b2Joint) - weld or motor joint
 - `ratio` (number) - damping ratio
 
 ### b2d.joint.set_angular_hertz
 *Type:* FUNCTION
-Set weld joint angular frequency.
+Set weld or motor joint angular frequency.
 
 **Parameters**
 
-- `joint` (b2Joint) - weld joint
+- `joint` (b2Joint) - weld or motor joint
 - `hertz` (number) - frequency in hertz
 
-### b2d.joint.set_angular_offset
+### b2d.joint.set_angular_velocity
 *Type:* FUNCTION
-Set motor joint angular offset.
+Set motor joint angular velocity.
 
 **Parameters**
 
 - `joint` (b2Joint) - motor joint
-- `offset` (number) - angular offset in radians
+- `value` (number) - angular velocity
 
 ### b2d.joint.set_collide_connected
 *Type:* FUNCTION
@@ -44063,14 +45656,15 @@ Set whether connected bodies can collide.
 - `joint` (b2Joint) - joint
 - `collide` (boolean) - true if connected bodies can collide
 
-### b2d.joint.set_correction_factor
+### b2d.joint.set_constraint_tuning
 *Type:* FUNCTION
-Set motor joint correction factor.
+Replaces world-wide joint tuning in Box2D 3.2.
 
 **Parameters**
 
-- `joint` (b2Joint) - motor joint
-- `factor` (number) - correction factor
+- `joint` (b2Joint) - joint
+- `hertz` (number) - constraint frequency in hertz
+- `damping_ratio` (number) - constraint damping ratio
 
 ### b2d.joint.set_damping_ratio
 *Type:* FUNCTION
@@ -44087,7 +45681,7 @@ Alias for b2d.joint.set_spring_damping_ratio.
 
 **Parameters**
 
-- `joint` (b2Joint) - distance, mouse, prismatic, revolute, or wheel joint
+- `joint` (b2Joint) - distance, prismatic, revolute, or wheel joint
 - `ratio` (number) - damping ratio
 
 ### b2d.joint.set_frequency
@@ -44105,7 +45699,7 @@ Alias for b2d.joint.set_spring_hertz.
 
 **Parameters**
 
-- `joint` (b2Joint) - distance, mouse, prismatic, revolute, or wheel joint
+- `joint` (b2Joint) - distance, prismatic, revolute, or wheel joint
 - `frequency` (number) - frequency in hertz
 
 ### b2d.joint.set_hertz
@@ -44123,7 +45717,7 @@ Alias for b2d.joint.set_spring_hertz.
 
 **Parameters**
 
-- `joint` (b2Joint) - distance, mouse, prismatic, revolute, or wheel joint
+- `joint` (b2Joint) - distance, prismatic, revolute, or wheel joint
 - `hertz` (number) - frequency in hertz
 
 ### b2d.joint.set_length
@@ -44176,30 +45770,48 @@ Set joint limits.
 
 ### b2d.joint.set_linear_damping_ratio
 *Type:* FUNCTION
-Set weld joint linear damping ratio.
+Set weld or motor joint linear damping ratio.
 
 **Parameters**
 
-- `joint` (b2Joint) - weld joint
+- `joint` (b2Joint) - weld or motor joint
 - `ratio` (number) - damping ratio
 
 ### b2d.joint.set_linear_hertz
 *Type:* FUNCTION
-Set weld joint linear frequency.
+Set weld or motor joint linear frequency.
 
 **Parameters**
 
-- `joint` (b2Joint) - weld joint
+- `joint` (b2Joint) - weld or motor joint
 - `hertz` (number) - frequency in hertz
 
-### b2d.joint.set_linear_offset
+### b2d.joint.set_linear_velocity
 *Type:* FUNCTION
-Set motor joint linear offset.
+Set motor joint linear velocity.
 
 **Parameters**
 
 - `joint` (b2Joint) - motor joint
-- `offset` (vector3) - linear offset in project units
+- `value` (vector3) - linear velocity
+
+### b2d.joint.set_local_frame_a
+*Type:* FUNCTION
+Set the local frame on body A.
+
+**Parameters**
+
+- `joint` (b2Joint) - joint
+- `frame` (b2d.transform) - Local frame with optional position (vector3) and angle (radians). Omitted fields are preserved.
+
+### b2d.joint.set_local_frame_b
+*Type:* FUNCTION
+Set the local frame on body B.
+
+**Parameters**
+
+- `joint` (b2Joint) - joint
+- `frame` (b2d.transform) - Local frame with optional position (vector3) and angle (radians). Omitted fields are preserved.
 
 ### b2d.joint.set_max_force
 *Type:* FUNCTION
@@ -44208,15 +45820,6 @@ Set maximum force.
 **Parameters**
 
 - `joint` (b2Joint) - mouse or friction joint
-- `force` (number) - maximum force
-
-### b2d.joint.set_max_force
-*Type:* FUNCTION
-Set maximum force.
-
-**Parameters**
-
-- `joint` (b2Joint) - mouse or motor joint
 - `force` (number) - maximum force
 
 ### b2d.joint.set_max_length
@@ -44273,6 +45876,24 @@ Set maximum motor torque.
 - `joint` (b2Joint) - revolute or wheel joint
 - `torque` (number) - maximum motor torque
 
+### b2d.joint.set_max_spring_force
+*Type:* FUNCTION
+Set motor joint max spring force.
+
+**Parameters**
+
+- `joint` (b2Joint) - motor joint
+- `value` (number) - max spring force
+
+### b2d.joint.set_max_spring_torque
+*Type:* FUNCTION
+Set motor joint max spring torque.
+
+**Parameters**
+
+- `joint` (b2Joint) - motor joint
+- `value` (number) - max spring torque
+
 ### b2d.joint.set_max_torque
 *Type:* FUNCTION
 Set maximum torque.
@@ -44282,7 +45903,16 @@ Set maximum torque.
 - `joint` (b2Joint) - friction joint
 - `torque` (number) - maximum torque
 
-### b2d.joint.set_max_torque
+### b2d.joint.set_max_velocity_force
+*Type:* FUNCTION
+Set motor joint max velocity force.
+
+**Parameters**
+
+- `joint` (b2Joint) - motor joint
+- `value` (number) - max velocity force
+
+### b2d.joint.set_max_velocity_torque
 *Type:* FUNCTION
 Set maximum torque.
 
@@ -44327,15 +45957,6 @@ Set the target for a mouse joint.
 - `joint` (b2Joint) - mouse joint
 - `target` (vector3) - world target
 
-### b2d.joint.set_mouse_target
-*Type:* FUNCTION
-Set the target for a mouse joint.
-
-**Parameters**
-
-- `joint` (b2Joint) - mouse joint
-- `target` (vector3) - world target
-
 ### b2d.joint.set_ratio
 *Type:* FUNCTION
 Set gear joint ratio.
@@ -44344,15 +45965,6 @@ Set gear joint ratio.
 
 - `joint` (b2Joint) - gear joint
 - `ratio` (number) - gear ratio
-
-### b2d.joint.set_reference_angle
-*Type:* FUNCTION
-Set weld joint reference angle.
-
-**Parameters**
-
-- `joint` (b2Joint) - weld joint
-- `angle` (number) - reference angle in radians
 
 ### b2d.joint.set_spring_damping_ratio
 *Type:* FUNCTION
@@ -44369,7 +45981,7 @@ Set spring damping ratio.
 
 **Parameters**
 
-- `joint` (b2Joint) - distance, mouse, prismatic, revolute, or wheel joint
+- `joint` (b2Joint) - distance, prismatic, revolute, or wheel joint
 - `ratio` (number) - damping ratio
 
 ### b2d.joint.set_spring_hertz
@@ -44378,7 +45990,7 @@ Set spring frequency.
 
 **Parameters**
 
-- `joint` (b2Joint) - distance, mouse, prismatic, revolute, or wheel joint
+- `joint` (b2Joint) - distance, prismatic, revolute, or wheel joint
 - `hertz` (number) - frequency in hertz
 
 ### b2d.joint.wake_bodies
@@ -44969,15 +46581,6 @@ Enable or disable world sleeping.
 - `world` (b2World) - world
 - `enable` (boolean) - true to allow sleeping
 
-### b2d.world.enable_speculative
-*Type:* FUNCTION
-Enable or disable speculative collision.
-
-**Parameters**
-
-- `world` (b2World) - world
-- `enable` (boolean) - true to enable speculative collision
-
 ### b2d.world.enable_warm_starting
 *Type:* FUNCTION
 Enable or disable warm starting.
@@ -45241,16 +46844,6 @@ Set the hit event threshold.
 
 - `world` (b2World) - world
 - `threshold` (number) - hit event threshold in project units per second
-
-### b2d.world.set_joint_tuning
-*Type:* FUNCTION
-Set joint solver tuning.
-
-**Parameters**
-
-- `world` (b2World) - world
-- `hertz` (number) - joint stiffness frequency in hertz
-- `damping_ratio` (number) - joint damping ratio
 
 ### b2d.world.set_maximum_linear_speed
 *Type:* FUNCTION
@@ -54313,7 +55906,7 @@ them.
 <li><code>go.PLAYBACK_LOOP_PINGPONG</code></li>
 </ul>
 - `to` (number | vector3 | vector4 | quaternion) - target property value
-- `easing` (vector | go.EASING) - easing to use during animation. Either specify a constant, see the <a href="/manuals/animation#_easing">animation guide</a> for a complete list, or a vmath.vector with a curve
+- `easing` (vector | go.EASING) - easing to use during animation. Either specify a constant, see the <a href="/manuals/property-animation/#easing">animation guide</a> for a complete list, or a vmath.vector with a curve
 - `duration` (number) - duration of the animation in seconds
 - `delay` (number) (optional) - delay before the animation starts in seconds
 - `complete_function` (fun(self:script_instance, url:url, property:hash)) (optional) - optional function to call when the animation has completed
@@ -56055,7 +57648,7 @@ together. See the examples below for more information.
 - `to` (number | vector3 | vector4 | quaternion) - target property value
 - `easing` (gui.EASING | vector) - easing to use during animation.
      Either specify one of the <code>gui.EASING_*</code> constants or provide a
-     <span class="type"><a href="../vmath-lua/#vector">vector</a></span> with a custom curve. See the <a href="/manuals/animation#_easing">animation guide</a> for more information.
+     <span class="type"><a href="../vmath-lua/#vector">vector</a></span> with a custom curve. See the <a href="/manuals/property-animation/#easing">animation guide</a> for more information.
 - `duration` (number) - duration of the animation in seconds.
 - `delay` (number) (optional) - delay before the animation starts in seconds.
 - `complete_function` (fun(self:script_instance, node:node)) (optional) - function to call when the
@@ -56140,6 +57733,8 @@ If one or more animations of the specified node is currently running (started by
 <li><code>"inner_radius"</code> (pie)</li>
 <li><code>"leading"</code> (text)</li>
 <li><code>"tracking"</code> (text)</li>
+<li><code>"arc_radius"</code> (text)</li>
+<li><code>"arc_angle"</code> (text)</li>
 <li><code>"slice9"</code> (slice9)</li>
 </ul>
 
@@ -56333,6 +57928,8 @@ when operating in the gui namespace. Most notably, only these explicitly named p
 "inner_radius" (pie)
 "leading" (text)
 "tracking" (text)
+"arc_radius" (text)
+"arc_angle" (text)
 "slice9" (slice9)
 
 The value returned will either be a vmath.vector4 or a single number, i.e getting the "position"
@@ -56668,8 +58265,9 @@ gets the scene current layout
 ### gui.get_layout_objects
 *Type:* FUNCTION
 Returns the sprites and links found in the text node's current layout.
-Each object's x and y identify its lower-left corner relative to the
-text node's pivot, before applying the node's scale and rotation.
+Each object's x, y and z identify its lower-left corner relative to the
+text node's origin after arc/curve mapping, before applying the node's scale and rotation.
+Flat text coordinates remain relative to the node's pivot. Width and height are layout dimensions.
 
 **Parameters**
 
@@ -57108,8 +58706,9 @@ Rich-text layout object
 - `id` (hash) - the object's <code>id</code> attribute, or its generated layout object id
 - `text_offset` (integer) - zero-based UTF-32 offset in the visible text
 - `text_length` (integer) - visible UTF-32 text length covered by the object
-- `x` (number) - unscaled lower-left x-coordinate relative to the text node's pivot
-- `y` (number) - unscaled lower-left y-coordinate relative to the text node's pivot
+- `x` (number) - local lower-left x-coordinate after arc/curve mapping
+- `y` (number) - local lower-left y-coordinate after arc/curve mapping
+- `z` (number) - local lower-left z-coordinate after curve mapping; zero for flat text and arcs
 - `width` (number) - resolved object width
 - `height` (number) - resolved object height
 - `attributes` (table<string, string>) - markup attributes keyed by name
@@ -57119,6 +58718,9 @@ Rich-text layout object
 Alters the ordering of the two supplied nodes by moving the first node
 above the second.
 If the second argument is nil the first node is moved to the top.
+The moved node adopts the reference node's parent, or becomes a root node
+if the reference is nil. Moving a node relative to one of its descendants
+raises an error and leaves the hierarchy unchanged.
 
 **Parameters**
 
@@ -57130,6 +58732,9 @@ If the second argument is nil the first node is moved to the top.
 Alters the ordering of the two supplied nodes by moving the first node
 below the second.
 If the second argument is nil the first node is moved to the bottom.
+The moved node adopts the reference node's parent, or becomes a root node
+if the reference is nil. Moving a node relative to one of its descendants
+raises an error and leaves the hierarchy unchanged.
 
 **Parameters**
 
@@ -57257,6 +58862,8 @@ gui.set_texture(n, path)
 *Type:* FUNCTION
 Tests whether a coordinate is within the bounding box of a
 node.
+Text with an arc or a curve uses its projected glyph-cluster bounds,
+including whitespace, instead of the stored rectangular size.
 
 **Parameters**
 
@@ -57406,6 +59013,8 @@ GUI property names
 - `gui.PROP_SIZE` - size property
 - `gui.PROP_SLICE9` - slice9 property
 - `gui.PROP_TRACKING` - tracking property
+- `gui.PROP_ARC_RADIUS` - circular text radius property
+- `gui.PROP_ARC_ANGLE` - circular text sweep property
 
 ### gui.reset_keyboard
 *Type:* FUNCTION
@@ -57508,8 +59117,17 @@ when operating in the gui namespace. Most notably, only these named properties i
 "inner_radius" (pie)
 "leading" (text)
 "tracking" (text)
+"arc_radius" (text)
+"arc_angle" (text)
 "slice9" (slice9)
 
+For text nodes, arc_radius is the finite signed radius of the first baseline in local units (default 100),
+centered on the node origin. Later lines retain their baseline spacing. arc_angle is the angular span
+in degrees, from 0 to 360 (default 0). Zero selects textbox layout; 360 forms a full circle.
+Arc layout ignores node size. Line Break wraps at the absolute radius times the angle in radians;
+each line preserves its laid-out character spacing along its own radius.
+A zero-radius baseline follows a straight tangent through the origin.
+Explicit newlines are preserved. Both properties also support gui.animate.
 The value to set must either be a vmath.vector4, vmath.vector3, vmath.quat or a single number and depends on the property name you want to set.
 I.e when setting the "position" property, you need to use a vmath.vector4 and when setting a single component of the property,
 such as "position.x", you need to use a single value.
@@ -57683,6 +59301,24 @@ Alpha value
 
 - `node` (node) - node to set the color for
 - `color` (vector3 | vector4) - new color
+
+### gui.set_curve
+*Type:* FUNCTION
+Maps all lines of a text node onto the same cubic Bezier chain in local space.
+Their baseline offsets follow the curve's up direction. Knots use position,
+optional in_handle/out_handle offsets, roll_degrees (default zero), and
+positive uniform scale (default one). Only the first knot accepts up: the
+initial direction to transport, default {0, 1, 0}. Its length does not set
+scale. Vectors accept vector3 or {x, y, z} tables. Handles default to zero.
+A curve overrides arc and size; Line Break wraps at its length.
+Open endpoints extrapolate their tangents. Pass nil to clear the curve.
+Each call copies and bakes the knots; call again when the path changes.
+
+**Parameters**
+
+- `node` (node) - text node
+- `knots` ({ position:vector3|number[], in_handle?:vector3|number[], out_handle?:vector3|number[], up?:vector3|number[], roll_degrees?:number, scale?:number }[] | nil) - ordered array of at least two knots, or nil to clear
+- `options` ({ closed?:boolean }) (optional) - optional table with closed (boolean, default false)
 
 ### gui.set_enabled
 *Type:* FUNCTION
@@ -59199,6 +60835,36 @@ Label API documentation
 
 ## API
 
+### arc_angle
+*Type:* PROPERTY
+Angular span available for text, between 0 and 360 degrees, inclusive.
+360 forms a full circle. Defaults to 0, which selects ordinary textbox layout. Arc layout ignores size. When
+line_break is enabled, text wraps at the arc length (absolute radius times the absolute
+angle in radians). Each line preserves its laid-out character spacing along
+its own radius. A zero-radius baseline follows a straight tangent through the origin.
+Explicit newlines and glyph-cluster size are preserved.
+
+**Examples**
+
+```
+go.set("#label", "arc_angle", 360)
+local angle = go.get("#label", "arc_angle")
+
+```
+
+### arc_radius
+*Type:* PROPERTY
+Signed radius of the first text baseline in local units, default 100.
+The arc is centered on the component origin. Later lines retain their layout baseline spacing.
+
+**Examples**
+
+```
+go.set("#label", "arc_radius", 200)
+local radius = go.get("#label", "arc_radius")
+
+```
+
 ### color
 *Type:* PROPERTY
 The color of the label. The type of the property is vector4.
@@ -59235,9 +60901,10 @@ end
 *Type:* FUNCTION
 Returns the sprites and links found in the label's current layout.
 Each entry contains type, id, the zero-based UTF-32 text_offset,
-text_length, resolved x, y, width
+text_length, resolved x, y, z, width
 and height, and an attributes table. The position is the lower-left
-object corner relative to the label's pivot, before applying scale and rotation.
+object corner after arc/curve mapping, before applying component scale and rotation.
+Flat text coordinates remain relative to the label's pivot. Width and height are layout dimensions.
 Inline resource rendering is not part of this MVP; sprites use their explicit
 dimensions or a one-em square fallback.
 
@@ -59296,11 +60963,41 @@ Rich-text layout object
 - `id` (hash) - the object's <code>id</code> attribute, or its generated layout object id
 - `text_offset` (integer) - zero-based UTF-32 offset in the visible text
 - `text_length` (integer) - visible UTF-32 text length covered by the object
-- `x` (number) - unscaled lower-left x-coordinate relative to the label's pivot
-- `y` (number) - unscaled lower-left y-coordinate relative to the label's pivot
+- `x` (number) - local lower-left x-coordinate after arc/curve mapping
+- `y` (number) - local lower-left y-coordinate after arc/curve mapping
+- `z` (number) - local lower-left z-coordinate after curve mapping; zero for flat text and arcs
 - `width` (number) - resolved object width
 - `height` (number) - resolved object height
 - `attributes` (table<string, string>) - markup attributes keyed by name
+
+### label.set_curve
+*Type:* FUNCTION
+Maps each glyph cluster onto an ordered cubic Bezier chain in local space.
+All text lines use the same curve, offset by their baseline distance along up.
+Each knot has position, optional in_handle/out_handle offsets, roll_degrees
+(default zero), and positive uniform scale (default one).
+Only the first knot accepts up, the initial direction to transport along the
+curve. It defaults to {0, 1, 0}; its length does not affect scale. Vectors can
+be vector3 values or {x, y, z} tables. Handles default to zero offsets.
+A curve overrides arc and size. Line Break wraps at the curve's length.
+Open endpoints extrapolate their tangents. Passing nil restores arc/textbox mapping.
+Each call copies and bakes the knots; call again when the path changes.
+
+**Parameters**
+
+- `url` (string | hash | url) - label component
+- `knots` ({ position:vector3|number[], in_handle?:vector3|number[], out_handle?:vector3|number[], up?:vector3|number[], roll_degrees?:number, scale?:number }[] | nil) - ordered array of at least two knots, or nil to clear
+- `options` ({ closed?:boolean }) (optional) - optional table with closed (boolean, default false)
+
+**Examples**
+
+```
+label.set_curve("#label", {
+    {position = {0, 0, 0}, out_handle = {80, 80, 0}, up = {0, 1, 0}},
+    {position = {240, 0, 0}, in_handle = {-80, -80, 0}, roll_degrees = 30, scale = 1.2},
+})
+
+```
 
 ### label.set_text
 *Type:* FUNCTION
@@ -59345,6 +61042,7 @@ end
 ### line_break
 *Type:* PROPERTY
 The line break of the label.
+In arc layout, automatic wrapping uses the arc length instead of size.x.
 This value is used to adjust the vertical spacing of characters in the text.
 The type of the property is boolean.
 
@@ -60373,6 +62071,10 @@ Model API documentation
 ### animation
 *Type:* PROPERTY
 The current animation set on the component. The type of the property is hash.
+Pass { key = hash("layer_name") } in the go.get
+options to address a layer on this model. Omit the key to address base playback.
+The name remains usable while the model retains the layer, even after its handle is destroyed.
+This property is read-only; use model.play_anim to change the animation.
 
 **Examples**
 
@@ -60391,9 +62093,20 @@ end
 ### cursor
 *Type:* PROPERTY
 The normalized animation cursor. The type of the property is number.
+Pass { key = hash("layer_name") } in the go.get
+options to address a layer on this model. Omit the key to address base playback.
+The name remains usable while the model retains the layer, even after its handle is destroyed.
  Please note that model events may not fire as expected when the cursor is manipulated directly.
+go.set accepts the same selector. Changes affect only this model's layer playback.
 
 **Examples**
+
+How to read and change a layer's cursor by name:
+```
+local cursor = go.get("#model", "cursor", { key = hash("upper_body") })
+go.set("#model", "cursor", cursor, { key = hash("upper_body") })
+
+```
 
 How to get the normalized cursor value:
 ```
@@ -60424,13 +62137,94 @@ Axis-aligned bounding box
 - `min` (vector3) - minimum local-space bounds
 - `max` (vector3) - maximum local-space bounds
 
+### model.animation_layer
+*Type:* FUNCTION
+Creates an immutable layer definition, independent of any model component.
+Reuse the returned handle in the layer property of model.play_anim.
+Each model keeps its own playback cursor, crossfade and completion callback.
+Release the definition with model.destroy_animation_layer when it is no longer
+needed. Storing or discarding the numeric handle does not affect its lifetime.
+Destroying a handle prevents reuse but leaves existing playback undisturbed.
+The base animation is evaluated first, followed by layers in increasing order.
+Layers override the pose beneath them with their weight; weights are not normalized.
+Masks select local bone transforms, including descendants of each listed bone.
+Bones still inherit movement from their parents. Missing animation channels use
+the skeleton's rest transforms. Additional layers only affect skeletal animation.
+
+**Parameters**
+
+- `name` (string | hash) - non-empty layer name
+- `options` (model.animation_layer_options) - layer configuration, copied at creation
+
+**Returns**
+
+- `layer_id` (number) - opaque layer handle
+
+**Examples**
+
+```
+local upper_body = model.animation_layer("upper_body", {
+    order = 1, weight = 0.8, bones = { "spine" }
+})
+function init(self)
+    model.play_anim("#model", "run", go.PLAYBACK_LOOP_FORWARD)
+    model.play_anim("#model", "wave", go.PLAYBACK_ONCE_FORWARD, { layer = upper_body })
+end
+
+```
+
+### model.animation_layer_options
+*Type:* STRUCT
+Model animation layer options
+
+**Members**
+
+- `order` (integer) - positive evaluation order; names and orders must be unique among layers on a model
+- `weight?` (number) - influence in [0, 1], defaults to 1; a zero-weight layer still advances and completes
+- `bones?` ((string|hash)[]) - bone names whose subtrees are selected; omit or pass an empty array to select all bones; names must exist on each target model
+
 ### model.cancel
 *Type:* FUNCTION
-Cancels all animation on a model component.
+Without a layer, cancels all animation, freezes the base pose and releases
+additional layers, without invoking their completion callbacks.
+With a layer, removes only that layer from this model. Its contribution disappears
+on the next pose update, revealing the base and remaining layers. Their playback
+is unaffected. The cancelled layer's completion callback is not invoked.
+Cancelling a layer that is not attached to the model has no effect.
+The handle remains reusable and other models using it are unaffected.
 
 **Parameters**
 
 - `url` (string | hash | url) - the model for which to cancel the animation
+- `options` (model.cancel_options) (optional) - optional cancellation properties
+
+**Examples**
+
+```
+model.cancel("#model", { layer = upper_body })
+
+```
+
+### model.cancel_options
+*Type:* STRUCT
+Model animation cancellation options
+
+**Members**
+
+- `layer?` (number) - handle returned by <a href="/ref/model#model.animation_layer">model.animation_layer</a>; omit to cancel all animation
+
+### model.destroy_animation_layer
+*Type:* FUNCTION
+Invalidates a handle returned by model.animation_layer. Further use of the
+handle, including another destroy, raises an error. Existing animations continue
+and keep the definition alive until cancelled or their model is destroyed/reloaded.
+Once-mode animations retain their final pose. Cancel individual layers before
+destroying their handle if their contribution should be removed immediately.
+Remaining definitions are released when the script context is finalized.
+
+**Parameters**
+
+- `layer_id` (number) - opaque animation layer handle
 
 ### model.get_aabb
 *Type:* FUNCTION
@@ -60555,6 +62349,12 @@ end
 *Type:* FUNCTION
 Plays an animation on a model component with specified playback
 mode and parameters.
+With play_properties.layer, only playback on that layer is replaced. Other
+layers and base playback continue independently. blend_duration crossfades
+within the selected layer, or fades its influence in on first use. Once-mode
+animations hold their final pose until replaced or cancelled. Layered completion
+callbacks and messages include the layer name hash in message.layer.
+Base playback omits this field. Callback arguments are unchanged.
 An optional completion callback function can be provided that will be called when
 the animation has completed playing. If no function is provided,
 a model_animation_done message is sent to the script that started the animation.
@@ -60616,6 +62416,7 @@ Model animation playback properties
 
 - `blend_duration?` (number) - duration of a linear blend from the current animation
 - `offset?` (number) - normalized initial animation cursor
+- `layer?` (number) - animation layer returned by <a href="/ref/model#model.animation_layer">model.animation_layer</a>; omit to play on the base layer
 - `playback_rate?` (number) - positive animation playback rate
 
 ### model.reset_constant
@@ -60702,6 +62503,7 @@ go.PLAYBACK_ONCE_PINGPONG
 
 - `animation_id` (hash) - the id of the completed animation
 - `playback` (go.PLAYBACK) - the playback mode of the completed animation
+- `layer` (hash) - the layer name for layered playback; absent for base playback
 
 **Examples**
 
@@ -60719,6 +62521,10 @@ end
 ### playback_rate
 *Type:* PROPERTY
 The animation playback rate. A multiplier to the animation playback rate. The type of the property is number.
+Pass { key = hash("layer_name") } in the go.get
+options to address a layer on this model. Omit the key to address base playback.
+The name remains usable while the model retains the layer, even after its handle is destroyed.
+go.set accepts the same selector. Changes affect only this model's layer playback.
 
 **Examples**
 
@@ -63727,6 +65533,20 @@ render.set_blend_equation_separate(graphics.BLEND_EQUATION_ADD,
 
 ### render.set_blend_func
 *Type:* FUNCTION
+Specifies the arithmetic used when computing pixel values that are written to the frame
+buffer. In RGBA mode, pixels can be drawn using a function that blends the source RGBA
+pixel values with the destination pixel values already in the frame buffer.
+Blending is initially disabled.
+source_factor specifies which method is used to scale the source color components.
+destination_factor specifies which method is used to scale the destination color
+components.
+Source color components are referred to as (Rs,Gs,Bs,As).
+Destination color components are referred to as (Rd,Gd,Bd,Ad).
+The color specified by setting the blendcolor is referred to as (Rc,Gc,Bc,Ac).
+The source scale factor is referred to as (sR,sG,sB,sA).
+The destination scale factor is referred to as (dR,dG,dB,dA).
+The color values have integer values between 0 and (kR,kG,kB,kA), where kc = 2mc - 1 and mc is the number of bitplanes for that color. I.e for 8 bit color depth, color values are between 0 and 255.
+/*# sets the blending function
 Specifies the arithmetic used when computing pixel values that are written to the frame
 buffer. In RGBA mode, pixels can be drawn using a function that blends the source RGBA
 pixel values with the destination pixel values already in the frame buffer.
@@ -71744,6 +73564,38 @@ On platforms that does not support dimming, window.DIMMING_UNKNOWN is always ret
 **Returns**
 
 - `mode` (window.DIMMING) - The mode for screen dimming
+
+### window.get_display_density
+*Type:* FUNCTION
+Returns a platform specific estimate of the display density, in dots per inch. Returns 96 on
+platforms that do not support it. This is not the same value as window.get_display_scale(),
+which reports the ratio between framebuffer pixels and logical pixels and is therefore 1 on most
+mobile devices.
+The value is a logical density used for pixel scaling rather than a measurement of the display:
+the density bucket on Android, which a user or an OEM can override and which densityDpi reports,
+the native scale of the screen expressed as dpi on iOS, the device pixel ratio expressed as dpi on
+HTML5 and the monitor size on desktop platforms.
+Use it together with window.get_display_density_scale() to scale sizes against a reference
+density rather than to measure the display.
+
+**Returns**
+
+- `density` (number) - platform specific display density estimate in dots per inch
+
+### window.get_display_density_scale
+*Type:* FUNCTION
+Returns the display density divided by a reference density, which is the multiplier UI code
+multiplies its sizes with. A common reference is 160 dots per inch, the Android mdpi baseline that
+density values are normally expressed against; a project tuned against another baseline passes
+that one instead.
+
+**Parameters**
+
+- `reference_dpi` (number) - reference density in dots per inch
+
+**Returns**
+
+- `scale` (number) - display density divided by the reference density
 
 ### window.get_display_scale
 *Type:* FUNCTION

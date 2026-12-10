@@ -1347,7 +1347,7 @@ Set the body name.
 **Parameters**
 
 - `body` (b2Body) - body
-- `name` (string) - body name
+- `name` (string) - body name, truncated to 10 characters
 
 ### b2d.body.set_sleep_threshold
 *Type:* FUNCTION

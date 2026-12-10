@@ -159,15 +159,6 @@ Enable or disable world sleeping.
 - `world` (b2World) - world
 - `enable` (boolean) - true to allow sleeping
 
-### b2d.world.enable_speculative
-*Type:* FUNCTION
-Enable or disable speculative collision.
-
-**Parameters**
-
-- `world` (b2World) - world
-- `enable` (boolean) - true to enable speculative collision
-
 ### b2d.world.enable_warm_starting
 *Type:* FUNCTION
 Enable or disable warm starting.
@@ -431,16 +422,6 @@ Set the hit event threshold.
 
 - `world` (b2World) - world
 - `threshold` (number) - hit event threshold in project units per second
-
-### b2d.world.set_joint_tuning
-*Type:* FUNCTION
-Set joint solver tuning.
-
-**Parameters**
-
-- `world` (b2World) - world
-- `hertz` (number) - joint stiffness frequency in hertz
-- `damping_ratio` (number) - joint damping ratio
 
 ### b2d.world.set_maximum_linear_speed
 *Type:* FUNCTION

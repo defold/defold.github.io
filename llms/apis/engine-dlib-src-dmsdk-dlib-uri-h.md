@@ -52,11 +52,11 @@ Parse URI and split in three parts. (scheme, location, path)
 **Parameters**
 
 - `uri` (const char*) - URI to parse
-- `parts` (dmURI::Parts) - Result
+- `parts` (dmURI::Parts) - Result, valid only when RESULT_OK is returned
 
 **Returns**
 
-- `RESULT_OK` - on success
+- `RESULT_OK` - on success, RESULT_TOO_SMALL_BUFFER if a URI component does not fit including its null terminator
 
 ### dmURI::Parts
 *Type:* STRUCT

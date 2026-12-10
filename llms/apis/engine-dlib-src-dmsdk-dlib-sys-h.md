@@ -11,6 +11,18 @@ Sys allocation functions
 
 ## API
 
+### ChDir
+*Type:* FUNCTION
+Change the process current working directory for all threads.
+
+**Parameters**
+
+- `path` (const char*) - directory to change to
+
+**Returns**
+
+- `result` (dmSys::Result) - RESULT_OK on success, or a filesystem error
+
 ### Exists
 *Type:* FUNCTION
 Checks if a path exists
@@ -22,6 +34,35 @@ Checks if a path exists
 **Returns**
 
 - `result` (bool) - true on success
+
+### GetAbsolutePath
+*Type:* FUNCTION
+Resolve a path against the current working directory without requiring it to exist.
+Buffer contents are unspecified on failure.
+
+**Parameters**
+
+- `path` (const char*) - null-terminated input path, which must not overlap path_out
+- `path_out` (char*) - caller-owned output buffer
+- `path_len` (uint32_t) - output buffer size, including the terminating null
+
+**Returns**
+
+- `result` (dmSys::Result) - RESULT_OK on success, RESULT_INVAL if the buffer is too small, or another filesystem error
+
+### GetCwd
+*Type:* FUNCTION
+Get the current working directory of the process.
+Buffer contents are unspecified on failure.
+
+**Parameters**
+
+- `path` (char*) - caller-owned output buffer
+- `path_len` (uint32_t) - output buffer size, including the terminating null
+
+**Returns**
+
+- `result` (dmSys::Result) - RESULT_OK on success, RESULT_INVAL if the buffer size is invalid or too small, or another filesystem error
 
 ### Rename
 *Type:* FUNCTION

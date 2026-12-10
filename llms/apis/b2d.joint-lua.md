@@ -108,20 +108,6 @@ Create a mouse joint.
 
 - `joint` (b2Joint) - created joint
 
-### b2d.joint.create_mouse
-*Type:* FUNCTION
-Create a mouse joint.
-
-**Parameters**
-
-- `body_a` (b2Body) - first body
-- `body_b` (b2Body) - second body
-- `definition` (b2d.joint.mouse_definition) (optional) - optional joint definition
-
-**Returns**
-
-- `joint` (b2Joint) - created joint
-
 ### b2d.joint.create_prismatic
 *Type:* FUNCTION
 Create a prismatic joint.
@@ -373,11 +359,11 @@ Get the world anchor on body B.
 
 ### b2d.joint.get_angular_damping_ratio
 *Type:* FUNCTION
-Get weld joint angular damping ratio.
+Get weld or motor joint angular damping ratio.
 
 **Parameters**
 
-- `joint` (b2Joint) - weld joint
+- `joint` (b2Joint) - weld or motor joint
 
 **Returns**
 
@@ -385,19 +371,19 @@ Get weld joint angular damping ratio.
 
 ### b2d.joint.get_angular_hertz
 *Type:* FUNCTION
-Get weld joint angular frequency.
+Get weld or motor joint angular frequency.
 
 **Parameters**
 
-- `joint` (b2Joint) - weld joint
+- `joint` (b2Joint) - weld or motor joint
 
 **Returns**
 
 - `hertz` (number) - frequency in hertz
 
-### b2d.joint.get_angular_offset
+### b2d.joint.get_angular_velocity
 *Type:* FUNCTION
-Get motor joint angular offset.
+Get motor joint angular velocity.
 
 **Parameters**
 
@@ -405,7 +391,7 @@ Get motor joint angular offset.
 
 **Returns**
 
-- `offset` (number) - angular offset in radians
+- `value` (number) - angular velocity
 
 ### b2d.joint.get_body_a
 *Type:* FUNCTION
@@ -479,17 +465,18 @@ Get whether connected bodies can collide.
 
 - `collide` (boolean) - true if connected bodies can collide
 
-### b2d.joint.get_correction_factor
+### b2d.joint.get_constraint_tuning
 *Type:* FUNCTION
-Get motor joint correction factor.
+Get the stiffness of an individual joint constraint (Box2D v3).
 
 **Parameters**
 
-- `joint` (b2Joint) - motor joint
+- `joint` (b2Joint) - joint
 
 **Returns**
 
-- `factor` (number) - correction factor
+- `hertz` (number) - constraint frequency in hertz
+- `damping_ratio` (number) - constraint damping ratio
 
 ### b2d.joint.get_current_length
 *Type:* FUNCTION
@@ -521,7 +508,7 @@ Alias for b2d.joint.get_spring_damping_ratio.
 
 **Parameters**
 
-- `joint` (b2Joint) - distance, mouse, prismatic, revolute, or wheel joint
+- `joint` (b2Joint) - distance, prismatic, revolute, or wheel joint
 
 **Returns**
 
@@ -545,7 +532,7 @@ Alias for b2d.joint.get_spring_hertz.
 
 **Parameters**
 
-- `joint` (b2Joint) - distance, mouse, prismatic, revolute, or wheel joint
+- `joint` (b2Joint) - distance, prismatic, revolute, or wheel joint
 
 **Returns**
 
@@ -593,7 +580,7 @@ Alias for b2d.joint.get_spring_hertz.
 
 **Parameters**
 
-- `joint` (b2Joint) - distance, mouse, prismatic, revolute, or wheel joint
+- `joint` (b2Joint) - distance, prismatic, revolute, or wheel joint
 
 **Returns**
 
@@ -757,11 +744,11 @@ Get rope limit state.
 
 ### b2d.joint.get_linear_damping_ratio
 *Type:* FUNCTION
-Get weld joint linear damping ratio.
+Get weld or motor joint linear damping ratio.
 
 **Parameters**
 
-- `joint` (b2Joint) - weld joint
+- `joint` (b2Joint) - weld or motor joint
 
 **Returns**
 
@@ -769,19 +756,19 @@ Get weld joint linear damping ratio.
 
 ### b2d.joint.get_linear_hertz
 *Type:* FUNCTION
-Get weld joint linear frequency.
+Get weld or motor joint linear frequency.
 
 **Parameters**
 
-- `joint` (b2Joint) - weld joint
+- `joint` (b2Joint) - weld or motor joint
 
 **Returns**
 
 - `hertz` (number) - frequency in hertz
 
-### b2d.joint.get_linear_offset
+### b2d.joint.get_linear_velocity
 *Type:* FUNCTION
-Get motor joint linear offset.
+Get motor joint linear velocity.
 
 **Parameters**
 
@@ -789,35 +776,11 @@ Get motor joint linear offset.
 
 **Returns**
 
-- `offset` (vector3) - linear offset in project units
+- `value` (vector3) - linear velocity
 
 ### b2d.joint.get_local_anchor_a
 *Type:* FUNCTION
 Get the local anchor on body A.
-
-**Parameters**
-
-- `joint` (b2Joint) - joint
-
-**Returns**
-
-- `anchor` (vector3) - local anchor
-
-### b2d.joint.get_local_anchor_a
-*Type:* FUNCTION
-Get the local anchor on body A.
-
-**Parameters**
-
-- `joint` (b2Joint) - joint
-
-**Returns**
-
-- `anchor` (vector3) - local anchor
-
-### b2d.joint.get_local_anchor_b
-*Type:* FUNCTION
-Get the local anchor on body B.
 
 **Parameters**
 
@@ -851,6 +814,30 @@ Get the local axis on body A.
 
 - `axis` (vector3) - local axis
 
+### b2d.joint.get_local_frame_a
+*Type:* FUNCTION
+Get the local frame on body A.
+
+**Parameters**
+
+- `joint` (b2Joint) - joint
+
+**Returns**
+
+- `frame` (b2d.transform) - Local frame with position (vector3) and angle (radians).
+
+### b2d.joint.get_local_frame_b
+*Type:* FUNCTION
+Get the local frame on body B.
+
+**Parameters**
+
+- `joint` (b2Joint) - joint
+
+**Returns**
+
+- `frame` (b2d.transform) - Local frame with position (vector3) and angle (radians).
+
 ### b2d.joint.get_lower_limit
 *Type:* FUNCTION
 Get the lower joint limit.
@@ -882,18 +869,6 @@ Get maximum force.
 **Parameters**
 
 - `joint` (b2Joint) - mouse or friction joint
-
-**Returns**
-
-- `force` (number) - maximum force
-
-### b2d.joint.get_max_force
-*Type:* FUNCTION
-Get maximum force.
-
-**Parameters**
-
-- `joint` (b2Joint) - mouse or motor joint
 
 **Returns**
 
@@ -971,6 +946,30 @@ Get maximum motor torque.
 
 - `torque` (number) - maximum motor torque
 
+### b2d.joint.get_max_spring_force
+*Type:* FUNCTION
+Get motor joint max spring force.
+
+**Parameters**
+
+- `joint` (b2Joint) - motor joint
+
+**Returns**
+
+- `value` (number) - max spring force
+
+### b2d.joint.get_max_spring_torque
+*Type:* FUNCTION
+Get motor joint max spring torque.
+
+**Parameters**
+
+- `joint` (b2Joint) - motor joint
+
+**Returns**
+
+- `value` (number) - max spring torque
+
 ### b2d.joint.get_max_torque
 *Type:* FUNCTION
 Get maximum torque.
@@ -983,7 +982,19 @@ Get maximum torque.
 
 - `torque` (number) - maximum torque
 
-### b2d.joint.get_max_torque
+### b2d.joint.get_max_velocity_force
+*Type:* FUNCTION
+Get motor joint max velocity force.
+
+**Parameters**
+
+- `joint` (b2Joint) - motor joint
+
+**Returns**
+
+- `value` (number) - max velocity force
+
+### b2d.joint.get_max_velocity_torque
 *Type:* FUNCTION
 Get maximum torque.
 
@@ -1093,18 +1104,6 @@ Get the target for a mouse joint.
 
 - `target` (vector3) - world target
 
-### b2d.joint.get_mouse_target
-*Type:* FUNCTION
-Get the target for a mouse joint.
-
-**Parameters**
-
-- `joint` (b2Joint) - mouse joint
-
-**Returns**
-
-- `target` (vector3) - world target
-
 ### b2d.joint.get_ratio
 *Type:* FUNCTION
 Get joint ratio.
@@ -1179,18 +1178,6 @@ Get the reference angle.
 
 - `angle` (number) - reference angle in radians
 
-### b2d.joint.get_reference_angle
-*Type:* FUNCTION
-Get weld joint reference angle.
-
-**Parameters**
-
-- `joint` (b2Joint) - weld joint
-
-**Returns**
-
-- `angle` (number) - reference angle in radians
-
 ### b2d.joint.get_spring_damping_ratio
 *Type:* FUNCTION
 Alias for b2d.joint.get_damping_ratio.
@@ -1209,7 +1196,7 @@ Get spring damping ratio.
 
 **Parameters**
 
-- `joint` (b2Joint) - distance, mouse, prismatic, revolute, or wheel joint
+- `joint` (b2Joint) - distance, prismatic, revolute, or wheel joint
 
 **Returns**
 
@@ -1221,7 +1208,7 @@ Get spring frequency.
 
 **Parameters**
 
-- `joint` (b2Joint) - distance, mouse, prismatic, revolute, or wheel joint
+- `joint` (b2Joint) - distance, prismatic, revolute, or wheel joint
 
 **Returns**
 
@@ -1404,30 +1391,30 @@ Box2D joint limit states.
 
 ### b2d.joint.set_angular_damping_ratio
 *Type:* FUNCTION
-Set weld joint angular damping ratio.
+Set weld or motor joint angular damping ratio.
 
 **Parameters**
 
-- `joint` (b2Joint) - weld joint
+- `joint` (b2Joint) - weld or motor joint
 - `ratio` (number) - damping ratio
 
 ### b2d.joint.set_angular_hertz
 *Type:* FUNCTION
-Set weld joint angular frequency.
+Set weld or motor joint angular frequency.
 
 **Parameters**
 
-- `joint` (b2Joint) - weld joint
+- `joint` (b2Joint) - weld or motor joint
 - `hertz` (number) - frequency in hertz
 
-### b2d.joint.set_angular_offset
+### b2d.joint.set_angular_velocity
 *Type:* FUNCTION
-Set motor joint angular offset.
+Set motor joint angular velocity.
 
 **Parameters**
 
 - `joint` (b2Joint) - motor joint
-- `offset` (number) - angular offset in radians
+- `value` (number) - angular velocity
 
 ### b2d.joint.set_collide_connected
 *Type:* FUNCTION
@@ -1438,14 +1425,15 @@ Set whether connected bodies can collide.
 - `joint` (b2Joint) - joint
 - `collide` (boolean) - true if connected bodies can collide
 
-### b2d.joint.set_correction_factor
+### b2d.joint.set_constraint_tuning
 *Type:* FUNCTION
-Set motor joint correction factor.
+Replaces world-wide joint tuning in Box2D 3.2.
 
 **Parameters**
 
-- `joint` (b2Joint) - motor joint
-- `factor` (number) - correction factor
+- `joint` (b2Joint) - joint
+- `hertz` (number) - constraint frequency in hertz
+- `damping_ratio` (number) - constraint damping ratio
 
 ### b2d.joint.set_damping_ratio
 *Type:* FUNCTION
@@ -1462,7 +1450,7 @@ Alias for b2d.joint.set_spring_damping_ratio.
 
 **Parameters**
 
-- `joint` (b2Joint) - distance, mouse, prismatic, revolute, or wheel joint
+- `joint` (b2Joint) - distance, prismatic, revolute, or wheel joint
 - `ratio` (number) - damping ratio
 
 ### b2d.joint.set_frequency
@@ -1480,7 +1468,7 @@ Alias for b2d.joint.set_spring_hertz.
 
 **Parameters**
 
-- `joint` (b2Joint) - distance, mouse, prismatic, revolute, or wheel joint
+- `joint` (b2Joint) - distance, prismatic, revolute, or wheel joint
 - `frequency` (number) - frequency in hertz
 
 ### b2d.joint.set_hertz
@@ -1498,7 +1486,7 @@ Alias for b2d.joint.set_spring_hertz.
 
 **Parameters**
 
-- `joint` (b2Joint) - distance, mouse, prismatic, revolute, or wheel joint
+- `joint` (b2Joint) - distance, prismatic, revolute, or wheel joint
 - `hertz` (number) - frequency in hertz
 
 ### b2d.joint.set_length
@@ -1551,30 +1539,48 @@ Set joint limits.
 
 ### b2d.joint.set_linear_damping_ratio
 *Type:* FUNCTION
-Set weld joint linear damping ratio.
+Set weld or motor joint linear damping ratio.
 
 **Parameters**
 
-- `joint` (b2Joint) - weld joint
+- `joint` (b2Joint) - weld or motor joint
 - `ratio` (number) - damping ratio
 
 ### b2d.joint.set_linear_hertz
 *Type:* FUNCTION
-Set weld joint linear frequency.
+Set weld or motor joint linear frequency.
 
 **Parameters**
 
-- `joint` (b2Joint) - weld joint
+- `joint` (b2Joint) - weld or motor joint
 - `hertz` (number) - frequency in hertz
 
-### b2d.joint.set_linear_offset
+### b2d.joint.set_linear_velocity
 *Type:* FUNCTION
-Set motor joint linear offset.
+Set motor joint linear velocity.
 
 **Parameters**
 
 - `joint` (b2Joint) - motor joint
-- `offset` (vector3) - linear offset in project units
+- `value` (vector3) - linear velocity
+
+### b2d.joint.set_local_frame_a
+*Type:* FUNCTION
+Set the local frame on body A.
+
+**Parameters**
+
+- `joint` (b2Joint) - joint
+- `frame` (b2d.transform) - Local frame with optional position (vector3) and angle (radians). Omitted fields are preserved.
+
+### b2d.joint.set_local_frame_b
+*Type:* FUNCTION
+Set the local frame on body B.
+
+**Parameters**
+
+- `joint` (b2Joint) - joint
+- `frame` (b2d.transform) - Local frame with optional position (vector3) and angle (radians). Omitted fields are preserved.
 
 ### b2d.joint.set_max_force
 *Type:* FUNCTION
@@ -1583,15 +1589,6 @@ Set maximum force.
 **Parameters**
 
 - `joint` (b2Joint) - mouse or friction joint
-- `force` (number) - maximum force
-
-### b2d.joint.set_max_force
-*Type:* FUNCTION
-Set maximum force.
-
-**Parameters**
-
-- `joint` (b2Joint) - mouse or motor joint
 - `force` (number) - maximum force
 
 ### b2d.joint.set_max_length
@@ -1648,6 +1645,24 @@ Set maximum motor torque.
 - `joint` (b2Joint) - revolute or wheel joint
 - `torque` (number) - maximum motor torque
 
+### b2d.joint.set_max_spring_force
+*Type:* FUNCTION
+Set motor joint max spring force.
+
+**Parameters**
+
+- `joint` (b2Joint) - motor joint
+- `value` (number) - max spring force
+
+### b2d.joint.set_max_spring_torque
+*Type:* FUNCTION
+Set motor joint max spring torque.
+
+**Parameters**
+
+- `joint` (b2Joint) - motor joint
+- `value` (number) - max spring torque
+
 ### b2d.joint.set_max_torque
 *Type:* FUNCTION
 Set maximum torque.
@@ -1657,7 +1672,16 @@ Set maximum torque.
 - `joint` (b2Joint) - friction joint
 - `torque` (number) - maximum torque
 
-### b2d.joint.set_max_torque
+### b2d.joint.set_max_velocity_force
+*Type:* FUNCTION
+Set motor joint max velocity force.
+
+**Parameters**
+
+- `joint` (b2Joint) - motor joint
+- `value` (number) - max velocity force
+
+### b2d.joint.set_max_velocity_torque
 *Type:* FUNCTION
 Set maximum torque.
 
@@ -1702,15 +1726,6 @@ Set the target for a mouse joint.
 - `joint` (b2Joint) - mouse joint
 - `target` (vector3) - world target
 
-### b2d.joint.set_mouse_target
-*Type:* FUNCTION
-Set the target for a mouse joint.
-
-**Parameters**
-
-- `joint` (b2Joint) - mouse joint
-- `target` (vector3) - world target
-
 ### b2d.joint.set_ratio
 *Type:* FUNCTION
 Set gear joint ratio.
@@ -1719,15 +1734,6 @@ Set gear joint ratio.
 
 - `joint` (b2Joint) - gear joint
 - `ratio` (number) - gear ratio
-
-### b2d.joint.set_reference_angle
-*Type:* FUNCTION
-Set weld joint reference angle.
-
-**Parameters**
-
-- `joint` (b2Joint) - weld joint
-- `angle` (number) - reference angle in radians
 
 ### b2d.joint.set_spring_damping_ratio
 *Type:* FUNCTION
@@ -1744,7 +1750,7 @@ Set spring damping ratio.
 
 **Parameters**
 
-- `joint` (b2Joint) - distance, mouse, prismatic, revolute, or wheel joint
+- `joint` (b2Joint) - distance, prismatic, revolute, or wheel joint
 - `ratio` (number) - damping ratio
 
 ### b2d.joint.set_spring_hertz
@@ -1753,7 +1759,7 @@ Set spring frequency.
 
 **Parameters**
 
-- `joint` (b2Joint) - distance, mouse, prismatic, revolute, or wheel joint
+- `joint` (b2Joint) - distance, prismatic, revolute, or wheel joint
 - `hertz` (number) - frequency in hertz
 
 ### b2d.joint.wake_bodies

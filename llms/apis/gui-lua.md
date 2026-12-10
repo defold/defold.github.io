@@ -96,7 +96,7 @@ together. See the examples below for more information.
 - `to` (number | vector3 | vector4 | quaternion) - target property value
 - `easing` (gui.EASING | vector) - easing to use during animation.
      Either specify one of the <code>gui.EASING_*</code> constants or provide a
-     <span class="type"><a href="../vmath-lua/#vector">vector</a></span> with a custom curve. See the <a href="/manuals/animation#_easing">animation guide</a> for more information.
+     <span class="type"><a href="../vmath-lua/#vector">vector</a></span> with a custom curve. See the <a href="/manuals/property-animation/#easing">animation guide</a> for more information.
 - `duration` (number) - duration of the animation in seconds.
 - `delay` (number) (optional) - delay before the animation starts in seconds.
 - `complete_function` (fun(self:script_instance, node:node)) (optional) - function to call when the
@@ -181,6 +181,8 @@ If one or more animations of the specified node is currently running (started by
 <li><code>"inner_radius"</code> (pie)</li>
 <li><code>"leading"</code> (text)</li>
 <li><code>"tracking"</code> (text)</li>
+<li><code>"arc_radius"</code> (text)</li>
+<li><code>"arc_angle"</code> (text)</li>
 <li><code>"slice9"</code> (slice9)</li>
 </ul>
 
@@ -374,6 +376,8 @@ when operating in the gui namespace. Most notably, only these explicitly named p
 "inner_radius" (pie)
 "leading" (text)
 "tracking" (text)
+"arc_radius" (text)
+"arc_angle" (text)
 "slice9" (slice9)
 
 The value returned will either be a vmath.vector4 or a single number, i.e getting the "position"
@@ -709,8 +713,9 @@ gets the scene current layout
 ### gui.get_layout_objects
 *Type:* FUNCTION
 Returns the sprites and links found in the text node's current layout.
-Each object's x and y identify its lower-left corner relative to the
-text node's pivot, before applying the node's scale and rotation.
+Each object's x, y and z identify its lower-left corner relative to the
+text node's origin after arc/curve mapping, before applying the node's scale and rotation.
+Flat text coordinates remain relative to the node's pivot. Width and height are layout dimensions.
 
 **Parameters**
 
@@ -1149,8 +1154,9 @@ Rich-text layout object
 - `id` (hash) - the object's <code>id</code> attribute, or its generated layout object id
 - `text_offset` (integer) - zero-based UTF-32 offset in the visible text
 - `text_length` (integer) - visible UTF-32 text length covered by the object
-- `x` (number) - unscaled lower-left x-coordinate relative to the text node's pivot
-- `y` (number) - unscaled lower-left y-coordinate relative to the text node's pivot
+- `x` (number) - local lower-left x-coordinate after arc/curve mapping
+- `y` (number) - local lower-left y-coordinate after arc/curve mapping
+- `z` (number) - local lower-left z-coordinate after curve mapping; zero for flat text and arcs
 - `width` (number) - resolved object width
 - `height` (number) - resolved object height
 - `attributes` (table<string, string>) - markup attributes keyed by name
@@ -1160,6 +1166,9 @@ Rich-text layout object
 Alters the ordering of the two supplied nodes by moving the first node
 above the second.
 If the second argument is nil the first node is moved to the top.
+The moved node adopts the reference node's parent, or becomes a root node
+if the reference is nil. Moving a node relative to one of its descendants
+raises an error and leaves the hierarchy unchanged.
 
 **Parameters**
 
@@ -1171,6 +1180,9 @@ If the second argument is nil the first node is moved to the top.
 Alters the ordering of the two supplied nodes by moving the first node
 below the second.
 If the second argument is nil the first node is moved to the bottom.
+The moved node adopts the reference node's parent, or becomes a root node
+if the reference is nil. Moving a node relative to one of its descendants
+raises an error and leaves the hierarchy unchanged.
 
 **Parameters**
 
@@ -1298,6 +1310,8 @@ gui.set_texture(n, path)
 *Type:* FUNCTION
 Tests whether a coordinate is within the bounding box of a
 node.
+Text with an arc or a curve uses its projected glyph-cluster bounds,
+including whitespace, instead of the stored rectangular size.
 
 **Parameters**
 
@@ -1447,6 +1461,8 @@ GUI property names
 - `gui.PROP_SIZE` - size property
 - `gui.PROP_SLICE9` - slice9 property
 - `gui.PROP_TRACKING` - tracking property
+- `gui.PROP_ARC_RADIUS` - circular text radius property
+- `gui.PROP_ARC_ANGLE` - circular text sweep property
 
 ### gui.reset_keyboard
 *Type:* FUNCTION
@@ -1549,8 +1565,17 @@ when operating in the gui namespace. Most notably, only these named properties i
 "inner_radius" (pie)
 "leading" (text)
 "tracking" (text)
+"arc_radius" (text)
+"arc_angle" (text)
 "slice9" (slice9)
 
+For text nodes, arc_radius is the finite signed radius of the first baseline in local units (default 100),
+centered on the node origin. Later lines retain their baseline spacing. arc_angle is the angular span
+in degrees, from 0 to 360 (default 0). Zero selects textbox layout; 360 forms a full circle.
+Arc layout ignores node size. Line Break wraps at the absolute radius times the angle in radians;
+each line preserves its laid-out character spacing along its own radius.
+A zero-radius baseline follows a straight tangent through the origin.
+Explicit newlines are preserved. Both properties also support gui.animate.
 The value to set must either be a vmath.vector4, vmath.vector3, vmath.quat or a single number and depends on the property name you want to set.
 I.e when setting the "position" property, you need to use a vmath.vector4 and when setting a single component of the property,
 such as "position.x", you need to use a single value.
@@ -1724,6 +1749,24 @@ Alpha value
 
 - `node` (node) - node to set the color for
 - `color` (vector3 | vector4) - new color
+
+### gui.set_curve
+*Type:* FUNCTION
+Maps all lines of a text node onto the same cubic Bezier chain in local space.
+Their baseline offsets follow the curve's up direction. Knots use position,
+optional in_handle/out_handle offsets, roll_degrees (default zero), and
+positive uniform scale (default one). Only the first knot accepts up: the
+initial direction to transport, default {0, 1, 0}. Its length does not set
+scale. Vectors accept vector3 or {x, y, z} tables. Handles default to zero.
+A curve overrides arc and size; Line Break wraps at its length.
+Open endpoints extrapolate their tangents. Pass nil to clear the curve.
+Each call copies and bakes the knots; call again when the path changes.
+
+**Parameters**
+
+- `node` (node) - text node
+- `knots` ({ position:vector3|number[], in_handle?:vector3|number[], out_handle?:vector3|number[], up?:vector3|number[], roll_degrees?:number, scale?:number }[] | nil) - ordered array of at least two knots, or nil to clear
+- `options` ({ closed?:boolean }) (optional) - optional table with closed (boolean, default false)
 
 ### gui.set_enabled
 *Type:* FUNCTION
