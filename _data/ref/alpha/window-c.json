@@ -17,7 +17,7 @@
         },
         {
             "brief": "window close callback",
-            "description": "Called when the window is requested to close.\nReturn non-zero to allow close, or zero to cancel close.",
+            "description": "Called when the window is requested to close.\nOn desktop, returning non-zero or leaving the callback unset allows the native window\nto close immediately. Return zero to keep it open.\nAn application with live graphics should record the request and return zero. Stop\nsubmitting graphics work, let pending uploads finish, and close graphics while the\nupload worker can still release its auxiliary context. Then call WindowClose().",
             "error": "",
             "examples": "",
             "language": "",
@@ -264,6 +264,11 @@
                 {
                     "doc": "Focus the window when shown on desktop platforms (default: 1)",
                     "name": "m_FocusOnShow",
+                    "type": "uint8_t:1"
+                },
+                {
+                    "doc": "Restore and save this window's placement when DM_WINDOW_STATE supplies a storage path (default: 0)",
+                    "name": "m_StorePlacement",
                     "type": "uint8_t:1"
                 }
             ],
