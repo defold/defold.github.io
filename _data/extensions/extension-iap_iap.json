@@ -72,6 +72,45 @@
             "type": "FUNCTION"
         },
         {
+            "description": "Asynchronously request the current store account's country without listing products. Google Play and Amazon return a two-letter ISO 3166-1 alpha-2 code (for example `US`). On iOS 13 and later, the App Store returns a three-letter ISO 3166-1 alpha-3 storefront code (for example `USA`). Earlier iOS versions and Facebook Canvas (HTML5) return an error through the callback. Request the country each time you need it, as the account's storefront can change. Never store the Google Play result or save the App Store result with customer data. Both stores prohibit using the result to build or enrich customer profiles or to track customers for advertising or marketing. See the [Google Play Billing guide](https://developer.android.com/google/play/billing/integrate#query-billing-configuration) and the [StoreKit reference](https://developer.apple.com/documentation/storekit/skstorefront).",
+            "examples": "<div class=\"codehilite\"><pre><span></span><code><span class=\"n\">iap</span><span class=\"p\">.</span><span class=\"n\">get_country</span><span class=\"p\">(</span><span class=\"kr\">function</span><span class=\"p\">(</span><span class=\"n\">self</span><span class=\"p\">,</span> <span class=\"n\">country</span><span class=\"p\">,</span> <span class=\"nb\">error</span><span class=\"p\">)</span>\n    <span class=\"kr\">if</span> <span class=\"nb\">error</span> <span class=\"kr\">then</span>\n        <span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">error</span><span class=\"p\">.</span><span class=\"n\">error</span><span class=\"p\">,</span> <span class=\"n\">error</span><span class=\"p\">.</span><span class=\"n\">reason</span><span class=\"p\">)</span>\n    <span class=\"kr\">else</span>\n        <span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">country</span><span class=\"p\">)</span>\n    <span class=\"kr\">end</span>\n<span class=\"kr\">end</span><span class=\"p\">)</span>\n</code></pre></div>",
+            "name": "iap.get_country",
+            "parameters": [
+                {
+                    "doc": "Called once with the result of this request.",
+                    "name": "callback",
+                    "parameters": [
+                        {
+                            "doc": "The current object.",
+                            "name": "self",
+                            "types": [
+                                "object"
+                            ]
+                        },
+                        {
+                            "doc": "The store country code, or `nil` on error.",
+                            "name": "country",
+                            "types": [
+                                "string"
+                            ]
+                        },
+                        {
+                            "doc": "A table with an `error` message and an IAP `reason` code, or `nil` on success. Google Play errors with a billing result also include `billing_code` and `billing_message`.",
+                            "name": "error",
+                            "types": [
+                                "table"
+                            ]
+                        }
+                    ],
+                    "types": [
+                        "function"
+                    ]
+                }
+            ],
+            "returnvalues": [],
+            "type": "FUNCTION"
+        },
+        {
             "description": "Get current iap provider",
             "examples": "",
             "name": "iap.get_provider_id",
