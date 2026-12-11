@@ -15,6 +15,7 @@ These are per-example files generated for LLM usage.
 - [Flipbook animation](https://defold.com/llms/examples/animation/flipbook.md) - This example shows how to use a flipbook animation in a sprite
 - [Handle Spine IK constraints](https://defold.com/llms/examples/animation/spine_ik.md) - Learn how to control Spine IK constraints by assigning a game object as the IK target
 - [Infinite Scroll Animation](https://defold.com/llms/examples/animation/infinite-scroll-animation.md) - Learn how to make infinite scroll for all objects on your level with only two scripts
+- [Skeletal animation layers](https://defold.com/llms/examples/animation/3d_animations_layers.md) - How to blend two animations for 3D model - a character running and swinging hand
 - [Spine animation](https://defold.com/llms/examples/animation/spine.md) - This example shows Spine bone animation that blends when animation switches
 - [Spinner animation](https://defold.com/llms/examples/animation/spinner.md) - This example shows how a game object is rotated in discrete steps, matching the graphics of the progress spinner
 - [Tween animation](https://defold.com/llms/examples/animation/basic_tween.md) - This example shows how to tween animate the position of a game object
