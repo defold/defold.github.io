@@ -1,8 +1,8 @@
 ---
 brief: This manual covers how to integrate a game with the ODIN Voice SDK.
 github: https://github.com/defold/extension-odin
-language: en
 layout: manual
+locale: en
 title: ODIN Voice
 toc:
 - Defold ODIN Voice extension API documentation
