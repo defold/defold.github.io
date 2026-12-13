@@ -721,6 +721,11 @@
                     "doc": "Max components count of this type in current collection counted at the build stage.\n                                        If component in factory then value is 0xFFFFFFFF",
                     "name": "m_MaxComponentInstances",
                     "type": "uint32_t"
+                },
+                {
+                    "doc": "Collection that owns the component world",
+                    "name": "m_Collection",
+                    "type": "HCollection"
                 }
             ],
             "name": "ComponentNewWorldParams",
