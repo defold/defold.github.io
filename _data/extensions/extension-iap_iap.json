@@ -318,10 +318,41 @@
             "type": "FUNCTION"
         },
         {
-            "description": "Restore previously purchased products.",
+            "description": "Restore previously purchased products. Individual transactions are delivered to the listener registered with `iap.set_listener()`. On Google Play, keep the listener's script instance alive until the restore finishes. With `iap.auto_finish_transactions` enabled, Google Play can consume a purchase even if no live listener receives it.",
             "examples": "",
             "name": "iap.restore",
-            "parameters": [],
+            "parameters": [
+                {
+                    "doc": "Google Play only [icon:googleplay]. Called once after the transaction events for this restore. Call `iap.restore(callback)` from a script instance that stays alive until completion. If registration fails, `iap.restore()` raises a Lua error before querying the store.",
+                    "name": "callback",
+                    "parameters": [
+                        {
+                            "doc": "The current object.",
+                            "name": "self",
+                            "types": [
+                                "object"
+                            ]
+                        },
+                        {
+                            "doc": "The number of transactions delivered to the purchase listener for this restore, zero for an empty restore, or `nil` on error.",
+                            "name": "count",
+                            "types": [
+                                "number"
+                            ]
+                        },
+                        {
+                            "doc": "A table with an `error` message and an IAP `reason` code, or `nil` on success. A delivery error occurs if a transaction cannot reach a live listener or the listener raises an error. Some transactions may already have been delivered. Google Play billing errors also include `billing_code` and `billing_message`.",
+                            "name": "error",
+                            "types": [
+                                "table"
+                            ]
+                        }
+                    ],
+                    "types": [
+                        "function"
+                    ]
+                }
+            ],
             "returnvalues": [
                 {
                     "doc": "value is `true` if current store supports handling restored transactions, otherwise `false`.",
