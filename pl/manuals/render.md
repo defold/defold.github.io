@@ -28,6 +28,8 @@ toc:
 - Uchwyt tekstur
 - anchor: values-captured-by-draw-commands
   title: Wartości zapisywane przez polecenia rysowania
+- anchor: render-command-limit
+  title: Limit poleceń renderowania
 - Obsługiwane API graficzne
 - Komunikaty systemowe
 - anchor: draw-calls-and-batching
@@ -491,6 +493,10 @@ render.draw(self.scene_predicate, { constants = constants })
 Pierwsze polecenie używa czerwonego zabarwienia, a drugie niebieskiego, o ile materiał korzysta ze stałej `tint`. Widoczność obu przebiegów zależy również od stanu testu głębokości i mieszania. Od wersji 1.14.2 polecenia rysowania zapisują także wartości wybranej kamery. Zmiana wybranej kamery między wywołaniami rysowania wpływa na kolejne polecenia, zachowując wartości kamery zapisane we wcześniejszych.
 
 Zapisywane są wartości używane przy rysowaniu, bez kopiowania zawartości tekstur ani innych zasobów GPU. Przy zastępowaniu lub usuwaniu zasobów przestrzegaj zwykłych zasad zarządzania czasem ich życia. Rejestrowanie poleceń nie włącza renderowania wielowątkowego. W wersji 1.14.2 renderowanie produkcyjne nadal odbywa się w tym samym wątku.
+
+## Limit poleceń renderowania {#render-command-limit}
+
+Polecenia zarejestrowane przez skrypt do renderowania w danej klatce są przechowywane w buforze, na który z góry przydzielono pamięć. Rozmiar bufora określa ustawienie [*Max Render Commands*](/pl/manuals/project-settings/#max-render-commands) (`graphics.max_render_commands`) w pliku *game.project*. Jego wartość domyślna to 1024. Każde zarejestrowane wywołanie zajmuje jedno miejsce w buforze. Dotyczy to zarówno wywołań `render.draw()`, jak i czyszczenia buforów, zmian stanu oraz zmian obszaru widoku (viewport), celu renderowania (render target), materiału lub tekstury. Po przekroczeniu limitu Lua zgłasza błąd i cała klatka zostaje pominięta. W kompilacjach wydaniowych klatka po prostu się nie pojawia, a komunikat o błędzie nie jest wyświetlany. Skrypty do renderowania wykonujące wiele przebiegów na klatkę mogą wymagać większej wartości, na przykład przy zapisywaniu mapy sześciennej lub kilku przebiegach renderowania cieni. Bieżącą wartość możesz odczytać za pomocą `sys.get_config_int("graphics.max_render_commands", 1024)`.
 
 ## Obsługiwane API graficzne
 API skryptu do renderowania Defold tłumaczy operacje renderowania na następujące interfejsy graficzne:

@@ -37,6 +37,8 @@ toc:
   title: Doku tanıtıcıları
 - anchor: values-captured-by-draw-commands
   title: Çizim komutlarının kaydettiği değerler
+- anchor: render-command-limit
+  title: İşleme komutu sınırı
 - anchor: supported-graphics-apis
   title: Desteklenen grafik APIleri
 - anchor: system-messages
@@ -505,6 +507,10 @@ render.draw(self.scene_predicate, { constants = constants })
 Materyal `tint` sabitini kullanıyorsa ilk komut kırmızı, ikinci komut ise mavi renk tonunu kullanır. Her iki geçişin de görünür olması derinlik ve harmanlama durumuna da bağlıdır. Defold 1.14.2'den itibaren çizim komutları seçili kameranın değerlerini de kaydeder. İki çizim arasında seçili kamerayı değiştirmek yalnızca sonraki çizimleri etkiler. Önceki çizimlerin kaydettiği kamera değerleri korunur.
 
 Kaydedilenler çizim değerleridir. Doku içeriklerinin veya diğer GPU kaynaklarının kopyaları oluşturulmaz. Kaynakları değiştirirken veya silerken normal kaynak ömrü kurallarına uyun. Komut kaydı çok iş parçacıklı işlemeyi etkinleştirmez. 1.14.2'de üretim sürümünde işleme hâlâ çağrıyı yapan iş parçacığında yürütülür.
+
+## İşleme komutu sınırı {#render-command-limit}
+
+Bir işleme betiğinin bir karede kaydettiği komutlar önceden ayrılmış bir arabellekte tutulur. Arabelleğin boyutunu *game.project* dosyasındaki [*Max Render Commands*](/tr/manuals/project-settings/#max-render-commands) ayarı (`graphics.max_render_commands`) belirler. Varsayılan değer 1024'tür. Kaydedilen her çağrı arabellekte bir komutluk yer kaplar. Buna `render.draw()` çağrılarının yanı sıra arabellek temizleme, durum, görüntü alanı (viewport), işleme hedefi (render target), materyal ve doku değişiklikleri de dahildir. Sınır aşılırsa Lua hatası oluşur ve karenin tamamı atlanır. Yayıma yönelik derlemelerde hata yazdırılmaz ve ilgili kare görüntülenmez. Küp haritası yakalama veya birden çok gölge geçişi gibi, kare başına çok sayıda geçiş yapan işleme betikleri için daha yüksek bir değer gerekebilir. Geçerli değeri `sys.get_config_int("graphics.max_render_commands", 1024)` çağrısıyla okuyabilirsiniz.
 
 ## Desteklenen grafik API'leri {#supported-graphics-apis}
 Defold işleme betiği API'si, işleme işlemlerini aşağıdaki grafik API'lerine dönüştürür:
