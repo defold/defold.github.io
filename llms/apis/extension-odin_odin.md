@@ -10,11 +10,11 @@ Functions and constants for interacting with ODIN Voice
 
 ### odin.init
 *Type:* FUNCTION
-Initialize ODIN Voice
+Initialize ODIN Voice and register the listener.
 
 **Parameters**
 
-- `listener` (function)
+- `listener` (function) - Called as listener(self, event, data, nil) on the Defold update thread.
 
 **Returns**
 
@@ -22,7 +22,7 @@ Initialize ODIN Voice
 
 ### odin.create_room
 *Type:* FUNCTION
-Create or join a room.
+Start joining a room. Wait for the Joined room update before sending.
 
 **Parameters**
 
@@ -44,13 +44,12 @@ Close/leave a previously created/joined room.
 
 ### odin.send
 *Type:* FUNCTION
-Send a message to the current room.
+Send a reliable message. True means the SDK accepted the command.
 
 **Parameters**
 
-- `data` (string) - Data to send.
-- `target_peer_ids` (table) - Optional table with peers to send message to. Nil to send to all.
-- `msgid` (number) - Optional message id to identify message by. The id will be used in the response.
+- `data` (string) - Bytes to send, including binary strings.
+- `target_peer_ids` (table) - Array of unsigned 32-bit peer IDs. Omit to send to all peers.
 
 **Returns**
 
