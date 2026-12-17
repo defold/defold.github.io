@@ -378,6 +378,54 @@
             "type": "FUNCTION"
         },
         {
+            "brief": "Get the enabled state of a GUI node.",
+            "description": "Get the enabled state of a GUI node.",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "GetNodeEnabled",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "the GUI scene",
+                    "is_optional": "False",
+                    "name": "scene",
+                    "types": [
+                        "dmGui::HScene"
+                    ]
+                },
+                {
+                    "doc": "the GUI node",
+                    "is_optional": "False",
+                    "name": "node",
+                    "types": [
+                        "dmGui::HNode"
+                    ]
+                },
+                {
+                    "doc": "false to check only this node, true to include all ancestors",
+                    "is_optional": "False",
+                    "name": "recursive",
+                    "types": [
+                        "bool"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [
+                {
+                    "doc": "true if every checked node is enabled",
+                    "name": "enabled",
+                    "types": [
+                        "bool"
+                    ]
+                }
+            ],
+            "tparams": [],
+            "type": "FUNCTION"
+        },
+        {
             "brief": "Get the id of a node.",
             "description": "Get the id of a node.",
             "error": "",
@@ -579,6 +627,46 @@
                     "name": "texture",
                     "types": [
                         "dmhash_t"
+                    ]
+                }
+            ],
+            "tparams": [],
+            "type": "FUNCTION"
+        },
+        {
+            "brief": "Get a GUI node's visibility flag",
+            "description": "Get a GUI node's visibility flag.\nThis flag is independent of the node's enabled state.",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "GetNodeVisible",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "the GUI scene",
+                    "is_optional": "False",
+                    "name": "scene",
+                    "types": [
+                        "dmGui::HScene"
+                    ]
+                },
+                {
+                    "doc": "the GUI node",
+                    "is_optional": "False",
+                    "name": "node",
+                    "types": [
+                        "dmGui::HNode"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [
+                {
+                    "doc": "true if the node's visibility flag is set",
+                    "name": "visible",
+                    "types": [
+                        "bool"
                     ]
                 }
             ],
@@ -1194,6 +1282,46 @@
             "type": "FUNCTION"
         },
         {
+            "brief": "Enable or disable a GUI node",
+            "description": "Enable or disable a GUI node.\nDisabling a node pauses animations and rendering for the entire subtree.\nDescendants keep their own enabled flags.",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "SetNodeEnabled",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "the GUI scene",
+                    "is_optional": "False",
+                    "name": "scene",
+                    "types": [
+                        "dmGui::HScene"
+                    ]
+                },
+                {
+                    "doc": "the GUI node",
+                    "is_optional": "False",
+                    "name": "node",
+                    "types": [
+                        "dmGui::HNode"
+                    ]
+                },
+                {
+                    "doc": "true to enable the node, false to disable it",
+                    "is_optional": "False",
+                    "name": "enabled",
+                    "types": [
+                        "bool"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [],
+            "tparams": [],
+            "type": "FUNCTION"
+        },
+        {
             "brief": "Set the id of a node.",
             "description": "Set the id of a node.",
             "error": "",
@@ -1459,6 +1587,46 @@
                     "name": "texture",
                     "types": [
                         "void*"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [],
+            "tparams": [],
+            "type": "FUNCTION"
+        },
+        {
+            "brief": "Show or hide a GUI node",
+            "description": "Show or hide a GUI node.\nHiding a node leaves its animations and the visibility of its children unchanged.",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "SetNodeVisible",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "the GUI scene",
+                    "is_optional": "False",
+                    "name": "scene",
+                    "types": [
+                        "dmGui::HScene"
+                    ]
+                },
+                {
+                    "doc": "the GUI node",
+                    "is_optional": "False",
+                    "name": "node",
+                    "types": [
+                        "dmGui::HNode"
+                    ]
+                },
+                {
+                    "doc": "true to show the node, false to hide it",
+                    "is_optional": "False",
+                    "name": "visible",
+                    "types": [
+                        "bool"
                     ]
                 }
             ],
