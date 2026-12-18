@@ -19,6 +19,9 @@ module Defold
       "more-tutorials" => "More tutorials"
     }.freeze
 
+    # Populate site.data with the API and Learn menus before Liquid renders pages.
+    # Index API filenames by channel so the switcher can find the same reference
+    # in another release.
     def generate(site)
       data = site.data
       if data["refindex"]
@@ -47,6 +50,8 @@ module Defold
 
     private
 
+    # Choose one group for a tutorial. Name and path overrides take precedence,
+    # then the first matching tag rule wins.
     def tutorial_group(tutorial)
       return "rendering" if tutorial["name"] == "Shaders for Beginners"
       return "gameplay" if ["Magic link", "Linker"].include?(tutorial["name"])
@@ -61,6 +66,8 @@ module Defold
       "more-tutorials"
     end
 
+    # Group one channel's references by API type. Each category provides a flat
+    # list for the overview and files grouped by namespace for the menus.
     def api_categories(refs)
       refs.group_by { |ref| ref["type"] }.sort.map do |type, entries|
         entries = sort_natural(entries, "namespace")
@@ -71,6 +78,8 @@ module Defold
       end
     end
 
+    # Build the sidebar once per locale and use its section order to set the
+    # previous and next links on each manual page in that locale.
     def build_manual_navigation(site, sections)
       titles = site.pages.to_h { |page| [page.url, page.data["title"]] }
       pages = site.pages.select { |page| page.data["layout"] == "manual" }
@@ -89,6 +98,9 @@ module Defold
       end
     end
 
+    # Build a sidebar link and label, falling back to English when a translation
+    # is unavailable. Keep the fragment in the link but omit it when looking up
+    # the page title for the pager.
     def manual_link(manual, section, language, titles)
       path = manual["path"]
       url = path.split("#").first
@@ -103,6 +115,8 @@ module Defold
       }
     end
 
+    # Match pages by URL suffix to ignore locale prefixes. Assign each page its
+    # current manual and its neighbors in the combined list of sections.
     def set_manual_pagers(pages, sections)
       items = sections.flat_map { |section| section["items"] }
       suffixes = items.map { |item| "#{item['path']}/" }
