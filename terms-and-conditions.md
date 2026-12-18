@@ -112,11 +112,11 @@ See the [Community Terms](/community-terms/#closing-your-account) for what happe
 
 #### 9. Changes to or withdrawal of Services {#9-withdrawal-of-the-serviceswebsite}
 
-We may change or discontinue a Service to meet legal requirements, address security or technical problems, maintain compatibility, improve functionality or retire a Service we can no longer reasonably maintain. We will make changes at no extra cost to you.
+We may change or discontinue a Service to meet legal requirements, address security or technical problems, maintain compatibility, improve functionality or retire a Service we can no longer reasonably maintain.
 
 We will announce withdrawals on the Website. If a change materially affects your access to or use of a Service, we will explain the change, its timing and your options in advance using the notice process in [section 13](#13-changes-to-these-terms).
 
-Where consumer law gives you the right to end the agreement because a change adversely affects your access to or use of a Service, you may do so without charge. We will explain any applicable deadline and any option to keep using the unchanged Service in a notice you can save.
+Consumer law may give you the right to end the agreement if a change adversely affects your access to or use of a Service. We will explain any applicable deadline and any option to keep using the unchanged Service in a notice you can save.
 
 #### 10. Third-party links and services {#10-links}
 
