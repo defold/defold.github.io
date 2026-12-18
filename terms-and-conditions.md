@@ -77,11 +77,25 @@ The warranty provisions of the license accompanying the Defold Software apply to
 
 #### 4. Our liability to you
 
-We do not limit our liability for fraud, for death or personal injury caused by our negligence or that of our staff or agents, or for any other liability that cannot lawfully be limited or excluded. Your mandatory rights as a consumer remain unaffected.
+Nothing in these Terms excludes or limits our liability for intentional misconduct, gross negligence or fraud, for death or personal injury caused by our negligence or that of our staff or agents, or for any other liability that cannot lawfully be excluded or limited.
 
-Subject to those exceptions, our liability under these Terms is limited to reasonably foreseeable losses caused by our negligence or breach of these Terms, up to a total of USD 100 in any twelve-month period. A loss is reasonably foreseeable if you and we could reasonably have anticipated it when agreeing to these Terms.
+Nothing in these Terms limits anyone's mandatory rights under the [EU General Data Protection Regulation (GDPR)](https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng/), including the right to compensation under Article 82 where its conditions are met.
 
-We are not responsible for losses to the extent that they result from your breach of these Terms or from technical failures outside our reasonable control. The liability provisions of the applicable software license govern claims arising under that license.
+##### Consumers
+
+If you are an individual using the Services mainly for purposes outside your trade, business or profession, you are a consumer. Our liability to you is governed by applicable law, including consumer protection law. These Terms impose no fixed monetary cap on our liability to consumers and leave your mandatory consumer rights unaffected.
+
+##### Business users
+
+The following limits apply only if you use the Services in the course of your trade, business or profession and do not qualify as a consumer. They are subject to the exceptions at the start of this section.
+
+* Our liability is limited to direct, reasonably foreseeable losses caused by our negligence or breach of these Terms.
+* To the extent permitted by law, we are not liable for indirect or consequential losses, including loss of profits, business opportunities or anticipated savings.
+* Our total liability to you for all claims arising from your use of our free Services is capped at **SEK 10,000** in any twelve-month period.
+
+##### Separate agreements and software licenses
+
+Any separate written agreement you have with the Foundation governs liability arising under that agreement. The applicable software license governs liability arising from use of the Defold Software.
 
 #### 5. Your liability to us
 
