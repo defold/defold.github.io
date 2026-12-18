@@ -1,389 +1,208 @@
 ---
 layout: text
 title: Defold Terms & Conditions
+description: Terms for using the Defold website, forum and cloud build servers, and how they relate to the Defold License.
+last_modified_at: 2026-12-18
 ---
 
-## DEFOLD TERMS OF SERVICE
+## Defold Terms of Service
 
-##### OVERVIEW
+**Revised {{ page.last_modified_at | date: "%-d %B %Y" }}** · [Previous version](https://github.com/defold/defold.github.io/blob/d306de2da44dc4d17ece77efeaddcd64afaf431b/terms-and-conditions.md) · [When changes take effect](#13-changes-to-these-terms)
 
-**This overview provides a short explanation of the terms of service which govern your use of our Website, our Services and the Defold Software. By accessing and/or using our product and services, you are agreeing to these terms and our Privacy Policy(ies):**
+### Overview
 
- * **Yep, it’s free** - Defold is provided free of charge. You don’t have to pay us anything for developing or publishing the Games you create using our Services.
+* **Defold is free to use.** You can make and sell games, including games you develop for clients, without paying us fees or royalties.
+* **You keep your work.** You retain your rights in your games, code and assets, including files you send to our cloud build servers.
+* **The [Defold License](/license/) governs the software.** Closing a forum account or losing access to a hosted service leaves your rights under that license unchanged.
+* **The [Community Terms](/community-terms/) cover the forum.** You can read public posts without an account. When you post publicly, you give us permission to share your posts and use them to promote Defold.
+* **The [Privacy Policy](/privacy-policy/) explains how we handle personal data**, including data from the Defold Editor.
+* **We give advance notice of material changes** as explained in [section 13](#13-changes-to-these-terms).
 
- * **How can I get involved?** - You can get involved as a community member by registering here: [forum.defold.com](https://forum.defold.com) and here [www.defold.com/discord](https://www.defold.com/discord).
+### About you and us {#part-a---introduction}
 
- * **You own your stuff** - You will retain the rights and ownership of your creations in Defold and any intellectual property, code and assets you upload.
+These Terms of Service (“Terms”) are an agreement between you and **Stiftelsen Defold Foundation** (“the Foundation”, “we”, “us” or “our”), a Swedish foundation with registration number 802481-5162 and registered office at PO Box 6034, 129 06 Hägersten, Sweden.
+{: id="1-about-you-and-us"}
 
- * **Publishing platforms have terms and costs** - You will need to be a registered developer with the platforms on which you wish to publish your Games. Such publication will be subject to the terms and conditions set by the relevant platform provider.
+By using our Services for the first time, you agree to these Terms. [Section 13](#13-changes-to-these-terms) explains how later changes apply. If you use the Services on behalf of an organisation, you confirm that you have authority to agree on its behalf. In that case, “you” means that organisation.
 
- * **We track basic data** in the Defold Editor to improve Defold and provide better support - In order to provide our services and improve our product we save aggregate and anonymised data such as usage logs and error reports. We explain what data we collect from you and how we use it in our Services Privacy Policy, which you can access here: [www.defold.com/privacy-policy/](/privacy-policy/)
+<a id="definition"></a>
 
- * **We might change stuff** - We will try to let you know of any significant changes to these terms or to any part of the Defold services.
+### Defined terms
 
- * **Issues/Feedback/Reporting Abuse/Complaints**: Please send any feedback, issues, complaints and let us know if you feel others are abusing the Website by emailing us at: [info@defold.se](mailto:info@defold.se).
+* **Website** means our website at [defold.com](https://defold.com/).
+* **Community Forum** means the [Defold forum](https://forum.defold.com/). A **Community Account** is the account you use to participate in the forum.
+* **Services** means the Website, the Community Forum, our cloud build servers and other online services that we operate for developers. The Services exclude locally installed software and servers you run yourself.
+* **Defold Software** means the Defold Engine, the Defold Editor, the native extension SDK and the development app we provide for testing.
+* **Games** are games created using the Defold Engine. **Developers** are people and organisations that create them.
+* **Content** includes text, code, images, audio, video, data and other materials that users submit through the Services.
 
+### Community accounts {#part-c--terms-for-the-community-account}
 
-##### DEFINED TERMS
-Sometimes in these Terms we use defined terms as an abbreviation, to make this document easier to read. You can see a list of the defined terms we use here:
+The [Community Terms](/community-terms/) apply in addition to these Terms when you register for a Community Account. They explain account security, posting rights, moderation and how to close your account. If the two documents conflict on a forum-specific matter, the Community Terms take precedence for that matter.
+{: id="2-defold-accounts"}
 
- * **“Built-In Files”** mean the built-in code files that we make available to you via the Website or Defold Software to help you develop your Game.
+You can download the Defold Software and develop Games without a Community Account.
 
- * **“Community Account”** means the account required in order to access and use the Community Forum.
+### General terms {#part-b--general-terms-for-use-of-our-services-and-the-website}
 
- * **“Community Account Terms”** mean the additional terms that apply when you register for a Community Account and, together with the General Terms, govern your use of the Community Forums.
+#### 1. Accessing our Services and the Website
 
- * **“Community Forum”** means the interactive community forum where we and other Community Account holders provide notifications, updates, guidance and advice on all things related to the  Defold Software and Website. You can access and interact with this forum once you have a Community Account.
+We provide the Services free of charge. You are responsible for your own internet and mobile charges and any fees charged by third parties, such as distribution platforms.
 
- * **“Content”** means information, data, software, sound, photographs, graphics, video, tags, or other materials may be sent, uploaded, stored, communicated, transmitted or otherwise made available via our Website and/or Services by you or another user.
+You may use the Services for personal and commercial projects, including building Games for clients. See [Defold Software and additional materials](#part-d--defold-license-terms) for the rights that apply to the software, templates and other files we provide.
 
- * **“Defold Editor”** means the game editing software which we make available via the Website.
+Maintenance or technical problems may interrupt access to the Services. Where possible, we will announce planned downtime on the Website in advance. [Section 9](#9-withdrawal-of-the-serviceswebsite) explains when we may change or withdraw a Service.
 
- * **“Defold Engine”** means the game engine which we make available via the Website and Defold Editor.
+#### 2. User conduct
 
- * **“Defold SDK”** means the native extension SDK which we make available via the Website and Defold Editor.
+Use the Services lawfully and respect the rights of others. The following activities are prohibited.
 
- * **“Defold Game Templates”** mean the game templates we make available to you via the Website or Defold Software to help you develop your Game.
+* Harass, threaten or harm others, commit fraud or send unsolicited messages.
+* Collect other people's personal information without authorisation, including through hidden tracking technologies.
+* Impersonate others, misrepresent the source of Content or evade access restrictions.
+* Access another user's account or copy their work without authorisation.
+* Disrupt the Services, gain unauthorised access to our systems or bypass security measures protecting the Services.
+* Mirror, resell or provide third parties with access to our hosted infrastructure as a separate service without our permission.
+* Remove or alter ownership notices on the Website or the hosted Services without permission.
 
- * **“Defold Materials”** mean the marketing materials, art assets and any other materials that we make available to you via the Website or Defold Software which you can include in your Game, such as the **“Made with Defold”** logo.
+These restrictions apply to use of the Services. You may exercise the rights granted by the [Defold License](/license/#license-text), including modifying and redistributing the Defold Software subject to its conditions.
 
- * **“Defold Software”** means, collectively, the Defold Editor, the Defold Engine and the Defold SDK.
+#### 3. No warranties
 
- * **“Defold License Terms”** means the additional terms that apply when you use the Defold Software and, together with the General Terms and the Community Terms (if applicable), govern your use of the Defold Software.
+We will provide the Services with reasonable skill and care. Subject to that commitment and your rights under applicable law, we provide the Services and the [additional materials](#3-license-to-the-defold-additional-materials) “as is” and “as available”. We give no other express or implied warranties, including warranties of fitness for a particular purpose, merchantability or non-infringement.
 
- * **“Developers”** means a developer of a Game using the Defold Engine.
+We cannot guarantee that the Website, cloud build servers or other Services will meet your requirements, remain available, or be secure or free from errors or viruses. Listing a third-party asset in the Asset Portal gives no assurance that we have reviewed it or that it is safe to use. Review downloads before using them and keep backups of your work.
 
- * **“Games”** mean games for any platform developed by either you or third party developers using our Services and which incorporate the Defold Engine.
+The warranty provisions of the license accompanying the Defold Software apply to that software.
 
- * **“General Terms”** mean the terms and conditions that apply in all circumstances and cover your use of the Website, our Services as well as the Defold Software and the Community Forums (if you register for these Services).
+#### 4. Our liability to you
 
- * **“Services”** means all the services and tools which we make available to you.
+We do not limit our liability for fraud, for death or personal injury caused by our negligence or that of our staff or agents, or for any other liability that cannot lawfully be limited or excluded. Your mandatory rights as a consumer remain unaffected.
 
- * **“Services Privacy Policy”** means the privacy policy applicable to your use of our Services and the Website, which you can access here: www.defold.com/privacy-policy/
+Subject to those exceptions, our liability under these Terms is limited to reasonably foreseeable losses caused by our negligence or breach of these Terms, up to a total of USD 100 in any twelve-month period. A loss is reasonably foreseeable if you and we could reasonably have anticipated it when agreeing to these Terms.
 
- * **“Terms”** means, collectively, our terms and conditions for using the Website, Services, the Community Forums and Defold Software, which you can access here [www.defold.com/terms-and-conditions/](/terms-and-conditions/)
+We are not responsible for losses to the extent that they result from your breach of these Terms or from technical failures outside our reasonable control. The liability provisions of the applicable software license govern claims arising under that license.
 
-* **“Website”** means our website at [www.defold.com](https://www.defold.com)
+#### 5. Your liability to us
 
-### PART A - INTRODUCTION
+If you breach these Terms, you are responsible, to the extent provided by applicable law, for losses and reasonable expenses that your breach causes us. This may include a claim arising from your unauthorised use of someone else's intellectual property in Content you submit to the Services.
 
-##### 1. ABOUT YOU AND US
+#### 6. Privacy
 
-1.1 These Terms (as defined below) create a legal agreement between you (**“you”** or **“your”**) and Stiftelsen Defold Foundation, a foundation incorporated and registered in Sweden with company number 802481-5162 whose registered office is at PO Box 6034, 129 06, Hägersten, Sweden, on behalf of our group companies (**“we”**, **“us”** or **“our”**).
+Our [Services Privacy Policy](/privacy-policy/) describes how we collect, use, share and retain personal data and how you can exercise your rights.
 
-1.2 The following legal terms of service and privacy policies apply to our relationship with you in the following situations. Collectively, we refer to the terms and policies as the “Terms” throughout this agreement. If you do not agree with these Terms then do not use any of the Services we provide:
+The Defold Editor may store a randomly generated client identifier on your device and send it with usage events across sessions, along with details such as your operating system and language. Error reports may include an identifier, exception details and system information. We use this information to understand how the editor is used, diagnose problems and improve Defold.
+{: id="7-data-collection"}
 
- * **The General Terms** – these terms apply in all circumstances and cover your use of the Website as well as the Defold Software and the Community Forums (if you register for these Services). You can access these terms [here](#part-b--general-terms-for-use-of-our-services-and-the-website).
+Agreeing to these Terms does not itself give consent to processing personal data. Where we rely on consent, we will ask for it separately for the relevant purpose and explain how to withdraw it.
 
- * **The Defold License Terms** – these additional terms apply when you use the Defold Software and, together with the general terms, govern your use of the Defold Software. You can access these terms [here](/license).
+#### 7. Suspension and cancellation of your accounts
 
- * **The Community Account Terms** – these additional terms apply when you register for a Community Account and, together with the general terms, govern your use of the Community Forums. You can access these terms [here](#part-c--terms-for-the-community-account).
+You can stop using a Service at any time. To close a Community Account, follow the [account closure instructions](/community-terms/#closing-your-account). For help with any account, contact [info@defold.se](mailto:info@defold.se).
 
- * **The Services Privacy Policy** – this policy explains what data we collect from developers who use our Website and Services and how we use it. You can access this policy here [www.defold.com/privacy-policy/](https://www.defold.com/privacy-policy/).
+We may restrict access to an affected Service or suspend or close an account if we reasonably believe you have materially or repeatedly breached these Terms. We may also temporarily restrict access to protect users or the security of the Services, or to comply with a legal obligation. We will limit the restriction to what is reasonably necessary and explain the reason and how to request a review unless the law prevents us from doing so.
 
-1.3 YOU AGREE THAT BY ACCESSING AND/OR USING OUR SERVICE, YOU ARE AGREEING TO THESE TERMS. IF YOU ARE ENTERING INTO THIS AGREEMENT ON BEHALF OF A COMPANY OR OTHER LEGAL ENTITY, YOU REPRESENT THAT YOU HAVE THE AUTHORITY TO BIND SUCH ENTITY, ITS AFFILIATES AND ALL USERS WHO ACCESS OUR SERVICES THROUGH YOUR ACCOUNT TO THESE TERMS AND CONDITIONS, IN WHICH CASE THE TERMS “YOU” OR “YOUR” SHALL REFER TO SUCH ENTITY, ITS AFFILIATES AND USERS ASSOCIATED WITH IT. IF YOU DO NOT HAVE SUCH AUTHORITY, OR IF YOU DO NOT AGREE WITH THESE TERMS AND CONDITIONS, YOU MUST NOT ACCEPT THESE TERMS AND MAY NOT USE THE SERVICES.
+The Community Terms explain [forum moderation](/community-terms/#moderation) and [what happens to inactive accounts](/community-terms/#closing-your-account).
 
-##### 2. DEFOLD ACCOUNTS
+#### 8. Effect of cancellation
 
-2.1 Please note that in order to create an account with us:
+Closing an account ends access to the functions that require that account. It does not by itself prevent you from reading public pages, using other Services or continuing to develop and distribute your Games under the applicable licenses.
 
- * You will need a Google email address or a Twitter or GitHub account.
+See the [Community Terms](/community-terms/#closing-your-account) for what happens to existing posts and the [Privacy Policy](/privacy-policy/) for information about retention and deletion of personal data.
 
-2.2 In order to access certain Services we provide, you will need to register for an account with us.
+#### 9. Changes to or withdrawal of Services {#9-withdrawal-of-the-serviceswebsite}
 
-* **Community Account** – If you wish to access and post Content on any of our Defold Community Forums you can do so here: [forum.defold.com](https://forum.defold.com).
+We may change or discontinue a Service to meet legal requirements, address security or technical problems, maintain compatibility, improve functionality or retire a Service we can no longer reasonably maintain. We will make changes at no extra cost to you.
 
-2.3 You promise that you own the account you use for registration for an account and that all the information you provide to us is and shall remain true, accurate and complete at all times. We reserve the right to suspend or terminate any or all of your accounts if any information provided during the registration process or thereafter proves to be inaccurate, not current or incomplete.
+We will announce withdrawals on the Website. If a change materially affects your access to or use of a Service, we will explain the change, its timing and your options in advance using the notice process in [section 13](#13-changes-to-these-terms).
 
-2.4 You agree that you shall take all steps necessary to protect your log-in details and keep them secret. You agree that you shall not give your log-in details to anyone else or allow anyone else to use your log in details or account.
+Where consumer law gives you the right to end the agreement because a change adversely affects your access to or use of a Service, you may do so without charge. We will explain any applicable deadline and any option to keep using the unchanged Service in a notice you can save.
 
-2.5 You accept full responsibility if you fail to keep your login details secret or if you share your log-in details or access to any of your accounts with someone else (including anyone with whom you choose to collaborate).
+#### 10. Third-party links and services {#10-links}
 
+The Website may link to third-party websites, assets or services. A link does not imply endorsement. The provider's terms, charges and privacy policy apply when you use its services or give it your data.
 
-### PART B – GENERAL TERMS FOR USE OF OUR SERVICES AND THE WEBSITE
-These general terms apply in all circumstances and cover your use of the Website, our Services and the Community Forums (if you register for these Services).
+#### 11. Transferring these Terms
 
-##### 1. ACCESSING OUR SERVICES AND THE WEBSITE
+We may transfer our rights or obligations under these Terms if the transfer does not significantly disadvantage you. You need our written agreement to transfer your rights or obligations under these Terms. This section does not restrict redistribution under the Defold License.
 
-1.1 Charging - We do not charge you to use any of our Services or for accessing the Website or for using the Defold Software. You are responsible for the internet connection and/or mobile charges that you may incur for using our Services. You should ask your internet/mobile operator if you are unsure what these charges will be, before you use our Services.
+#### 12. Entire agreement
 
-1.2 Right to Modify or Withdraw - We have the right to withdraw or modify the Website and Services (in each case in whole or in part) from time to time without liability to you. Please see section “Termination of Service”, which explains why we might withdraw our provision of the Website and/or Services, and what will happen if we do.
+These Terms and, where applicable, the Community Terms form our agreement with you about the Services. They replace earlier terms for those Services when the revised terms take effect under [section 13](#13-changes-to-these-terms). Separate software licenses, contributor agreements and individually agreed contracts remain in effect.
 
-1.3 Downtime - There may also be times when the Website or Services (or any part of them) are not available for technical or maintenance related reasons, whether on a scheduled or unscheduled basis. Where possible we will try to give notice in advance of any planned downtime via the Website.
+#### 13. Changes to these Terms
 
-##### 2. USER CONDUCT
+We may revise these Terms or the Community Terms to reflect changes in law, address security risks or abuse, explain how we provide the Services, or reflect changes to the Services described in [section 9](#9-withdrawal-of-the-serviceswebsite).
 
-2.1 You must comply with all laws that apply to you when you access our Website and/or Services. If any laws applicable to you restrict or prohibit you from using our Website and/or Services, you must comply with those legal restrictions or, if applicable, stop accessing and/or using the same.
+We will publish a dated version on the Website and keep [earlier versions](https://github.com/defold/defold.github.io/commits/master/terms-and-conditions.md) available. Corrections that do not change anyone's rights or obligations may take effect on publication.
 
-2.2 You further agree that you will not:
+For material changes, we will give affected users at least **30 days' advance notice** on the Website and, where possible, through the affected Service. We will also email affected account holders at their registered address. If a legal requirement or urgent security risk requires shorter notice, we will give as much notice as the circumstances allow, subject to applicable law, and explain why.
 
- * use our Website or our Services to harm anyone or to cause offence to or harass any person;
+The notice will explain what is changing, why, the effective date and your options if you disagree. It will tell you whether you can continue under the existing terms and how to retrieve your Content or close your account, where applicable.
 
- * reproduce, mirror, duplicate, copy, sell, resell or exploit any portion of, use of, or access to any of the Websites or any of the Services to any third party without our express prior permission;
+For new users, the current version applies when they first use the Service. For existing users, material changes apply from the effective date stated in the notice, subject to applicable law. Where your express agreement is needed, the change applies to you only if you accept it. You can decline and end your use of the affected Service without charge.
 
- * use any of the Website or Services we provide for fraudulent or abusive purposes;
+Changes to these Terms or the Community Terms do not give us new rights in Content you have already submitted unless you expressly agree. They do not affect your rights under the license accompanying any Defold Software you have already received.
 
- * ‘harvest’, ‘scrape’ or collect any information about or regarding other people including but not limited to any Personal Information or other information (including by uploading anything that collects information including but not limited to ‘pixel tags’ cookies, graphics interchange formats (‘gifs’) or similar items that are sometimes also referred to as ‘spyware’ or ‘pcms’ (passive collection mechanisms);
+#### 14. Severability
 
- * disguise, anonymise or hide your IP address or the source of any Content that you upload;
+If any provision of these Terms is invalid or unenforceable, the remaining provisions continue to apply.
 
- * use our Website or Services for any commercial or business purpose or for the benefit of any third party other than as expressly permitted in these Terms, or to send unsolicited communications;
+#### 15. Waiver {#15-waivers-of-our-rights}
 
- * remove or amend any proprietary notices or other ownership information from our Website and/or Services;
+A delay or failure by us to enforce a right does not waive it. Any waiver by us must be in writing and signed by us.
 
- * interfere with or disrupt our Website and/or Services or servers or networks that provide any of the same;
+#### 16. Complaints and dispute resolution
 
- * steal or attempt to steal the Games, content or work of any other user of the Website and/or Services;
+Please contact [info@defold.se](mailto:info@defold.se) so we can try to resolve your complaint. Swedish law governs these Terms, subject to any mandatory protections that apply to you as a consumer in your country of residence.
 
- * attempt to decompile, reverse engineer, disassemble or hack our Website and/or Services, or to defeat or overcome any of our encryption technologies or security measures or data transmitted, processed or stored by us;
+#### 17. Questions about these Terms
 
- * sell, transfer or try to sell or transfer an account with us or any part of an account; or
+For questions, support requests or reports of misuse of the Services, email [info@defold.se](mailto:info@defold.se). For forum reports, you can also [flag a post or request a review](/community-terms/#reports-and-reviews).
 
- * disobey any requirements or regulations of networks connected to our Website and/or Services.
+#### 18. Feedback
 
+You keep your rights in suggestions and feedback you voluntarily send us about Defold. You give the Foundation a non-exclusive, worldwide, perpetual, royalty-free right to use and adapt those suggestions to develop and improve Defold.
 
-##### 3. NO WARRANTIES
+This permission covers the suggestions themselves. It gives us no ownership of your Games, code, artwork or other attachments. Public forum posts are covered by the [Community Terms](/community-terms/#rights-in-your-posts). Contributions submitted for inclusion in Defold are governed by the [applicable contribution terms](https://github.com/defold/defold/blob/master/CONTRIBUTING.md#pull-requests) and any contributor agreement you sign.
 
-3.1 YOUR USE OF THE DEFOLD TEMPLATES, DEFOLD MATERIALS, THE BUILT-IN FILES AND ANY MATERIAL DOWNLOADED OR OTHERWISE OBTAINED THROUGH THE USE OF THE DEFOLD SOFTWARE, DEFOLD TEMPLATES AND/OR THE BUILT-IN FILES IS AT YOUR OWN DISCRETION AND RISK AND YOU ARE SOLELY RESPONSIBLE FOR ANY DAMAGE TO YOUR COMPUTER SYSTEM OR OTHER DEVICE OR LOSS OF DATA OR USE OF DATA THAT RESULTS FROM SUCH USE.
+### Defold Software and additional materials {#part-d--defold-license-terms}
 
-3.2 YOU EXPRESSLY UNDERSTAND AND AGREE THAT YOUR USE OF THE WEBSITE, SERVICES, DEFOLD TEMPLATES, DEFOLD MATERIALS, AND BUILT-IN FILES IS AT YOUR SOLE RISK AND THAT EACH OF THE FOREGOING IS PROVIDED “AS IS” AND “AS AVAILABLE”, WITH ALL FAULTS AND WITHOUT ANY WARRANTY OF ANY KIND. WE DO NOT GUARANTEE THAT ANY OF THE WEBSITE, SERVICES, DEFOLD TEMPLATES, DEFOLD MATERIALS AND/OR THE BUILT-IN FILES WILL MEET YOUR REQUIREMENTS, BE FREE FROM DEFECTS, VIRUS FREE, SECURE OR ERROR FREE, OR THAT YOUR USE OF ANY OF THE FOREGOING WILL BE UNINTERRUPTED OR SECURE.
+#### Rights in the Defold Software {#2-license-to-the-defold-software}
 
-3.3 WE AND OUR LICENSORS HEREBY DISCLAIM ALL WARRANTIES AND CONDITIONS, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY IMPLIED WARRANTIES AND CONDITIONS OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT, AND ANY WARRANTIES AND CONDITIONS ARISING OUT OF COURSE OF DEALING OR USAGE OF TRADE. NO ADVICE OR INFORMATION, WHETHER ORAL OR WRITTEN, OBTAINED FROM US OR ELSEWHERE WILL CREATE ANY WARRANTY OR CONDITION UNLESS EXPRESSLY STATED IN THESE TERMS.
+The [Defold License](/license/#license-text) accompanying each release governs your rights to use, modify and distribute the Defold Software. It takes precedence over these Terms for the software it covers. Changes to these Terms, a restriction on your use of a Service or closure of your Community Account do not change that license.
+{: id="1-the-defold-software"}
 
+You may sell Games and other applications made with Defold. The Defold License restricts commercialisation of the engine itself and derivative works as a Game Engine Product. See the license for its definition of that term and the conditions for redistribution, including the notices you must include.
 
-##### 4. OUR LIABILITY TO YOU
+#### Templates, built-in files and other materials {#3-license-to-the-defold-additional-materials}
 
-4.1 We accept liability for death or personal injury resulting from our negligence or that of our employees or agents, and for losses or harm caused by fraud by us or any other liability which may not by law be excluded.
+We provide **Game Templates** as starting points for Games, **Built-In Files** containing reusable code and **Defold Materials** such as art assets for use in Games. If a separate license applies to a file, including the Defold License or a third-party license, that license governs the file.
 
-4.2 For any losses or harm (other than those mentioned in section 4.1), in any period of twelve months, we will only be responsible for losses or harm which are a reasonably foreseeable consequence of our negligence or breach of these terms and conditions up to the value of USD $100. Losses and harm are foreseeable where they could be contemplated by you and us at the time of you agreeing to these terms and conditions.
+For materials in these categories without a separate license, we grant you a non-exclusive, non-transferable, worldwide, royalty-free license for the duration of the relevant intellectual property rights. The license covers two uses.
 
-4.3 We are not responsible for:
+* You may use, copy, adapt, modify and build on the materials to create Games.
+* You may redistribute the materials, including your modifications, only as part of a Game. You may supply the Game to distributors, including app stores, that license or sell it on your behalf.
 
- * losses or harm not caused by our breach of these Terms or negligence; or
+We retain our rights in the original materials. As between you and the Foundation, you own the rights in your additions and modifications. This permission excludes trademarks and logos. The [logo and trademark guidelines](/logo-and-trademark/) explain how to use the unmodified “Made with Defold” logo and when you need written permission.
 
- * losses or harm which are not reasonably foreseeable by you and us at the time of you agreeing to these terms and conditions including those losses which happen as a side effect of foreseeable losses. This could include loss of data, loss of opportunity, service interruption, computer or other device failure or financial loss;
+#### Your Games and build files {#4-ownership-of-your-games}
 
- * any increase in loss or damage resulting from breach by you of any of these Terms; or
-technical failures or the lack of availability of our website and/or social media channels where these are not within our reasonable control.
+We claim no ownership of your Games or your code and assets. Each component you include in a Game remains subject to its own license. When you send files to our cloud build servers, you authorise us to process those files to provide the requested build. Sending files for a build gives us no right to publish them or use them for promotion.
 
-4.4 We will provide our Services with the same skill and care as other similar website or game engine providers, but you acknowledge that your only right with respect to any problems or dissatisfaction with any of our Services is to discontinue your use of our Services and we are not responsible or liable for any interruptions or errors that you may experience while accessing our Services.
+We remain free to develop or distribute products and technologies that are similar to or compete with yours, subject to your intellectual property rights.
+{: id="9-independent-development"}
 
-4.5 Any additional legal rights which you may have as a consumer remain unaffected by these terms.
+#### Publishing your Games {#10-bundling-your-game-for-publication}
 
+You are responsible for obtaining the rights to use and distribute any third-party software or materials in your Games.
+{: id="5-use-of-third-party-software-and-materials"}
 
-##### 5. YOUR LIABILITY TO US
+Follow the terms of each distribution platform you choose, including registration, certification and payment requirements where they apply. Each platform decides whether to accept a Game. We cannot guarantee approval or cover losses resulting from a platform's rejection.
 
-If you breach these Terms and that breach causes us harm or a financial loss then you agree to compensate us, according to law, for all losses, harm, claims and expenses we reasonably incur which may arise from that breach. Without limitation, some examples of the ways in which you could cause us harm, financial loss, claims and expenses are (i) through your unauthorised use of any third party intellectual property or third party materials you include in your Games; (ii) through your failure to obtain or maintain any third party registration, certification, license or approval required by a third party to publish your Games via their platform(s); (iii) through your breach of any terms and conditions relevant to the publication of your Games on a third party’s platform; and/or (iv) through a breach of our Defold Software license terms.
+Comply with the privacy laws and platform rules that apply to your Games. Where they require a privacy policy, provide one that explains what player data you collect and how you use, store, share and protect it. These responsibilities do not add a condition to the Defold License.
+{: id="8-your-privacy-policy-for-players"}
 
+#### Support and updates {#6-supportupdates}
 
-##### 6. PRIVACY
-
-We will only collect, process, use and share your personal information in accordance with our Services Privacy Policy [www.defold.com/privacy-policy/](/privacy-policy/) and as set out in these Terms. By accessing our Website or using our Services and/or the Defold Editor, you agree to the collection, processing and use of your personal data by us. If you do not agree to our Privacy Policy you should not access and/or use our Website, Services and/or Defold Editor.
-
-
-##### 7. SUSPENSION AND CANCELLATION OF YOUR ACCOUNT(S)
-
-**7.1 Cancellation by You.** You can cancel your use of our Website, Services and the Community Forums at any time by contacting us at [info@defold.se](mailto:info@defold.se) and requesting us to delete any account you have registered with us.
-
-**7.2 Account Suspension or Cancellation By Us for Your breach of the Terms.** We reserve the right to suspend or cancel your access to any or all of your accounts and/or your access to our Website and/or Services (including by deleting your account) if we reasonably believe that you are in material breach of these Terms (including by repeated minor breaches). Without limitation, any breaches of section 2 (User Conduct), section 3 (Content) of the Community Terms (if applicable) are likely to be considered material breaches.
-
-**7.3 Account Suspension or Cancellation by Us for Your Inactivity.** We reserve the right to suspend or delete any of your accounts if no activity is conducted by you in relation to the account for 180 or more days. In such event, you will no longer be able to access and/or use your account or any Services associated with that account. Where we delete your account for inactivity we will give you at least three (3) month’s prior notice via email to the address you registered the account with.
-
-
-##### 8. EFFECT OF CANCELLATION
-
-**8.1 Cancellation of Your Accounts for Your breach of these Terms.** If we cancel your right to use any of your accounts with us or to access any or all of our Website and/or Services for your breach of these Terms then:
-
- * we reserve the right to delete your accounts;
-
- * you will no longer be able to use any of the Website and/or Services going forwards;
-
-**8.2 Cancellation of Your Account by You/For Inactivity.** If you cancel your account or if we cancel your account due to your inactivity then:
-
- * we will delete your accounts;
-
- * you will no longer be able to use any of the Website and/or Services going forwards;
-
-
-##### 9. WITHDRAWAL OF THE SERVICES/WEBSITE
-
-9.1 We have the right to withdraw or modify one or more of the Website and Services (in whole or in part) without liability to you from time to time:
-
- * for technical reasons (such as technical difficulties experienced by us or on the internet);
-
- * to allow us to improve user experience;
-
- * where we have legal reasons for doing so (including privacy, regulatory or other legal objections to the content or conduct of our Services);
-
- * because it no longer makes business sense for us to provide the relevant Service; or
-
- * because we have altered the Services we provide.
-
-9.2 Where we decide to withdraw our provision of the Website and/or Services we will announce this decision on the Website.
-
-
-##### 10. LINKS
-
-We may link to third party websites or services from our Website. You understand that we make no promises regarding any content, goods or services provided by such third parties and we do not endorse the same. We are also not responsible to you in relation to any losses or harm caused by such third parties. Any charges you incur in relation to those third parties are your responsibility. You understand that when you provide data to such third parties you are providing it in accordance with their privacy policy (if any) and our own privacy policy does not apply in relation to that data.
-
-
-##### 11. TRANSFERRING THESE TERMS
-
-We may wish to transfer all or a part of our rights or responsibilities under these Terms to someone else without obtaining your consent. You agree that we may do so, provided that the transfer does not significantly disadvantage you. You may not transfer any of the rights we give you under these Terms unless we first agree to this transfer in writing.
-
-
-##### 12. ENTIRE AGREEMENT
-
-These Terms (including the Defold Software license terms and the Community license terms if you have a Community account) set out the entire agreement between you and us concerning our Website, Services and Defold Software and they replace all earlier agreements and understandings between you and us.
-
-
-##### 13. CHANGES TO THESE TERMS
-
-We reserve the right to update these Terms from time to time by posting the updated version on the Website. You agree that if you do not accept any amendment to our Terms then you shall immediately stop accessing the Website and our Services.
-
-
-##### 14. SEVERABILITY
-
-If any part of these Terms is held to be invalid or unenforceable under any applicable local laws or by an applicable court, that part shall be interpreted in a manner consistent with applicable law to reflect as nearly as possible our original intentions and the remainder of these Terms shall remain valid and enforceable.
-
-
-##### 15. WAIVERS OF OUR RIGHTS
-
-Our failure to exercise or enforce any of our rights under these Terms does not waive our right to enforce such right. Any waiver of such rights shall only be effective if it is in writing and signed by us.
-
-
-##### 16. COMPLAINTS AND DISPUTE RESOLUTION
-
-Most concerns can be solved quickly by contacting us at: [info@defold.se](mailto:info@defold.se). In the unlikely event that we cannot solve your concern and you wish to bring legal action against us these Terms shall be governed by and construed in accordance with the laws of Sweden.
-
-
-##### 17. QUESTIONS ABOUT THESE TERMS
-
-If you have any questions about these Terms you may contact us by email at: [info@defold.se](mailto:info@defold.se).
-
-
-##### 18. FEEDBACK
-
-We appreciate your feedback on how we can improve our site and the software and materials we make available to you through it. In order for us to continue to be able to make these items available to you and our other users we need to fully own the rights in them. Therefore, you agree that we shall own all rights (including all intellectual property rights) in all oral and written feedback that you provide to us in connection with your use of the Defold Software, the Defold Materials and our Website. If requested by us and at our expense, you agree to execute all documents and provide us with all assistance that we may reasonably require from you in order to: (i) vest such rights in us; and/or (ii) register such rights in our name or the name of one of our Affiliates; and/or (iii) assist us against any allegation of infringement by a third party. If you don’t wish to transfer ownership of your feedback to King, then please do not provide your feedback to us. This clause applies in respect of the items we own and make available to you only; nothing in this clause is intended to give us any rights (including any intellectual property rights) in your Game.
-
-
-### PART C – TERMS FOR THE COMMUNITY ACCOUNT
-
-These additional terms apply when you register for a Community Account and, together with the General Terms, govern your use of the Community Forums. Capitalised terms which are not defined in these Community Account Terms have the meaning as set out in the General Terms.
-
-Subject to your acceptance of and compliance with: (i) the General Terms; and (ii) the Community Account Terms stated below, we agree to provide you with access to the Community Forums.
-
-You can use the Community Forums to post Content, including advice, tips and recommendations, on the Community Forums. The Content you provide may be associated with your user name.
-
-You are responsible for all Content that you upload, post or otherwise make available when using the Community Forums. You agree not to upload, store, communicate, transmit or otherwise make available any Content:
-
- * that is or could reasonably be viewed as unlawful, harmful, harassing, defamatory, obscene, illegal or otherwise objectionable;
-
- * that is or could reasonably be viewed as invasive of another’s privacy;
-
- * that is likely to, or could reasonably be viewed as likely to incite violence or racial or ethnic hatred;
-
- * which you do not have a right to make available lawfully (such as insider information, information which belongs to someone else or confidential information);
-
- * which infringes any intellectual property rights or other proprietary right of others; * which consists of any unsolicited or unauthorised advertising, promotional materials, ‘junk mail’, ‘spam’, ‘chain letters’, ‘pyramid schemes’ or any other form of solicitation; or
-
- * which contains software viruses or any other computer code, files or programs designed to interrupt, destroy or limit the functionality of any computer software or hardware or telecommunications equipment.
-
-By submitting Content to the Community Forums, you confirm that you own all rights in any Content you post and you acknowledge that such Content, once posted, will not be considered confidential or proprietary.
-
-We may use, edit, adapt, publish and distribute any Content you post on the Community Forums it in any and all media (whether it exists now or in the future) for the purposes of: (i) providing the Services and the, Community Forum and the Website to you and other users; and (ii) in connection with the promotion of the Services and the Website, including in any promotional materials which we create in connection with the Services and/or Website in each case in perpetuity and without any payment being due to you.
-
-We do not control or actively monitor Content posted on the Community Forums by you or others, therefore we do not guarantee the accuracy, integrity or quality of that Content. Under no circumstances will we be liable in any way for any Content, including, but not limited to, any losses or harm of any kind resulting from the use of any Content posted, emailed, transmitted or otherwise made available via the Community Forums or the Website. Notwithstanding the foregoing, we reserve the right to remove any Content from our Community Forums or Website if we, in our sole discretion, decide that it results in or from a breach of any part of these Terms, or that it may bring us, our Services or our games into disrepute.
-
-Should you wish to complain about any Content posted by any other user, or any use of your Content by us or any other user, please contact us at: [info@defold.se](mailto:info@defold.se).
-
-
-### PART D – DEFOLD LICENSE TERMS
-
-These additional terms together with the General Terms govern your use of the Defold Software. Capitalised terms which are not defined in these Defold Software license terms have the meaning as set out in the General Terms, which you can access [here](#part-b--general-terms-for-use-of-our-services-and-the-website).
-
-##### 1. THE DEFOLD SOFTWARE
-
-The Defold software consists of:
-
- * the Defold Game Engine;
-
- * the Defold Editor;
-
- * the Defold SDK; and
-
- * the empty app that allows you to test your creations,
-
-(collectively the **“Defold Software”**).
-
-
-##### 2. LICENSE TO THE DEFOLD SOFTWARE
-
-The Defold Software license terms apply when you use the Defold Software and, together with the general terms, govern your use of the Defold Software. You can access these terms [here](/license).
-
-
-##### 3. LICENSE TO THE DEFOLD ADDITIONAL MATERIALS
-
-3.1 Subject to your compliance with the Defold License Terms, we grant you, for the duration of the legal protection of the intellectual property rights contained therein a non-exclusive, non-transferable, worldwide, royalty-free license to:
-
- * copy and redistribute the Defold Game Templates, the Built-In Files and the Defold Materials as part of the Games only;
-
- * remix, adapt, modify, transform, make derivate works from and build upon the Defold Game Templates, the Built-In Files and the Defold Materials; and
-
- * make available copies of, and distribute, the Defold Game Templates, the Built-In Files and the Defold Materials as part of a Game to third party distributors who license or sell such Games on your behalf, including without limitation app store providers such as Apple, Google and Amazon.
-
-3.2 We shall retain all rights in the Defold Game Templates, the Built-In Files and the Defold Materials that we provide to you. Between you and us, you shall own all intellectual property rights in and to any modifications, derivative works or any software or material which you develop and/or build upon the Defold Game Templates or using the Built-In Files.
-
-
-##### 4. OWNERSHIP OF YOUR GAMES
-
-We make no claim over your Games or any intellectual property rights that you include in your Games.
-
-
-##### 5. USE OF THIRD PARTY SOFTWARE AND MATERIALS
-
-5.1 We may provide you with certain shared files and open source software in connection with the Defold Software, the Built-In Files and/or the Defold Game Templates. Your use of any shared files and/or open source software which we provide shall be subject to the license terms of such files and software.
-
-5.2 It is your choice as to whether you wish to include third party software and/or materials in your Games. If you choose to include third party software and/or materials in your Games then you, and not us, will be responsible for ensuring that you obtain and maintain on a fully paid up basis all necessary licenses, permissions, consents and approvals required from the applicable third parties for the purposes for which such software and/or materials in your Games.
-
-
-##### 6. SUPPORT/UPDATES
-
-6.1 We may, but are not obliged to, provide updates and/or modifications to any of the Defold Software from time to time and without notice to you. Please check the Defold Website for details of any material updates/modification we make. Any updates and modifications we make available shall be governed by the Terms, unless accompanied by a separate license agreement. You understand that such updates may require you to make changes to your Games in development.
-
-6.2 We may, but are not obliged to, provide maintenance and support for the Defold Software. Should you require support in using the Defold Software we recommend that you use the Community Forum.
-
-6.3 If you need to report any error or defect in any of the Defold Software, please contact us at: [info@defold.se](mailto:info@defold.se).
-
-
-##### 7. DATA COLLECTION
-
-You acknowledge and agree that the Defold Editor may report back information to us, including data on your usage of the editor.
-
-
-##### 8. YOUR PRIVACY POLICY FOR PLAYERS
-
-8.1 It is a condition of your License to the Defold Software that you shall distribute a privacy policy with your Games which complies with all applicable data privacy laws and which:
-explains to your users what data you collect, how, what you do with it and what measures you take to store and protect it;
-
-8.2 Failure to comply with the licensing agreement may result in us revoking your license as well as demanding compensation for any potential costs or damages incurred by us due to your failure to comply with these Terms.
-
-
-##### 9. INDEPENDENT DEVELOPMENT
-
-Nothing in these Terms will impair our, or our group companies’ or affiliates’ right to develop, acquire, License, market, promote or distribute products or technologies that perform the same or similar functions as, or otherwise compete with products or technologies you may create, whether using the Defold Software or not.
-
-
-##### 10. BUNDLING YOUR GAME FOR PUBLICATION
-
-10.1 When you are ready to extract your Game for publication you can use our bundling tool to compile the Game for the platform(s) on which you wish to publish it, **PROVIDED THAT**:
-
- * you are a registered developer on the platform(s) on which you wish to publish the Game;
-
- * you comply with all of the terms and conditions of the applicable distribution platform; and
-
- * you have all the necessary certification, consents, permissions, licenses and approvals needed in order to publish the Game on the applicable platform and in the territories in which you wish to make it available.
-
-10.2 It is your responsibility and not ours to obtain and maintain all applicable registrations, certifications and approvals you need to publish and distribute your Game on a platform from the relevant platform.
-
-10.3 CERTAIN PLATFORMS MAY REQUIRE YOUR GAME TO UNDERGO A SUBMISSION PROCESS BEFORE THEY AGREE TO PUBLISH AND DISTRIBUTE YOUR GAMES ON THEIR PLATFORMS. WE MAKE NO REPRESENTATIONS OR GUARANTEES THAT YOUR GAMES WILL PASS THIS PROCESS AND WILL NOT BE RESPONSIBLE FOR ANY COSTS, EXPENSES, DAMAGES, LOSSES (INCLUDING, WITHOUT LIMITATION, LOSS OF PROFITS OR LOSS OF BUSINESS OPPORTUNITY) YOU MAY INCUR IF THE AVAILABLE PLATFORM PROVIDER REJECTS YOUR GAME FOR ANY REASON. THIS IS YOUR RESPONSIBILITY AND IT IS BETWEEN YOU AND THE APPLICABLE PLATFORM PROVIDER TO AGREE AND RESOLVE.
+We may provide support and release updates to the Defold Software. Unless required by law or separately agreed, we do not promise ongoing support or updates. Updates may require changes to your projects. See the [release notes](https://forum.defold.com/c/releasenotes) or ask for help on the [Community Forum](https://forum.defold.com/).
