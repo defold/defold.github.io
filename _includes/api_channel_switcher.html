@@ -8,7 +8,7 @@
 		{%- unless channel == "stable" -%}
 			{%- assign channel_base = channel_base | append: channel | append: "/" -%}
 		{%- endunless -%}
-		{%- assign channel_ref = site.data.refindex | where: "branch", channel | where: "filename", page.ref | first -%}
+		{%- assign channel_ref = site.data.api_by_filename[channel][page.ref] -%}
 		{%- assign channel_version = site.data.engine_versions[channel] -%}
 		{%- assign channel_preserve_fragment = true -%}
 		{%- if page.ref == "overview" -%}

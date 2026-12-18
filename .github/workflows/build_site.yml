@@ -46,10 +46,21 @@ jobs:
           bundle exec ruby tests/test_legacy_redirects.rb
           bundle exec ruby tests/test_api_lua_v2_rendering.rb
           bundle exec ruby tests/test_manual_heading_ids.rb
+          bundle exec ruby tests/test_navigation.rb
           bundle exec ruby tests/test_search_engine_indexing.rb
           bundle exec ruby tests/test_platform_images.rb
           bundle exec ruby tests/test_pagefind_api_channels.rb
           python -m unittest discover -s tests
+
+      # Jekyll keys converted Markdown by content. Keep old entries across edits,
+      # but start fresh if the converter, plugins or configuration change.
+      - name: Cache Jekyll Markdown conversions
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .jekyll-cache
+          key: jekyll-${{ hashFiles('.ruby-version', 'Gemfile.lock', '_config.yml', '_plugins/**/*.rb') }}-${{ hashFiles('**/*.md', '!vendor/**') }}
+          restore-keys: |
+            jekyll-${{ hashFiles('.ruby-version', 'Gemfile.lock', '_config.yml', '_plugins/**/*.rb') }}-
 
       - name: Build Jekyll site
         run: |

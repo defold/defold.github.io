@@ -60,30 +60,17 @@ layout: page_with_learnnav
 					{%- endfor -%}
 
 				{%- when "tutorials" -%}
-					{%- assign tutorial_group_keys = "getting-started|gameplay|ui-art|rendering|web|scripting-input|more-tutorials" | split: "|" -%}
-					{%- for tutorial_group_key in tutorial_group_keys -%}
-						{%- assign tutorial_group_count = 0 -%}
-						{%- for item in site.data.learnindex.navigation.tutorials -%}
-							{%- capture tutorial_group -%}{% include learn_tutorial_group_key.html tutorial=item %}{%- endcapture -%}
-							{%- if tutorial_group == tutorial_group_key -%}
-								{%- assign tutorial_group_count = tutorial_group_count | plus: 1 -%}
-							{%- endif -%}
-						{%- endfor -%}
-						{%- if tutorial_group_count > 0 -%}
+					{%- for group in site.data.tutorial_groups -%}
 						<section class="page-card-group learn-tag-group" data-learn-tag-group>
 							<div class="page-card-group-heading">
-								<h3>{% include learn_tutorial_group_label.html key=tutorial_group_key %}</h3>
+								<h3>{{ group.label }}</h3>
 							</div>
 							<div class="page-feature-grid page-grid-auto-fill page-grid-three page-grid-flush">
-								{%- for item in site.data.learnindex.navigation.tutorials -%}
-									{%- capture tutorial_group -%}{% include learn_tutorial_group_key.html tutorial=item %}{%- endcapture -%}
-									{%- if tutorial_group == tutorial_group_key -%}
-										{% include learn_hub_card.html kind=hub_kind item=item %}
-									{%- endif -%}
+								{%- for item in group.items -%}
+									{% include learn_hub_card.html kind=hub_kind item=item %}
 								{%- endfor -%}
 							</div>
 						</section>
-						{%- endif -%}
 					{%- endfor -%}
 
 				{%- when "examples" -%}

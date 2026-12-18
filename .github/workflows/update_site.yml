@@ -31,7 +31,6 @@ jobs:
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
           ref: master
-          fetch-depth: 0
 
       - name: Refresh checkout
         run: |
@@ -120,6 +119,16 @@ jobs:
       - if: startsWith(env.ACTION, 'extension-')
         name: Update extension
         run: python update.py --download --extension "$ACTION" extensions refdoc
+
+      # Jekyll keys converted Markdown by content. Keep old entries across edits,
+      # but start fresh if the converter, plugins or configuration change.
+      - name: Cache Jekyll Markdown conversions
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .jekyll-cache
+          key: jekyll-${{ hashFiles('.ruby-version', 'Gemfile.lock', '_config.yml', '_plugins/**/*.rb') }}-${{ hashFiles('**/*.md', '!vendor/**') }}
+          restore-keys: |
+            jekyll-${{ hashFiles('.ruby-version', 'Gemfile.lock', '_config.yml', '_plugins/**/*.rb') }}-
 
       - name: Build Jekyll site
         run: |

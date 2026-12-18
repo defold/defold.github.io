@@ -7,78 +7,11 @@ layout: page_with_learnnav
 
 {%- assign page_locale = page.locale | default: "en" -%}
 {%- assign locale_info = site.data.localeindex | where: "locale", page_locale | first -%}
-{%- assign previous_manual = nil -%}
-{%- assign next_manual = nil -%}
-{%- assign found_current_manual = false -%}
-{%- for section in site.data.learnindex.navigation.manuals -%}
-	{%- for manual in section.items -%}
-		{% comment %}https://stackoverflow.com/a/37026674{% endcomment %}
-		{%- assign manual_path = manual.path | append: "/" -%}
-		{%- assign manual_path_size = manual_path | size -%}
-		{%- assign page_url_size = page.url | size -%}
-		{%- assign start_index = page_url_size | minus: manual_path_size -%}
-		{%- assign result = page.url | slice: start_index, manual_path_size -%}
-
-		{%- if found_current_manual and next_manual == nil -%}
-			{%- assign next_manual = manual -%}
-		{%- endif -%}
-
-		{%- if result == manual_path -%}
-			{%- assign current_manual = manual -%}
-			{%- assign current_section = section -%}
-			{%- assign found_current_manual = true -%}
-		{%- elsif found_current_manual == false -%}
-			{%- assign previous_manual = manual -%}
-		{%- endif -%}
-	{%- endfor -%}
-{%- endfor -%}
-{%- assign previous_manual_link = "" -%}
-{%- assign next_manual_link = "" -%}
-{%- if previous_manual -%}
-	{%- assign previous_manual_link = previous_manual.path -%}
-	{%- assign previous_manual_locales = previous_manual.locales | default: previous_manual.languages -%}
-	{%- if page_locale != "en" and previous_manual_locales contains page_locale -%}
-		{%- assign previous_manual_link = "/" | append: locale_info.urlprefix | append: previous_manual.path -%}
-	{%- endif -%}
-{%- endif -%}
-{%- if next_manual -%}
-	{%- assign next_manual_link = next_manual.path -%}
-	{%- assign next_manual_locales = next_manual.locales | default: next_manual.languages -%}
-	{%- if page_locale != "en" and next_manual_locales contains page_locale -%}
-		{%- assign next_manual_link = "/" | append: locale_info.urlprefix | append: next_manual.path -%}
-	{%- endif -%}
-{%- endif -%}
-{%- assign previous_manual_title = previous_manual.name -%}
-{%- if previous_manual -%}
-	{%- assign previous_manual_url = previous_manual.path | split: "#" | first -%}
-	{%- assign previous_manual_page = site.pages | where: "url", previous_manual_url | first -%}
-	{%- if previous_manual_page == nil -%}
-		{%- assign previous_manual_url_last_char = previous_manual_url | slice: -1, 1 -%}
-		{%- if previous_manual_url_last_char != "/" -%}
-			{%- assign previous_manual_lookup_url = previous_manual_url | append: "/" -%}
-			{%- assign previous_manual_page = site.pages | where: "url", previous_manual_lookup_url | first -%}
-		{%- endif -%}
-	{%- endif -%}
-	{%- assign previous_manual_title = previous_manual_page.title | default: previous_manual.name -%}
-{%- endif -%}
-{%- assign next_manual_title = next_manual.name -%}
-{%- if next_manual -%}
-	{%- assign next_manual_url = next_manual.path | split: "#" | first -%}
-	{%- assign next_manual_page = site.pages | where: "url", next_manual_url | first -%}
-	{%- if next_manual_page == nil -%}
-		{%- assign next_manual_url_last_char = next_manual_url | slice: -1, 1 -%}
-		{%- if next_manual_url_last_char != "/" -%}
-			{%- assign next_manual_lookup_url = next_manual_url | append: "/" -%}
-			{%- assign next_manual_page = site.pages | where: "url", next_manual_lookup_url | first -%}
-		{%- endif -%}
-	{%- endif -%}
-	{%- assign next_manual_title = next_manual_page.title | default: next_manual.name -%}
-{%- endif -%}
 <div class="section learn-detail-shell manual-layout-shell has-left-nav">
 	<div class="container">
 		<div class="row">
 			<div class="columns three learn-detail-nav">
-				{% include learn_sidebar_nav.html kind="manuals" browse_label="Browse manuals" current_title=page.title current_section_name=current_section.name page_locale=page_locale locale_info=locale_info %}
+				{% include learn_sidebar_nav.html kind="manuals" browse_label="Browse manuals" current_title=page.title current_section_name=page.current_manual.section page_locale=page_locale %}
 			</div>
 			<div class="columns six learn-detail-main manual">
 				{% include learn_detail_backlink.html link="/manuals" label="Manuals" %}
@@ -90,13 +23,12 @@ layout: page_with_learnnav
 				{%- endif -%}
 				<div class="content-flow" data-pagefind-body>
 					{% include anchor_headings.html html=content anchorClass="anchor-link" %}
-					{% include learn_detail_pager.html previous_link=previous_manual_link previous_title=previous_manual_title hub_link="/manuals" hub_title="All manuals" next_link=next_manual_link next_title=next_manual_title %}
+					{% include learn_detail_pager.html previous_link=page.previous_manual.link previous_title=page.previous_manual.title hub_link="/manuals" hub_title="All manuals" next_link=page.next_manual.link next_title=page.next_manual.title %}
 				</div>
 			</div>
 			<div class="columns three learn-detail-sidebar">
 				<div class="learn-detail-sidebar-stack">
-					{%- assign current_manual_locales = current_manual.locales | default: current_manual.languages -%}
-					{% include learn_detail_languages.html locales=current_manual_locales path=current_manual.path %}
+					{%- include learn_detail_languages.html locales=page.current_manual.locales path=page.current_manual.path %}
 					<div class="learn-detail-panel learn-detail-sections learn-sidebar-panel page-surface-panel page-text-panel">
 						<input class="toggle" type="checkbox" checked/>
 						<label class="togglelabel">On this page</label>
