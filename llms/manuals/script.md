@@ -86,7 +86,7 @@ end
 ```
 
 #### `on_reload(self)`
-This function is called when the script is reloaded through the hot reload editor function (`Edit ▸ Reload Resource`). It is very useful for debugging, testing and tweaking purposes. Learn [more about hot-reload](https://defold.com/llms/manuals/hot-reload.md).
+This function is called when the script is reloaded through the hot reload editor function (`File ▸ Hot Reload`). It is very useful for debugging, testing and tweaking purposes. Learn [more about hot-reload](https://defold.com/llms/manuals/hot-reload.md).
 ```lua
 function on_reload(self)
   print(self.age) -- print the age of this game object
