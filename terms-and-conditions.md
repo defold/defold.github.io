@@ -2,12 +2,14 @@
 layout: text
 title: Defold Terms & Conditions
 description: Terms for using the Defold website, forum and cloud build servers, and how they relate to the Defold License.
-last_modified_at: 2026-12-19
+last_modified_at: 2026-12-20
 ---
 
 ## Defold Terms of Service
 
-**Revised {{ page.last_modified_at | date: "%-d %B %Y" }}** · [Previous version](https://github.com/defold/defold.github.io/blob/d306de2da44dc4d17ece77efeaddcd64afaf431b/terms-and-conditions.md) · [When changes take effect](#13-changes-to-these-terms)
+**Revised {{ page.last_modified_at | date: "%-d %B %Y" }}** · [When changes take effect](#13-changes-to-these-terms)
+
+**Previous versions** · [11 September 2026](/terms-and-conditions-2026-09-11/) · [24 February 2021](/terms-and-conditions-2021-02-24/) · [18 June 2020](/terms-and-conditions-2020-06-18/)
 
 ### Overview
 
@@ -30,7 +32,7 @@ You agree to these terms when you first use our Services. If you act for an orga
 ### What these terms cover {#defined-terms}
 
 * Our **Services** are [defold.com](https://defold.com/), the [Community Forum](https://forum.defold.com/), our cloud build servers and other online services we run for developers. They exclude locally installed software and servers you run yourself.
-* **Defold Software** means the Defold Engine, Editor, native extension SDK and development app for testing. In these terms, “games” means games made with the Defold Engine.
+* **Defold Software** means the Defold Engine, Editor and native extension SDK. In these terms, “games” means games made with the Defold Engine.
 * **Content** includes text, code, images, audio, video, data and other materials users submit through the Services.
 
 ### Forum accounts {#part-c--terms-for-the-community-account}
@@ -102,12 +104,16 @@ If you break these terms, you’re responsible for the resulting losses and reas
 
 #### 6. Privacy
 
-Our [Privacy Policy](/privacy-policy/) explains how we collect, use, share and keep personal data and how to exercise your rights.
+Our [Privacy Policy](/privacy-policy/) explains how we collect, use, share and keep personal data and how to [exercise your rights](/privacy-policy/#your-rights).
 
-The [Defold Editor](/privacy-policy/#defold-editor) starts analytics and error reporting automatically. Both use the same random identifier stored on your device, which can link activity across sessions. This helps us understand usage, diagnose problems and improve Defold.
+**Analytics today.** Our [website](/privacy-policy/#website-and-cookies) and the [Defold Editor](/privacy-policy/#defold-editor) automatically collect usage data without asking for your consent first.
 {: id="7-data-collection"}
 
-Accepting these terms doesn’t give us consent to process personal data. When we rely on consent, we’ll ask separately for each purpose and explain how to withdraw it.
+The Editor also starts error reporting automatically. Editor 1.14.2 has no built-in switch to turn off analytics or error reporting. Both use the same random ID stored on your device. This ID can link activity across sessions. We treat these records as personal data. They help us understand which features people use, diagnose problems and improve Defold.
+
+**Future updates.** We plan to update our website and tools so analytics starts only after you agree. This choice isn’t available yet.
+
+**Consent is separate.** Using Defold or accepting these terms or the [Community Terms](/community-terms/) doesn’t give us consent to process personal data. When we rely on consent, for example to send newsletters, we’ll ask separately for each purpose and explain how to withdraw it.
 
 #### 7–8. Suspending or closing your account {#7-suspension-and-cancellation-of-your-accounts}
 
@@ -148,7 +154,7 @@ These terms and, where applicable, the Community Terms form our entire agreement
 
 We may update these terms or the Community Terms to reflect changes in law or [changes to our Services](#9-withdrawal-of-the-serviceswebsite), address security risks or abuse, or explain how we provide the Services.
 
-* **Publication.** We’ll date each version, publish it on our website and keep [earlier versions](https://github.com/defold/defold.github.io/commits/master/terms-and-conditions.md) available. Corrections that leave rights and obligations unchanged may apply immediately on publication.
+* **Publication.** We’ll date each version, publish it on our website and keep earlier versions available. Corrections that leave rights and obligations unchanged may apply immediately on publication.
 * **Material changes.** We’ll give affected users at least **30 days’ advance notice** on our website and, where possible, through the affected Service. We’ll also email affected account holders at their registered address.
 * **Shorter notice.** If the law or an urgent security risk requires shorter notice, we’ll explain why and give as much notice as possible, subject to applicable law.
 * **Your options.** The notice will explain what’s changing and why, the effective date and your options if you disagree. It will say whether you can continue under the existing terms and, where applicable, how to retrieve your content or close your account.

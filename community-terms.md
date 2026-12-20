@@ -7,7 +7,9 @@ last_modified_at: 2026-12-19
 
 ## Defold Community Terms
 
-**Revised {{ page.last_modified_at | date: "%-d %B %Y" }}** · [Previous version in Part C](https://github.com/defold/defold.github.io/blob/d306de2da44dc4d17ece77efeaddcd64afaf431b/terms-and-conditions.md#part-c--terms-for-the-community-account) · [When changes take effect](/terms-and-conditions/#13-changes-to-these-terms)
+**Revised {{ page.last_modified_at | date: "%-d %B %Y" }}** · [When changes take effect](/terms-and-conditions/#13-changes-to-these-terms)
+
+**Previous versions in Part C of the Terms of Service** · [11 September 2026](/terms-and-conditions-2026-09-11/#part-c--terms-for-the-community-account) · [24 February 2021](/terms-and-conditions-2021-02-24/#part-c--terms-for-the-community-account) · [18 June 2020](/terms-and-conditions-2020-06-18/#part-c--terms-for-the-community-account)
 
 You can read public posts on the [Defold forum](https://forum.defold.com/) without an account. When you register for a Community Account, you agree to these terms with Stiftelsen Defold Foundation (“we” or “us”).
 
@@ -72,4 +74,4 @@ Public posts may stay visible so others can follow the discussion. [Contact us](
 
 ### Changes to these Community Terms
 
-We follow the [notice and acceptance process in section 13 of the Terms of Service](/terms-and-conditions/#13-changes-to-these-terms). You can review the [revision history](https://github.com/defold/defold.github.io/commits/master/community-terms.md).
+We follow the [notice and acceptance process in section 13 of the Terms of Service](/terms-and-conditions/#13-changes-to-these-terms).
