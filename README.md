@@ -131,10 +131,10 @@ bundle install
 The site uses Pagefind for search functionality. Install it using:
 
 ```sh
-pip3 install "pagefind[extended]==1.5.2"
+python3 -m pip install "pagefind[extended]==1.5.2" "pagefind-bin-extended==1.5.2"
 ```
 
-The `serve.sh` script will automatically check for Pagefind installation and provide installation instructions if missing.
+Pin both packages: `pagefind[extended]` installs the CLI binary as a separate dependency and does not pin it to the Python package's version. The `serve.sh` script checks the CLI version and provides installation instructions if it is missing or does not match. If `.venv` or `venv` exists, the script uses its Python interpreter; run the installation command with that interpreter too.
 
 
 ## Usage

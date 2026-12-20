@@ -13,8 +13,13 @@ PAGEFIND_VERSION=$("$PAGEFIND_PYTHON" -m pagefind --version 2>/dev/null | awk '{
 
 # Check if the Pagefind CLI can generate the component assets used by nav search.
 if [ "$PAGEFIND_VERSION" != "$REQUIRED_PAGEFIND_VERSION" ]; then
-    echo "Pagefind $REQUIRED_PAGEFIND_VERSION is required. Please install it first:"
-    echo "$PAGEFIND_PYTHON -m pip install \"pagefind[extended]==$REQUIRED_PAGEFIND_VERSION\""
+    if [ -n "$PAGEFIND_VERSION" ]; then
+        echo "Pagefind CLI $REQUIRED_PAGEFIND_VERSION is required, but $PAGEFIND_PYTHON -m pagefind reports $PAGEFIND_VERSION."
+    else
+        echo "Pagefind CLI $REQUIRED_PAGEFIND_VERSION is required, but could not be run with $PAGEFIND_PYTHON."
+    fi
+    echo "Install the Python package and matching CLI binary:"
+    echo "$PAGEFIND_PYTHON -m pip install \"pagefind[extended]==$REQUIRED_PAGEFIND_VERSION\" \"pagefind-bin-extended==$REQUIRED_PAGEFIND_VERSION\""
     exit 1
 fi
 
