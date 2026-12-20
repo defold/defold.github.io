@@ -11,6 +11,8 @@ last_modified_at: 2026-12-20
 
 **Revised {{ page.last_modified_at | date: "%-d %B %Y" }}** · [How we announce changes](#changes-to-this-policy)
 
+This revised Privacy Policy takes effect on **19 January 2027**, 30 days after publication. Until then, the [policy dated 3 June 2021](/privacy-policy-2021-06-03/) applies.
+
 **Previous versions** · [3 June 2021](/privacy-policy-2021-06-03/) · [15 November 2020](/privacy-policy-2020-11-15/) · [14 June 2020](/privacy-policy-2020-06-14/)
 
 ### Overview
