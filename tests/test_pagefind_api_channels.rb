@@ -5,6 +5,7 @@ require "jekyll"
 require "minitest/autorun"
 require "tmpdir"
 require "yaml"
+require_relative "../_plugins/navigation"
 
 class PagefindApiChannelsTest < Minitest::Test
   ROOT = File.expand_path("..", __dir__)
@@ -31,7 +32,12 @@ class PagefindApiChannelsTest < Minitest::Test
       FileUtils.cp(File.join(ROOT, "_layouts", "redirect.html"), File.join(source, "_layouts"))
       File.write(File.join(source, "_data", "engine_versions.yml"), VERSIONS.to_yaml)
       File.write(File.join(source, "_data", "branchindex.yml"), VERSIONS.keys.to_yaml)
-      File.write(File.join(source, "_data", "refindex.yml"), [].to_yaml)
+      refs = VERSIONS.keys.map do |branch|
+        prefix = branch == "stable" ? "/ref" : "/ref/#{branch}"
+        { "branch" => branch, "type" => "Defold Lua", "api_language" => "Lua", "namespace" => "fixture",
+          "filename" => "fixture-lua", "url" => "#{prefix}/fixture-lua", "name" => "Fixture" }
+      end
+      File.write(File.join(source, "_data", "refindex.yml"), refs.to_yaml)
       reference = {
         "info" => { "api_language" => "Lua", "brief" => "Fixture API", "name" => "Fixture" },
         "elements" => [{ "type" => "FUNCTION", "name" => "fixture.create", "parameters" => [],
@@ -112,6 +118,16 @@ class PagefindApiChannelsTest < Minitest::Test
       end
     end
     refute_includes html("/ref/stable/fixture-lua/"), 'data-pagefind-body'
+  end
+
+  def test_api_navigation_uses_the_current_channel_and_switches_to_the_matching_reference
+    content = html("/ref/beta/fixture-lua/")
+    assert_includes content, 'class="api-nav-link api-nav-link-current" href="/ref/beta/fixture-lua"'
+    assert_includes content, '<option value="/ref/beta/fixture-lua" selected>fixture</option>'
+    assert_includes content, 'href="/ref/fixture-lua/" data-api-channel="stable" data-preserve-fragment="true"'
+    assert_includes content, 'href="/ref/alpha/fixture-lua/" data-api-channel="alpha" data-preserve-fragment="true"'
+    assert_includes html("/ref/beta/overview_defoldlua/"), '<td><a href="/ref/beta/fixture-lua">Fixture</a></td>'
+    assert_includes html("/ref/fixture-cpp/"), 'href="/ref/beta/overview_defoldcpp/" data-api-channel="beta" data-preserve-fragment="false"'
   end
 
   def test_manuals_and_extensions_are_available_in_every_channel

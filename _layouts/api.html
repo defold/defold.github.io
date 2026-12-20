@@ -2,12 +2,10 @@
 layout: base
 ---
 {%- assign branch = page.branch -%}
-{%- assign refs = site.data.refindex | where: "branch", branch -%}
 {%- assign branch_base = "/ref/" -%}
 {%- unless branch == "stable" -%}
 	{%- assign branch_base = branch_base | append: branch | append: "/" -%}
 {%- endunless -%}
-{%- assign categories = refs | map: "type" | uniq | sort -%}
 {%- assign clean_ref = page.ref | remove: '.' -%}
 
 {%- if page.type == "Extension" -%}
@@ -71,8 +69,8 @@ layout: base
 			<hr>
 			<ul class="nobullet">
 				{% comment %}Iterate over "Defold C", "Defold Lua", Defold C++" etc{% endcomment %}
-				{%- for category in categories -%}
-					{%- assign categoryrefs = refs | where: "type", category | sort_natural: "namespace" -%}
+				{%- for group in site.data.api_categories[branch] -%}
+					{%- assign category = group.name -%}
 					{%- assign clean_category = category | remove: ' ' | replace: "C++", "cpp" | downcase -%}
 
 					{%- assign checked = "" -%}
@@ -81,7 +79,7 @@ layout: base
 						{%- assign checked = "checked" -%}
 						{%- assign overview_current = true -%}
 					{%- endif -%}
-					{%- for r in categoryrefs -%}
+					{%- for r in group.refs -%}
 						{%- assign url = r.url -%}
 						{%- if page.url contains url -%}
 							{%- assign checked = "checked" -%}
@@ -93,13 +91,11 @@ layout: base
 				<ul class="nobullet">
 					<li class="api-nav-item"><a class="api-nav-link{% if overview_current %} api-nav-link-current{% endif %}" href="{{ branch_base }}overview_{{ clean_category }}/"{% if overview_current %} aria-current="page"{% endif %}>Overview</a></li>
 
-					{%- assign namespaces = categoryrefs | map: "namespace" | uniq | sort_natural -%}
-					{%- for ns in namespaces -%}
-						{%- assign namespacerefs = categoryrefs | where: "namespace", ns | sort_natural: "file" -%}
-						{%- if namespacerefs.size > 1 -%}
-							<label class="togglelabel">{{ ns }}</label>
+					{%- for namespace in group.namespaces -%}
+						{%- if namespace.files.size > 1 -%}
+							<label class="togglelabel">{{ namespace.name }}</label>
 							<ul class="nobullet">
-							{%- for r in namespacerefs -%}
+							{%- for r in namespace.files -%}
 								{%- assign api_link_class = "api-nav-link" -%}
 								{%- if page.url contains r.url -%}
 									{%- assign api_link_class = api_link_class | append: " api-nav-link-current" -%}
@@ -108,7 +104,7 @@ layout: base
 							{%- endfor -%}
 							</ul>
 						{%- else -%}
-							{%- for r in namespacerefs -%}
+							{%- for r in namespace.files -%}
 								{%- assign api_link_class = "api-nav-link" -%}
 								{%- if page.url contains r.url -%}
 									{%- assign api_link_class = api_link_class | append: " api-nav-link-current" -%}
@@ -143,8 +139,8 @@ layout: base
 			<select class="dropdownmenu" aria-label="API reference navigation" onchange="if(this.value){location = this.value;}">
 				{%- comment -%}Mirror the desktop sidebar: group by category ("Defold Lua", "Defold C", "Defold C++", "Extension"),
 				include the per-category Overview entry, and disambiguate duplicate namespaces with the file / extension name.{%- endcomment -%}
-				{%- for category in categories -%}
-					{%- assign categoryrefs = refs | where: "type", category | sort_natural: "namespace" -%}
+				{%- for group in site.data.api_categories[branch] -%}
+					{%- assign category = group.name -%}
 					{%- assign clean_category = category | remove: ' ' | replace: "C++", "cpp" | downcase -%}
 					{%- assign overview_url = branch_base | append: "overview_" | append: clean_category | append: "/" -%}
 				<optgroup label="{{ category }}">
@@ -153,10 +149,8 @@ layout: base
 						{%- assign overview_selected = " selected" -%}
 					{%- endif -%}
 					<option value="{{ overview_url }}"{{ overview_selected }}>Overview</option>
-					{%- assign namespaces = categoryrefs | map: "namespace" | uniq | sort_natural -%}
-					{%- for ns in namespaces -%}
-						{%- assign namespacerefs = categoryrefs | where: "namespace", ns | sort_natural: "file" -%}
-						{%- for r in namespacerefs -%}
+					{%- for namespace in group.namespaces -%}
+						{%- for r in namespace.files -%}
 							{%- assign option_selected = "" -%}
 							{%- if page.url contains r.url -%}
 								{%- assign option_selected = " selected" -%}
@@ -174,14 +168,14 @@ layout: base
 
 			{%- if page.ref == "overview" -%}
 				<h1>API Overview</h1>
-				{%- assign typerefs = refs | where: "type", page.type | sort_natural: "namespace" -%}
+				{%- assign overview_category = site.data.api_categories[branch] | find: "name", page.type -%}
 				<table>
 					<tr>
 						<th>Namespace</th>
 						<th>{%- if page_api_language == "C++" or page_api_language == "C" -%}Include{%- elsif r.type == "Extension" -%}Library Folder{%- else -%}Name{%- endif -%}</th>
 						<th>Description</th>
 					</tr>
-				{%- for r in typerefs -%}
+				{%- for r in overview_category.refs -%}
 					<tr>
 					{%- assign index = r.filename | remove: '.' -%}
 					{%- if page.type == "Extension" -%}
