@@ -9,7 +9,7 @@ last_modified_at: 2026-12-20
 
 **Revised {{ page.last_modified_at | date: "%-d %B %Y" }}** · [How changes take effect](/terms-and-conditions/#13-changes-to-these-terms)
 
-If you already have a Community Account, we’ll tell you in advance when material changes take effect. Your existing Community Terms apply until the date in that notice.
+These Community Terms take effect on **19 January 2027**, 30 days after publication. Until then, the [forum terms in Part C of the 11 September 2026 Terms of Service](/terms-and-conditions-2026-09-11/#part-c--terms-for-the-community-account) apply.
 
 **Previous versions in Part C of the Terms of Service** · [11 September 2026](/terms-and-conditions-2026-09-11/#part-c--terms-for-the-community-account) · [24 February 2021](/terms-and-conditions-2021-02-24/#part-c--terms-for-the-community-account) · [18 June 2020](/terms-and-conditions-2020-06-18/#part-c--terms-for-the-community-account)
 

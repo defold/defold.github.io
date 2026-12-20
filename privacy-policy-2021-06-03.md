@@ -4,7 +4,7 @@ title: Archived Defold Privacy Policy (3 June 2021)
 noindex: true
 ---
 
-> **Archived version from 3 June 2021.** This version is no longer current. Read the current [Privacy Policy](/privacy-policy/).
+> **Version from 3 June 2021.** This policy applies until the [revised Privacy Policy](/privacy-policy/) takes effect on **19 January 2027**.
 >
 > This revision updated the website and email addresses in the [15 November 2020 version](/privacy-policy-2020-11-15/). It also removed an example about project collaborators copying data. The warning about third-party copies remained.
 
