@@ -5,22 +5,11 @@ description: How the Defold Foundation handles personal data on the website, for
 last_modified_at: 2026-12-20
 ---
 
-## PRIVACY POLICY FOR OUR SERVICES
-
-
-**This overview provides a short explanation of the Privacy Policy connected to using our Services. This Privacy Policy relates to Developers, Community Account users and anyone else who visits our Website or uses our Services. To develop games using Defold and to use our Website and Services you are required to read, understand and agree to the full Privacy Policy below.**
-
-**We save information relating to your user account** - To provide our Services and communicate with you, we need to store and process information about you.
-
-**We might gather crash-logs to help fix problems** - We may gather anonymous data about crashes and problems in the Defold Editor to identify bugs and issues.
-
-**We might change things** – This Policy is subject to change at times. We will try to let you know of any significant changes that are made.
-
-**Defined Terms**
+<a id="privacy-policy-for-our-services"></a>
 
 ## Defold Privacy Policy
 
-**Revised {{ page.last_modified_at | date: "%-d %B %Y" }}** · [Changes to this policy](#changes-to-this-policy)
+**Revised {{ page.last_modified_at | date: "%-d %B %Y" }}** · [How we announce changes](#changes-to-this-policy)
 
 **Previous versions** · [3 June 2021](/privacy-policy-2021-06-03/) · [15 November 2020](/privacy-policy-2020-11-15/) · [14 June 2020](/privacy-policy-2020-06-14/)
 
@@ -28,7 +17,7 @@ last_modified_at: 2026-12-20
 
 * You can download Defold, make games and read public forum posts without an account.
 * **Analytics today.** Our [website](#website-and-cookies) and the [Defold Editor](#defold-editor) automatically collect usage data without asking for your consent first.
-* The Editor also starts error reporting automatically. Analytics and error reports share an identifier that can link activity across sessions.
+* The Editor also starts error reporting automatically. Editor analytics and error reports share an identifier that can link activity across sessions. We treat these records as personal data.
 * [Public forum posts](#community-forum) may stay visible after your account closes.
 * Our [cloud build service](#cloud-builds) uses your files to build your project and report errors.
 * Email [info@defold.se](mailto:info@defold.se) to [exercise your privacy rights](#your-rights), even if you’ve never had an account.
@@ -92,7 +81,7 @@ The [Community Terms](/community-terms/#rights-in-your-posts) let us keep discus
 
 ### Cloud builds
 
-Our build service, Extender, receives the target platform, SDK version and file details from the Editor or our command-line tool Bob. Inputs may include native extension source code, libraries, manifests, resources and settings. Extender checks paths and file hashes to avoid uploading files already cached.
+Our build service, Extender, receives the target platform, SDK version and file details from the Editor or our command-line tool Bob. Inputs may include native extension source code, libraries, manifests, resources and settings. Extender checks paths and file hashes to avoid uploading files already cached. See [where we process builds and store cached files](#sharing-security-and-international-transfers).
 
 We process these files to run the build and return the result or explain an error. File contents, paths, logs and results can contain personal data. Restricted platforms may require credentials. [Sending files for a build](/terms-and-conditions/#4-ownership-of-your-games) gives us no right to publish them or use them for promotion.
 
@@ -118,9 +107,11 @@ If you choose another build server, its operator handles the files you send ther
 The [General Data Protection Regulation (GDPR)](https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng/) requires a legal basis for each use of personal data.
 
 * **Contract.** We need certain details to provide the service you requested under our agreement. Without them, we can’t create your account or run your build.
-* **Legitimate interest.** We can rely on a legitimate interest only if your interests and rights don’t override it. When we contract with your organisation, we rely on our legitimate interest in providing the service to that organisation.
+* **Legitimate interest.** We can rely on a legitimate interest only if your interests and rights don’t override it.
 * **Consent.** You agree to a specific use and can withdraw consent at any time.
 * **Legal obligation.** The law requires us to use the data.
+
+Where the table lists **Contract**, we have an agreement with you directly. If the agreement is with your organisation, we rely on our legitimate interest in providing the service to that organisation.
 
 {% comment %}
 Before publication, add rows for Website and forum analytics, Editor events, Sentry
@@ -186,6 +177,6 @@ This policy, the Terms of Service and the Community Terms leave all mandatory GD
 
 ### Changes to this policy
 
-We date each revision and keep earlier versions available on our website. For material changes, we’ll explain the change, why we’re making it, when it takes effect and your options. Where practicable, we aim to give at least **30 days’ advance notice** on our website, through the affected Service or by email. The Terms of Service and Community Terms follow [their own notice process](/terms-and-conditions/#13-changes-to-these-terms).
+The revision date identifies this version of the policy. We keep earlier versions available on our website. For material changes, our notice will give the effective date, explain what’s changing and why, and describe your options. Where practicable, we aim to give at least **30 days’ advance notice** on our website, through the affected Service or by email. The Terms of Service and Community Terms follow [their own notice process](/terms-and-conditions/#13-changes-to-these-terms).
 
 Before using your data for a new purpose, we’ll explain that purpose and get fresh consent where required. Updating this policy doesn’t give us consent.

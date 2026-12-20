@@ -4,7 +4,7 @@ title: Archived Defold Terms of Service (11 September 2026)
 noindex: true
 ---
 
-> **Archived version from 11 September 2026.** This version is no longer current. Read the current [Terms of Service](/terms-and-conditions/) and [Community Terms](/community-terms/).
+> **Archived version from 11 September 2026.** Read the latest [Terms of Service](/terms-and-conditions/) and [Community Terms](/community-terms/) and check [when changes take effect](/terms-and-conditions/#13-changes-to-these-terms).
 >
 > The only change from the [24 February 2021 version](/terms-and-conditions-2021-02-24/) was to update the contact email from `info@defold.com` to `info@defold.se`.
 
@@ -274,7 +274,7 @@ We appreciate your feedback on how we can improve our site and the software and 
 
 ### PART C – TERMS FOR THE COMMUNITY ACCOUNT
 
-> **Archived forum terms from 11 September 2026.** Read the [current Community Terms](/community-terms/).
+> **Archived forum terms from 11 September 2026.** Read the [latest Community Terms](/community-terms/) and check [when changes take effect](/terms-and-conditions/#13-changes-to-these-terms).
 
 These additional terms apply when you register for a Community Account and, together with the General Terms, govern your use of the Community Forums. Capitalised terms which are not defined in these Community Account Terms have the meaning as set out in the General Terms.
 

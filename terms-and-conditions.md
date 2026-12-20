@@ -1,13 +1,15 @@
 ---
 layout: text
-title: Defold Terms & Conditions
+title: Defold Terms of Service
 description: Terms for using the Defold website, forum and cloud build servers, and how they relate to the Defold License.
 last_modified_at: 2026-12-20
 ---
 
 ## Defold Terms of Service
 
-**Revised {{ page.last_modified_at | date: "%-d %B %Y" }}** · [When changes take effect](#13-changes-to-these-terms)
+**Revised {{ page.last_modified_at | date: "%-d %B %Y" }}** · [How changes take effect](#13-changes-to-these-terms)
+
+If you already use our Services, we’ll tell you in advance when material changes take effect. Your existing terms apply until the date in that notice.
 
 **Previous versions** · [11 September 2026](/terms-and-conditions-2026-09-11/) · [24 February 2021](/terms-and-conditions-2021-02-24/) · [18 June 2020](/terms-and-conditions-2020-06-18/)
 
@@ -158,7 +160,7 @@ We may update these terms or the Community Terms to reflect changes in law or [c
 * **Material changes.** We’ll give affected users at least **30 days’ advance notice** on our website and, where possible, through the affected Service. We’ll also email affected account holders at their registered address.
 * **Shorter notice.** If the law or an urgent security risk requires shorter notice, we’ll explain why and give as much notice as possible, subject to applicable law.
 * **Your options.** The notice will explain what’s changing and why, the effective date and your options if you disagree. It will say whether you can continue under the existing terms and, where applicable, how to retrieve your content or close your account.
-* **When changes apply.** New users agree to the current terms on first use. For existing users, material changes take effect on the stated date, subject to applicable law. Where express agreement is required, changes apply only if you accept. You can decline and stop using the affected Service free of charge.
+* **When changes apply.** You agree to the Terms of Service when you first use our Services and to the Community Terms when you register for a Community Account. For existing users, material changes take effect on the date in the change notice, subject to applicable law. Where express agreement is required, changes apply only if you accept. You can decline and stop using the affected Service free of charge.
 * **Your existing rights.** Changes give us no new rights in content you’ve already submitted unless you expressly agree. They never change the license for Defold Software you’ve already received.
 
 #### 14. If part of these terms is invalid {#14-severability}
