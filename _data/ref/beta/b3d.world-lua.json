@@ -1,0 +1,61 @@
+{
+    "elements": [
+        {
+            "brief": "Check whether a world handle still refers to a live Box3D world.",
+            "description": "Check whether a world handle still refers to a live Box3D world.",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "b3d.world.is_valid",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "world handle",
+                    "is_optional": "False",
+                    "name": "world",
+                    "types": [
+                        "b3World"
+                    ],
+                    "types_html": [
+                        "<a href=\"../b3d-lua/#b3World\">b3World</a>"
+                    ],
+                    "types_table_html": [
+                        "<a href=\"../b3d-lua/#b3World\">b3World</a>"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [
+                {
+                    "doc": "false if the world has been destroyed",
+                    "name": "valid",
+                    "types": [
+                        "boolean"
+                    ],
+                    "types_html": [
+                        "<a href=\"../../../manuals/lua/#variables-and-data-types\">boolean</a>"
+                    ],
+                    "types_table_html": [
+                        "<a href=\"../../../manuals/lua/#variables-and-data-types\">boolean</a>"
+                    ]
+                }
+            ],
+            "tparams": [],
+            "type": "FUNCTION"
+        }
+    ],
+    "format_version": 2,
+    "info": {
+        "api_language": "Lua",
+        "brief": "Box3D worlds",
+        "description": "A collection owns its Box3D world. Use [ref:b3d.get_world] to obtain a handle.",
+        "description_html": "<p>A collection owns its Box3D world. Use [ref:b3d.get_world] to obtain a handle.</p>",
+        "file": "script_box3d_world.cpp",
+        "name": "b3d.world",
+        "namespace": "b3d.world",
+        "notes": [],
+        "path": "engine/gamesys/src/gamesys/scripts/box3d/script_box3d_world.cpp",
+        "type": "Defold Lua"
+    }
+}

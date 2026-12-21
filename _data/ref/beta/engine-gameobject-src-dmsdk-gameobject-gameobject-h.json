@@ -2695,8 +2695,8 @@
             "type": "FUNCTION"
         },
         {
-            "brief": "Set instance identifier. Must be unique within the...",
-            "description": "Set instance identifier. Must be unique within the collection.",
+            "brief": "Set the instance identifier. It must be unique wit...",
+            "description": "Set the instance identifier. It must be unique within the collection.\nAssign it before the instance's first init so script components cache the correct URL.",
             "error": "",
             "examples": "",
             "language": "",
@@ -2732,7 +2732,7 @@
             "replaces": "",
             "returnvalues": [
                 {
-                    "doc": "RESULT_OK on success, or RESULT_INVALID_INSTANCE if the handle pair is invalid",
+                    "doc": "RESULT_OK on success, RESULT_IDENTIFIER_IN_USE if the collection already uses the identifier,\nRESULT_IDENTIFIER_ALREADY_SET if the instance already has an identifier, or RESULT_INVALID_INSTANCE if the handle pair is invalid.",
                     "name": "result",
                     "types": [
                         "dmGameObject::Result"

@@ -1,0 +1,440 @@
+{
+    "elements": [
+        {
+            "brief": "Read angular velocity in radians per second.",
+            "description": "Read angular velocity in radians per second.",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "b3d.body.get_angular_velocity",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "",
+                    "is_optional": "False",
+                    "name": "body",
+                    "types": [
+                        "b3Body"
+                    ],
+                    "types_html": [
+                        "<a href=\"../b3d-lua/#b3Body\">b3Body</a>"
+                    ],
+                    "types_table_html": [
+                        "<a href=\"../b3d-lua/#b3Body\">b3Body</a>"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [
+                {
+                    "doc": "",
+                    "name": "velocity",
+                    "types": [
+                        "vector3"
+                    ],
+                    "types_html": [
+                        "<a href=\"../vmath-lua/#vector3\">vector3</a>"
+                    ],
+                    "types_table_html": [
+                        "<a href=\"../vmath-lua/#vector3\">vector3</a>"
+                    ]
+                }
+            ],
+            "tparams": [],
+            "type": "FUNCTION"
+        },
+        {
+            "brief": "Read the linear velocity in game units per second.",
+            "description": "Read the linear velocity in game units per second.",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "b3d.body.get_linear_velocity",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "",
+                    "is_optional": "False",
+                    "name": "body",
+                    "types": [
+                        "b3Body"
+                    ],
+                    "types_html": [
+                        "<a href=\"../b3d-lua/#b3Body\">b3Body</a>"
+                    ],
+                    "types_table_html": [
+                        "<a href=\"../b3d-lua/#b3Body\">b3Body</a>"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [
+                {
+                    "doc": "",
+                    "name": "velocity",
+                    "types": [
+                        "vector3"
+                    ],
+                    "types_html": [
+                        "<a href=\"../vmath-lua/#vector3\">vector3</a>"
+                    ],
+                    "types_table_html": [
+                        "<a href=\"../vmath-lua/#vector3\">vector3</a>"
+                    ]
+                }
+            ],
+            "tparams": [],
+            "type": "FUNCTION"
+        },
+        {
+            "brief": "Read the world position and orientation.",
+            "description": "Read the world position and orientation.",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "b3d.body.get_transform",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "",
+                    "is_optional": "False",
+                    "name": "body",
+                    "types": [
+                        "b3Body"
+                    ],
+                    "types_html": [
+                        "<a href=\"../b3d-lua/#b3Body\">b3Body</a>"
+                    ],
+                    "types_table_html": [
+                        "<a href=\"../b3d-lua/#b3Body\">b3Body</a>"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [
+                {
+                    "doc": "world position",
+                    "name": "position",
+                    "types": [
+                        "vector3"
+                    ],
+                    "types_html": [
+                        "<a href=\"../vmath-lua/#vector3\">vector3</a>"
+                    ],
+                    "types_table_html": [
+                        "<a href=\"../vmath-lua/#vector3\">vector3</a>"
+                    ]
+                },
+                {
+                    "doc": "orientation",
+                    "name": "rotation",
+                    "types": [
+                        "quaternion"
+                    ],
+                    "types_html": [
+                        "<a href=\"../vmath-lua/#quaternion\">quaternion</a>"
+                    ],
+                    "types_table_html": [
+                        "<a href=\"../vmath-lua/#quaternion\">quaternion</a>"
+                    ]
+                }
+            ],
+            "tparams": [],
+            "type": "FUNCTION"
+        },
+        {
+            "brief": "Check whether the body is awake.",
+            "description": "Check whether the body is awake.",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "b3d.body.is_awake",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "body handle",
+                    "is_optional": "False",
+                    "name": "body",
+                    "types": [
+                        "b3Body"
+                    ],
+                    "types_html": [
+                        "<a href=\"../b3d-lua/#b3Body\">b3Body</a>"
+                    ],
+                    "types_table_html": [
+                        "<a href=\"../b3d-lua/#b3Body\">b3Body</a>"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [
+                {
+                    "doc": "true if the body is awake",
+                    "name": "awake",
+                    "types": [
+                        "boolean"
+                    ],
+                    "types_html": [
+                        "<a href=\"../../../manuals/lua/#variables-and-data-types\">boolean</a>"
+                    ],
+                    "types_table_html": [
+                        "<a href=\"../../../manuals/lua/#variables-and-data-types\">boolean</a>"
+                    ]
+                }
+            ],
+            "tparams": [],
+            "type": "FUNCTION"
+        },
+        {
+            "brief": "Check whether a body handle still refers to a live Box3D body.",
+            "description": "Check whether a body handle still refers to a live Box3D body.",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "b3d.body.is_valid",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "body handle",
+                    "is_optional": "False",
+                    "name": "body",
+                    "types": [
+                        "b3Body"
+                    ],
+                    "types_html": [
+                        "<a href=\"../b3d-lua/#b3Body\">b3Body</a>"
+                    ],
+                    "types_table_html": [
+                        "<a href=\"../b3d-lua/#b3Body\">b3Body</a>"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [
+                {
+                    "doc": "false if the body or its world has been destroyed",
+                    "name": "valid",
+                    "types": [
+                        "boolean"
+                    ],
+                    "types_html": [
+                        "<a href=\"../../../manuals/lua/#variables-and-data-types\">boolean</a>"
+                    ],
+                    "types_table_html": [
+                        "<a href=\"../../../manuals/lua/#variables-and-data-types\">boolean</a>"
+                    ]
+                }
+            ],
+            "tparams": [],
+            "type": "FUNCTION"
+        },
+        {
+            "brief": "Set angular velocity in radians per second.",
+            "description": "Set angular velocity in radians per second.",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "b3d.body.set_angular_velocity",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "",
+                    "is_optional": "False",
+                    "name": "body",
+                    "types": [
+                        "b3Body"
+                    ],
+                    "types_html": [
+                        "<a href=\"../b3d-lua/#b3Body\">b3Body</a>"
+                    ],
+                    "types_table_html": [
+                        "<a href=\"../b3d-lua/#b3Body\">b3Body</a>"
+                    ]
+                },
+                {
+                    "doc": "",
+                    "is_optional": "False",
+                    "name": "velocity",
+                    "types": [
+                        "vector3"
+                    ],
+                    "types_html": [
+                        "<a href=\"../vmath-lua/#vector3\">vector3</a>"
+                    ],
+                    "types_table_html": [
+                        "<a href=\"../vmath-lua/#vector3\">vector3</a>"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [],
+            "tparams": [],
+            "type": "FUNCTION"
+        },
+        {
+            "brief": "Wake or put the dynamic body to sleep.",
+            "description": "Wake or put the dynamic body to sleep.",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "b3d.body.set_awake",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "",
+                    "is_optional": "False",
+                    "name": "body",
+                    "types": [
+                        "b3Body"
+                    ],
+                    "types_html": [
+                        "<a href=\"../b3d-lua/#b3Body\">b3Body</a>"
+                    ],
+                    "types_table_html": [
+                        "<a href=\"../b3d-lua/#b3Body\">b3Body</a>"
+                    ]
+                },
+                {
+                    "doc": "",
+                    "is_optional": "False",
+                    "name": "awake",
+                    "types": [
+                        "boolean"
+                    ],
+                    "types_html": [
+                        "<a href=\"../../../manuals/lua/#variables-and-data-types\">boolean</a>"
+                    ],
+                    "types_table_html": [
+                        "<a href=\"../../../manuals/lua/#variables-and-data-types\">boolean</a>"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [],
+            "tparams": [],
+            "type": "FUNCTION"
+        },
+        {
+            "brief": "Set the linear velocity in game units per second.",
+            "description": "Set the linear velocity in game units per second.",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "b3d.body.set_linear_velocity",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "",
+                    "is_optional": "False",
+                    "name": "body",
+                    "types": [
+                        "b3Body"
+                    ],
+                    "types_html": [
+                        "<a href=\"../b3d-lua/#b3Body\">b3Body</a>"
+                    ],
+                    "types_table_html": [
+                        "<a href=\"../b3d-lua/#b3Body\">b3Body</a>"
+                    ]
+                },
+                {
+                    "doc": "",
+                    "is_optional": "False",
+                    "name": "velocity",
+                    "types": [
+                        "vector3"
+                    ],
+                    "types_html": [
+                        "<a href=\"../vmath-lua/#vector3\">vector3</a>"
+                    ],
+                    "types_table_html": [
+                        "<a href=\"../vmath-lua/#vector3\">vector3</a>"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [],
+            "tparams": [],
+            "type": "FUNCTION"
+        },
+        {
+            "brief": "Set the body's world position and rotation.",
+            "description": "The change applies immediately to the physics body only. On the next physics step,\nenabled kinematic bodies and triggers take their game object's world transform.\nDynamic bodies do the same when <code>physics.allow_dynamic_transforms</code> is enabled.",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "b3d.body.set_transform",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "",
+                    "is_optional": "False",
+                    "name": "body",
+                    "types": [
+                        "b3Body"
+                    ],
+                    "types_html": [
+                        "<a href=\"../b3d-lua/#b3Body\">b3Body</a>"
+                    ],
+                    "types_table_html": [
+                        "<a href=\"../b3d-lua/#b3Body\">b3Body</a>"
+                    ]
+                },
+                {
+                    "doc": "world position in game units",
+                    "is_optional": "False",
+                    "name": "position",
+                    "types": [
+                        "vector3"
+                    ],
+                    "types_html": [
+                        "<a href=\"../vmath-lua/#vector3\">vector3</a>"
+                    ],
+                    "types_table_html": [
+                        "<a href=\"../vmath-lua/#vector3\">vector3</a>"
+                    ]
+                },
+                {
+                    "doc": "world rotation as a unit quaternion",
+                    "is_optional": "False",
+                    "name": "rotation",
+                    "types": [
+                        "quaternion"
+                    ],
+                    "types_html": [
+                        "<a href=\"../vmath-lua/#quaternion\">quaternion</a>"
+                    ],
+                    "types_table_html": [
+                        "<a href=\"../vmath-lua/#quaternion\">quaternion</a>"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [],
+            "tparams": [],
+            "type": "FUNCTION"
+        }
+    ],
+    "format_version": 2,
+    "info": {
+        "api_language": "Lua",
+        "brief": "Box3D bodies",
+        "description": "Positions and linear velocities use game units. Angular velocities use radians per second.\nDisabled bodies report zero velocity and ignore velocity and sleep requests.",
+        "description_html": "<p>Positions and linear velocities use game units. Angular velocities use radians per second.\nDisabled bodies report zero velocity and ignore velocity and sleep requests.</p>",
+        "file": "script_box3d_body.cpp",
+        "name": "b3d.body",
+        "namespace": "b3d.body",
+        "notes": [],
+        "path": "engine/gamesys/src/gamesys/scripts/box3d/script_box3d_body.cpp",
+        "type": "Defold Lua"
+    }
+}

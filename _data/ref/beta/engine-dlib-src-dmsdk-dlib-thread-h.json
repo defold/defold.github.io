@@ -48,6 +48,21 @@
             "type": "FUNCTION"
         },
         {
+            "brief": "thread support",
+            "description": "Defined when optional engine workers are enabled. Define DM_DISABLE_THREADS for the\nwhole test build to exercise single-threaded code paths. Synchronization\nremains active on platforms where other services can still create threads.",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "DM_HAS_THREADS",
+            "notes": [],
+            "parameters": [],
+            "replaces": "",
+            "returnvalues": [],
+            "tparams": [],
+            "type": "MACRO"
+        },
+        {
             "brief": "free thread local storage key",
             "description": "Free thread local storage key",
             "error": "",

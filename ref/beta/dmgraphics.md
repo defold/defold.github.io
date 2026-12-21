@@ -1,9 +1,9 @@
 ---
 layout: api
 branch: beta
-ref: engine-graphics-src-dmsdk-graphics-graphics_vulkan-h
+ref: engine-graphics-src-dmsdk-graphics-graphics_webgpu-h
 api_language: C++
-title: API reference (Graphics Vulkan)
+title: API reference (Graphics WebGPU)
 type: Defold C++
 pagefind_exclude: true
 ---

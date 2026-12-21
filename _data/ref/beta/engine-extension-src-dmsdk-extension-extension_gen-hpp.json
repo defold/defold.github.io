@@ -1119,6 +1119,11 @@
                     "doc": "engine update delta time",
                     "name": "EXTENSION_PARAM_DT",
                     "type": ""
+                },
+                {
+                    "doc": "accumulated engine simulation time",
+                    "name": "EXTENSION_PARAM_TIME",
+                    "type": ""
                 }
             ],
             "name": "ExtensionParam",
@@ -1302,7 +1307,7 @@
         },
         {
             "brief": "Gets a float from the extension callback parameter...",
-            "description": "Gets a float from the extension callback parameters.\nSupported parameters:\n<table>\n<thead>\n<tr>\n<th>Parameter</th>\n<th>Description</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>EXTENSION_PARAM_DT</code></td>\n<td>Current engine update delta in seconds, before collection-proxy time scaling. Zero outside the extension update callback.</td>\n</tr>\n</tbody>\n</table>",
+            "description": "Gets a float from the extension callback parameters.\nSupported parameters:\n<table>\n<thead>\n<tr>\n<th>Parameter</th>\n<th>Description</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>EXTENSION_PARAM_DT</code></td>\n<td>Current engine update delta in seconds, before collection-proxy time scaling. Zero outside the extension update callback.</td>\n</tr>\n<tr>\n<td><code>EXTENSION_PARAM_TIME</code></td>\n<td>Accumulated engine simulation time in seconds, including the current update, before collection-proxy time scaling. Matches the time supplied to shaders. Zero outside the extension update callback.</td>\n</tr>\n</tbody>\n</table>\nSimulation time follows the engine's timestep handling, including pauses and\ntimestep clamping; it is not wall-clock elapsed time.",
             "error": "",
             "examples": "",
             "language": "C",
@@ -2573,6 +2578,11 @@
                     "doc": "engine update delta time",
                     "name": "PARAM_DT",
                     "type": ""
+                },
+                {
+                    "doc": "accumulated engine simulation time",
+                    "name": "PARAM_TIME",
+                    "type": ""
                 }
             ],
             "name": "Param",
@@ -2756,7 +2766,7 @@
         },
         {
             "brief": "Gets a float from the extension callback parameter...",
-            "description": "Gets a float from the extension callback parameters.\nSupported parameters:\n<table>\n<thead>\n<tr>\n<th>Parameter</th>\n<th>Description</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>PARAM_DT</code></td>\n<td>Current engine update delta in seconds, before collection-proxy time scaling. Zero outside the extension update callback.</td>\n</tr>\n</tbody>\n</table>",
+            "description": "Gets a float from the extension callback parameters.\nSupported parameters:\n<table>\n<thead>\n<tr>\n<th>Parameter</th>\n<th>Description</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>PARAM_DT</code></td>\n<td>Current engine update delta in seconds, before collection-proxy time scaling. Zero outside the extension update callback.</td>\n</tr>\n<tr>\n<td><code>PARAM_TIME</code></td>\n<td>Accumulated engine simulation time in seconds, including the current update, before collection-proxy time scaling. Matches the time supplied to shaders. Zero outside the extension update callback.</td>\n</tr>\n</tbody>\n</table>\nSimulation time follows the engine's timestep handling, including pauses and\ntimestep clamping; it is not wall-clock elapsed time.",
             "error": "",
             "examples": "",
             "language": "C++",

@@ -1,0 +1,50 @@
+{
+    "elements": [
+        {
+            "brief": "Get the swap chain texture handle. Returns zero if...",
+            "description": "Get the swap chain texture handle. Returns zero if the backbuffer has not\nbeen created yet, for example when the window starts with a zero dimension.",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "WebGPUGetActiveSwapChainTexture",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "the WebGPU graphics context",
+                    "is_optional": "False",
+                    "name": "context",
+                    "types": [
+                        "dmGraphics::HContext"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [
+                {
+                    "doc": "the swap chain texture handle, or zero",
+                    "name": "swapchain",
+                    "types": [
+                        "dmGraphics::HTexture"
+                    ]
+                }
+            ],
+            "tparams": [],
+            "type": "FUNCTION"
+        }
+    ],
+    "format_version": 2,
+    "info": {
+        "api_language": "C++",
+        "brief": "Graphics API documentation",
+        "description": "Graphics WebGPU API",
+        "description_html": "<p>Graphics WebGPU API</p>",
+        "file": "graphics_webgpu.h",
+        "include": "dmsdk/graphics/graphics_webgpu.h",
+        "name": "Graphics WebGPU",
+        "namespace": "dmGraphics",
+        "notes": [],
+        "path": "engine/graphics/src/dmsdk/graphics/graphics_webgpu.h",
+        "type": "Defold C++"
+    }
+}

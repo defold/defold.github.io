@@ -32,7 +32,7 @@
         },
         {
             "brief": "get aspect ratio",
-            "description": "Gets the effective aspect ratio of the camera. If auto aspect ratio is enabled,\nreturns the aspect ratio calculated from the current render target dimensions.\nOtherwise returns the manually set aspect ratio.",
+            "description": "Gets the effective aspect ratio of the camera. If auto aspect ratio is enabled,\nreturns the aspect ratio calculated from the last valid window dimensions.\nUses the project display dimensions if no valid window size has been observed yet.\nOtherwise returns the manually set aspect ratio.",
             "error": "",
             "examples": "",
             "language": "",

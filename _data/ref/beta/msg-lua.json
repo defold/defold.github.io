@@ -48,7 +48,7 @@
                     ]
                 },
                 {
-                    "doc": "a lua table with message parameters to send.",
+                    "doc": "A Lua table with message parameters.\nFor typed messages such as <code>enable</code>, this argument must be a table if supplied.\nOmitting it is equivalent to passing <code>{}</code>. Repeated fields require a table\neven when empty. For example, pass <code>{ values = {} }</code> for an empty <code>values</code> list.\nUntyped custom messages also accept <code>nil</code>.",
                     "is_optional": "True",
                     "name": "message",
                     "types": [
