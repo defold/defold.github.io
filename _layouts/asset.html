@@ -8,6 +8,11 @@ layout: page
 {%- capture thumb_src -%}{% include asset_thumbnail_url.html asset=asset %}{%- endcapture -%}
 {%- assign project_link = asset.project_url | default: "" -%}
 {%- assign website_link = asset.website_url | default: "" -%}
+{%- assign documentation_link = asset.documentation_url | default: "" | strip -%}
+{%- assign documentation_scheme = documentation_link | slice: 0, 8 -%}
+{%- if documentation_scheme != "https://" or documentation_link == project_link or documentation_link == website_link -%}
+	{%- assign documentation_link = "" -%}
+{%- endif -%}
 {%- assign external_actions = asset.external_actions | default: empty -%}
 {%- assign availability_badge = "Free" -%}
 {%- assign availability_badge_icon = "gift" -%}
@@ -96,7 +101,7 @@ layout: page
 	{%- endif -%}
 {%- endif -%}
 {%- assign has_action_cards = false -%}
-{%- if show_primary_link_card or learn_more_link.size > 0 or asset.forum_url.size > 0 or external_actions.size > 0 or asset.asset_url.size > 0 -%}
+{%- if show_primary_link_card or learn_more_link.size > 0 or documentation_link.size > 0 or asset.forum_url.size > 0 or external_actions.size > 0 or asset.asset_url.size > 0 -%}
 	{%- assign has_action_cards = true -%}
 {%- endif -%}
 {%- assign has_release_panel = false -%}
@@ -225,6 +230,7 @@ layout: page
 
 				{%- if has_action_cards -%}
 				<div class="page-action-card-grid">
+					{%- capture primary_link_card -%}
 					{%- if show_primary_link_card -%}
 					<a class="page-route-card asset-detail-action-card" href="{{ primary_link }}" target="_blank" rel="noopener">
 						<span class="page-route-card-icon" aria-hidden="true">
@@ -240,9 +246,24 @@ layout: page
 						</span>
 					</a>
 					{%- endif -%}
+					{%- endcapture -%}
+
+					{%- if documentation_link.size > 0 -%}
+					<a class="page-route-card asset-detail-action-card" href="{{ documentation_link | escape }}" target="_blank" rel="noopener">
+						<span class="page-route-card-icon" aria-hidden="true">
+							{% include site_icon.html name="book" %}
+						</span>
+						<span class="page-route-card-copy">
+							<h3>Documentation</h3>
+							<p>Read the setup and usage instructions. ↗</p>
+						</span>
+					</a>
+					{%- else -%}
+					{{ primary_link_card }}
+					{%- endif -%}
 
 					{%- if learn_more_link.size > 0 -%}
-					<a class="page-route-card asset-detail-action-card" href="{{ learn_more_link }}" target="_blank" rel="noopener">
+					<a class="page-route-card asset-detail-action-card" href="{{ learn_more_link | escape_once }}" target="_blank" rel="noopener">
 						<span class="page-route-card-icon" aria-hidden="true">
 							{% if same_primary_and_learn_more %}
 							{% if primary_link_icon_image.size > 0 %}
@@ -250,6 +271,8 @@ layout: page
 							{% else %}
 							{% include site_icon.html name=primary_link_icon %}
 							{% endif %}
+							{% elsif documentation_link.size > 0 %}
+							{% include site_icon.html name="browser" %}
 							{% else %}
 							{% include site_icon.html name="book" %}
 							{% endif %}
@@ -264,6 +287,10 @@ layout: page
 							{% endif %}
 						</span>
 					</a>
+					{%- endif -%}
+
+					{%- if documentation_link.size > 0 -%}
+					{{ primary_link_card }}
 					{%- endif -%}
 
 					{%- if asset.forum_url.size > 0 -%}
