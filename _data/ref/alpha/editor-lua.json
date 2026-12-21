@@ -587,7 +587,7 @@
                 },
                 {
                     "display_name": "id",
-                    "doc": "keyword identifier that may be used for assigning a shortcut to a command; should be a dot-separated identifier string, e.g. <code>\"my-extension.do-stuff\"</code>",
+                    "doc": "use a dot-separated command identifier such as <code>\"my-extension.do-stuff\"</code> to let users assign a shortcut.",
                     "is_optional": true,
                     "name": "id?",
                     "type": "string",
@@ -699,7 +699,7 @@
                 },
                 {
                     "display_name": "cardinality",
-                    "doc": "either the first selected item or all selected items",
+                    "doc": "\"one\" requires exactly one selected item; \"many\" returns all selected items",
                     "is_optional": false,
                     "name": "cardinality",
                     "type": "\"one\"|\"many\"",
@@ -1278,6 +1278,246 @@
             "returnvalues": [],
             "tparams": [],
             "type": "FUNCTION"
+        },
+        {
+            "brief": "a pane contributed by an editor script",
+            "description": "A pane contributed by an editor script",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "editor.pane",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "a pane contributed by an editor script",
+                    "is_optional": "False",
+                    "name": "value",
+                    "types": [
+                        "userdata"
+                    ],
+                    "types_html": [
+                        "<a href=\"../../../manuals/lua/#variables-and-data-types\">userdata</a>"
+                    ],
+                    "types_table_html": [
+                        "<a href=\"../../../manuals/lua/#variables-and-data-types\">userdata</a>"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [],
+            "target_type": "userdata",
+            "target_type_html": "<a href=\"../../../manuals/lua/#variables-and-data-types\">userdata</a>",
+            "tparams": [],
+            "type": "TYPEDEF"
+        },
+        {
+            "brief": "create a pane. Return an array of panes from get_panes() in an editor script. Panes without a query receive an empty table in render. When a query stops matching, its tab disappears.",
+            "description": "Create a pane. Return an array of panes from get_panes() in an editor script. Panes without a query receive an empty table in render. When a query stops matching, its tab disappears.",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "editor.pane",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "pane options",
+                    "is_optional": "False",
+                    "name": "options",
+                    "types": [
+                        "editor.pane.options"
+                    ],
+                    "types_html": [
+                        "<a href=\"#editor.pane.options\">editor.pane.options</a>"
+                    ],
+                    "types_table_html": [
+                        "<a href=\"#editor.pane.options\">editor.pane.options</a>"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [
+                {
+                    "doc": "pane definition",
+                    "name": "pane",
+                    "types": [
+                        "editor.pane"
+                    ],
+                    "types_html": [
+                        "<a href=\"#editor.pane\">editor.pane</a>"
+                    ],
+                    "types_table_html": [
+                        "<a href=\"#editor.pane\">editor.pane</a>"
+                    ]
+                }
+            ],
+            "tparams": [],
+            "type": "FUNCTION"
+        },
+        {
+            "brief": "the values matched by the pane query",
+            "description": "The values matched by the pane query",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [
+                {
+                    "display_name": "selection",
+                    "doc": "the matched selection",
+                    "is_optional": true,
+                    "name": "selection?",
+                    "type": "string|userdata|(string|userdata)[]",
+                    "type_html": "<a href=\"../../../manuals/lua/#variables-and-data-types\">string</a>|<a href=\"../../../manuals/lua/#variables-and-data-types\">userdata</a>|(<a href=\"../../../manuals/lua/#variables-and-data-types\">string</a>|<a href=\"../../../manuals/lua/#variables-and-data-types\">userdata</a>)[]"
+                },
+                {
+                    "display_name": "active_view",
+                    "doc": "the matched active resource view",
+                    "is_optional": true,
+                    "name": "active_view?",
+                    "type": "userdata",
+                    "type_html": "<a href=\"../../../manuals/lua/#variables-and-data-types\">userdata</a>"
+                }
+            ],
+            "name": "editor.pane.context",
+            "notes": [],
+            "parameters": [],
+            "replaces": "",
+            "returnvalues": [],
+            "tparams": [],
+            "type": "STRUCT"
+        },
+        {
+            "brief": "a location where an editor pane can be placed",
+            "description": "A location where an editor pane can be placed",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "editor.pane.location",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "a location where an editor pane can be placed",
+                    "is_optional": "False",
+                    "name": "value",
+                    "types": [
+                        "\"left-top\"",
+                        "\"left-bottom\"",
+                        "\"right-top\"",
+                        "\"right-bottom\"",
+                        "\"bottom\""
+                    ],
+                    "types_html": [
+                        "\"left-top\"",
+                        "\"left-bottom\"",
+                        "\"right-top\"",
+                        "\"right-bottom\"",
+                        "\"bottom\""
+                    ],
+                    "types_table_html": [
+                        "\"left-top\"",
+                        "\"left-bottom\"",
+                        "\"right-top\"",
+                        "\"right-bottom\"",
+                        "\"bottom\""
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [],
+            "target_type": "\"left-top\" | \"left-bottom\" | \"right-top\" | \"right-bottom\" | \"bottom\"",
+            "target_type_html": "\"left-top\" | \"left-bottom\" | \"right-top\" | \"right-bottom\" | \"bottom\"",
+            "tparams": [],
+            "type": "TYPEDEF"
+        },
+        {
+            "brief": "options for an editor script pane",
+            "description": "Options for an editor script pane",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [
+                {
+                    "display_name": "id",
+                    "doc": "stable, nonempty identifier such as <code>\"tools.inspector\"</code>, unique across all panes (including built-in panes) and containing only letters, digits, <code>.</code>, <code>-</code>, <code>_</code> and <code>+</code>",
+                    "is_optional": false,
+                    "name": "id",
+                    "type": "string",
+                    "type_html": "<a href=\"../../../manuals/lua/#variables-and-data-types\">string</a>"
+                },
+                {
+                    "display_name": "title",
+                    "doc": "visible pane title",
+                    "is_optional": false,
+                    "name": "title",
+                    "type": "string|editor.message",
+                    "type_html": "<a href=\"../../../manuals/lua/#variables-and-data-types\">string</a>|<a href=\"#editor.message\">editor.message</a>"
+                },
+                {
+                    "display_name": "location",
+                    "doc": "initial placement in the editor",
+                    "is_optional": false,
+                    "name": "location",
+                    "type": "editor.pane.location",
+                    "type_html": "<a href=\"#editor.pane.location\">editor.pane.location</a>"
+                },
+                {
+                    "display_name": "query",
+                    "doc": "show the pane while the query matches",
+                    "is_optional": true,
+                    "name": "query?",
+                    "type": "editor.pane.query",
+                    "type_html": "<a href=\"#editor.pane.query\">editor.pane.query</a>"
+                },
+                {
+                    "display_name": "render",
+                    "doc": "return an embeddable component such as <code>editor.ui.label</code> or <code>editor.ui.vertical</code> (excluding <code>editor.ui.tab</code> and <code>editor.ui.dialog</code>), or <code>nil</code> to remove the tab and unmount its content",
+                    "is_optional": false,
+                    "name": "render",
+                    "type": "fun(opts:editor.pane.context):editor.component|nil",
+                    "type_html": "fun(opts:<a href=\"#editor.pane.context\">editor.pane.context</a>):<a href=\"#editor.component\">editor.component</a>|<a href=\"../../../manuals/lua/#variables-and-data-types\">nil</a>"
+                }
+            ],
+            "name": "editor.pane.options",
+            "notes": [],
+            "parameters": [],
+            "replaces": "",
+            "returnvalues": [],
+            "tparams": [],
+            "type": "STRUCT"
+        },
+        {
+            "brief": "match editor context and pass the requested values to the pane",
+            "description": "Match editor context and pass the requested values to the pane",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [
+                {
+                    "display_name": "selection",
+                    "doc": "request a matching selection from the pane's enclosing editor contexts",
+                    "is_optional": true,
+                    "name": "selection?",
+                    "type": "editor.command.query.selection",
+                    "type_html": "<a href=\"#editor.command.query.selection\">editor.command.query.selection</a>"
+                },
+                {
+                    "display_name": "active_view",
+                    "doc": "request the active resource view",
+                    "is_optional": true,
+                    "name": "active_view?",
+                    "type": "editor.command.query.active_view",
+                    "type_html": "<a href=\"#editor.command.query.active_view\">editor.command.query.active_view</a>"
+                }
+            ],
+            "name": "editor.pane.query",
+            "notes": [],
+            "parameters": [],
+            "replaces": "",
+            "returnvalues": [],
+            "tparams": [],
+            "type": "STRUCT"
         },
         {
             "brief": "editor platform id.",
@@ -3673,8 +3913,8 @@
             "value_type_html": "<a href=\"../../../manuals/lua/#variables-and-data-types\">string</a>"
         },
         {
-            "brief": "convert a function to a UI component.",
-            "description": "Convert a function to a UI component.\nThe wrapped function may call any hooks functions (<code>editor.ui.use_*</code>), but on any function invocation, the hooks calls must be the same, and in the same order. This means that hooks should not be used inside loops and conditions or after a conditional return statement.\nThe <code>grow</code>, <code>row_span</code>, and <code>column_span</code> props are supported automatically.",
+            "brief": "convert a function to a UI component. Returning <code>nil</code> hides its output while preserving the component's hook state.",
+            "description": "Convert a function to a UI component. Returning <code>nil</code> hides its output while preserving the component's hook state.\nThe wrapped function may call any hooks functions (<code>editor.ui.use_*</code>), but on any function invocation, the hooks calls must be the same, and in the same order. This means that hooks should not be used inside loops and conditions or after a conditional return statement.\nThe <code>grow</code>, <code>row_span</code>, and <code>column_span</code> props are supported automatically.",
             "error": "",
             "examples": "",
             "language": "",
@@ -3687,13 +3927,16 @@
                     "is_optional": "False",
                     "name": "fn",
                     "types": [
-                        "fun(props:T):editor.component"
+                        "fun(props:T):editor.component",
+                        "nil"
                     ],
                     "types_html": [
-                        "fun(props:T):<a href=\"#editor.component\">editor.component</a>"
+                        "fun(props:T):<a href=\"#editor.component\">editor.component</a>",
+                        "<a href=\"../../../manuals/lua/#variables-and-data-types\">nil</a>"
                     ],
                     "types_table_html": [
-                        "<a href=\"../../../manuals/lua/#variables-and-data-types\">function</a>(\n\tprops:T):<a href=\"#editor.component\">editor.component</a>"
+                        "<a href=\"../../../manuals/lua/#variables-and-data-types\">function</a>(\n\tprops:T):<a href=\"#editor.component\">editor.component</a>",
+                        "<a href=\"../../../manuals/lua/#variables-and-data-types\">nil</a>"
                     ]
                 }
             ],
