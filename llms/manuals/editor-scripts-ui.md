@@ -1,6 +1,6 @@
 # Editor scripts and UI {#manuals:editor-scripts-ui}
 
-This manual explains how to create interactive dialogs and open resources in the editor using editor scripts written in Lua. To get started with editor scripts, see [Editor Scripts manual](https://defold.com/llms/manuals/editor-scripts.md). You can find the full editor API reference [here](https://defold.com/ref/editor-lua/).
+This manual explains how to build UI components, create interactive dialogs, and open resources in the editor using Lua. You can also use UI components in [editor panes](https://defold.com/llms/manuals/editor-scripts#panes.md). To get started with editor scripts, see [Editor Scripts manual](https://defold.com/llms/manuals/editor-scripts.md). You can find the full editor API reference [here](https://defold.com/ref/editor-lua/).
 
 ## Hello world
 
