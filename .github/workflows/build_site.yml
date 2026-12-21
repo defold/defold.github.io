@@ -57,6 +57,9 @@ jobs:
           python -m scripts.strip_asmjs
           bundle exec jekyll build
 
+      - name: Test website consent controls
+        run: node --test tests/test_cookie_consent.js
+
       - name: Install Pagefind Python
         run: python -m pip install "pagefind[extended]==1.5.2" "pagefind-bin-extended==1.5.2"
 

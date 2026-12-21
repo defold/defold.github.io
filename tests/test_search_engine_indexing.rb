@@ -22,7 +22,7 @@ class SearchEngineIndexingTest < Minitest::Test
       File.write(File.join(source, "_data", "engine_versions.yml"),
                  { "stable" => "1.13.1", "beta" => "1.13.2", "alpha" => "1.14.0" }.to_yaml)
 
-      %w[head.html search_engine_metadata.html googleanalytics.html googletagmanager_head.html].each do |name|
+      %w[head.html search_engine_metadata.html].each do |name|
         FileUtils.cp(File.join(ROOT, "_includes", name), File.join(source, "_includes", name))
       end
       %w[api page post].each do |layout|

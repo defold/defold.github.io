@@ -1,0 +1,112 @@
+(function() {
+	'use strict';
+
+	const banner = document.getElementById('cookie-consent');
+	const status = banner.querySelector('[data-cookie-status]');
+	const storageKey = 'defold-analytics-consent-v1';
+	const lifetime = 180 * 24 * 60 * 60 * 1000;
+	let settingsButton;
+	let expiryTimer;
+
+	function readChoice() {
+		try {
+			const saved = JSON.parse(localStorage.getItem(storageKey));
+			if (saved && (saved.choice === 'accepted' || saved.choice === 'rejected') &&
+				Number.isSafeInteger(saved.time) && saved.time <= Date.now() && saved.time + lifetime > Date.now()) {
+				return saved;
+			}
+			if (saved) {
+				localStorage.removeItem(storageKey);
+			}
+		} catch (error) {
+			// Blocked storage or invalid data never grants consent.
+		}
+		return null;
+	}
+
+	function clearAnalyticsCookies() {
+		try {
+			for (const cookie of document.cookie.split(';')) {
+				const name = cookie.trim().split('=')[0];
+				if (!/^(_ga|_gid|_gat|_gac)(_|$)/.test(name)) continue;
+
+				const expired = name + '=; Max-Age=0; Path=/';
+				document.cookie = expired;
+				document.cookie = expired + '; Domain=' + location.hostname;
+				if (location.hostname.endsWith('.defold.com')) {
+					document.cookie = expired + '; Domain=defold.com';
+				}
+			}
+		} catch (error) {
+			// Cookies may be inaccessible in this browser.
+		}
+	}
+
+	function applyChoice(saved) {
+		clearTimeout(expiryTimer);
+		const choice = saved && saved.choice;
+		const remaining = saved ? saved.time + lifetime - Date.now() : 0;
+		banner.hidden = true;
+		status.textContent = '';
+		if (saved) {
+			// Recheck long-lived tabs within the browser's maximum timer delay.
+			expiryTimer = setTimeout(syncChoice, Math.min(remaining, 2147483647));
+			status.textContent = choice === 'accepted' ? 'You’ve accepted analytics.' : 'You’ve rejected analytics.';
+		}
+		if (choice !== 'accepted') clearAnalyticsCookies();
+
+		// The visitor can always manage their choice, even without the optional
+		// prompt script. Saving a preference here never loads third-party code.
+		window.dispatchEvent(new CustomEvent('defoldanalyticschange', {
+			detail: { choice, remaining }
+		}));
+	}
+
+	function syncChoice() {
+		applyChoice(readChoice());
+	}
+
+	function closeBanner() {
+		banner.hidden = true;
+		if (settingsButton) {
+			settingsButton.focus({ preventScroll: true });
+			settingsButton = null;
+		}
+	}
+
+	document.querySelectorAll('[data-cookie-settings]').forEach(function(button) {
+		button.hidden = false;
+		button.setAttribute('aria-controls', banner.id);
+		button.addEventListener('click', function() {
+			settingsButton = button;
+			banner.hidden = false;
+			banner.focus({ preventScroll: true });
+		});
+	});
+
+	banner.querySelectorAll('[data-cookie-choice]').forEach(function(button) {
+		button.addEventListener('click', function() {
+			const saved = { choice: button.dataset.cookieChoice, time: Date.now() };
+			try {
+				localStorage.setItem(storageKey, JSON.stringify(saved));
+			} catch (error) {
+				// Honor the choice for this page only if storage is unavailable.
+				try { localStorage.removeItem(storageKey); } catch (error) {}
+			}
+			closeBanner();
+			applyChoice(saved);
+		});
+	});
+
+	banner.querySelector('.cookie-close').addEventListener('click', closeBanner);
+	banner.addEventListener('keydown', function(event) {
+		if (event.key === 'Escape') closeBanner();
+	});
+	window.addEventListener('storage', function(event) {
+		if (event.key === storageKey || event.key === null) syncChoice();
+	});
+	window.addEventListener('pageshow', function(event) {
+		if (event.persisted) syncChoice();
+	});
+	syncChoice();
+})();
