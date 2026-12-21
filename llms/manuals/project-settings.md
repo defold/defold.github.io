@@ -319,181 +319,118 @@ By default (`0`), Defold runs physics on the calling thread. If you enter a valu
 
 See [Box2D worker threads manual](https://defold.com/llms/manuals/physics.md) for platform support and performance guidance.
 
-### Collection factory
+### Collection proxy
 
 #### Max Count
-Max number of collection factories. [(See information about component max count optimizations)](#component-max-count-optimizations).
+Max number of collection proxies. [(See information about component max count optimizations)](#component-max-count-optimizations).
 
-### iOS
+### Factory
 
-#### Use High Refresh Rate
-`ios.use_high_refresh_rate` lets the game request refresh rates above 60 Hz on supported displays. It is disabled by default. The engine requests [Display → Update Frequency](#update-frequency), or the display maximum when that value is `0`. See [high refresh rates on iOS](https://defold.com/llms/manuals/ios.md).
+#### Max Count
+Max number of game object factories. [(See information about component max count optimizations)](#component-max-count-optimizations).
 
-#### Home Indicator Mode
-`ios.home_indicator_mode` controls system gestures at the screen edges and whether the game requests automatic hiding of the Home Indicator.
+### Android
 
-| Value | System gestures | Request automatic hiding |
-|-------|-----------------|--------------------------|
-| `deferred` (default) | Protects all screen edges by deferring system gestures. Returning Home requires two swipes. | No |
-| `system` | Uses normal system gestures, allowing a single swipe to return Home. | No |
-| `auto_hide` | Uses normal system gestures, allowing a single swipe to return Home. | Yes |
-
-iOS controls the indicator's actual visibility. Automatic hiding is a request, and on iOS 26 and later the system may hide the indicator in both `system` and `auto_hide` modes. See [Home Indicator behavior](https://defold.com/llms/manuals/ios.md) for a configuration example.
-
-#### App Icon 57x57--180x180
+#### App Icon 36x36--192x192
 Image file (.png) to use as application icon at given width and height dimensions `W` &times; `H`.
 
-#### Launch Screen
-Storyboard file (.storyboard). Learn more about how to create one in the [iOS manual](https://defold.com/llms/manuals/ios.md).
+#### Push Icon Small--LargeXxxhdpi
+Image files (.png) to be used as custom push notification icon on Android. The icons will automatically be used for both local or remote push notifications. If not set the application icon will be used by default.
 
-#### Icons Asset
-The icons asset file (.car) containing app icons.
+#### Push Field Title
+Specifies which payload JSON field should be used as notification title. Leaving this setting empty makes the pushes default to the application name as title.
 
-#### Prerendered Icons
-(iOS 6 and earlier) Check if your icons are prerendered. If this is unchecked the icons will get a glossy highlight added automatically.
+#### Push Field Text
+Specifies which payload JSON field should be used as notification text. If left empty, the text in the field `alert` is used, just as on iOS.
 
-#### Bundle Identifier
-The bundle identifier lets iOS recognize any updates to your app. Your bundle ID must be registered with Apple and be unique to your app. You cannot use the same identifier for both iOS and macOS apps. Must consist of two or more segments separated by a dot. Each segment must start with a letter. Each segment must only consist of alphanumeric letters, the underscore or hyphen (-) character (see [`CFBundleIdentifier`](https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html#//apple_ref/doc/uid/20001431-130430))
+#### Version Code
+An integer value indicating the version of the app. Increase the value for each subsequent update.
 
-#### Bundle Name
-The bundle short name (15 characters) (see [`CFBundleName`](https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html#//apple_ref/doc/uid/20001431-130430)).
+#### Minimum SDK Version
+The minimum API Level required for the application to run (`android:minSdkVersion`).
 
-#### Bundle Version
-The bundle version, either a number or x.y.z. (see [`CFBundleVersion`](https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html#//apple_ref/doc/uid/20001431-130430))
+#### Target SDK Version
+The API Level that the application targets (`android:targetSdkVersion`).
 
-#### Info.plist
-If specified, use this *`Info.plist`* file instead of the built-in iOS base manifest, `/builtins/manifests/ios/Info.plist`, when bundling your app. Projects using the built-in template receive manifest updates automatically; custom files need to be updated explicitly.
+#### Package
+Package identifier. Must consist of two or more segments separated by a dot. Each segment must start with a letter. Each segment must only consist of alphanumeric letters or the underscore character.
 
-#### Privacy Manifest
-The Apple Privacy Manifest for the application. The field will default to `/builtins/manifests/ios/PrivacyInfo.xcprivacy`.
+#### GCM Sender Id
+Google Cloud Messaging Sender Id. Set this to the string assigned by Google to enable push notifications.
 
-#### Custom Entitlements
-If specified, the entitlements in the supplied provisioning profile (`.entitlements`, `.xcent`, `.plist`) will be merged with the entitlements from the provisioning profile supplied when bundling the application.
+#### FCM Application Id
+Firebase Cloud Messaging Application Id.
 
-#### Default Language
-The language used if the application doesn't have user's preferred language in `Localizations` list (see [`CFBundleDevelopmentRegion`](https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html#//apple_ref/doc/uid/20001431-130430)). Use the two-letter ISO 639-1 standard if preferred language is available there or the three-letter ISO 639-2.
+#### Manifest
+If set, use the specified Android manifest XML file when bundling. A custom manifest replaces Defold's built-in base manifest. Native-extension manifest fragments are still merged into it, but later changes to the built-in base manifest are not inherited automatically, so compare custom manifests with the current built-in manifest when upgrading. For games, set `android:appCategory="game"` on the `` element. For non-game applications, set `android:appCategory` only if one of Android's defined [application categories](https://developer.android.com/guide/topics/manifest/application-element#appCategory) accurately describes the app.
 
-#### Localizations
-This field contains comma-separated strings identifying the language name or ISO language designator of the supported localizations (see [`CFBundleLocalizations`](https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html#//apple_ref/doc/uid/20001431-109552)).
+#### Iap Provider
+Specifies which store to use. Valid options are `Amazon` and `GooglePlay`. Refer to [extension-iap](/extension-iap/) for more information.
 
-### macOS
+#### Input Method
+Specifies which method to use to get keyboard input on Android devices. Valid options are `KeyEvent` (old method) and `HiddenInputField` (new).
+
+#### Immersive Mode
+If set, hides the navigation and status bars and lets your app capture all touch events on the screen.
+
+#### Display Cutout
+Extend to display cutout.
+
+#### Debuggable
+Whether or not the application can be debugged using tools such as [GAPID](https://github.com/google/gapid) or [Android Studio](https://developer.android.com/studio/profile/android-profiler). This will set the `android:debuggable` flag in the Android manifest ([official documentation](https://developer.android.com/guide/topics/manifest/application-element#debug)).
+
+#### R8 Keep Rules
+`android.r8_keep_rules` selects a `.keep` file to enable R8 shrinking, optimization and obfuscation of Java code in Android builds. Leave the setting empty to use D8 without shrinking.
+
+With a compatible Extender build server, this also removes unused Android resources. Resources loaded dynamically may need separate [XML keep rules](https://defold.com/llms/manuals/android.md).
+
+Select `/builtins/manifests/android/dmengine.keep` to use Defold's default rules directly. Extensions supply their own [keep rules](https://defold.com/llms/manuals/extensions.md), which are combined with this file.
+
+Only copy the built-in file into your project if you need to add project-specific rules. Preserve the built-in rules in the copy: selecting a custom file replaces the complete project rule set.
+
+See the [Android manual](https://defold.com/llms/manuals/android.md) for enabling R8 and retaining its obfuscation mapping with a release bundle.
+
+#### Extract Native Libraries
+Specifies whether the package installer extracts native libraries from the APK to the file system. If set to `false`, your native libraries are stored uncompressed in the APK. Although your APK might be larger, your application loads faster because the libraries load directly from the APK at runtime. This will set the `android:extractNativeLibs` flag in the Android Manifest ([official documentation](https://developer.android.com/guide/topics/manifest/application-element#extractNativeLibs)).
+
+### Windows
 
 #### App Icon
-Bundle icon file (.icns) to use as application icon on macOS.
+Image file (.ico) to use as application icon on Windows. Read more about how to create a .ico file in the [Windows manual](https://defold.com/llms/manuals/windows.md).
 
-#### Info.plist
-If set, use the specified info.plist file when bundling.
+### IAP
 
-#### Privacy Manifest
-The Apple Privacy Manifest for the application. The field will default to `/builtins/manifests/osx/PrivacyInfo.xcprivacy`.
+#### Auto Finish Transactions
+Check to automatically finish IAP transactions. If unchecked, you need to explicitly call `iap.finish()` after a successful transaction.
 
-#### Bundle Identifier
-The bundle identifier lets macOS recognize updates to your app. Your bundle ID must be registered with Apple and be unique to your app. You cannot use the same identifier for both iOS and macOS apps. Must consist of two or more segments separated by a dot. Each segment must start with a letter. Each segment must only consist of alphanumeric letters, the underscore or hyphen (-) character.
+### Native extension
 
-#### Bundle Name {#osx-bundle-name}
-`osx.bundle_name` specifies the short bundle name (`CFBundleName`), limited to 15 characters.
+#### _App Manifest_
+If set, use the app manifest to customize the engine build. This allows you to remove unused parts from the engine to decrease the final binary size. Learn how to exclude unused feature [in the application manifest manual](https://defold.com/llms/manuals/app-manifest.md).
 
-#### Bundle Version {#osx-bundle-version}
-`osx.bundle_version` specifies the build number (`CFBundleVersion`), either a number or `x.y.z`. The default is `1`.
+### Profiler
 
-#### Default Language
-The language used if the application doesn't have user's preferred language in `Localizations` list (see [`CFBundleDevelopmentRegion`](https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html#//apple_ref/doc/uid/20001431-130430)). Use the two-letter ISO 639-1 standard if preferred language is available there or the three-letter ISO 639-2.
+The App Manifest **Profiler** setting controls whether profiler code is linked into debug and release builds. The settings below control the runtime behavior of profiler code that is present in the selected build. See the [Profiling manual](https://defold.com/llms/manuals/profiling.md) for details.
 
-#### Localizations
-This field contains comma-separated strings identifying the language name or ISO language designator of the supported localizations (see [`CFBundleLocalizations`](https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html#//apple_ref/doc/uid/20001431-109552)).
+#### Enabled
+Enable the in-game profiler.
 
-### HTML5
+#### Track Cpu
+CPU usage sampling is enabled by default in debug builds. Enable this setting when CPU sampling is also needed in a release build that includes profiler support through the App Manifest.
 
-Refer to the [HTML5 platform manual](https://defold.com/llms/manuals/html5.md) for more information about many of these options.
+#### Track Detailed Memory
+`profiler.track_detailed_memory` enables detailed memory sampling in the profiler. Disabled by default. This can be expensive on HTML5.
 
-#### Heap Size
-Heap size in megabytes for Emscripten to use.
+#### Sleep Between Server Updates
+Number of milliseconds to sleep between server updates.
 
-#### .html Shell
-Use the specified template HTML file when bundling. By default `/builtins/manifests/web/engine_template.html`.
+#### Performance Timeline Enabled
+Enable in-browser performance timeline (HTML5 only).
 
-#### Custom .css
-Use the specified theme CSS file when bundling. By default `/builtins/manifests/web/light_theme.css`.
+#### Max Sample Count
+`profiler.max_sample_count` is the maximum number of profiler samples recorded per thread per frame. The default is `4096` and the minimum is `128`. Increase this only when a legitimate profile exceeds the limit; first check native-extension profiling code for mismatched scope begin/end calls.
 
-#### Splash Image
-If set, use the specified splash image on startup when bundling instead of Defold logo.
-
-#### Archive Location Prefix
-When bundling for HTML5 game data is split up into one or more archive data files. When the engine starts the game, these archive files are read into memory. Use this setting to specify the location of the data.
-
-#### Archive Location Suffix
-Suffix to be appended to the archive files. Useful to, for instance, force non-cached content from a CDN (`?version2` for example).
-
-#### Engine Arguments
-List of arguments that will be passed to the engine.
-
-#### Wasm Streaming
-Enable streaming of the wasm file (faster and uses less memory, but requires the `application/wasm` MIME type).
-
-#### Show Fullscreen Button
-Enables Fullscreen Button in `index.html` file.
-
-#### Show Made With Defold
-Enables Made With Defold link in `index.html` file.
-
-#### Show Console Banner
-When enabled this option will print information about the engine and engine version in the browser console (using `console.log()`) when the engine starts.
-
-#### Scale Mode
-Specifies which method to use to scale the game canvas.
-
-#### Min Pixel Ratio
-`html5.min_pixel_ratio` sets the minimum number of canvas render pixels per CSS pixel when [High Dpi](#high-dpi) is enabled. The default is `0`, which disables the lower bound. Positive fractional values are supported, including values below `1`.
-
-#### Max Pixel Ratio
-`html5.max_pixel_ratio` sets the maximum number of canvas render pixels per CSS pixel when [High Dpi](#high-dpi) is enabled. The default is `0`, which disables the upper bound. Positive fractional values are supported, including values below `1`.
-
-Both limits must be finite, non-negative numbers. When both bounds are enabled, the minimum must not exceed the maximum. With *High Dpi* disabled, the ratio is `1` and neither bound is applied. These limits affect rendering resolution while preserving the canvas's CSS display size. See [Pixel ratio limits](https://defold.com/llms/manuals/html5.md) for a configuration example.
-
-#### Retry Count
-The number of retries after a failed download during startup, including network errors, failed HTTP statuses and size mismatches in the engine's JavaScript or WebAssembly file. The initial request is separate. Archive-file verification has its own retry limit; see [download verification](https://defold.com/llms/manuals/html5.md) and `Retry Time`.
-
-#### Retry Time
-The number of seconds to wait between attempts to download a file when the download failed (see `Retry Count`).
-
-#### Verify Downloaded File Size
-`html5.verify_downloaded_file_size` checks downloaded engine and archive files against their expected sizes. Enabled by default (`true`). Set it to `false` only if a server, proxy or CDN intentionally rewrites files and changes their sizes. Failed verification causes download retries before startup fails. The retry limits differ for engine downloads and archive-file verification; see [download verification](https://defold.com/llms/manuals/html5.md).
-
-#### Transparent Graphics Context
-Check if you want the graphics context to have a transparent backdrop.
-
-### Live update
-
-#### Enabled {#liveupdate-enabled}
-`liveupdate.enabled` enables the Live update system at runtime. Enabled by default. Use [archive manifests](https://defold.com/llms/manuals/archive-manifest.md) to package content and [Live update scripting](https://defold.com/llms/manuals/live-update-scripting.md) to download and mount it.
-
-#### Settings
-Deprecated. `liveupdate.settings` selects a legacy settings resource for content selected by collection proxy **Exclude** properties. Use [Archive → Manifest](#archive-manifest) to configure packages. Explicitly selecting both `liveupdate.settings` and `archive.manifest` is an error.
-
-### Debugger
-
-These settings control [debugger connections](https://defold.com/llms/manuals/debugging-game-logic.md) in native debug and headless builds. Release and Web builds do not support attaching the debugger. Add these settings by editing *game.project* as text, or use [configuration overrides on engine startup](#setting-config-values-on-engine-startup). They are not shown in the project settings form. The editor configures the connection automatically when you use `Debug ▸ Start/Attach`.
-
-For example, to start a local listener and wait for a client to configure breakpoints before startup scripts run:
-```ini
-[debugger]
-enabled = 1
-address = 127.0.0.1
-port = 8172
-wait = 1
-```
-
-#### Enabled {#debugger-enabled}
-`debugger.enabled` starts the listener during engine startup when set to `1`. Disabled by default (`0`). A running game can also start the listener with [`debugger.start()`](https://defold.com/llms/manuals/debugging-game-logic.md).
-
-#### Address {#debugger-address}
-`debugger.address` is the IPv4 address on which the listener accepts connections. The default, `127.0.0.1`, accepts local connections only. Use a device interface address or `0.0.0.0` for [remote connections](https://defold.com/llms/manuals/debugging-game-logic.md).
-
-#### Port {#debugger-port}
-`debugger.port` is the TCP listening port, from `0` to `65535`. The default is `8172`. Set it to `0` to select an available port, which the engine reports in its log.
-
-#### Wait {#debugger-wait}
-`debugger.wait` makes the engine wait for the client to finish configuring the debug session, including breakpoints, before running startup scripts. Disabled by default (`0`). Set it to `1` together with `debugger.enabled=1` to debug startup code. Starting the listener later with `debugger.start()` does not wait or pause the game. See the [startup and attach guide](https://defold.com/llms/manuals/debugging-game-logic.md).
+---
 
 ## Setting config values on engine startup
 

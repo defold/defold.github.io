@@ -2,9 +2,9 @@
 
 The application manifest controls which features and backends are linked into the engine. Excluding unused features is recommended because it decreases the final binary size of your game. The application manifest also contains build-time options such as the minimum supported HTML5 browser versions and WebAssembly memory settings.
 
-# Applying the manifest
+## Applying the manifest
 
-In `game.project`, assign the manifest to `Native Extensions` -> `App Manifest`.
+In `game.project`, assign the manifest under **Native Extension → App Manifest**.
 
 ## Physics 2D
 
@@ -18,7 +18,13 @@ The Box2D solver settings are version-specific. See the [Box2D project settings]
 
 ## Physics 3D
 
-Include the Bullet 3D physics implementation. It is included by default; disable this setting to exclude 3D physics.
+Select the 3D physics engine to include.
+
+* **Bullet** - Include Bullet 3D. This is the default.
+* **Box3D** - Include Box3D and its `b3d` Lua module.
+* **None** - Exclude 3D physics.
+
+To run a 3D simulation, set [Physics → Type](https://defold.com/llms/manuals/project-settings.md) to `3D` in `game.project`. See the [Box3D setup and migration guide](https://defold.com/llms/manuals/physics.md) for details.
 
 ## Rig + Model
 

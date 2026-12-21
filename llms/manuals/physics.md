@@ -1,8 +1,21 @@
 # Physics {#manuals:physics}
 
-Defold includes [Box2D](https://box2d.org/) for 2D physics simulations and Bullet for 3D physics. The [App Manifest's Physics 2D setting](https://defold.com/llms/manuals/app-manifest.md) selects **Box2D Version 3**, **Box2D (Legacy Defold version)**, or **None**. The legacy implementation is the default; Box2D 3 is opt-in. Changing implementation can change simulation results and may require you to retune the version-specific [Box2D project settings](https://defold.com/llms/manuals/project-settings.md).
+Defold’s physics engines detect overlaps between collision objects and simulate how dynamic objects respond to gravity, forces, and collisions. Use 2D physics for interactions in the XY plane and 3D physics for interactions that also depend on depth.
 
-The component-oriented collision-object workflow and the `physics` module described by these manuals work with either Box2D implementation; selecting **None** removes 2D physics. Defold also exposes lower-level [`b2d`](https://defold.com/ref/b2d/), `b2d.body`, `b2d.fixture`, `b2d.shape`, `b2d.joint`, `b2d.chain`, and `b2d.world` APIs for direct access to 2D bodies, shapes, joints, chains, and worlds. Not every low-level function is available in both Box2D implementations; check each function's generated API documentation against the implementation selected in the App Manifest.
+We currently support these engines:
+
+- **2D**
+  - Box2D v2 (default)
+  - Box2D v3
+- **3D**
+  - Bullet 3D (default)
+  - [Box3D](#box3d)
+
+Open `game.project` in the Defold editor and find the **Physics** section. Set **Type** to **2D** or **3D**.
+
+In the app manifest, use [Physics 2D](https://defold.com/llms/manuals/app-manifest.md) and [Physics 3D](https://defold.com/llms/manuals/app-manifest.md) to select the engines to include. Select **None** to exclude either type.
+
+The `physics` module provides common operations such as listening for collision events and casting rays. For direct access to physics worlds and bodies, use `b2d` with Box2D, `bullet3d` with Bullet 3D, or `b3d` with Box3D.
 
 The main concepts of the physics engines used in Defold are:
 
@@ -11,9 +24,27 @@ The main concepts of the physics engines used in Defold are:
 * **Collision groups** - All collision objects must belong to a predefined group and each collision object can specify a list of other groups it can collide with. [Learn how to use collision groups](https://defold.com/llms/manuals/physics-groups.md).
 * **Collision messages** - When two collision objects collide the physics engine send messages to the game objects the components belong to. [Learn more about collision messages](https://defold.com/llms/manuals/physics-messages.md)
 
-In addition to the collision objects themselves you can also define collision object **constraints**, more commonly known as **joints**, to connect two collision objects and limit or in other ways apply force and influence how they behave in the physics simulation. [Learn more about joins](https://defold.com/llms/manuals/physics-joints.md).
+In addition to the collision objects themselves you can also define collision object **constraints**, more commonly known as **joints**, to connect two collision objects and limit or in other ways apply force and influence how they behave in the physics simulation. [Learn more about joints](https://defold.com/llms/manuals/physics-joints.md).
 
 You can also probe and read the physics world along a linear ray known as a **ray cast**. [Learn more about ray casts](https://defold.com/llms/manuals/physics-ray-casts.md).
+
+## Box3D
+
+[Box3D](https://github.com/erincatto/box3d) uses the same collision object components, groups and masks, collision messages and events, and `physics.raycast()` API as Bullet.
+
+### Enable Box3D
+
+1. Open or create an [app manifest](https://defold.com/llms/manuals/app-manifest.md) and set **Physics 3D** to **Box3D**.
+2. In `game.project`, assign the manifest under **Native Extension → App Manifest** and set **Physics → Type** to **3D**.
+3. Build or bundle the project to run it with the Box3D engine.
+
+To tune the solver or enable background workers, see the [Box3D project settings](https://defold.com/llms/manuals/project-settings.md).
+
+### Switching from Bullet
+
+Box3D supports boxes, spheres, capsules, convex hulls and static triangle meshes. For moving objects that use a triangle mesh in Bullet, use a convex hull or a combination of primitive shapes. Keep a static mesh shape's local position and rotation at their defaults and place it using the game object's transform. [Read more about 3D collision shapes](https://defold.com/llms/manuals/physics-shapes.md).
+
+Recheck gameplay that depends on contact timing, bouncing or resting bodies after switching. You may need to retune collision object properties or solver settings. Box3D uses its own substep count. The [`bullet3d.constraint` API](https://defold.com/llms/manuals/physics-joints.md) is specific to Bullet.
 
 ## Units used by the physics engine simulation
 

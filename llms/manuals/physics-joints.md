@@ -1,8 +1,10 @@
 # Joints {#manuals:physics-joints}
 
-A joint connects two collision objects using a constraint. Defold supports joints in both 2D and 3D physics, through different APIs.
+A joint connects two collision objects using a constraint. This manual describes the 2D joints exposed by the `physics` module.
 
-This manual describes the 2D joints exposed by the `physics` module. 3D projects can create and control constraints through [`bullet3d.constraint`](https://defold.com/ref/beta/bullet3d.constraint/), including hinges, sliders and springs. Use that API with rigid bodies obtained through [`bullet3d.get_rigid_body()`](https://defold.com/ref/beta/bullet3d/#bullet3d.get_rigid_body).
+Box3D supports joints such as hinges and sliders in its native C API. Defold's `b3d` Lua module provides access to Box3D worlds and bodies.
+
+Defold exposes Bullet's 3D constraints to Lua through [`bullet3d.constraint`](https://defold.com/ref/beta/bullet3d.constraint/). Select **Bullet** in the [App Manifest](https://defold.com/llms/manuals/app-manifest.md) to use this module. It lets you create and control hinges, sliders and springs between rigid bodies obtained through [`bullet3d.get_rigid_body()`](https://defold.com/ref/beta/bullet3d/#bullet3d.get_rigid_body).
 
 The supported joint types in the 2D `physics` API are:
 
