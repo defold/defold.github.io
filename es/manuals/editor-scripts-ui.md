@@ -10,7 +10,8 @@ toc:
 - anchor: opening-resources
   title: Abrir recursos
 - Conceptos básicos
-- Componentes
+- anchor: components
+  title: Componentes
 - Props
 - Alineación
 - Componentes integrados
@@ -29,7 +30,7 @@ toc:
 
 # Scripts del editor e interfaz
 
-Este manual explica cómo crear diálogos interactivos y abrir recursos en el editor usando scripts del editor escritos en Lua. Para empezar con los scripts del editor, consulta el [manual de scripts del editor](/es/manuals/editor-scripts). Puedes encontrar la referencia completa de la API del editor [aquí](/ref/editor-lua/).
+Este manual explica cómo crear componentes de interfaz y diálogos interactivos, y cómo abrir recursos en el editor usando Lua. También puedes usar componentes de interfaz en los [paneles del editor](/es/manuals/editor-scripts#panes). Para empezar con los scripts del editor, consulta el [manual de scripts del editor](/es/manuals/editor-scripts). Puedes encontrar la referencia completa de la API del editor [aquí](/ref/editor-lua/).
 
 ## Hola mundo
 
@@ -105,7 +106,7 @@ La vista configurada para el recurso puede abrirse en el editor o en una aplicac
 
 ## Conceptos básicos
 
-### Componentes
+### Componentes {#components}
 
 El editor proporciona varios **componentes** de interfaz que se pueden componer para crear la interfaz deseada. Por convención, todos los componentes se configuran usando una única tabla llamada **props**. Los componentes en sí no son tablas, sino **userdata inmutable** que usa el editor para crear la interfaz.
 

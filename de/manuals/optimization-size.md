@@ -58,7 +58,7 @@ Defold erstellt beim Erstellen von Builds und Bundles deiner Anwendung einen Abh
 ## Die Größe der Engine optimieren {#optimize-engine-size}
 Eine schnelle Möglichkeit, die Größe der Engine zu reduzieren, besteht darin, nicht verwendete Funktionen aus der Engine zu entfernen. Dazu dient die [Anwendungsmanifestdatei](https://defold.com/de/manuals/app-manifest/), über die du nicht benötigte Engine-Komponenten entfernen kannst. Beispiele:
 
-* Physik - Wenn dein Spiel weder Box2D- noch Bullet3D-Physik verwendet, wird dringend empfohlen, die Physik-Engines zu entfernen.
+* Physik - Setze für jeden ungenutzten Simulationstyp [Physics 2D](/de/manuals/app-manifest/#physics-2d) oder [Physics 3D](/de/manuals/app-manifest/#physics-3d) im Anwendungsmanifest auf **None**.
 * GUI, Partikeleffekte und Kachelkarten (tile maps) - Diese Komponenten lassen sich mit den [Komponentenschaltern im Anwendungsmanifest](/de/manuals/app-manifest/#exclude-gui) einzeln ausschließen. Entferne Komponentenreferenzen und API-Aufrufe für jede Funktion, die du ausschließt. Wenn du Partikeleffekte ausschließt, entfällt auch die Unterstützung für Partikelknoten in GUI-Szenen.
 * Formatierter Text (rich text) - Deaktiviere [Use Rich Text](/de/manuals/app-manifest/#use-rich-text), wenn Beschriftungen (labels) und GUI-Texte nur unformatierten Text benötigen. Dadurch entfallen die Verarbeitung von formatiertem Text und Stileffekte, während das gewöhnliche Rendern von Text erhalten bleibt.
 * Live Update - Wenn dein Spiel Live Update nicht verwendet, kannst du es entfernen.

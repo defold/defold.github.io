@@ -43,7 +43,7 @@ toc:
 
 # エディタースクリプトと UI {#editor-scripts-and-ui}
 
-このマニュアルでは、Lua で記述したエディタースクリプト（editor script）を使用して、エディターに操作可能なダイアログを作成し、リソースを開く方法を説明します。エディタースクリプトを使い始めるには、[エディタースクリプトのマニュアル](/ja/manuals/editor-scripts)を参照してください。エディター API の完全なリファレンスは[こちら](/ref/editor-lua/)にあります。
+このマニュアルでは、Lua で記述したエディタースクリプト（editor script）を使って、UI コンポーネント（UI component）や操作可能なダイアログを作成し、エディターでリソースを開く方法を説明します。UI コンポーネントは[エディターのペイン（pane）](/ja/manuals/editor-scripts#panes)でも使えます。エディタースクリプトを使い始めるには、[エディタースクリプトのマニュアル](/ja/manuals/editor-scripts)を参照してください。エディター API の完全なリファレンスは[こちら](/ref/editor-lua/)にあります。
 
 ## 最初の例 {#hello-world}
 

@@ -10,7 +10,8 @@ toc:
 - anchor: opening-resources
   title: Abertura de recursos
 - Conceitos básicos
-- Componentes
+- anchor: components
+  title: Componentes
 - Props
 - Alinhamento
 - Componentes integrados
@@ -29,7 +30,7 @@ toc:
 
 # Editor scripts e UI
 
-Este manual explica como criar diálogos interativos e abrir recursos no editor usando scripts do editor escritos em Lua. Para começar com scripts do editor, veja o [manual de scripts do editor](/pt/manuals/editor-scripts). Você encontra a referência completa da API do editor [aqui](/ref/editor-lua/).
+Este manual explica como criar componentes de interface (UI) e diálogos interativos, além de abrir recursos no editor usando Lua. Você também pode usar componentes de UI nos [painéis do editor](/pt/manuals/editor-scripts#panes). Para começar com scripts do editor, veja o [manual de scripts do editor](/pt/manuals/editor-scripts). Você encontra a referência completa da API do editor [aqui](/ref/editor-lua/).
 
 ## Hello world
 
@@ -105,7 +106,7 @@ A visualização configurada para o recurso pode abrir no editor ou em uma aplic
 
 ## Conceitos básicos
 
-### Componentes
+### Componentes {#components}
 
 O editor fornece vários **componentes** de UI que podem ser compostos para criar a UI desejada. Por convenção, todos os componentes são configurados usando uma única tabela chamada **props**. Os componentes em si não são tabelas, mas **userdata imutável** usado pelo editor para criar a UI.
 

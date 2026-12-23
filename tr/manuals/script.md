@@ -114,7 +114,7 @@ end
 ```
 
 #### `on_reload(self)`
-Bu işlev, betik düzenleyicinin çalışma sırasında yeniden yükleme (hot reload) özelliğiyle (<kbd>Edit ▸ Reload Resource</kbd>) yeniden yüklendiğinde çağrılır. Hata ayıklama, test etme ve ince ayar yapma amacıyla çok kullanışlıdır. [Çalışma sırasında yeniden yükleme hakkında daha fazla bilgi edinin](/tr/manuals/hot-reload).
+Bu işlev, betik düzenleyicinin çalışma sırasında yeniden yükleme (hot reload) özelliğiyle (<kbd>File ▸ Hot Reload</kbd>) yeniden yüklendiğinde çağrılır. Hata ayıklama, test etme ve ince ayar yapma amacıyla çok kullanışlıdır. [Çalışma sırasında yeniden yükleme hakkında daha fazla bilgi edinin](/tr/manuals/hot-reload).
 
 ```lua
 function on_reload(self)
