@@ -1149,6 +1149,51 @@
             "type": "FUNCTION"
         },
         {
+            "brief": "Window backbuffer",
+            "description": "Selects the window in the five-argument overload of <code>GetRenderTargetTexture</code>.\nOnly <code>BUFFER_TYPE_COLOR0_BIT</code> is available.",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "DM_RENDER_TARGET_BACKBUFFER",
+            "notes": [],
+            "parameters": [],
+            "replaces": "",
+            "returnvalues": [],
+            "tparams": [],
+            "type": "CONSTANT"
+        },
+        {
+            "brief": "Currently bound render target",
+            "description": "Selects the active target when the five-argument overload of <code>GetRenderTargetTexture</code> is called.",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "DM_RENDER_TARGET_CURRENTLY_BOUND",
+            "notes": [],
+            "parameters": [],
+            "replaces": "",
+            "returnvalues": [],
+            "tparams": [],
+            "type": "CONSTANT"
+        },
+        {
+            "brief": "Virtual texture for the window backbuffer",
+            "description": "Use only with <code>GetTextureInfo</code> and <code>ReadTexture</code>. The handle refers to the current\nwindow image, including after a resize. Do not bind, modify or delete it.",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "DM_TEXTURE_BACKBUFFER",
+            "notes": [],
+            "parameters": [],
+            "replaces": "",
+            "returnvalues": [],
+            "tparams": [],
+            "type": "CONSTANT"
+        },
+        {
             "brief": "Draws non-indexed primitives",
             "description": "Draws non-indexed primitives.\nRenders geometry using vertex data directly from the bound vertex buffers\nwithout index buffer indirection. The vertices are processed sequentially\nfrom the specified starting point.",
             "error": "",
@@ -2244,8 +2289,72 @@
             "type": "FUNCTION"
         },
         {
-            "brief": "",
-            "description": "",
+            "brief": "Get a color attachment and its selected cubemap face for readback",
+            "description": "Returns the resolve texture for a multisampled attachment. The target owns\nthe returned texture. Pass <code>&amp;params.m_CubeMapFace</code> as <code>face_out</code> to read\nthe selected face with <code>ReadTexture</code>.",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "GetRenderTargetTexture",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "Graphics context",
+                    "is_optional": "False",
+                    "name": "context",
+                    "types": [
+                        "dmGraphics::HContext"
+                    ]
+                },
+                {
+                    "doc": "Target handle, <code>DM_RENDER_TARGET_CURRENTLY_BOUND</code> or <code>DM_RENDER_TARGET_BACKBUFFER</code>",
+                    "is_optional": "False",
+                    "name": "render_target",
+                    "types": [
+                        "dmGraphics::HRenderTarget"
+                    ]
+                },
+                {
+                    "doc": "One color attachment, such as <code>BUFFER_TYPE_COLOR0_BIT</code>",
+                    "is_optional": "False",
+                    "name": "attachment",
+                    "types": [
+                        "dmGraphics::BufferType"
+                    ]
+                },
+                {
+                    "doc": "Receives the attachment texture or <code>DM_TEXTURE_BACKBUFFER</code> on success",
+                    "is_optional": "False",
+                    "name": "texture_out",
+                    "types": [
+                        "dmGraphics::HTexture*"
+                    ]
+                },
+                {
+                    "doc": "Receives the selected face or <code>CUBEMAP_FACE_POSITIVE_X</code> for a non-cubemap. Pass zero to ignore.",
+                    "is_optional": "False",
+                    "name": "face_out",
+                    "types": [
+                        "dmGraphics::CubeMapFace*"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [
+                {
+                    "doc": "<code>RESULT_OK</code>, <code>RESULT_INVALID_ARGUMENT</code> or <code>RESULT_NOT_SUPPORTED</code>",
+                    "name": "result",
+                    "types": [
+                        "dmGraphics::Result"
+                    ]
+                }
+            ],
+            "tparams": [],
+            "type": "FUNCTION"
+        },
+        {
+            "brief": "Get an attachment texture from an explicit render target",
+            "description": "Use the five-argument overload to select the currently bound target or backbuffer.",
             "error": "",
             "examples": "",
             "language": "",
@@ -2564,6 +2673,94 @@
             "type": "FUNCTION"
         },
         {
+            "brief": "Get texture metadata",
+            "description": "The virtual backbuffer reports the current window dimensions and <code>TEXTURE_FORMAT_BGRA8U</code>.\nA successful query does not guarantee that the adapter supports reading this texture.",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "GetTextureInfo",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "Graphics context",
+                    "is_optional": "False",
+                    "name": "context",
+                    "types": [
+                        "dmGraphics::HContext"
+                    ]
+                },
+                {
+                    "doc": "Texture handle or <code>DM_TEXTURE_BACKBUFFER</code>",
+                    "is_optional": "False",
+                    "name": "texture",
+                    "types": [
+                        "dmGraphics::HTexture"
+                    ]
+                },
+                {
+                    "doc": "Receives a copy of the metadata on success",
+                    "is_optional": "False",
+                    "name": "info_out",
+                    "types": [
+                        "dmGraphics::TextureInfo*"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [
+                {
+                    "doc": "<code>RESULT_OK</code> on success or an error code",
+                    "name": "result",
+                    "types": [
+                        "dmGraphics::Result"
+                    ]
+                }
+            ],
+            "tparams": [],
+            "type": "FUNCTION"
+        },
+        {
+            "brief": "Get texture metadata by value",
+            "description": "Get texture metadata by value",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "GetTextureInfo",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "Graphics context",
+                    "is_optional": "False",
+                    "name": "context",
+                    "types": [
+                        "dmGraphics::HContext"
+                    ]
+                },
+                {
+                    "doc": "Texture handle or <code>DM_TEXTURE_BACKBUFFER</code>",
+                    "is_optional": "False",
+                    "name": "texture",
+                    "types": [
+                        "dmGraphics::HTexture"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [
+                {
+                    "doc": "Texture metadata with zero dimensions on failure",
+                    "name": "info",
+                    "types": [
+                        "dmGraphics::TextureInfo"
+                    ]
+                }
+            ],
+            "tparams": [],
+            "type": "FUNCTION"
+        },
+        {
             "brief": "Get texture mipmap count",
             "description": "Get texture mipmap count",
             "error": "",
@@ -2597,6 +2794,46 @@
                     "name": "count",
                     "types": [
                         "uint8_t"
+                    ]
+                }
+            ],
+            "tparams": [],
+            "type": "FUNCTION"
+        },
+        {
+            "brief": "Get the buffer size required by <code>ReadTexture</code>",
+            "description": "Calculates the tightly packed byte count for the selected mip level, region,\ncubemap face, array layers or 3D slices. Zero width or height includes all\nremaining pixels along that axis. The origin does not affect the size.\nThis calculation uses only the supplied metadata. Refresh it with\n<code>GetTextureInfo</code> after a resize. A nonzero size does not guarantee\nadapter or surface support.",
+            "error": "",
+            "examples": "Read the second mip level of a texture into a <code>dmArray&lt;uint8_t&gt;</code> called <code>pixels</code>.\n<div class=\"codehilite\"><pre><span></span><code><span class=\"n\">dmGraphics</span><span class=\"o\">::</span><span class=\"n\">ReadbackParams</span><span class=\"w\"> </span><span class=\"n\">params</span><span class=\"p\">;</span><span class=\"w\"></span>\n<span class=\"n\">params</span><span class=\"p\">.</span><span class=\"n\">m_MipMap</span><span class=\"w\"> </span><span class=\"o\">=</span><span class=\"w\"> </span><span class=\"mi\">1</span><span class=\"p\">;</span><span class=\"w\"></span>\n<span class=\"k\">const</span><span class=\"w\"> </span><span class=\"n\">dmGraphics</span><span class=\"o\">::</span><span class=\"n\">TextureInfo</span><span class=\"w\"> </span><span class=\"n\">info</span><span class=\"w\"> </span><span class=\"o\">=</span><span class=\"w\"> </span><span class=\"n\">dmGraphics</span><span class=\"o\">::</span><span class=\"n\">GetTextureInfo</span><span class=\"p\">(</span><span class=\"n\">context</span><span class=\"p\">,</span><span class=\"w\"> </span><span class=\"n\">texture</span><span class=\"p\">);</span><span class=\"w\"></span>\n<span class=\"k\">const</span><span class=\"w\"> </span><span class=\"kt\">uint32_t</span><span class=\"w\"> </span><span class=\"n\">size</span><span class=\"w\"> </span><span class=\"o\">=</span><span class=\"w\"> </span><span class=\"n\">dmGraphics</span><span class=\"o\">::</span><span class=\"n\">GetTextureReadbackSize</span><span class=\"p\">(</span><span class=\"n\">info</span><span class=\"p\">,</span><span class=\"w\"> </span><span class=\"n\">params</span><span class=\"p\">);</span><span class=\"w\"></span>\n<span class=\"k\">if</span><span class=\"w\"> </span><span class=\"p\">(</span><span class=\"n\">size</span><span class=\"p\">)</span><span class=\"w\"></span>\n<span class=\"p\">{</span><span class=\"w\"></span>\n<span class=\"w\">    </span><span class=\"n\">pixels</span><span class=\"p\">.</span><span class=\"n\">EnsureSize</span><span class=\"p\">(</span><span class=\"n\">size</span><span class=\"p\">);</span><span class=\"w\"></span>\n<span class=\"w\">    </span><span class=\"n\">dmGraphics</span><span class=\"o\">::</span><span class=\"n\">Result</span><span class=\"w\"> </span><span class=\"n\">result</span><span class=\"w\"> </span><span class=\"o\">=</span><span class=\"w\"> </span><span class=\"n\">dmGraphics</span><span class=\"o\">::</span><span class=\"n\">ReadTexture</span><span class=\"p\">(</span><span class=\"n\">context</span><span class=\"p\">,</span><span class=\"w\"> </span><span class=\"n\">texture</span><span class=\"p\">,</span><span class=\"w\"> </span><span class=\"n\">params</span><span class=\"p\">,</span><span class=\"w\"> </span><span class=\"n\">pixels</span><span class=\"p\">.</span><span class=\"n\">Begin</span><span class=\"p\">(),</span><span class=\"w\"> </span><span class=\"n\">size</span><span class=\"p\">);</span><span class=\"w\"></span>\n<span class=\"p\">}</span><span class=\"w\"></span>\n</code></pre></div>",
+            "language": "",
+            "members": [],
+            "name": "GetTextureReadbackSize",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "Texture metadata from <code>GetTextureInfo</code>",
+                    "is_optional": "False",
+                    "name": "info",
+                    "types": [
+                        "dmGraphics::TextureInfo"
+                    ]
+                },
+                {
+                    "doc": "The same parameters passed to <code>ReadTexture</code>",
+                    "is_optional": "False",
+                    "name": "params",
+                    "types": [
+                        "dmGraphics::ReadbackParams"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [
+                {
+                    "doc": "Required bytes, or zero for invalid parameters, unsupported texture data or a size above <code>UINT32_MAX</code>",
+                    "name": "size",
+                    "types": [
+                        "uint32_t"
                     ]
                 }
             ],
@@ -4022,6 +4259,103 @@
             "type": "ENUM"
         },
         {
+            "brief": "Origin for both the read region and the first row in the output buffer",
+            "description": "Origin for both the read region and the first row in the output buffer",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [
+                {
+                    "doc": "Follow upload order. For rendered images, row zero is the bottom row.",
+                    "name": "READBACK_ORIGIN_TEXTURE",
+                    "type": ""
+                },
+                {
+                    "doc": "Measure Y from the top and return the top row first.",
+                    "name": "READBACK_ORIGIN_TOP_LEFT",
+                    "type": ""
+                }
+            ],
+            "name": "ReadbackOrigin",
+            "notes": [],
+            "parameters": [],
+            "replaces": "",
+            "returnvalues": [],
+            "tparams": [],
+            "type": "ENUM"
+        },
+        {
+            "brief": "Region to read with <code>ReadTexture</code>",
+            "description": "Coordinates are relative to the selected mip level. By default the entire\nfirst image of the base level is read. Leave unused fields at their defaults.",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [
+                {
+                    "doc": "Cubemap face, defaults to <code>CUBEMAP_FACE_POSITIVE_X</code>",
+                    "name": "m_CubeMapFace",
+                    "type": "dmGraphics::CubeMapFace"
+                },
+                {
+                    "doc": "First column, defaults to zero",
+                    "name": "m_X",
+                    "type": "uint16_t"
+                },
+                {
+                    "doc": "First row relative to <code>m_Origin</code>, defaults to zero",
+                    "name": "m_Y",
+                    "type": "uint16_t"
+                },
+                {
+                    "doc": "First 3D depth slice, defaults to zero",
+                    "name": "m_Z",
+                    "type": "uint16_t"
+                },
+                {
+                    "doc": "Width in pixels. Zero reads to the right edge.",
+                    "name": "m_Width",
+                    "type": "uint16_t"
+                },
+                {
+                    "doc": "Height in pixels. Zero reads all remaining rows.",
+                    "name": "m_Height",
+                    "type": "uint16_t"
+                },
+                {
+                    "doc": "Number of 3D depth slices, defaults to one",
+                    "name": "m_Depth",
+                    "type": "uint16_t"
+                },
+                {
+                    "doc": "First array layer, defaults to zero",
+                    "name": "m_Slice",
+                    "type": "uint16_t"
+                },
+                {
+                    "doc": "Number of array layers, defaults to one",
+                    "name": "m_LayerCount",
+                    "type": "uint16_t"
+                },
+                {
+                    "doc": "Mip level, defaults to zero",
+                    "name": "m_MipMap",
+                    "type": "uint8_t"
+                },
+                {
+                    "doc": "Row origin, defaults to <code>READBACK_ORIGIN_TEXTURE</code>",
+                    "name": "m_Origin",
+                    "type": "dmGraphics::ReadbackOrigin"
+                }
+            ],
+            "name": "ReadbackParams",
+            "notes": [],
+            "parameters": [],
+            "replaces": "",
+            "returnvalues": [],
+            "tparams": [],
+            "type": "STRUCT"
+        },
+        {
             "brief": "Read the current render target's first color attac...",
             "description": "Read the current render target's first color attachment (or the backbuffer).\nCall between BeginFrame and Flip, after drawing the pixels to read. The call\nwaits for preceding rendering and returns tightly packed BGRA8 pixels, with\nthe top row first. Region coordinates have their origin at the bottom left.\nMultisampled attachments are resolved; cubemaps use the currently bound face.\nRGBA8/BGRA8 attachments are supported. Other formats are adapter-dependent.\nBackbuffer readback is adapter- and surface-dependent. On WebGPU, the\nsurface must support copy-source usage. If it does not, an error is logged\nand the destination is left unchanged.\nThe region must fit the attachment and buffer_size must be at least\nwidth * height * 4 bytes. Invalid regions leave the destination unchanged.\nSubsequent rendering can continue on the same target.",
             "error": "",
@@ -4090,6 +4424,70 @@
             ],
             "replaces": "",
             "returnvalues": [],
+            "tparams": [],
+            "type": "FUNCTION"
+        },
+        {
+            "brief": "Synchronously read pixels from a texture",
+            "description": "Call on the graphics thread between <code>BeginFrame</code> and <code>Flip</code>. The call waits for\npreceding GPU writes and can stall rendering. Read an attachment during its\nactive pass or preserve it with <code>ATTACHMENT_OP_STORE</code> for later reads.\nDiscarded and uninitialized pixels have undefined values.\nPixels use the format reported by <code>GetTextureInfo</code>, with tightly packed rows\nand slices in increasing index order. The backbuffer returns BGRA8.\nCompressed, memoryless, depth and stencil textures are unsupported.\nOther formats and backbuffer availability depend on the adapter and surface.",
+            "error": "",
+            "examples": "Read the top-left pixel of the window without changing the bound render target.\n<div class=\"codehilite\"><pre><span></span><code><span class=\"n\">dmGraphics</span><span class=\"o\">::</span><span class=\"n\">ReadbackParams</span><span class=\"w\"> </span><span class=\"n\">params</span><span class=\"p\">;</span><span class=\"w\"></span>\n<span class=\"n\">params</span><span class=\"p\">.</span><span class=\"n\">m_Width</span><span class=\"w\"> </span><span class=\"o\">=</span><span class=\"w\"> </span><span class=\"n\">params</span><span class=\"p\">.</span><span class=\"n\">m_Height</span><span class=\"w\"> </span><span class=\"o\">=</span><span class=\"w\"> </span><span class=\"mi\">1</span><span class=\"p\">;</span><span class=\"w\"></span>\n<span class=\"n\">params</span><span class=\"p\">.</span><span class=\"n\">m_Origin</span><span class=\"w\"> </span><span class=\"o\">=</span><span class=\"w\"> </span><span class=\"n\">dmGraphics</span><span class=\"o\">::</span><span class=\"n\">READBACK_ORIGIN_TOP_LEFT</span><span class=\"p\">;</span><span class=\"w\"></span>\n<span class=\"kt\">uint8_t</span><span class=\"w\"> </span><span class=\"n\">bgra</span><span class=\"p\">[</span><span class=\"mi\">4</span><span class=\"p\">];</span><span class=\"w\"></span>\n<span class=\"n\">dmGraphics</span><span class=\"o\">::</span><span class=\"n\">Result</span><span class=\"w\"> </span><span class=\"n\">result</span><span class=\"w\"> </span><span class=\"o\">=</span><span class=\"w\"> </span><span class=\"n\">dmGraphics</span><span class=\"o\">::</span><span class=\"n\">ReadTexture</span><span class=\"p\">(</span><span class=\"n\">context</span><span class=\"p\">,</span><span class=\"w\"> </span><span class=\"n\">dmGraphics</span><span class=\"o\">::</span><span class=\"n\">DM_TEXTURE_BACKBUFFER</span><span class=\"p\">,</span><span class=\"w\"> </span><span class=\"n\">params</span><span class=\"p\">,</span><span class=\"w\"> </span><span class=\"n\">bgra</span><span class=\"p\">,</span><span class=\"w\"> </span><span class=\"k\">sizeof</span><span class=\"p\">(</span><span class=\"n\">bgra</span><span class=\"p\">));</span><span class=\"w\"></span>\n</code></pre></div>",
+            "language": "",
+            "members": [],
+            "name": "ReadTexture",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "Graphics context",
+                    "is_optional": "False",
+                    "name": "context",
+                    "types": [
+                        "dmGraphics::HContext"
+                    ]
+                },
+                {
+                    "doc": "Texture handle or <code>DM_TEXTURE_BACKBUFFER</code>",
+                    "is_optional": "False",
+                    "name": "texture",
+                    "types": [
+                        "dmGraphics::HTexture"
+                    ]
+                },
+                {
+                    "doc": "Region, subresource and row origin",
+                    "is_optional": "False",
+                    "name": "params",
+                    "types": [
+                        "dmGraphics::ReadbackParams"
+                    ]
+                },
+                {
+                    "doc": "Destination for the requested pixels",
+                    "is_optional": "False",
+                    "name": "buffer",
+                    "types": [
+                        "void*"
+                    ]
+                },
+                {
+                    "doc": "Capacity in bytes for all requested rows and slices. See <code>GetTextureReadbackSize</code>.",
+                    "is_optional": "False",
+                    "name": "buffer_size",
+                    "types": [
+                        "uint32_t"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [
+                {
+                    "doc": "<code>RESULT_OK</code>, <code>RESULT_INVALID_ARGUMENT</code>, <code>RESULT_BUFFER_TOO_SMALL</code>, <code>RESULT_NOT_SUPPORTED</code> or <code>RESULT_ERROR</code>",
+                    "name": "result",
+                    "types": [
+                        "dmGraphics::Result"
+                    ]
+                }
+            ],
             "tparams": [],
             "type": "FUNCTION"
         },
@@ -4191,8 +4589,8 @@
             "type": "FUNCTION"
         },
         {
-            "brief": "Graphics adapter installation results.",
-            "description": "Graphics adapter installation results.",
+            "brief": "Graphics operation results.",
+            "description": "Graphics operation results.",
             "error": "",
             "examples": "",
             "language": "",
@@ -4208,8 +4606,28 @@
                     "type": ""
                 },
                 {
-                    "doc": "The graphics adapter was successfully installed",
+                    "doc": "The operation succeeded",
                     "name": "RESULT_OK",
+                    "type": ""
+                },
+                {
+                    "doc": "Invalid handle, region, attachment or destination",
+                    "name": "RESULT_INVALID_ARGUMENT",
+                    "type": ""
+                },
+                {
+                    "doc": "Unsupported operation or resource",
+                    "name": "RESULT_NOT_SUPPORTED",
+                    "type": ""
+                },
+                {
+                    "doc": "Insufficient destination storage",
+                    "name": "RESULT_BUFFER_TOO_SMALL",
+                    "type": ""
+                },
+                {
+                    "doc": "Graphics adapter operation failed",
+                    "name": "RESULT_ERROR",
                     "type": ""
                 }
             ],
@@ -6020,7 +6438,7 @@
                     "type": ""
                 },
                 {
-                    "doc": "<div class=\"codehilite\"><pre><span></span><code>          Internal: 32-bit BGRA layout\n</code></pre></div>",
+                    "doc": "<div class=\"codehilite\"><pre><span></span><code>          <span class=\"mi\">32</span><span class=\"o\">-</span><span class=\"nv\">bit</span> <span class=\"nv\">BGRA</span> <span class=\"nv\">layout</span> <span class=\"nv\">used</span> <span class=\"k\">for</span> <span class=\"nv\">backbuffer</span> <span class=\"nv\">readback</span>\n</code></pre></div>",
                     "name": "TEXTURE_FORMAT_BGRA8U",
                     "type": ""
                 },
@@ -6102,6 +6520,62 @@
             "returnvalues": [],
             "tparams": [],
             "type": "ENUM"
+        },
+        {
+            "brief": "Texture metadata",
+            "description": "Describes the base mip level. Query the render target's sample count separately\nwith <code>GetRenderTargetSampleCount</code> when reading a resolved attachment.",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [
+                {
+                    "doc": "Texture type",
+                    "name": "m_Type",
+                    "type": "dmGraphics::TextureType"
+                },
+                {
+                    "doc": "Pixel format returned by a successful read",
+                    "name": "m_Format",
+                    "type": "dmGraphics::TextureFormat"
+                },
+                {
+                    "doc": "Texture usage flags",
+                    "name": "m_UsageHintFlags",
+                    "type": "uint32_t"
+                },
+                {
+                    "doc": "Width in pixels",
+                    "name": "m_Width",
+                    "type": "uint16_t"
+                },
+                {
+                    "doc": "Height in pixels",
+                    "name": "m_Height",
+                    "type": "uint16_t"
+                },
+                {
+                    "doc": "Number of depth slices in a 3D texture",
+                    "name": "m_Depth",
+                    "type": "uint16_t"
+                },
+                {
+                    "doc": "Number of layers in an array texture",
+                    "name": "m_PageCount",
+                    "type": "uint16_t"
+                },
+                {
+                    "doc": "Number of mip levels, including the base level",
+                    "name": "m_MipMapCount",
+                    "type": "uint8_t"
+                }
+            ],
+            "name": "TextureInfo",
+            "notes": [],
+            "parameters": [],
+            "replaces": "",
+            "returnvalues": [],
+            "tparams": [],
+            "type": "STRUCT"
         },
         {
             "brief": "Texture update parameters",
