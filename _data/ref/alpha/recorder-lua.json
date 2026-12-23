@@ -16,8 +16,12 @@
                     "name": "recorder.EVENT_STOPPED"
                 },
                 {
-                    "doc": "Recording failed; result.error contains the reason.",
+                    "doc": "Capture failed; result.error contains the reason.",
                     "name": "recorder.EVENT_ERROR"
+                },
+                {
+                    "doc": "The screenshot file or pixel buffer is ready.",
+                    "name": "recorder.EVENT_SCREENSHOT_READY"
                 }
             ],
             "name": "recorder.EVENT",
@@ -135,10 +139,215 @@
             "type": "STRUCT"
         },
         {
+            "brief": "capture the game window or a render target",
+            "description": "Queues a capture after drawing and before presenting the frame. One screenshot\nmay be pending across Lua and HTTP. Video recording can run concurrently.\nPreserve the first color attachment until capture. Leave <code>graphics.BUFFER_TYPE_COLOR0_BIT</code>\nout of the <code>transient</code> list in <a href=\"/ref/render#render.set_render_target\">render.set_render_target</a>. Uninitialized or\ndiscarded pixels have undefined values even if the capture succeeds.\nCompletion runs in engine update when the PNG or pixel buffer is ready, or capture fails.\nAn already completed <code>frame</code> returns nil and an error. If rendering skips a requested\nframe, the callback receives <a href=\"/ref/recorder#recorder.EVENT_ERROR\">recorder.EVENT_ERROR</a> and no screenshot.\nDeleting the calling script suppresses the callback and cancels a buffer request\nstill waiting for its frame. File captures continue. The caller owns the file or buffer.\nOnce engine shutdown begins, new requests return nil and an error.",
+            "error": "",
+            "examples": "<div class=\"codehilite\"><pre><span></span><code><span class=\"kd\">local</span> <span class=\"n\">ok</span><span class=\"p\">,</span> <span class=\"n\">err</span> <span class=\"o\">=</span> <span class=\"n\">recorder</span><span class=\"p\">.</span><span class=\"n\">screenshot</span><span class=\"p\">({</span><span class=\"n\">frame</span> <span class=\"o\">=</span> <span class=\"mi\">100</span><span class=\"p\">,</span> <span class=\"n\">path</span> <span class=\"o\">=</span> <span class=\"n\">sys</span><span class=\"p\">.</span><span class=\"n\">get_save_file</span><span class=\"p\">(</span><span class=\"s2\">&quot;game&quot;</span><span class=\"p\">,</span> <span class=\"s2\">&quot;frame.png&quot;</span><span class=\"p\">),</span> <span class=\"n\">resolution_multiplier</span> <span class=\"o\">=</span> <span class=\"mf\">0.5</span><span class=\"p\">},</span> <span class=\"kr\">function</span><span class=\"p\">(</span><span class=\"n\">self</span><span class=\"p\">,</span> <span class=\"n\">event</span><span class=\"p\">,</span> <span class=\"n\">result</span><span class=\"p\">)</span>\n    <span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">result</span><span class=\"p\">.</span><span class=\"n\">engine_frame</span><span class=\"p\">,</span> <span class=\"n\">result</span><span class=\"p\">.</span><span class=\"n\">error</span> <span class=\"ow\">or</span> <span class=\"n\">result</span><span class=\"p\">.</span><span class=\"n\">path</span><span class=\"p\">)</span>\n<span class=\"kr\">end</span><span class=\"p\">)</span>\n<span class=\"kr\">if</span> <span class=\"ow\">not</span> <span class=\"n\">ok</span> <span class=\"kr\">then</span> <span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">err</span><span class=\"p\">)</span> <span class=\"kr\">end</span>\n</code></pre></div>",
+            "language": "",
+            "members": [],
+            "name": "recorder.screenshot",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "screenshot options",
+                    "is_optional": "False",
+                    "name": "options",
+                    "types": [
+                        "recorder.screenshot_options"
+                    ],
+                    "types_html": [
+                        "<a href=\"#recorder.screenshot_options\">recorder.screenshot_options</a>"
+                    ],
+                    "types_table_html": [
+                        "<a href=\"#recorder.screenshot_options\">recorder.screenshot_options</a>"
+                    ]
+                },
+                {
+                    "doc": "Called with <a href=\"/ref/recorder#recorder.EVENT_SCREENSHOT_READY\">recorder.EVENT_SCREENSHOT_READY</a> or <a href=\"/ref/recorder#recorder.EVENT_ERROR\">recorder.EVENT_ERROR</a>.",
+                    "is_optional": "False",
+                    "name": "callback",
+                    "types": [
+                        "fun(self:script_instance, event:recorder.EVENT, result:recorder.screenshot_result)"
+                    ],
+                    "types_html": [
+                        "fun(self:<a href=\"../builtins-lua/#script_instance\">script_instance</a>, event:<a href=\"#recorder.EVENT\">recorder.EVENT</a>, result:<a href=\"#recorder.screenshot_result\">recorder.screenshot_result</a>)"
+                    ],
+                    "types_table_html": [
+                        "<a href=\"../../../manuals/lua/#variables-and-data-types\">function</a>(\n\tself:<a href=\"../builtins-lua/#script_instance\">script_instance</a>,\n\tevent:<a href=\"#recorder.EVENT\">recorder.EVENT</a>,\n\tresult:<a href=\"#recorder.screenshot_result\">recorder.screenshot_result</a>)"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [
+                {
+                    "doc": "true if accepted, otherwise nil",
+                    "name": "accepted",
+                    "types": [
+                        "boolean",
+                        "nil"
+                    ],
+                    "types_html": [
+                        "<a href=\"../../../manuals/lua/#variables-and-data-types\">boolean</a>",
+                        "<a href=\"../../../manuals/lua/#variables-and-data-types\">nil</a>"
+                    ],
+                    "types_table_html": [
+                        "<a href=\"../../../manuals/lua/#variables-and-data-types\">boolean</a>",
+                        "<a href=\"../../../manuals/lua/#variables-and-data-types\">nil</a>"
+                    ]
+                },
+                {
+                    "doc": "reason if rejected",
+                    "name": "error",
+                    "types": [
+                        "string",
+                        "nil"
+                    ],
+                    "types_html": [
+                        "<a href=\"../../../manuals/lua/#variables-and-data-types\">string</a>",
+                        "<a href=\"../../../manuals/lua/#variables-and-data-types\">nil</a>"
+                    ],
+                    "types_table_html": [
+                        "<a href=\"../../../manuals/lua/#variables-and-data-types\">string</a>",
+                        "<a href=\"../../../manuals/lua/#variables-and-data-types\">nil</a>"
+                    ]
+                }
+            ],
+            "tparams": [],
+            "type": "FUNCTION"
+        },
+        {
+            "brief": "screenshot options",
+            "description": "screenshot options",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [
+                {
+                    "display_name": "path",
+                    "doc": "Writable PNG path in an existing directory. Omit to receive a Lua-owned RGBA8 buffer.",
+                    "is_optional": true,
+                    "name": "path?",
+                    "type": "string",
+                    "type_html": "<a href=\"../../../manuals/lua/#variables-and-data-types\">string</a>"
+                },
+                {
+                    "display_name": "render_target",
+                    "doc": "2D render target with an RGBA8 or BGRA8 COLOR0 attachment. Omit to capture the window.",
+                    "is_optional": true,
+                    "name": "render_target?",
+                    "type": "render_target",
+                    "type_html": "<a href=\"../render-lua/#render_target\">render_target</a>"
+                },
+                {
+                    "display_name": "frame",
+                    "doc": "Exact engine frame to capture, from 1 to 4294967295. The frame must not have finished. Cannot be combined with <code>after_frames</code>.",
+                    "is_optional": true,
+                    "name": "frame?",
+                    "type": "integer",
+                    "type_html": "<a href=\"../../../manuals/lua/#variables-and-data-types\">integer</a>"
+                },
+                {
+                    "display_name": "after_frames",
+                    "doc": "Number of rendered frames to skip before capture, from 0 to 600. Defaults to 0 when <code>frame</code> is omitted.",
+                    "is_optional": true,
+                    "name": "after_frames?",
+                    "type": "integer",
+                    "type_html": "<a href=\"../../../manuals/lua/#variables-and-data-types\">integer</a>"
+                },
+                {
+                    "display_name": "resolution_multiplier",
+                    "doc": "Scale both dimensions by a factor from 0.01 to 1.0 at capture time. Defaults to 1.0. Each dimension rounds to the nearest pixel with a minimum of one. Downscaling uses a Mitchell filter and requires source dimensions of at most 16384 pixels each.",
+                    "is_optional": true,
+                    "name": "resolution_multiplier?",
+                    "type": "number",
+                    "type_html": "<a href=\"../../../manuals/lua/#variables-and-data-types\">number</a>"
+                }
+            ],
+            "name": "recorder.screenshot_options",
+            "notes": [],
+            "parameters": [],
+            "replaces": "",
+            "returnvalues": [],
+            "tparams": [],
+            "type": "STRUCT"
+        },
+        {
+            "brief": "screenshot event result",
+            "description": "screenshot event result",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [
+                {
+                    "display_name": "path",
+                    "doc": "PNG output path, when supplied to <a href=\"/ref/recorder#recorder.screenshot\">recorder.screenshot</a>.",
+                    "is_optional": true,
+                    "name": "path?",
+                    "type": "string",
+                    "type_html": "<a href=\"../../../manuals/lua/#variables-and-data-types\">string</a>"
+                },
+                {
+                    "display_name": "buffer",
+                    "doc": "Pixel buffer for a successful in-memory capture. Its <code>data</code> stream has four UINT8 components in RGBA order, tightly packed with the top row first.",
+                    "is_optional": true,
+                    "name": "buffer?",
+                    "type": "buffer_data",
+                    "type_html": "<a href=\"../buffer-lua/#buffer_data\">buffer_data</a>"
+                },
+                {
+                    "display_name": "type",
+                    "doc": "<code>\"rgba\"</code> for a successful in-memory capture, including when the <code>image</code> module is excluded.",
+                    "is_optional": true,
+                    "name": "type?",
+                    "type": "string",
+                    "type_html": "<a href=\"../../../manuals/lua/#variables-and-data-types\">string</a>"
+                },
+                {
+                    "display_name": "engine_frame",
+                    "doc": "Frame at readback. Before readback, failures report the requested exact frame or the completed frame count for a relative delay. Wraps at 32 bits.",
+                    "is_optional": false,
+                    "name": "engine_frame",
+                    "type": "integer",
+                    "type_html": "<a href=\"../../../manuals/lua/#variables-and-data-types\">integer</a>"
+                },
+                {
+                    "display_name": "width",
+                    "doc": "Output width in pixels after scaling, or 0 if unavailable.",
+                    "is_optional": false,
+                    "name": "width",
+                    "type": "integer",
+                    "type_html": "<a href=\"../../../manuals/lua/#variables-and-data-types\">integer</a>"
+                },
+                {
+                    "display_name": "height",
+                    "doc": "Output height in pixels after scaling, or 0 if unavailable.",
+                    "is_optional": false,
+                    "name": "height",
+                    "type": "integer",
+                    "type_html": "<a href=\"../../../manuals/lua/#variables-and-data-types\">integer</a>"
+                },
+                {
+                    "display_name": "error",
+                    "doc": "Failure reason for <a href=\"/ref/recorder#recorder.EVENT_ERROR\">recorder.EVENT_ERROR</a>.",
+                    "is_optional": true,
+                    "name": "error?",
+                    "type": "string",
+                    "type_html": "<a href=\"../../../manuals/lua/#variables-and-data-types\">string</a>"
+                }
+            ],
+            "name": "recorder.screenshot_result",
+            "notes": [],
+            "parameters": [],
+            "replaces": "",
+            "returnvalues": [],
+            "tparams": [],
+            "type": "STRUCT"
+        },
+        {
             "brief": "start recording",
             "description": "Starts an asynchronous recording of the game window at its native pixel size.\nThe caller owns the output file, which remains on disk after engine shutdown.\nAn existing file at the specified path may be overwritten.\nA successful return only means the request was accepted. The callback receives\n<a href=\"/ref/recorder#recorder.EVENT_STARTED\">recorder.EVENT_STARTED</a> when capture starts, followed by\n<a href=\"/ref/recorder#recorder.EVENT_STOPPED\">recorder.EVENT_STOPPED</a> or <a href=\"/ref/recorder#recorder.EVENT_ERROR\">recorder.EVENT_ERROR</a>. Startup failure produces\nonly EVENT_ERROR. Callbacks run during engine update, never inside start/stop.\nWindow resizing stops and finalizes the recording. Deleting the calling script\ndiscards its callback but does not stop recording. Engine shutdown finalizes\nrecording without invoking callbacks.",
             "error": "",
-            "examples": "<div class=\"codehilite\"><pre><span></span><code><span class=\"kd\">local</span> <span class=\"n\">ok</span><span class=\"p\">,</span> <span class=\"n\">err</span> <span class=\"o\">=</span> <span class=\"n\">recorder</span><span class=\"p\">.</span><span class=\"n\">start</span><span class=\"p\">({</span>\n    <span class=\"n\">path</span> <span class=\"o\">=</span> <span class=\"n\">sys</span><span class=\"p\">.</span><span class=\"n\">get_save_file</span><span class=\"p\">(</span><span class=\"s2\">&quot;my_game&quot;</span><span class=\"p\">,</span> <span class=\"s2\">&quot;capture.mp4&quot;</span><span class=\"p\">),</span>\n    <span class=\"n\">fps</span> <span class=\"o\">=</span> <span class=\"mi\">30</span><span class=\"p\">,</span>\n    <span class=\"n\">audio</span> <span class=\"o\">=</span> <span class=\"kc\">false</span><span class=\"p\">,</span>\n<span class=\"p\">},</span> <span class=\"kr\">function</span><span class=\"p\">(</span><span class=\"n\">self</span><span class=\"p\">,</span> <span class=\"n\">event</span><span class=\"p\">,</span> <span class=\"n\">result</span><span class=\"p\">)</span>\n    <span class=\"kr\">if</span> <span class=\"n\">event</span> <span class=\"o\">==</span> <span class=\"n\">recorder</span><span class=\"p\">.</span><span class=\"n\">EVENT_STOPPED</span> <span class=\"kr\">then</span>\n        <span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"s2\">&quot;Saved:&quot;</span><span class=\"p\">,</span> <span class=\"n\">result</span><span class=\"p\">.</span><span class=\"n\">path</span><span class=\"p\">)</span>\n    <span class=\"kr\">elseif</span> <span class=\"n\">event</span> <span class=\"o\">==</span> <span class=\"n\">recorder</span><span class=\"p\">.</span><span class=\"n\">EVENT_ERROR</span> <span class=\"kr\">then</span>\n        <span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">result</span><span class=\"p\">.</span><span class=\"n\">error</span><span class=\"p\">)</span>\n    <span class=\"kr\">end</span>\n<span class=\"kr\">end</span><span class=\"p\">)</span>\n<span class=\"kr\">if</span> <span class=\"ow\">not</span> <span class=\"n\">ok</span> <span class=\"kr\">then</span> <span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">err</span><span class=\"p\">)</span> <span class=\"kr\">end</span>\n</code></pre></div>",
+            "examples": "<div class=\"codehilite\"><pre><span></span><code><span class=\"kr\">if</span> <span class=\"n\">recorder</span> <span class=\"ow\">and</span> <span class=\"n\">recorder</span><span class=\"p\">.</span><span class=\"n\">start</span> <span class=\"kr\">then</span>\n    <span class=\"kd\">local</span> <span class=\"n\">ok</span><span class=\"p\">,</span> <span class=\"n\">err</span> <span class=\"o\">=</span> <span class=\"n\">recorder</span><span class=\"p\">.</span><span class=\"n\">start</span><span class=\"p\">({</span>\n        <span class=\"n\">path</span> <span class=\"o\">=</span> <span class=\"n\">sys</span><span class=\"p\">.</span><span class=\"n\">get_save_file</span><span class=\"p\">(</span><span class=\"s2\">&quot;my_game&quot;</span><span class=\"p\">,</span> <span class=\"s2\">&quot;capture.mp4&quot;</span><span class=\"p\">),</span>\n        <span class=\"n\">fps</span> <span class=\"o\">=</span> <span class=\"mi\">30</span><span class=\"p\">,</span>\n        <span class=\"n\">audio</span> <span class=\"o\">=</span> <span class=\"kc\">false</span><span class=\"p\">,</span>\n    <span class=\"p\">},</span> <span class=\"kr\">function</span><span class=\"p\">(</span><span class=\"n\">self</span><span class=\"p\">,</span> <span class=\"n\">event</span><span class=\"p\">,</span> <span class=\"n\">result</span><span class=\"p\">)</span>\n        <span class=\"kr\">if</span> <span class=\"n\">event</span> <span class=\"o\">==</span> <span class=\"n\">recorder</span><span class=\"p\">.</span><span class=\"n\">EVENT_STOPPED</span> <span class=\"kr\">then</span>\n            <span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"s2\">&quot;Saved:&quot;</span><span class=\"p\">,</span> <span class=\"n\">result</span><span class=\"p\">.</span><span class=\"n\">path</span><span class=\"p\">)</span>\n        <span class=\"kr\">elseif</span> <span class=\"n\">event</span> <span class=\"o\">==</span> <span class=\"n\">recorder</span><span class=\"p\">.</span><span class=\"n\">EVENT_ERROR</span> <span class=\"kr\">then</span>\n            <span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">result</span><span class=\"p\">.</span><span class=\"n\">error</span><span class=\"p\">)</span>\n        <span class=\"kr\">end</span>\n    <span class=\"kr\">end</span><span class=\"p\">)</span>\n    <span class=\"kr\">if</span> <span class=\"ow\">not</span> <span class=\"n\">ok</span> <span class=\"kr\">then</span> <span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">err</span><span class=\"p\">)</span> <span class=\"kr\">end</span>\n<span class=\"kr\">end</span>\n</code></pre></div>",
             "language": "",
             "members": [],
             "name": "recorder.start",
@@ -263,11 +472,11 @@
     "format_version": 2,
     "info": {
         "api_language": "Lua",
-        "brief": "Video recording",
-        "description": "Record the game window to an MP4 file. One recording may run at a time,\nshared with the engine's HTTP recording service.\n\nRecording is supported by desktop debug engines. The module is omitted from\nrelease, headless, mobile and web builds, and when recording is excluded through\nan app manifest. Unsupported desktop operating systems or capture environments\nreturn an error from [ref:recorder.start].\nApplication audio support depends on the platform; audio is disabled by default.",
-        "description_html": "<p>Record the game window to an MP4 file. One recording may run at a time,\nshared with the engine's HTTP recording service.</p>\n<p>Recording is supported by desktop debug engines. The module is omitted from\nrelease, headless, mobile and web builds, and when recording is excluded through\nan app manifest. Unsupported desktop operating systems or capture environments\nreturn an error from [ref:recorder.start].\nApplication audio support depends on the platform; audio is disabled by default.</p>",
+        "brief": "Game window capture",
+        "description": "Record the game window to an MP4 or capture a rendered frame as a PNG or RGBA buffer.\nLua and the engine HTTP service share one video recording and one screenshot\nrequest. A screenshot can be taken while video recording is active.\n\nDesktop debug engines support video recording and screenshots. Each feature\ncan be independently excluded in the app manifest. With **Exclude Record**\nenabled, screenshots can still create the `recorder` table. Check\n`if recorder and recorder.start then` before starting a video recording.\nUse `if recorder and recorder.screenshot then` for screenshots.\nCapture functions return an error if the current environment is unsupported.\nApplication audio support depends on the platform and is disabled by default.",
+        "description_html": "<p>Record the game window to an MP4 or capture a rendered frame as a PNG or RGBA buffer.\nLua and the engine HTTP service share one video recording and one screenshot\nrequest. A screenshot can be taken while video recording is active.</p>\n<p>Desktop debug engines support video recording and screenshots. Each feature\ncan be independently excluded in the app manifest. With <strong>Exclude Record</strong>\nenabled, screenshots can still create the <code>recorder</code> table. Check\n<code>if recorder and recorder.start then</code> before starting a video recording.\nUse <code>if recorder and recorder.screenshot then</code> for screenshots.\nCapture functions return an error if the current environment is unsupported.\nApplication audio support depends on the platform and is disabled by default.</p>",
         "file": "record_script_extension.cpp",
-        "name": "Video recording",
+        "name": "Game window capture",
         "namespace": "recorder",
         "notes": [],
         "path": "engine/record/src/record/record_script_extension.cpp",
