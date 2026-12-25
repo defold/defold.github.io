@@ -624,6 +624,12 @@ body a:hover {
 	color: var(--lightest)
 }
 
+/* Allow long translated words to fit next to icons and inside narrow cards. */
+#pagecontent :is(h1, h2, h3, h4) {
+	hyphens: auto;
+	overflow-wrap: anywhere;
+}
+
 /*******************************************************************************
 * Page footer
 ******************************************************************************/
@@ -3897,6 +3903,15 @@ img[alt="icon"] {
 	height: 96px;
 	flex: 0 0 96px;
 	margin-right: 32px;
+}
+
+@media (max-width: 520px), (min-width: 800px) and (max-width: 980px) {
+	.features-section .feature-heading-icon {
+		width: 56px;
+		height: 56px;
+		flex-basis: 56px;
+		margin-right: 0;
+	}
 }
 
 .features-section .feature-row-spaced {

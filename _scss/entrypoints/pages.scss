@@ -543,6 +543,18 @@
 	filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.24));
 }
 
+@media (max-width: 640px) {
+	.product-why-panel .product-why-split,
+	.product-hub-section-heading-split,
+	.donate-hub-panel-header {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.product-why-panel {
+		padding: 2rem;
+	}
+}
+
 .why-hub-platforms {
 	margin-top: clamp(1.6rem, 2.6vw, 2.2rem);
 }

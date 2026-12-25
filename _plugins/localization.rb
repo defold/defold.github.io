@@ -38,7 +38,7 @@ module Defold
 
     # The manuals use the historical /gr/ path for Greek. Keep paths separate
     # from language tags and Open Graph's language_TERRITORY convention.
-    OG_LOCALES = %w[en_US zh_CN de_DE es_ES fr_FR el_GR it_IT ja_JP ko_KR pl_PL pt_PT ru_RU tr_TR uk_UA]
+    OG_LOCALES = %w[en_US zh_CN de_DE es_ES fr_FR el_GR it_IT ja_JP ko_KR pl_PL pt_BR ru_RU tr_TR uk_UA]
                  .to_h { |tag| [tag.split("_").first, tag] }.freeze
     DOC_LAYOUTS = %w[manual tutorial faq].freeze
 

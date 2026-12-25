@@ -186,12 +186,15 @@ Sitemap `lastmod` values come only from an explicit `last_modified_at` front-mat
 
 English keeps its existing URLs. Jekyll builds translated pages at the same paths under the language prefix, for example `/ru/`, `/ru/download/`, and `/ru/manuals/`. The language menu links to published versions of the current page. When a page has no translations, the menu explicitly offers the available homepages instead. There is no browser-language redirect.
 
+The [site catalogs](_data/i18n/) cover English, Simplified Chinese, French, German, Italian, Japanese, Korean, Polish, Brazilian Portuguese, Russian, Spanish, Turkish and Ukrainian. Each covers the homepage, product, showcase, download, learn, manuals, tutorials, search, community, support, source and donation pages. Greek is available on individual translated documentation pages.
+
 ### Add a language
 
 1. Pick an active `locale` from [the manuals registry](_data/localeindex.json). The documentation importer regenerates this file. Keep site translations in `_data/i18n/<locale>/` so they survive imports. For example, French uses `_data/i18n/fr/`. Greek keeps the existing `gr` directory and uses `el` in HTML and search metadata.
 2. Use [the Russian catalog](_data/i18n/ru/) as a guide to file names and keys. Start with `nav.yml` for the shared header and footer and `home.yml` for the homepage. The homepage also uses the learning cards in `learn.yml`. Translate `docs.yml` and `hubs.yml` for the documentation interface. The actual manuals, tutorials and FAQ still come from [defold/doc](https://github.com/defold/doc).
 3. Add each page file when its content is ready. Include a localized `title`, `description`, and visible page copy. A `front_matter` mapping can translate existing layout fields, as in [manuals.yml](_data/i18n/ru/manuals.yml). Keep placeholders such as `%name%` and `%total%`, game IDs, tag keys and link destinations intact. Keep internal links root-relative without a language prefix.
-4. Run `bundle exec ruby tests/test_localization.rb` and `./serve.sh`. Check the localized homepage, links to translated and untranslated content, mobile navigation, and the language menu on both sides of a translation.
+4. In `showcase.yml`, use `date_format` for full dates and optionally `period_format` for a month or quarter and year. For example, [Japanese](_data/i18n/ja/showcase.yml) puts the year first. In `search.yml`, keep Pagefind placeholders such as `[COUNT]` and `[SEARCH_TERM]`.
+5. When the full set of pages is ready, add the language to `SITE_LANGUAGES` in [the localization tests](tests/test_localization.rb). Run `bundle exec ruby tests/test_localization.rb` and `./serve.sh`. Check the localized homepage, links to translated and untranslated content, mobile navigation, and the language menu on both sides of a translation.
 
 Translations can ship one page at a time. Missing UI strings fall back to [English](_data/i18n/en/). A missing page file creates no localized URL. For a partially translated catalog, links to content that is only available in English keep their English destinations.
 

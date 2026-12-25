@@ -1,4 +1,14 @@
 (() => {
+	const language = document.documentElement.lang || "en";
+	const collator = new Intl.Collator(language);
+
+	// Match localized words and English identifiers (e.g. GİRİŞ, GUI) in the
+	// same search field. URL slugs keep their language-independent casing.
+	const normalizeText = (value) => {
+		const text = (value || "").normalize().toLocaleLowerCase(language);
+		return language === "tr" ? text.replace(/ı/g, "i") : text;
+	};
+
 	const normalize = (value) =>
 		(value || "")
 			.toString()
@@ -164,7 +174,7 @@
 			const tagLabel = (tag) => labels.tags?.[tag] || toLabel(tag);
 			const tagStats = buildTagStats(items, excludedTags);
 			const sortedTags = Array.from(tagStats.entries())
-				.sort((a, b) => tagLabel(a[0]).localeCompare(tagLabel(b[0])))
+				.sort((a, b) => collator.compare(tagLabel(a[0]), tagLabel(b[0])))
 				.map(([tag]) => tag);
 
 			const totalCount = items.length;
@@ -251,7 +261,7 @@
 						}
 					}
 
-					return (a.dataset.learnTitle || "").localeCompare(b.dataset.learnTitle || "");
+					return collator.compare(a.dataset.learnTitle || "", b.dataset.learnTitle || "");
 				});
 
 				ordered.forEach((item) => sortGrid.appendChild(item));
@@ -259,6 +269,14 @@
 
 			const renderChips = () => {
 				if (hasPreRenderedTagChips && !forceGeneratedTagChips) {
+					// Liquid orders chips by their English slugs. Keep the existing
+					// icons and counts but order translated labels alphabetically.
+					if (language !== "en") {
+						const chips = new Map(preRenderedChips.map((chip) => [chip.dataset.tag, chip]));
+						for (const tag of sortedTags) {
+							if (chips.has(tag)) chipRow.appendChild(chips.get(tag));
+						}
+					}
 					return;
 				}
 
@@ -285,14 +303,14 @@
 			const applyFilter = () => {
 				sortItems();
 				const rawQuery = (searchInput?.value || "").trim();
-				const query = normalize(rawQuery);
+				const query = normalizeText(rawQuery);
 				let visibleCount = 0;
 
 				items.forEach((item) => {
 					const tags = parseTags(item.dataset.learnTags);
-					const title = normalize(item.dataset.learnTitle);
-					const description = normalize(item.dataset.learnDescription);
-					const author = normalize(item.dataset.learnAuthor);
+					const title = normalizeText(item.dataset.learnTitle);
+					const description = normalizeText(item.dataset.learnDescription);
+					const author = normalizeText(item.dataset.learnAuthor);
 					const matchesTag = selectedTag === "all" || tags.includes(selectedTag);
 					const matchesQuery = !query || title.includes(query) || description.includes(query) || author.includes(query);
 					const visible = matchesTag && matchesQuery;

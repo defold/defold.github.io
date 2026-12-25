@@ -8,7 +8,7 @@
 				{%- assign parts = value | split: " " -%}
 				{%- assign period = page.t.showcase.date_parts[parts.first] -%}
 				{%- if period and parts.size == 2 -%}
-					{%- assign value = period.first | append: " " | append: parts.last -%}
+					{%- assign value = page.t.showcase.period_format | default: "%period% %year%" | replace: "%period%", period.first | replace: "%year%", parts.last -%}
 				{%- elsif period.size == 2 and parts.size == 3 and parts[1] contains "," -%}
 					{%- assign day = parts[1] | remove: "," -%}
 					{%- assign value = page.t.showcase.date_format | replace: "%day%", day | replace: "%month%", period.last | replace: "%year%", parts.last -%}
