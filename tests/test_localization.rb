@@ -262,6 +262,22 @@ class LocalizationTest < Minitest::Test
     refute_includes self.class.output.fetch("/sitemap.xml"), "/ru/manuals/tools/"
   end
 
+  def test_language_suggestions_require_a_translation_of_the_current_english_page
+    home = html("/")
+    assert_includes home, 'class="language-suggestion" hidden data-pagefind-ignore data-keep-fragment'
+    assert_includes home, 'hreflang="ru" data-suggestion="Перейти на русский"'
+    refute_includes home, 'hreflang="en" data-suggestion='
+    refute_includes home, 'hreflang="el"'
+    assert_includes html("/manuals/intro/"), 'hreflang="el" data-suggestion='
+    refute_includes html("/manuals/intro/"), 'data-keep-fragment'
+    assert_equal 1, html("/tutorials/demo/").scan("data-suggestion=").size
+
+    %w[/ru/ /ru/manuals/intro/ /manuals/tools/ /untranslated/].each do |path|
+      refute_includes html(path), 'class="language-suggestion"'
+      refute_includes html(path), 'data-suggestion='
+    end
+  end
+
   def test_another_language_can_ship_one_page_with_partial_ui
     Dir.mktmpdir("defold-locale") do |dir|
       source = File.join(dir, "source")

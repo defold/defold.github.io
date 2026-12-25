@@ -40,6 +40,9 @@ jobs:
       - name: Test example script resolution
         run: python -m unittest test_example_scripts.py
 
+      - name: Test browser language detection
+        run: node --test tests/test_browser_language.js
+
       - name: Test author profiles, reference docs, and import boundaries
         run: |
           bundle exec ruby -I_plugins/defold-author-profiles/lib tests/test_author_profiles.rb

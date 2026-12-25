@@ -2,6 +2,14 @@
 {%- assign language_options = page.alternates | default: site.data.home_languages -%}
 {%- assign home_url = "/" | localize_url: page -%}
 {%- assign main_links = "product showcase learn assets community blog support" | split: " " -%}
+{%- assign suggest_language = false -%}
+{%- if page.locale == "en" and page.alternates -%}
+	{%- assign suggest_language = true -%}
+	<div class="language-suggestion" hidden data-pagefind-ignore{% if page.i18n %} data-keep-fragment{% endif %}>
+		<a>{% include site_icon.html name="globe" %}<span data-language-label></span></a>
+		<button type="button" aria-label="{{ nav.language_dismiss | escape }}" title="{{ nav.language_dismiss | escape }}">{% include site_icon.html name="x" %}</button>
+	</div>
+{%- endif -%}
 <div class="nav {% if include.style == "floating" %}nav-floating{% else %}nav-solid{% endif %}">
 	<div class="container">
 		<div class="topnav-shell">
@@ -66,7 +74,10 @@
 					<span class="topnav-language-caption">{{ nav.language_home | escape }}</span>
 					{%- endunless -%}
 					{%- for option in language_options -%}
-					<a class="topnav-mobile-link{% if option.locale == page.locale %} active{% endif %}" href="{{ option.url | escape }}" lang="{{ option.lang | escape }}" hreflang="{{ option.lang | escape }}"{% if page.alternates and option.locale == page.locale %} aria-current="page"{% endif %}>{{ option.name | escape }}</a>
+					<a class="topnav-mobile-link{% if option.locale == page.locale %} active{% endif %}" href="{{ option.url | escape }}" lang="{{ option.lang | escape }}" hreflang="{{ option.lang | escape }}"
+						{%- if page.alternates and option.locale == page.locale %} aria-current="page"
+						{%- elsif suggest_language %} data-suggestion="{{ site.data.i18n[option.locale].nav.language_suggestion | default: option.name | escape }}"
+						{%- endif -%}>{{ option.name | escape }}</a>
 					{%- endfor -%}
 				</div>
 			</details>

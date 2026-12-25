@@ -7,7 +7,7 @@ const initSearch = () => {
 	let currentQuery = urlParams.get("q") || "";
 
 	// Each language has its own Pagefind index. Keep the query when switching indexes.
-	const languageLinks = document.querySelectorAll(".topnav-language a[hreflang], #search-english");
+	const languageLinks = document.querySelectorAll(".topnav-language a[hreflang], .language-suggestion a, #search-english");
 	const updateLanguageLinks = (params) => {
 		const search = new URLSearchParams();
 		for (const key of ["q", "channel"]) {
