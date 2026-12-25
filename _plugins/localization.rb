@@ -1,6 +1,9 @@
 # frozen_string_literal: true
 
+require "digest/sha2"
+require "json"
 require "set"
+require_relative "document_sections"
 
 module Defold
   # Only link to translations that Jekyll is actually publishing. Leave external
@@ -66,6 +69,7 @@ module Defold
       groups = index_pages(site, languages)
       site.data["home_languages"] = groups.fetch("/", [])
       refresh = site.incremental? && catalogs_changed?(site)
+      refresh_documentation(site, groups) if site.incremental?
 
       # Documents (including posts) also render the shared navigation and footer.
       (site.pages + site.collections.values.flat_map(&:docs)).each do |page|
@@ -90,6 +94,41 @@ module Defold
       paths = Dir.glob(File.join(root, "{i18n,i18n/**/*,localeindex.*,manual_fragments.*}"))
       # Visit every file and directory so additions and removals are tracked too.
       paths.map { |path| site.regenerator.modified?(path) }.any?
+    end
+
+    # Keep a snapshot alongside Jekyll's incremental metadata. Imported documents
+    # can appear or disappear without changing any catalog. Body-only edits do
+    # not affect other pages, but headings can supply sidebar shortcut labels.
+    def refresh_documentation(site, groups)
+      metadata = {}
+      site.pages.each do |page|
+        next unless DOC_LAYOUTS.include?(page.data["layout"])
+
+        metadata[page.url] = page.data.slice("layout", "toc", "sitemap", "last_modified_at")
+      end
+      indexes = site.data["localized_docs"].transform_values do |docs|
+        entries = docs.values.map { |doc| [doc, metadata[doc["url"]]] }
+        Digest::SHA256.hexdigest(JSON.generate(entries))
+      end
+      indexes[:learn] = Digest::SHA256.hexdigest(JSON.generate(site.data["learnindex"]))
+      links = groups.transform_values { |variants| variants.map { |variant| variant["url"] } }
+      previous, old_links = site.regenerator.metadata[:defold_docs] || [{}, {}]
+      site.regenerator.metadata[:defold_docs] = [indexes, links]
+      return if previous == indexes && old_links == links
+
+      # English supplies fallback titles across languages. Other translations
+      # affect their own navigation and the alternate links on their siblings.
+      changed = indexes.keys.select { |locale| indexes[locale] != previous[locale] }
+      shared = changed.include?(:learn) || changed.include?("en")
+      site.pages.each do |page|
+        data = page.data
+        key = data["default_url"]
+        learn = DOC_LAYOUTS.include?(data["layout"]) || %w[learn learn_hub].include?(data["layout"])
+        if page.relative_path == "sitemap.xml" || links[key] != old_links[key] ||
+            (learn && (shared || changed.include?(data["locale"] || "en")))
+          data["regenerate"] = true
+        end
+      end
     end
 
     def language_tag(locale)

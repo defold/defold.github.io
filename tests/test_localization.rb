@@ -58,6 +58,8 @@ class LocalizationTest < Minitest::Test
       write(source, "extension-demo/zh/index.md", "manual", "zh", "扩展")
       write(source, "tutorials/demo.md", "tutorial", "en", "Demo")
       write(source, "ru/tutorials/demo.md", "tutorial", "ru", "Пример")
+      File.open(File.join(source, "tutorials/demo.md"), "a") { |f| f.puts "\n## Properties\n\n## Properties" }
+      File.open(File.join(source, "ru/tutorials/demo.md"), "a") { |f| f.puts "\n## Settings\n\n## Settings" }
       write(source, "untranslated.html", "page", "en", "Untranslated", "language: Lua")
 
       Jekyll::Site.new(Jekyll.configuration(
@@ -264,17 +266,54 @@ class LocalizationTest < Minitest::Test
 
   def test_language_suggestions_require_a_translation_of_the_current_english_page
     home = html("/")
-    assert_includes home, 'class="language-suggestion" hidden data-pagefind-ignore data-keep-fragment'
+    assert_includes home, 'class="language-suggestion" hidden data-pagefind-ignore>'
     assert_includes home, 'hreflang="ru" data-suggestion="Перейти на русский"'
     refute_includes home, 'hreflang="en" data-suggestion='
     refute_includes home, 'hreflang="el"'
     assert_includes html("/manuals/intro/"), 'hreflang="el" data-suggestion='
-    refute_includes html("/manuals/intro/"), 'data-keep-fragment'
+    %w[/ /manuals/intro/ /ru/manuals/intro/ /tutorials/].each do |path|
+      assert_includes html(path), 'data-sync-language-links'
+    end
+    %w[/search/ /ru/search/ /untranslated/].each do |path|
+      refute_includes html(path), 'data-sync-language-links'
+    end
     assert_equal 1, html("/tutorials/demo/").scan("data-suggestion=").size
 
     %w[/ru/ /ru/manuals/intro/ /manuals/tools/ /untranslated/].each do |path|
       refute_includes html(path), 'class="language-suggestion"'
       refute_includes html(path), 'data-suggestion='
+    end
+  end
+
+  def test_document_sections_use_rendered_ids_in_both_directions
+    %w[/tutorials/demo/ /ru/tutorials/demo/].each do |path|
+      outlines = JSON.parse(html(path)[/id="language-sections">(.+?)<\/script>/, 1])
+      assert_equal %w[en ru], outlines.flat_map { |entry| entry["languages"] }.sort
+      assert_equal %w[properties properties-1], outlines.find { |entry| entry["languages"].include?("en") }["ids"].last(2)
+      assert_equal %w[settings settings-1], outlines.find { |entry| entry["languages"].include?("ru") }["ids"].last(2)
+    end
+    refute_includes html("/manuals/tools/"), "language-sections"
+  end
+
+  def test_incremental_preview_refreshes_translated_headings
+    Dir.mktmpdir("defold-doc-sections") do |dir|
+      source = File.join(dir, "source")
+      dest = File.join(dir, "site")
+      FileUtils.mkdir_p(File.join(source, "_data/i18n/en"))
+      FileUtils.cp(File.join(ROOT, "_data/localeindex.json"), File.join(source, "_data"))
+      File.write(File.join(source, "_data/i18n/en/docs.yml"), "english: English")
+      FileUtils.mkdir_p(File.join(source, "_layouts"))
+      File.write(File.join(source, "_layouts/manual.html"), "<!-- document-language-sections -->{{ content }}")
+      self.class.write(source, "manuals/intro.md", "manual", "en", "Intro")
+      self.class.write(source, "ru/manuals/intro.md", "manual", "ru", "Intro")
+      config = Jekyll.configuration("source" => source, "destination" => dest, "permalink" => "pretty",
+                                    "cache_dir" => File.join(dir, "cache"), "incremental" => true, "quiet" => true)
+      english = File.join(dest, "manuals/intro/index.html")
+      2.times { Jekyll::Site.new(config).process }
+      refute_includes File.read(english), "language-sections"
+      File.open(File.join(source, "ru/manuals/intro.md"), "a") { |f| f.puts "\n## Settings" }
+      Jekyll::Site.new(config).process
+      assert_includes File.read(english), '"ids":["intro","settings"]'
     end
   end
 
@@ -314,6 +353,72 @@ class LocalizationTest < Minitest::Test
       File.write(copy, "title: Équipe\ndescription: Notre équipe")
       error = assert_raises(Jekyll::Errors::FatalException) { Jekyll::Site.new(config).process }
       assert_includes error.message, "fr/about.yml"
+    end
+  end
+
+  def test_incremental_preview_tracks_imported_documents_and_navigation
+    Dir.mktmpdir("defold-doc-preview") do |dir|
+      source = File.join(dir, "source")
+      dest = File.join(dir, "site")
+      data = File.join(source, "_data")
+      FileUtils.mkdir_p(File.join(data, "i18n/en"))
+      FileUtils.mkdir_p(File.join(source, "_layouts"))
+      FileUtils.cp(File.join(ROOT, "_data/localeindex.json"), data)
+      File.write(File.join(data, "i18n/en/docs.yml"), "english: English")
+      index = File.join(data, "learnindex.yml")
+      File.write(index, <<~YAML)
+        navigation:
+          manuals:
+            - name: Basics
+              items: [{name: Intro, path: /manuals/intro}]
+      YAML
+      File.write(File.join(source, "_layouts/manual.html"), <<~LIQUID)
+        {%- assign section = site.data.manual_sections[page.locale].first -%}
+        {{ page.alternates | size }} | {{ '/manuals/intro' | localize_url: page }} | {{ section.items.first.label }} | {{ section.name }}
+      LIQUID
+      FileUtils.mkdir_p(File.join(source, "_includes"))
+      FileUtils.cp(File.join(ROOT, "_includes/search_engine_metadata.html"), File.join(source, "_includes"))
+      FileUtils.cp(File.join(ROOT, "sitemap.xml"), source)
+      File.write(File.join(source, "other.html"), "---\n---\nOther")
+      self.class.write(source, "manuals/intro.md", "manual", "en", "Intro")
+      self.class.write(source, "ru/manuals/tools.md", "manual", "ru", "Инструменты")
+      config = Jekyll.configuration("source" => source, "destination" => dest, "permalink" => "pretty",
+                                    "cache_dir" => File.join(dir, "cache"), "incremental" => true, "quiet" => true)
+      english = File.join(dest, "manuals/intro/index.html")
+      tools = File.join(dest, "ru/manuals/tools/index.html")
+      other = File.join(dest, "other/index.html")
+      sitemap = File.join(dest, "sitemap.xml")
+      2.times { Jekyll::Site.new(config).process }
+      File.utime(0, 0, other)
+
+      translation = "ru/manuals/intro.md"
+      self.class.write(source, translation, "manual", "ru", "Введение")
+      Jekyll::Site.new(config).process
+      assert_equal "2 | /manuals/intro | Intro | Basics", File.read(english).strip
+      assert_equal "0 | /ru/manuals/intro/ | Введение | Basics", File.read(tools).strip
+      assert_includes File.read(sitemap), "/ru/manuals/intro/"
+
+      self.class.write(source, translation, "manual", "ru", "Начало")
+      Jekyll::Site.new(config).process
+      assert_equal "0 | /ru/manuals/intro/ | Начало | Basics", File.read(tools).strip
+      self.class.write(source, translation, "manual", "ru", "Начало", "last_modified_at: 2026-02-01")
+      Jekyll::Site.new(config).process
+      assert_includes File.read(sitemap), "<lastmod>2026-02-01"
+
+      File.utime(0, 0, tools)
+      File.open(File.join(source, translation), "a") { |file| file.puts "Body only" }
+      Jekyll::Site.new(config).process
+      assert_equal 0, File.mtime(tools).to_i
+
+      File.write(index, File.read(index).sub("Basics", "Guides"))
+      Jekyll::Site.new(config).process
+      assert_equal "0 | /ru/manuals/intro/ | Начало | Guides", File.read(tools).strip
+      FileUtils.mv(File.join(source, translation), File.join(dir, "draft.md"))
+      Jekyll::Site.new(config).process
+      assert_equal "0 | /manuals/intro | Intro | Guides", File.read(english).strip
+      assert_equal "0 | /manuals/intro | Intro (English) | Guides", File.read(tools).strip
+      refute_includes File.read(sitemap), "/ru/manuals/intro/"
+      assert_equal 0, File.mtime(other).to_i
     end
   end
 

@@ -188,6 +188,8 @@ English keeps its existing URLs. Jekyll builds translated pages at the same path
 
 On English pages with translations, the site checks the browser's preferred languages in order and offers a link to the first match. Regional tags such as `fr-CA` can match `fr`. English wins if it appears before another supported language. The site never redirects visitors automatically. Explicit language choices take priority and are stored locally under `defold-language`. Dismissing a suggestion hides it for the tab session. The links also work with JavaScript or browser storage disabled.
 
+With JavaScript enabled, switching languages keeps Learn filters, search terms and the selected API channel. For documentation links, use the same heading IDs in each translation. When IDs differ, the language switcher matches headings by position only if their heading levels line up throughout the document. Otherwise it opens the translated page without a fragment.
+
 The [site catalogs](_data/i18n/) cover English, Simplified Chinese, French, German, Italian, Japanese, Korean, Polish, Brazilian Portuguese, Russian, Spanish, Turkish and Ukrainian. Each covers the homepage, product, showcase, download, learn, manuals, tutorials, search, community, support, source and donation pages. Greek is available on individual translated documentation pages.
 
 ### Add a language

@@ -40,8 +40,8 @@ jobs:
       - name: Test example script resolution
         run: python -m unittest test_example_scripts.py
 
-      - name: Test browser language detection
-        run: node --test tests/test_browser_language.js
+      - name: Test language switching and search
+        run: node --test tests/test_*.js
 
       - name: Test author profiles, reference docs, and import boundaries
         run: |

@@ -1079,6 +1079,11 @@ input[type="checkbox"].toggle:checked + .togglelabel::after {
 	opacity: 0.8;
 }
 
+/* Keep keyboard focus clear of the fixed prompt without moving page content. */
+html:has(.language-suggestion:not([hidden])) {
+	scroll-padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 7rem);
+}
+
 .language-suggestion:not([hidden]) {
 	position: fixed;
 	z-index: 1100;

@@ -130,10 +130,12 @@ const { createChannelFilter, channelLabel } = await import(`./pagefind-channel-f
 		input.addEventListener("input", queueSearch);
 
 		input.addEventListener("focus", () => {
-			instance.triggerLoad();
-			updateAllResultsLink();
 			if (getTerm()) {
-				setPanelOpen(true);
+				// The full search may have changed channels since the panel closed.
+				triggerSearch();
+			} else {
+				instance.triggerLoad();
+				updateAllResultsLink();
 			}
 		});
 

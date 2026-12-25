@@ -5,7 +5,7 @@
 {%- assign suggest_language = false -%}
 {%- if page.locale == "en" and page.alternates -%}
 	{%- assign suggest_language = true -%}
-	<div class="language-suggestion" hidden data-pagefind-ignore{% if page.i18n %} data-keep-fragment{% endif %}>
+	<div class="language-suggestion" hidden data-pagefind-ignore>
 		<a>{% include site_icon.html name="globe" %}<span data-language-label></span></a>
 		<button type="button" aria-label="{{ nav.language_dismiss | escape }}" title="{{ nav.language_dismiss | escape }}">{% include site_icon.html name="x" %}</button>
 	</div>
@@ -64,7 +64,7 @@
 			</div>
 
 			{%- if language_options.size > 1 -%}
-			<details class="topnav-mobile-menu topnav-language" name="topnav" data-pagefind-ignore>
+			<details class="topnav-mobile-menu topnav-language" name="topnav" data-pagefind-ignore{% if page.alternates and page.i18n != 'search' %} data-sync-language-links{% endif %}>
 				<summary class="topnav-mobile-trigger" aria-label="{{ nav.language | escape }} ({{ page.lang | upcase | escape }})">
 					{% include site_icon.html name="globe" %}
 					<span class="topnav-mobile-trigger-label">{{ page.lang | upcase | escape }}</span>
@@ -81,6 +81,9 @@
 					{%- endfor -%}
 				</div>
 			</details>
+			{%- if page.alternates and page.i18n == nil -%}
+			<!-- document-language-sections -->
+			{%- endif -%}
 			<script src="/js/topnav-language.js" defer></script>
 			{%- endif -%}
 

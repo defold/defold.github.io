@@ -245,6 +245,8 @@
 				const hash = hashTag && (hashTag === "all" || tagStats.has(hashTag)) ? "" : window.location.hash;
 				const nextUrl = `${window.location.pathname}${search ? `?${search}` : ""}${hash}`;
 				window.history.replaceState(window.history.state, "", nextUrl);
+				// replaceState doesn't fire popstate. Keep translated URLs copyable.
+				document.dispatchEvent(new Event("defoldlearnfilterchange"));
 			};
 
 			const sortItems = () => {

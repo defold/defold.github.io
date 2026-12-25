@@ -35,7 +35,6 @@ const initSearch = () => {
 		search.triggerFilters(filters);
 		updateUrl();
 	});
-	channelFilter.setValue(urlParams.get("channel"));
 	const updateQuery = (term) => {
 		currentQuery = term;
 		channelFilter.updateCounts(term);

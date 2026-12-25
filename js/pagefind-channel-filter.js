@@ -45,6 +45,18 @@ export const createChannelFilter = (element, onChange) => {
 		inputs.forEach((input) => { input.checked = input.value === channel; });
 	};
 
+	// On search pages the navigation forms share the full search's channel,
+	// even when their channel controls are hidden for a translated index.
+	const pageChannel = document.getElementById("search-channel");
+	if (pageChannel) {
+		setValue(new URLSearchParams(window.location.search).get("channel"));
+		if (element !== pageChannel) {
+			pageChannel.addEventListener("change", (event) => {
+				if (event.target.checked) setValue(event.target.value);
+			});
+		}
+	}
+
 	element.addEventListener("change", (event) => {
 		if (inputs.includes(event.target) && event.target.checked) onChange(getValue());
 	});
@@ -84,5 +96,5 @@ export const createChannelFilter = (element, onChange) => {
 		}, 180);
 	};
 
-	return { getValue, setValue, updateCounts, hasApi };
+	return { getValue, updateCounts, hasApi };
 };

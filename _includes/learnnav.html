@@ -36,7 +36,7 @@
 								<pagefind-config instance="learnnav-search-desktop" bundle-path="/_pagefind/" excerpt-length="18"></pagefind-config>
 								<pagefind-summary instance="learnnav-search-desktop"></pagefind-summary>
 								<pagefind-results instance="learnnav-search-desktop" max-results="{{ results_limit }}" max-sub-results="3"></pagefind-results>
-								<a class="pagefind-nav-search-all-results" href="{{ search_url }}" data-pagefind-nav-search-all-results>{{ results_label }}</a>
+								<a class="pagefind-nav-search-all-results" href="{{ search_url }}"{% if inline_results %} hreflang="en"{% endif %} data-pagefind-nav-search-all-results>{{ results_label }}</a>
 							</div>
 						</form>
 					</div>
@@ -64,7 +64,7 @@
 							<pagefind-config instance="learnnav-search-mobile" bundle-path="/_pagefind/" excerpt-length="18"></pagefind-config>
 							<pagefind-summary instance="learnnav-search-mobile"></pagefind-summary>
 							<pagefind-results instance="learnnav-search-mobile" max-results="{{ results_limit }}" max-sub-results="3"></pagefind-results>
-							<a class="pagefind-nav-search-all-results" href="{{ search_url }}" data-pagefind-nav-search-all-results>{{ results_label }}</a>
+							<a class="pagefind-nav-search-all-results" href="{{ search_url }}"{% if inline_results %} hreflang="en"{% endif %} data-pagefind-nav-search-all-results>{{ results_label }}</a>
 						</div>
 					</form>
 				</div>

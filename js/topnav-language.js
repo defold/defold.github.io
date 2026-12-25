@@ -3,6 +3,8 @@
 	if (!menu) return;
 
 	const suggestion = document.querySelector(".language-suggestion");
+	const selector = document.getElementById("learn-detail-language");
+	const links = new Map(Array.from(menu.querySelectorAll("a[hreflang]"), link => [link.hreflang.toLowerCase(), link]));
 	const preferenceKey = "defold-language";
 	const dismissKey = "defold-language-dismissed";
 
@@ -26,7 +28,6 @@
 
 		// Match published links in browser order, including English. A language
 		// tag need not match its URL prefix (e.g. el-GR uses /gr/).
-		const links = new Map(Array.from(menu.querySelectorAll("a[hreflang]"), link => [link.hreflang.toLowerCase(), link]));
 		for (const language of languages) {
 			if (!language) continue;
 			const tag = language.toLowerCase();
@@ -34,12 +35,6 @@
 			const match = links.get(tag) || links.get(base);
 			if (match) return match;
 		}
-	}
-
-	function syncSuggestionUrl(link) {
-		link.search = location.search;
-		// Site pages share IDs. Imported manuals can have translated headings.
-		if (suggestion.hasAttribute("data-keep-fragment")) link.hash = location.hash;
 	}
 
 	function updateSuggestion() {
@@ -50,8 +45,64 @@
 		const link = suggestion.querySelector("a");
 		link.lang = link.hreflang = option.hreflang;
 		link.href = option.href;
-		syncSuggestionUrl(link);
 		link.querySelector("[data-language-label]").textContent = option.dataset.suggestion;
+	}
+
+	// Only synchronize real siblings. Homepage fallbacks are unrelated to the
+	// current URL, and Pagefind maintains its own query and channel parameters.
+	if (menu.hasAttribute("data-sync-language-links")) {
+		const sections = new Map();
+		const index = document.getElementById("language-sections");
+		if (index) {
+			for (const outline of JSON.parse(index.textContent)) {
+				for (const lang of outline.languages) sections.set(lang, outline);
+			}
+		}
+		const source = sections.get(document.documentElement.lang);
+
+		function sectionHash(lang) {
+			const target = sections.get(lang);
+			if (!location.hash || !source || !target || target === source) return location.hash;
+			let id;
+			try {
+				id = decodeURIComponent(location.hash.slice(1));
+			} catch {
+				return "";
+			}
+			// A shared ID is reliable only if it is unique on both pages.
+			const position = source.ids.indexOf(id);
+			const match = target.ids.indexOf(id);
+			if (match >= 0 && target.ids.lastIndexOf(id) === match && source.ids.lastIndexOf(id) === position) {
+				return location.hash;
+			}
+			// Match by position only when the two outlines have identical nesting.
+			if (position < 0 || target.levels !== source.levels) return "";
+			// A repeated explicit ID would scroll to its first occurrence.
+			const translated = target.ids[position];
+			if (target.ids.indexOf(translated) !== position) return "";
+			return "#" + encodeURIComponent(translated);
+		}
+
+		const extraLinks = document.querySelectorAll(".learn-detail-list-link[hreflang], .sidenote a[hreflang]");
+		function syncLanguageLinks() {
+			for (const [lang, link] of links) {
+				link.search = location.search;
+				link.hash = sectionHash(lang);
+			}
+			for (const link of extraLinks) {
+				const sibling = links.get(link.hreflang);
+				if (sibling && sibling.pathname === link.pathname) link.href = sibling.href;
+			}
+			for (const option of selector?.options || []) {
+				const sibling = links.get(option.lang);
+				if (sibling) option.value = sibling.pathname + sibling.search + sibling.hash;
+			}
+			if (suggestion && !suggestion.hidden) updateSuggestion();
+		}
+		syncLanguageLinks();
+		document.addEventListener("defoldlearnfilterchange", syncLanguageLinks);
+		window.addEventListener("hashchange", syncLanguageLinks);
+		window.addEventListener("popstate", syncLanguageLinks);
 	}
 
 	if (suggestion) {
@@ -73,7 +124,6 @@
 		window.addEventListener("languagechange", updateSuggestion);
 	}
 
-	const selector = document.getElementById("learn-detail-language");
 	selector?.addEventListener("change", () => rememberLanguage(selector.selectedOptions[0].lang));
 
 	function closeIfOutside(event) {
@@ -88,8 +138,6 @@
 		const choice = event.target.closest("a[hreflang]");
 		if (!choice || event.defaultPrevented || choice.origin !== location.origin) return;
 
-		// Filters can change the URL without reloading the current page.
-		if (suggestion?.contains(choice)) syncSuggestionUrl(choice);
 		rememberLanguage(choice.hreflang);
 	});
 	document.addEventListener("keydown", (event) => {
