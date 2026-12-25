@@ -1,18 +1,18 @@
 <div class="section dark page-dark-section gradient-background-top-dark frontpage-learn-section">
 	<div class="container">
 		<div class="page-section-heading">
-			<h2>Learn Defold</h2>
-			<p>New here? Start with a guided route suited to you, get a project running quickly, then continue through tutorials, manuals, courses, videos, examples, and community help without dead ends.</p>
+			<h2>{{ page.t.learn.section.heading }}</h2>
+			<p>{{ page.t.learn.section.body }}</p>
 		</div>
 		<div class="page-feature-grid page-grid-four page-grid-flush">
-			{% include page_feature_card.html title="Start Here" body="This is a dedicated introduction to Defold." link="/learn" icon="/images/icons/icons-learn-export_ic-learn-documents.svg" card_class="page-feature-card-manuals" %}
-			{% include page_feature_card.html title="Tutorials" body="Start with practical tutorials that take you from first project to working game features." link="/tutorials/" icon="/images/icons/icons-learn-export_ic-learn-tutorials.svg" card_class="page-feature-card-tutorials" %}
-			{% include page_feature_card.html title="Videos" body="Learn by watching walkthroughs, feature deep-dives, and creator tutorials." link="/videos" icon="/images/icons/icon-tv.svg" card_class="page-feature-card-videos" %}
-			{% include page_feature_card.html title="Manuals" body="Build a solid mental model of the editor, engine systems, and APIs." link="/manuals" icon="/images/icons/icons-learn-export_ic-learn-manuals.svg" card_class="page-feature-card-manuals" %}
-			{% include page_feature_card.html title="Examples" body="Browse focused code samples, small projects, and reusable snippets." link="/examples" icon="/images/icons/icons-learn-export_ic-learn-lego.svg" card_class="page-feature-card-examples" %}
-			{% include page_feature_card.html title="Courses" body="Follow structured learning paths from beginner concepts to complete projects." link="/courses" icon="/images/icons/icons-learn-export_ic-learn-toolbox.svg" card_class="page-feature-card-courses" %}
-			{% include page_feature_card.html title="Forum" body="Ask questions, get unstuck, and learn with help from the Defold team and community. ↗" link="https://forum.defold.com" icon="/images/icons/icons-learn-export_ic-learn-forum.svg" card_class="page-feature-card-forum" target="_blank" %}
-			{% include page_feature_card.html title="API" body="Look up Defold Lua and native extension APIs when you need exact details." link="/ref/go" icon="/images/icons/icons-learn-export_ic-learn-apiref.svg" card_class="page-feature-card-reference" %}
+			{% include page_feature_card.html title=page.t.learn.section.start body=page.t.learn.section.start_body link="/learn" icon="/images/icons/icons-learn-export_ic-learn-documents.svg" card_class="page-feature-card-manuals" %}
+			{% include page_feature_card.html title=page.t.learn.tutorials.heading body=page.t.learn.section.tutorials link="/tutorials/" icon="/images/icons/icons-learn-export_ic-learn-tutorials.svg" card_class="page-feature-card-tutorials" %}
+			{% include page_feature_card.html title=page.t.learn.videos.heading body=page.t.learn.section.videos link="/videos" icon="/images/icons/icon-tv.svg" card_class="page-feature-card-videos" %}
+			{% include page_feature_card.html title=page.t.learn.manuals.heading body=page.t.learn.section.manuals link="/manuals" icon="/images/icons/icons-learn-export_ic-learn-manuals.svg" card_class="page-feature-card-manuals" %}
+			{% include page_feature_card.html title=page.t.learn.resources.examples body=page.t.learn.section.examples link="/examples" icon="/images/icons/icons-learn-export_ic-learn-lego.svg" card_class="page-feature-card-examples" %}
+			{% include page_feature_card.html title=page.t.learn.courses.heading body=page.t.learn.section.courses link="/courses" icon="/images/icons/icons-learn-export_ic-learn-toolbox.svg" card_class="page-feature-card-courses" %}
+			{% include page_feature_card.html title=page.t.learn.community.forum body=page.t.learn.section.forum link="https://forum.defold.com" icon="/images/icons/icons-learn-export_ic-learn-forum.svg" card_class="page-feature-card-forum" target="_blank" %}
+			{% include page_feature_card.html title=page.t.learn.section.api body=page.t.learn.section.api_body link="/ref/go" icon="/images/icons/icons-learn-export_ic-learn-apiref.svg" card_class="page-feature-card-reference" %}
 		</div>
 	</div>
 </div>

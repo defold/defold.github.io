@@ -629,6 +629,8 @@ body a:hover {
 ******************************************************************************/
 footer {
 	font-size: smaller;
+	hyphens: auto;
+	overflow-wrap: anywhere;
 }
 .footer-brand {
 	display: inline-flex;
@@ -754,9 +756,10 @@ input[type="checkbox"].toggle:checked + .togglelabel::after {
 	border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
 .topnav-shell {
+	--topnav-gap: clamp(0.8rem, 5vw - 5.3rem, 2rem);
 	display: flex;
 	align-items: center;
-	gap: clamp(1rem, 1.8vw, 2rem);
+	gap: var(--topnav-gap);
 	min-height: 42px;
 }
 
@@ -798,7 +801,7 @@ input[type="checkbox"].toggle:checked + .togglelabel::after {
 .topnav-actions ul {
 	display: flex;
 	align-items: center;
-	gap: clamp(1rem, 1.5vw, 2rem);
+	gap: var(--topnav-gap);
 	margin: 0;
 	padding: 0;
 	list-style: none;
@@ -837,18 +840,13 @@ input[type="checkbox"].toggle:checked + .togglelabel::after {
 	flex: 0 0 auto;
 }
 
-.topnav-actions-theme {
-	display: none;
-	align-items: center;
-	line-height: 0;
-	margin-top: 0;
-}
-
 .theme-toggle-button {
 	--theme-toggle-track-bg: rgba(255, 255, 255, 0.12);
 	--theme-toggle-track-border: rgba(255, 255, 255, 0.18);
 	--theme-toggle-track-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.28);
 	display: none;
+	flex: 0 0 auto;
+	min-height: 36px;
 	align-items: center;
 	justify-content: center;
 	padding: 0;
@@ -861,14 +859,6 @@ input[type="checkbox"].toggle:checked + .togglelabel::after {
 	appearance: none;
 	-webkit-appearance: none;
 	transition: opacity 160ms ease;
-}
-
-.js .topnav-actions-theme {
-	display: flex;
-}
-
-.topnav-actions-theme .theme-toggle-button {
-	min-height: 36px;
 }
 
 .js .theme-toggle-button {
@@ -1053,15 +1043,31 @@ input[type="checkbox"].toggle:checked + .togglelabel::after {
 	margin-left: 0.35rem;
 }
 
-.topnav-mobile-theme-toggle {
+.topnav-language {
+	position: relative;
 	flex: 0 0 auto;
-	align-self: stretch;
-	min-height: 36px;
-	padding-inline: 0.1rem;
 }
 
-.js .topnav-mobile-theme-toggle {
-	display: inline-flex;
+.topnav-language .topnav-mobile-trigger {
+	gap: 0.45rem;
+}
+
+.topnav-shell .topnav-mobile-panel {
+	max-height: 70vh;
+	overflow-y: auto;
+}
+
+.topnav-language .topnav-mobile-panel {
+	position: absolute;
+	right: 0;
+	width: min(21rem, 70vw);
+}
+
+.topnav-language-caption {
+	padding: 0.4rem 0.65rem;
+	font-size: 1.25rem;
+	font-weight: 600;
+	opacity: 0.8;
 }
 
 .page-scroll-top-button {
@@ -1171,7 +1177,7 @@ input[type="checkbox"].toggle:checked + .togglelabel::after {
 	.dropdownmenu { display: inline-block; }
 }
 
-@media (max-width: 1000px) {
+@media (max-width: 1200px) {
 	:root {
 		--topnav-sticky-offset: 54px;
 	}
@@ -1184,9 +1190,6 @@ input[type="checkbox"].toggle:checked + .togglelabel::after {
 	}
 
 	.topnav-shell {
-		display: grid;
-		grid-template-columns: auto minmax(0, 1fr);
-		gap: 0.8rem 1rem;
 		align-items: start;
 	}
 
@@ -1195,20 +1198,11 @@ input[type="checkbox"].toggle:checked + .togglelabel::after {
 		display: none;
 	}
 
-	.topnav-brand {
-		align-self: start;
-	}
-
 	.topnav-mobile {
-		display: flex;
-		align-items: center;
-		gap: 0.8rem;
+		display: block;
+		flex: 1 1 auto;
 		min-width: 0;
-		align-self: start;
-		margin-left: 0.2rem;
-		margin-right: clamp(0.75rem, 2.4vw, 1.5rem);
 	}
-
 }
 
 @media (max-width: 520px) {
@@ -1219,10 +1213,6 @@ input[type="checkbox"].toggle:checked + .togglelabel::after {
 
 	.topnav-brand-image {
 		width: 26px;
-	}
-
-	.topnav-mobile {
-		margin-right: clamp(1rem, 4vw, 1.6rem);
 	}
 }
 

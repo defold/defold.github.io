@@ -1,5 +1,6 @@
 ---
 layout: page
+i18n: support
 title: Get Support
 description: Get help from the Defold community or contact the Defold team for professional support, integration work, and platform services.
 nav: floating
@@ -8,83 +9,54 @@ stylesheets:
 ---
 
 {%- capture page_hero_copy -%}
-<p>Need help? Start with the Defold community, where developers and the Defold team regularly answer questions on the forum and Discord.</p>
-<p>If you need deeper help for a game, platform, service, or publishing workflow, Defold also offers professional support and implementation services.</p>
+<p>{{ page.t.support.intro }}</p>
+<p>{{ page.t.support.services_intro }}</p>
 {%- endcapture -%}
 
 {%- capture page_hero_actions -%}
-{% include primary_button.html link="mailto:business@defold.se" text="Contact business@defold.se" %}
+{% include primary_button.html link="mailto:business@defold.se" text=page.t.support.contact %}
 {%- endcapture -%}
 
 {%- capture page_hero_panel -%}
-<img class="page-hero-graphic" src="/images/icons/icon-get-support.svg" alt="Defold support illustration" loading="eager" fetchpriority="high">
+<img class="page-hero-graphic" src="/images/icons/icon-get-support.svg" alt="{{ page.t.support.graphic_alt | escape }}" loading="eager" fetchpriority="high">
 {%- endcapture -%}
 
-{% include page_hub_hero.html hero_class="support-hub-hero" title="Get Support" copy=page_hero_copy actions=page_hero_actions panel=page_hero_panel aria_label="Defold support overview" %}
+{% include page_hub_hero.html hero_class="support-hub-hero" title=page.title copy=page_hero_copy actions=page_hero_actions panel=page_hero_panel aria_label=page.t.support.graphic_label %}
 
 <div class="section dark page-dark-section gradient-background-bottom-dark">
 	<div class="container">
 		<div class="page-section-heading">
-			<h2>Start with the community</h2>
-			<p>For most questions, the fastest path is to ask in the public Defold community and use the existing support material.</p>
+			<h2>{{ page.t.support.community_heading }}</h2>
+			<p>{{ page.t.support.community_intro }}</p>
 		</div>
 		<div class="page-feature-grid">
-			{% include page_feature_card.html title="Ask on Forum" body="Ask technical questions, search previous answers, and discuss engine behavior with the Defold team and community." link="https://forum.defold.com" icon="/images/icons/icons-learn-export_ic-learn-forum.svg" card_class="page-feature-card-forum" target="_blank" rel="noopener" %}
-			{% include page_feature_card.html title="Ask on Discord" body="Jump into real-time chat for quick help, feedback, and conversation with other Defold developers." link="/discord" icon="/images/icons/icon-discord.svg" card_class="page-feature-card-discord" %}
-			{% include page_feature_card.html title="Report an issue" body="Use the help guides and manuals for reporting issues in the correct way." link="/manuals/getting-help/" icon="/images/icons/icons-learn-export_ic-learn-documents.svg" card_class="page-feature-card-manuals" %}
+			{% include page_feature_card.html title=page.t.support.forum_title body=page.t.support.forum_body link="https://forum.defold.com" icon="/images/icons/icons-learn-export_ic-learn-forum.svg" card_class="page-feature-card-forum" target="_blank" rel="noopener" %}
+			{% include page_feature_card.html title=page.t.support.discord_title body=page.t.support.discord_body link="/discord" icon="/images/icons/icon-discord.svg" card_class="page-feature-card-discord" %}
+			{% include page_feature_card.html title=page.t.support.report_title body=page.t.support.report_body link="/manuals/getting-help/" icon="/images/icons/icons-learn-export_ic-learn-documents.svg" card_class="page-feature-card-manuals" %}
 		</div>
 	</div>
 	<div class="container">
 		<div class="page-section-heading">
-			<h2>Professional support</h2>
-			<p>Additionally, at Defold we offer expert guidance, resources, and assistance to help ensure the long-term success of your game.Choose the collaboration path that matches your needs.</p>
+			<h2>{{ page.t.support.professional_heading }}</h2>
+			<p>{{ page.t.support.professional_intro }}</p>
 		</div>
 
 		<div class="page-route-grid">
+			{% for service in page.t.support.services %}
 			<div class="page-text-panel page-surface-panel">
-				<h3>Game developers and studios</h3>
-				<p>We help developers and studios of all sizes make games that are lean, performant, stable, and easier to ship.</p>
+				<h3>{{ service.heading }}</h3>
+				<p>{{ service.intro }}</p>
 				<ul class="checkmark">
-					<li>Optimization of game performance and stability</li>
-					<li>New editor, engine, and tooling features tailored to your needs</li>
-					<li>Technical assistance during development and production</li>
-					<li>Porting to additional platforms or updating existing platform support</li>
+					{% for item in service.items %}
+					<li>{{ item }}</li>
+					{% endfor %}
 				</ul>
-				<p>With Defold support, your team can focus on gameplay and production while we help on the technical side.</p>
+				<p>{{ service.summary }}</p>
 				<ul class="page-action-list">
-					<li><a href="mailto:business@defold.se">Contact us about game support ↗</a></li>
+					<li><a href="mailto:business@defold.se">{{ service.contact }}</a></li>
 				</ul>
 			</div>
-
-			<div class="page-text-panel page-surface-panel">
-				<h3>Vendors and platforms</h3>
-				<p>We help services and platforms integrate cleanly with Defold and stay maintained as the engine and ecosystem evolve.</p>
-				<ul class="checkmark">
-					<li>Guidance on integrating your platform or product with Defold</li>
-					<li>Engine and editor integrations for your service</li>
-					<li>Ongoing maintenance and updates for those integrations</li>
-					<li>Middleware design and implementation support for game engine workflows</li>
-				</ul>
-				<p>This helps your product fit naturally into the Defold toolchain and stay reliable for developers.</p>
-				<ul class="page-action-list">
-					<li><a href="mailto:business@defold.se">Contact us about integrations ↗</a></li>
-				</ul>
-			</div>
-
-			<div class="page-text-panel page-surface-panel">
-				<h3>Publisher and distributors</h3>
-				<p>We help publishers keep analytics, app economy, and service integrations reliable across portfolio launches and updates.</p>
-				<ul class="checkmark">
-					<li>Battle-tested service integrations ready for Defold games</li>
-					<li>Additional integrations built around your publishing needs</li>
-					<li>Compliance updates for evolving iOS and Android platform requirements</li>
-					<li>Technical assistance during and after the publishing process</li>
-				</ul>
-				<p>This lets your team focus on launch, operations, and portfolio management while the technical foundations stay current.</p>
-				<ul class="page-action-list">
-					<li><a href="mailto:business@defold.se">Contact us about publishing support ↗</a></li>
-				</ul>
-			</div>
+			{% endfor %}
 		</div>
 	</div>
 </div>

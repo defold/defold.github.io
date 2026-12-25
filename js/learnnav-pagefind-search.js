@@ -9,16 +9,15 @@ const { createChannelFilter, channelLabel } = await import(`./pagefind-channel-f
 		return manager && manager.getInstance(instanceName);
 	};
 
-	const buildSearchUrl = (term, channel) => {
-		const params = new URLSearchParams();
+	const buildSearchUrl = (form, term, channel) => {
+		const url = new URL(form.action);
 		if (term) {
-			params.set("q", term);
+			url.searchParams.set("q", term);
 		}
 		if (channel) {
-			params.set("channel", channel);
+			url.searchParams.set("channel", channel);
 		}
-		const query = params.toString();
-		return query ? `/search?${query}` : "/search";
+		return url.href;
 	};
 
 	const initSearch = (form) => {
@@ -38,6 +37,8 @@ const { createChannelFilter, channelLabel } = await import(`./pagefind-channel-f
 		}
 
 		form.dataset.pagefindNavSearchReady = "true";
+		const translations = form.closest("[data-pagefind-translations]")?.dataset.pagefindTranslations;
+		if (translations) instance.setTranslations(JSON.parse(translations));
 		const fixedPanel = form.hasAttribute("data-pagefind-fixed-panel");
 		if (fixedPanel) {
 			// Keep the overlay outside scrolling ancestors that can clip fixed descendants.
@@ -100,7 +101,7 @@ const { createChannelFilter, channelLabel } = await import(`./pagefind-channel-f
 
 		const updateAllResultsLink = () => {
 			if (allResultsLink) {
-				allResultsLink.href = buildSearchUrl(getTerm(), channelFilter.getValue());
+				allResultsLink.href = buildSearchUrl(form, getTerm(), channelFilter.getValue());
 			}
 		};
 

@@ -1,3 +1,4 @@
+<meta charset="utf-8">
 {%- include googleanalytics.html -%}
 {%- include googletagmanager_head.html -%}
 
@@ -9,6 +10,7 @@
 
 {%- assign site_url = site.url | default: "https://defold.com" -%}
 {%- include search_engine_metadata.html page=page -%}
+{%- assign default_url = page.default_url | default: page.url -%}
 
 {%- assign page_title = page.title | default: site.name | strip_html | normalize_whitespace | strip -%}
 {%- assign page_title_downcase = page_title | downcase -%}
@@ -17,7 +19,7 @@
 {%- elsif page.layout == "api" and page.branch and page.type != "Extension" -%}
 	{%- assign engine_version = site.data.engine_versions[page.branch] -%}
 	{%- capture seo_title -%}{{ page_title }} | {{ site.name }}{% if engine_version %} {{ engine_version }}{% endif %} ({{ page.branch | capitalize }}){%- endcapture -%}
-{%- elsif page.url == "/" or page.url == "/index.html" -%}
+{%- elsif default_url == "/" or default_url == "/index.html" -%}
 	{%- assign seo_title = page_title -%}
 {%- elsif page_title_downcase contains "defold" -%}
 	{%- assign seo_title = page_title -%}
@@ -49,6 +51,8 @@
 	{%- capture page_description -%}Explore {{ author_name }}'s {{ page.asset_count }} Defold asset{% unless page.asset_count == 1 %}s{% endunless %} and {{ page.example_count }} example{% unless page.example_count == 1 %}s{% endunless %}.{%- endcapture -%}
 {%- elsif page.layout == "assetportal" -%}
 	{%- assign page_description = "Browse Defold extensions, templates, tools, and reusable assets from the community." -%}
+{%- elsif page.locale and page.locale != "en" -%}
+	{%- assign page_description = page_title -%}
 {%- else -%}
 	{%- assign page_description = site.description -%}
 {%- endif -%}
@@ -58,7 +62,7 @@
 {%- assign seo_image = page.opengraph_image | default: default_social_image -%}
 {%- assign seo_twitter_image = page.twitter_image | default: seo_image -%}
 {%- assign seo_image_alt = page.opengraph_image_alt | default: page.title | default: site.name | strip_html | normalize_whitespace | strip -%}
-{%- assign seo_language = page.language | default: "en" -%}
+{%- assign seo_language = page.lang | default: "en" -%}
 {%- assign og_type = "website" -%}
 {%- assign schema_type = "WebPage" -%}
 {%- assign article_author_name = author.name | default: page.author | default: "Defold Foundation" -%}
@@ -74,11 +78,11 @@
 	{%- else -%}
 		{%- assign schema_type = "BlogPosting" -%}
 	{%- endif -%}
-{%- elsif page.layout == "assetportal" or page.url == "/blog/" or page.url == "/showcase/" or page.url == "/more-games/" or page.url == "/authors/" or page.url == "/tutorials/" or page.url == "/videos/" or page.url == "/courses/" or page.url == "/manuals/" or page.url == "/assets/" -%}
+{%- elsif page.layout == "assetportal" or default_url == "/blog/" or default_url == "/showcase/" or default_url == "/more-games/" or default_url == "/authors/" or default_url == "/tutorials/" or default_url == "/videos/" or default_url == "/courses/" or default_url == "/manuals/" or default_url == "/assets/" -%}
 	{%- assign schema_type = "CollectionPage" -%}
 {%- endif -%}
 
-<title>{{ seo_title }}</title>
+<title>{{ seo_title | escape_once }}</title>
 
 <script type="application/ld+json">
 {
@@ -119,8 +123,7 @@
 	"description": {{ site.description | jsonify }},
 	"publisher": {
 		"@id": {{ site_url | append: "/#organization" | jsonify }}
-	},
-	"inLanguage": {{ seo_language | jsonify }}
+	}
 }
 </script>
 
@@ -172,6 +175,12 @@
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 {%- endif -%}
 <link rel="canonical" href="{{ canonical_url }}">
+{%- for translation in page.alternates -%}
+<link rel="alternate" hreflang="{{ translation.lang }}" href="{{ translation.url | absolute_url | escape }}">
+{%- if translation.locale == "en" -%}
+<link rel="alternate" hreflang="x-default" href="{{ translation.url | absolute_url | escape }}">
+{%- endif -%}
+{%- endfor -%}
 
 <!-- RSS FEED -->
 <link rel="alternate" type="application/rss+xml" title="{{ site.name }}" href="/feed.xml">
@@ -179,6 +188,14 @@
 <!-- OPEN GRAPH -->
 <meta property="og:type" content="{{ og_type }}">
 <meta property="og:url" content="{{ canonical_url }}">
+{%- if page.og_locale -%}
+<meta property="og:locale" content="{{ page.og_locale }}">
+{%- for translation in page.alternates -%}
+{%- if translation.og_locale and translation.locale != page.locale -%}
+<meta property="og:locale:alternate" content="{{ translation.og_locale }}">
+{%- endif -%}
+{%- endfor -%}
+{%- endif -%}
 <meta property="og:site_name" content="{{ site.name }}">
 <meta property="og:title" content="{{ seo_title | escape_once }}">
 <meta property="og:description" content="{{ page_description | escape_once }}">

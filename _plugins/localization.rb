@@ -1,0 +1,153 @@
+# frozen_string_literal: true
+
+require "set"
+
+module Defold
+  # Only link to translations that Jekyll is actually publishing. Leave external
+  # links, English fallbacks and already localized URLs untouched.
+  module LocalizedLinks
+    def localize_url(url, page)
+      LocalizedLinks.resolve(@context.registers[:site].data, url, page["locale"])
+    end
+
+    def self.resolve(data, url, locale)
+      return url if !locale || locale == "en" || !url.to_s.start_with?("/")
+
+      path, suffix = url.split(/(?=[?#])/, 2)
+      target = data.dig("localized_urls", locale, path.delete_suffix("/"))
+      return url unless target
+
+      fragment = data.dig("manual_fragments", url, locale)
+      fragment ? "#{target}##{fragment}" : "#{target}#{suffix}"
+    end
+
+    # Kramdown and the translation files emit these simple quoted anchors.
+    # Limit this filter to prose, before adding navigation and language links.
+    def localize_links(html, page)
+      return html if !page["locale"] || page["locale"] == "en"
+
+      html.gsub(%r{<a href="(/[^"]*)"}) do
+        %(<a href="#{localize_url(Regexp.last_match(1), page)}")
+      end
+    end
+  end
+
+  class LocalizationGenerator < Jekyll::Generator
+    safe true
+    priority :normal
+
+    # The manuals use the historical /gr/ path for Greek. Keep paths separate
+    # from language tags and Open Graph's language_TERRITORY convention.
+    OG_LOCALES = %w[en_US zh_CN de_DE es_ES fr_FR el_GR it_IT ja_JP ko_KR pl_PL pt_PT ru_RU tr_TR uk_UA]
+                 .to_h { |tag| [tag.split("_").first, tag] }.freeze
+    DOC_LAYOUTS = %w[manual tutorial faq].freeze
+
+    def generate(site)
+      translations = site.data["i18n"]
+      return unless translations
+
+      languages = site.data.fetch("localeindex").select { |entry| entry["active"] }
+      english = translations.fetch("en")
+      dictionaries = translations.transform_values { |copy| Jekyll::Utils.deep_merge_hashes(english, copy) }
+      generate_translations(site, languages, translations)
+      groups = index_pages(site, languages)
+      site.data["home_languages"] = groups.fetch("/", [])
+
+      # Documents (including posts) also render the shared navigation and footer.
+      (site.pages + site.collections.values.flat_map(&:docs)).each do |page|
+        page.data["locale"] ||= "en"
+        locale = page.data["locale"]
+        lang = language_tag(locale)
+        page.data["t"] = dictionaries.fetch(locale, english)
+        page.data["lang"] = lang
+        page.data["og_locale"] = OG_LOCALES[lang]
+        variants = groups[page.data["default_url"]]
+        page.data["alternates"] = variants if variants && variants.size > 1
+      end
+    end
+
+    private
+
+    def language_tag(locale)
+      locale == "gr" ? "el" : locale
+    end
+
+    # Localized pages reuse the original Liquid, layout and assets. Generate
+    # them in memory so importing new manuals cannot overwrite site copy.
+    def generate_translations(site, languages, translations)
+      sources = site.pages.select { |page| page.data["i18n"] && indexable?(page) }
+      destinations = (site.pages + site.static_files + site.documents).to_set { |file| file.destination(site.dest) }
+      languages.each do |language|
+        locale = language["locale"]
+        next if locale == "en" || !translations.key?(locale)
+
+        sources.each do |source|
+          key = source.data["i18n"]
+          copy = translations.dig(locale, key)
+          next unless copy
+
+          metadata = %w[title description]
+          if metadata.any? { |field| copy[field].to_s.strip.empty? } || (copy.keys - metadata).empty?
+            raise Jekyll::Errors::FatalException, "_data/i18n/#{locale}/#{key}.yml needs a title, description and translated content"
+          end
+
+          prefix = language.fetch("urlprefix")
+          dir = File.dirname(File.join(prefix, source.relative_path))
+          page = Jekyll::PageWithoutAFile.new(site, site.source, dir, source.name)
+          page.content = source.content
+          page.data = source.data.merge(copy.fetch("front_matter", {})).merge(
+            "locale" => locale, "permalink" => "/#{prefix}#{source.url}",
+            "title" => copy["title"], "description" => copy["description"]
+          )
+          unless destinations.add?(page.destination(site.dest))
+            raise Jekyll::Errors::FatalException, "Translation collides with existing output at #{page.url}"
+          end
+          site.pages << page
+        end
+      end
+    end
+
+    def indexable?(page)
+      data = page.data
+      page.html? && data["published"] != false && !data["noindex"] && !data["redirect_to"] &&
+        !%w[redirect assetportal_redirect].include?(data["layout"]) && !data["canonical"]
+    end
+
+    # Use the same set of real siblings for navigation, links and hreflang.
+    # The doc importer already supplies translated pages, including partial sets.
+    def index_pages(site, languages)
+      urls = site.data["localized_urls"] = {}
+      docs = site.data["localized_docs"] = {}
+      groups = {}
+      pages = site.pages.select do |page|
+        (page.data["i18n"] || DOC_LAYOUTS.include?(page.data["layout"])) && indexable?(page)
+      end.group_by { |page| page.data["locale"] || "en" }
+
+      languages.each do |language|
+        locale = language.fetch("locale")
+        lang = language_tag(locale)
+        prefix = locale == "en" ? "" : "/#{language.fetch('urlprefix')}"
+        urls[locale] = {}
+        docs[locale] = {}
+        pages.fetch(locale, []).each do |page|
+          next unless page.url.start_with?("#{prefix}/")
+
+          original = page.url.delete_prefix(prefix)
+          page.data["default_url"] = original
+          key = original.delete_suffix("/")
+          urls[locale][key] = page.url
+          if DOC_LAYOUTS.include?(page.data["layout"])
+            docs[locale][key] = page.data.slice("title", "brief", "excerpt", "difficulty").merge("url" => page.url)
+          end
+          (groups[original] ||= []) << {
+            "locale" => locale, "lang" => lang, "og_locale" => OG_LOCALES[lang],
+            "name" => language.fetch("name").sub(/ \(.*\)\z/, ""), "url" => page.url
+          }
+        end
+      end
+      groups
+    end
+  end
+end
+
+Liquid::Template.register_filter(Defold::LocalizedLinks)

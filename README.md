@@ -182,6 +182,32 @@ Internal API search indexes canonical references in all three channels and exten
 
 Sitemap `lastmod` values come only from an explicit `last_modified_at` front-matter date representing the last significant content update. Unknown update dates are omitted; publication dates and build timestamps are not substituted. The sitemap does not emit `priority` or `changefreq`.
 
+## Site localization
+
+English keeps its existing URLs. Jekyll builds translated pages at the same paths under the language prefix, for example `/ru/`, `/ru/download/`, and `/ru/manuals/`. The language menu links to published versions of the current page. When a page has no translations, the menu explicitly offers the available homepages instead. There is no browser-language redirect.
+
+### Add a language
+
+1. Pick an active `locale` from [the manuals registry](_data/localeindex.json). The documentation importer regenerates this file. Keep site translations in `_data/i18n/<locale>/` so they survive imports. For example, French uses `_data/i18n/fr/`. Greek keeps the existing `gr` directory and uses `el` in HTML and search metadata.
+2. Use [the Russian catalog](_data/i18n/ru/) as a guide to file names and keys. Start with `nav.yml` for the shared header and footer and `home.yml` for the homepage. The homepage also uses the learning cards in `learn.yml`. Translate `docs.yml` and `hubs.yml` for the documentation interface. The actual manuals, tutorials and FAQ still come from [defold/doc](https://github.com/defold/doc).
+3. Add each page file when its content is ready. Include a localized `title`, `description`, and visible page copy. A `front_matter` mapping can translate existing layout fields, as in [manuals.yml](_data/i18n/ru/manuals.yml). Keep placeholders such as `%name%` and `%total%`, game IDs, tag keys and link destinations intact. Keep internal links root-relative without a language prefix.
+4. Run `bundle exec ruby tests/test_localization.rb` and `./serve.sh`. Check the localized homepage, links to translated and untranslated content, mobile navigation, and the language menu on both sides of a translation.
+
+Translations can ship one page at a time. Missing UI strings fall back to [English](_data/i18n/en/). A missing page file creates no localized URL. For a partially translated catalog, links to content that is only available in English keep their English destinations.
+
+### Make a page translatable
+
+Keep the English title and description in the original page. Give the page an `i18n` key, for example `i18n: download`. Move visible strings into `_data/i18n/en/download.yml`, add corresponding translated files, and reuse the same Liquid markup in all languages.
+
+```liquid
+<p>{{ page.t.download.intro }}</p>
+<a href="{{ '/learn/' | localize_url: page }}">{{ page.t.nav.learn | escape }}</a>
+```
+
+Use `localize_links: page` on trusted prose containing inline `<a href="/…">` links. The URL filter preserves query strings and fragments. [Manual fragment overrides](_data/manual_fragments.yml) handle older translated headings with different IDs. Prefer stable explicit IDs in the upstream manuals.
+
+[_plugins/localization.rb](_plugins/localization.rb) builds pages and groups existing documentation translations by URL. The page head emits self-canonicals, reciprocal absolute `hreflang` links including the page itself, and an English `x-default` when available. The sitemap lists the canonical pages once. Home menu fallbacks, redirects, and non-indexable pages never become alternate versions. See [Google's localized page guidance](https://developers.google.com/search/docs/specialty/international/localized-versions).
+
 ## How to test local documentaion
 
 By setting the `DM_DOC_DIR` environment variable, you can load the documentation directory from your local folder:
@@ -210,7 +236,9 @@ The site search is powered by [Pagefind](https://pagefind.app), a static site se
 
 Search includes Stable, Beta, and Alpha API references, with channel and engine version labels. Existing Pagefind content and section weights are multiplied by 1.0 for Stable, 0.9 for Beta, and 0.8 for Alpha. This favors Stable while preserving relevance and staying within Pagefind's maximum weight of 10. Legacy aliases, redirects, and API category overviews remain excluded.
 
-Search always selects one API channel, defaulting to Stable. The API sidebar defaults to its current channel. Both search interfaces use three channel buttons backed by Pagefind's filters; on the full search page they appear above the Section filters. Each button counts matching pages in the API section across all channels, independently of the current channel and Section selections. The channel follows both form submissions and “View all results” links to `/search?q=…&channel=beta`. Manuals, tutorials, extensions, and other unversioned content belong to all three filter values, so selecting an API channel keeps that content visible.
+Pagefind indexes documentation separately for each HTML language. The localized search page uses the same section label as its manuals, tutorials and FAQ. Language links on search pages preserve the query and channel. Only the English index contains API references, so the channel selector appears in English search.
+
+Search selects one API channel, defaulting to Stable. The API sidebar defaults to its current channel. Both English search interfaces use three channel buttons backed by Pagefind's filters. On the full search page they appear above the Section filters. Each button counts matching pages in the API section across all channels, independently of the current channel and Section selections. The channel follows both form submissions and “View all results” links to `/search?q=…&channel=beta`. Manuals, tutorials, extensions, and other unversioned content belong to all three filter values, so selecting an API channel keeps that content visible.
 
 ## Page search
 Functionality for searching and marking within a single page using [Mark.js](https://markjs.io/).

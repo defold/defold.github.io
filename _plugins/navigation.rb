@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "localization"
+
 module Defold
   # Share the navigation indexes across pages, rebuilding them each time Jekyll
   # reads the site so that local previews pick up changes to the catalogs.
@@ -81,7 +83,7 @@ module Defold
     # Build the sidebar once per locale and use its section order to set the
     # previous and next links on each manual page in that locale.
     def build_manual_navigation(site, sections)
-      titles = site.pages.to_h { |page| [page.url, page.data["title"]] }
+      titles = site.pages.to_h { |page| [page.url.delete_suffix("/"), page.data["title"]] }
       pages = site.pages.select { |page| page.data["layout"] == "manual" }
       pages_by_locale = pages.group_by { |page| page.data["locale"] || "en" }
       site.data["manual_sections"] = {}
@@ -89,7 +91,7 @@ module Defold
         locale = language["locale"]
         localized = sections.map do |section|
           items = section["items"].map do |manual|
-            manual_link(manual, section["name"], language, titles)
+            manual_link(manual, section["name"], locale, titles, site.data)
           end
           section.merge("items" => items)
         end
@@ -101,17 +103,19 @@ module Defold
     # Build a sidebar link and label, falling back to English when a translation
     # is unavailable. Keep the fragment in the link but omit it when looking up
     # the page title for the pager.
-    def manual_link(manual, section, language, titles)
+    def manual_link(manual, section, locale, titles, data)
       path = manual["path"]
-      url = path.split("#").first
+      link = LocalizedLinks.resolve(data, path, locale)
+      title = default(titles[link.split("#").first.delete_suffix("/")], manual["name"])
       locales = default(manual["locales"], manual["languages"])
-      prefix = language["locale"] == "en" ? "" : "/#{language['urlprefix']}"
-      translated = prefix.empty? || locales&.include?(language["locale"])
+      label = manual["name"]
+      if locale != "en"
+        english = data.dig("i18n", locale, "docs", "english") || "English"
+        label = link == path ? "#{label} (#{english})" : title
+      end
       {
         "section" => section, "path" => path, "locales" => locales,
-        "link" => translated ? prefix + path : path,
-        "label" => translated ? manual["name"] : "#{manual['name']} (English)",
-        "title" => default(titles[url] || titles["#{url}/"], manual["name"])
+        "link" => link, "label" => label, "title" => title
       }
     end
 

@@ -2,11 +2,11 @@
 layout: page_with_learnnav
 ---
 <!-- Pagefind metadata and filters for tutorials -->
-<div class="pagefind-hidden-meta" data-pagefind-filter="section">Tutorials</div>
-<div class="pagefind-hidden-meta" data-pagefind-meta="section">Tutorials</div>
+<div class="pagefind-hidden-meta" data-pagefind-filter="{{ page.t.search.section | escape }}">{{ page.t.docs.tutorials }}</div>
+<div class="pagefind-hidden-meta" data-pagefind-meta="section">{{ page.t.docs.tutorials }}</div>
 
 {%- assign page_locale = page.locale | default: "en" -%}
-{%- assign locale_info = site.data.localeindex | where: "locale", page_locale | first -%}
+{%- assign difficulty = page.t.hubs.difficulty[page.difficulty] | default: page.difficulty -%}
 {%- assign github_link = page.github | default: "https://github.com/defold/doc" -%}
 {%- assign previous_tutorial = nil -%}
 {%- assign next_tutorial = nil -%}
@@ -29,57 +29,43 @@ layout: page_with_learnnav
 		{%- endif -%}
 	{%- endif -%}
 {%- endfor -%}
-{%- assign previous_tutorial_link = "" -%}
-{%- assign next_tutorial_link = "" -%}
-{%- if previous_tutorial -%}
-	{%- assign previous_tutorial_link = previous_tutorial.path -%}
-	{%- if page_locale != "en" and previous_tutorial.locales contains page_locale -%}
-		{%- assign previous_tutorial_link = "/" | append: locale_info.urlprefix | append: previous_tutorial.path -%}
-	{%- endif -%}
+{%- if page_locale != "en" -%}
+	{%- assign translated_docs = site.data.localized_docs[page_locale] -%}
 {%- endif -%}
-{%- if next_tutorial -%}
-	{%- assign next_tutorial_link = next_tutorial.path -%}
-	{%- if page_locale != "en" and next_tutorial.locales contains page_locale -%}
-		{%- assign next_tutorial_link = "/" | append: locale_info.urlprefix | append: next_tutorial.path -%}
-	{%- endif -%}
-{%- endif -%}
+{%- assign current_title = translated_docs[current_tutorial.path].title | default: current_tutorial.name -%}
+{%- assign previous_title = translated_docs[previous_tutorial.path].title | default: previous_tutorial.name -%}
+{%- assign next_title = translated_docs[next_tutorial.path].title | default: next_tutorial.name -%}
 
 <div class="section learn-detail-shell tutorial-layout-shell has-left-nav theme-page-bg-dark">
 	<div class="container">
 		<div class="row">
 			<div class="columns three learn-detail-nav">
-				{% include learn_sidebar_nav.html kind="tutorials" browse_label="Browse tutorials" current_title=current_tutorial.name page_locale=page_locale locale_info=locale_info %}
+				{% include learn_sidebar_nav.html kind="tutorials" browse_label=page.t.docs.browse_tutorials current_title=current_title page_locale=page_locale translated_docs=translated_docs %}
 			</div>
 			<div class="columns six learn-detail-main tutorial">
 				{% include learn_detail_backlink.html link="/tutorials" label="Tutorials" %}
-				{%- if page_locale != "en" and current_tutorial -%}
-				{%- capture urlprefix -%}/{{ locale_info.urlprefix }}/{%- endcapture -%}
-				<div class="sidenote">
-					<p>This translation is community contributed and may not be up to date. We only maintain the English version of the documentation. <a href="{{ page.url | replace: urlprefix, "/" }}">Read this tutorial in English</a></p>
-				</div>
-				{%- endif -%}
+				{% include learn_detail_notice.html %}
 				<div class="content-flow" data-pagefind-body>
-				{%- if page.difficulty -%}
-				<p class="learn-detail-difficulty-row"><span class="difficulty-tag">{{ page.difficulty }}</span></p>
+				{%- if difficulty -%}
+				<p class="learn-detail-difficulty-row"><span class="difficulty-tag">{{ difficulty }}</span></p>
 				{%- endif -%}
-				{% include anchor_headings.html html=content anchorClass="anchor-link" %}
-				{% include learn_detail_pager.html previous_link=previous_tutorial_link previous_title=previous_tutorial.name hub_link="/tutorials" hub_title="All tutorials" next_link=next_tutorial_link next_title=next_tutorial.name %}
+				{%- assign localized_content = content | localize_links: page -%}
+				{% include anchor_headings.html html=localized_content anchorClass="anchor-link" %}
+				{% include learn_detail_pager.html previous_link=previous_tutorial.path previous_title=previous_title hub_link="/tutorials" hub_title=page.t.docs.all_tutorials next_link=next_tutorial.path next_title=next_title %}
 				</div>
 			</div>
 			<div class="columns three learn-detail-sidebar">
 				<div class="learn-detail-sidebar-stack">
 				{% include learn_detail_feedback.html link=github_link %}
-				{% include learn_detail_languages.html locales=current_tutorial.locales path=current_tutorial.path %}
-				{%- if page.difficulty -%}
+				{% include learn_detail_languages.html %}
+				{%- if difficulty -%}
 				<div class="learn-detail-panel learn-detail-sections learn-sidebar-panel page-surface-panel page-text-panel">
-					{%- if page.difficulty -%}
-					<label class="togglelabel">Tutorial</label>
+					<label class="togglelabel">{{ page.t.docs.tutorial }}</label>
 					<ul class="nobullet">
 						<li class="learn-detail-list-item">
-							<span class="difficulty-tag">{{ page.difficulty }}</span>
+							<span class="difficulty-tag">{{ difficulty }}</span>
 						</li>
 					</ul>
-					{%- endif -%}
 				</div>
 				{%- endif -%}
 				</div>

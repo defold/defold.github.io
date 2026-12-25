@@ -6,12 +6,24 @@ const initSearch = () => {
 	const urlParams = new URLSearchParams(window.location.search);
 	let currentQuery = urlParams.get("q") || "";
 
+	// Each language has its own Pagefind index. Keep the query when switching indexes.
+	const languageLinks = document.querySelectorAll(".topnav-language a[hreflang], #search-english");
+	const updateLanguageLinks = (params) => {
+		const search = new URLSearchParams();
+		for (const key of ["q", "channel"]) {
+			if (params.has(key)) search.set(key, params.get(key));
+		}
+		for (const link of languageLinks) link.search = search.toString();
+	};
+	updateLanguageLinks(urlParams);
+
 	const updateUrl = () => {
 		const url = new URL(window.location.href);
 		if (currentQuery.trim()) url.searchParams.set("q", currentQuery.trim());
 		else url.searchParams.delete("q");
 		url.searchParams.set("channel", channelFilter.getValue());
 		window.history.replaceState(null, "", url);
+		updateLanguageLinks(url.searchParams);
 	};
 
 	const channelFilter = createChannelFilter(channelElement, (channel) => {
@@ -53,6 +65,7 @@ const initSearch = () => {
 
 	const search = new PagefindUI({
 		element: "#pagefind-search",
+		translations: JSON.parse(root.dataset.pagefindTranslations || "{}"),
 		pageSize: 10,
 		showSubResults: true,
 		showImages: false,
@@ -64,7 +77,7 @@ const initSearch = () => {
 		},
 		resetStyles: false,
 		showEmptyFilters: true,
-		openFilters: ["section"]
+		openFilters: [root.dataset.section]
 	});
 
 	// Pagefind creates and removes its filter panel as the search state changes.
@@ -75,8 +88,10 @@ const initSearch = () => {
 			channelElement.hidden = false;
 		}
 	};
-	new MutationObserver(placeChannelFilter).observe(root, { childList: true, subtree: true });
-	placeChannelFilter();
+	if (channelFilter.hasApi) {
+		new MutationObserver(placeChannelFilter).observe(root, { childList: true, subtree: true });
+		placeChannelFilter();
+	}
 
 	root.addEventListener("input", (event) => {
 		if (event.target.matches('input[type="text"]')) {

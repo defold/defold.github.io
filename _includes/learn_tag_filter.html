@@ -1,19 +1,20 @@
-<div class="learn-tag-filter asset-hub-toolbar page-surface-panel" data-learn-tag-filter data-filter-singular="{{ include.filter_singular | default: 'tag' }}" data-result-items="{{ include.result_items | default: 'resources' }}" data-filter-excluded-tags="{{ include.exclude_tags | default: '' }}"{% if include.force_generated_chips %} data-force-generated-chips="true"{% endif %}>
+{%- assign filter_items = include.result_items | default: "resources" -%}
+<div class="learn-tag-filter asset-hub-toolbar page-surface-panel" data-learn-tag-filter data-filter-singular="{{ include.filter_singular | default: 'tag' }}" data-result-items="{{ filter_items }}" data-filter-labels="{{ page.t.hubs.labels | jsonify | escape }}" data-filter-excluded-tags="{{ include.exclude_tags | default: '' }}"{% if include.force_generated_chips %} data-force-generated-chips="true"{% endif %}>
 	{%- assign excluded_tag_slugs = include.exclude_tags | default: "" | downcase | split: "|" -%}
 	{%- assign child_property = include.child_property | default: "" -%}
-	{%- assign search_suffix = include.result_items | default: "resources" | slugify -%}
+	{%- assign search_suffix = page.hub_kind | default: filter_items | slugify -%}
 	{%- assign search_id = "learn-search-" | append: search_suffix -%}
 	{%- assign filter_panel_id = "learn-filter-panel-" | append: search_suffix -%}
-	{%- capture filter_placeholder -%}Filter {{ include.result_items | default: "resources" }} by title, description, or creator{%- endcapture -%}
+	{%- assign filter_placeholder = page.t.hubs.placeholder | replace: "%items%", filter_items | escape -%}
 	<button type="button" class="asset-hub-mobile-toggle" data-asset-filter-toggle aria-expanded="false" aria-controls="{{ filter_panel_id }}">
 		<span class="asset-hub-mobile-toggle-copy">
-			<span class="asset-hub-mobile-toggle-label">Filters</span>
-			<span class="asset-hub-mobile-toggle-caption">Text and {{ include.filter_singular | default: "tag" }}s</span>
+			<span class="asset-hub-mobile-toggle-label">{{ page.t.hubs.filters }}</span>
+			<span class="asset-hub-mobile-toggle-caption">{{ page.t.hubs.caption }}</span>
 		</span>
 	</button>
 	<div class="asset-hub-filter-shell" id="{{ filter_panel_id }}" data-asset-filter-panel>
 		<div class="asset-hub-filter-group asset-hub-filter-search">
-			<h3 class="asset-hub-filter-label">Filter</h3>
+			<h3 class="asset-hub-filter-label">{{ page.t.hubs.filter }}</h3>
 			{% include catalog_search_field.html id=search_id input_class="learnsearch" data_attribute_name="data-learn-search" field_type="filter" icon_name="filter" placeholder=filter_placeholder aria_label=filter_placeholder %}
 		</div>
 		<div class="asset-hub-filter-group">
@@ -31,7 +32,7 @@
 				{%- endif -%}
 				<button type="button" class="learn-tag-chip filter" data-tag="all" aria-pressed="true">
 					{% include site_icon.html name=site.data.asset_tag_icons.all class="asset-hub-filter-icon" %}
-					<span class="asset-hub-filter-text">All ({{ total_items }})</span>
+					<span class="asset-hub-filter-text">{{ page.t.hubs.labels.all }} ({{ total_items }})</span>
 				</button>
 				{%- capture raw_tag_slugs -%}
 					{%- if child_property != "" -%}
@@ -124,6 +125,6 @@
 				{%- endif -%}
 			</div>
 		</div>
-		<p class="compact learn-tag-results" data-tag-results>Showing all {{ include.result_items | default: "resources" }}.</p>
+		<p class="compact learn-tag-results" data-tag-results aria-live="polite">{{ page.t.hubs.show_all | replace: "%items%", filter_items }}</p>
 	</div>
 </div>

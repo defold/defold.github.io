@@ -8,7 +8,7 @@
 {%- if card_target == "_blank" and card_rel == nil -%}
 {%- assign card_rel = "noopener" -%}
 {%- endif -%}
-<a class="page-feature-card{% if include.card_class %} {{ include.card_class }}{% endif %}{% if include.thumbnail %} page-feature-card-with-media{% endif %}{% if include.hide_badge %} page-feature-card-no-badge{% endif %}{% if render_badge_overlay %} page-feature-card-media-badge-overlay{% endif %}" href="{{ include.link }}"{% if card_target %} target="{{ card_target }}"{% endif %}{% if card_rel %} rel="{{ card_rel }}"{% endif %}>
+<a class="page-feature-card{% if include.card_class %} {{ include.card_class }}{% endif %}{% if include.thumbnail %} page-feature-card-with-media{% endif %}{% if include.hide_badge %} page-feature-card-no-badge{% endif %}{% if render_badge_overlay %} page-feature-card-media-badge-overlay{% endif %}" href="{{ include.link | localize_url: page }}"{% if card_target %} target="{{ card_target }}"{% endif %}{% if card_rel %} rel="{{ card_rel }}"{% endif %}>
 	{%- if include.thumbnail -%}
 	<span class="page-feature-card-media" aria-hidden="true">
 		<img src="{{ include.thumbnail }}" alt="{{ include.title }} preview image" loading="lazy" decoding="async">

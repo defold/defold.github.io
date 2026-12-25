@@ -2,7 +2,6 @@
 {%- assign sidebar_browse_label = include.browse_label | default: "Browse" -%}
 {%- assign sidebar_current_title = include.current_title | default: page.title -%}
 {%- assign nav_page_locale = include.page_locale | default: "en" -%}
-{%- assign nav_locale_info = include.locale_info -%}
 
 <div class="sidemenu learn-sidebar-panel page-surface-panel page-text-panel">
 {%- if sidebar_kind == "examples" -%}
@@ -33,10 +32,10 @@
 			{%- assign checked = "checked" -%}
 		{%- endif -%}
 		<input id="learn_sidebar_{{ sidebar_kind }}_{{ section.name | slugify }}" class="toggle" type="checkbox" {{ checked }}/>
-		<label for="learn_sidebar_{{ sidebar_kind }}_{{ section.name | slugify }}" class="togglelabel">{{ section.name }}</label>
+		<label for="learn_sidebar_{{ sidebar_kind }}_{{ section.name | slugify }}" class="togglelabel">{{ page.t.hubs.sections[section.name] | default: section.name }}</label>
 		<ul class="nobullet">
 			{%- for manual in section.items -%}
-			<li class="learn-sidebar-list-item"><a href="{{ manual.link }}" class="learn-sidebar-link{% if page.url contains manual.path %} is-current{% endif %}"{% if page.url contains manual.path %} aria-current="page"{% endif %}>{{ manual.label }}</a>
+			<li class="learn-sidebar-list-item"><a href="{{ manual.link }}" class="learn-sidebar-link{% if page.url contains manual.path %} is-current{% endif %}"{% if page.url contains manual.path %} aria-current="page"{% endif %}>{{ manual.label | escape_once }}</a>
 			</li>
 			{%- endfor -%}
 		</ul>
@@ -54,20 +53,12 @@
 			{%- endif -%}
 		{%- endfor -%}
 		<input id="learn_sidebar_{{ sidebar_kind }}_{{ group.key }}" class="toggle" type="checkbox"{% if tutorial_group_open %} checked{% endif %}/>
-		<label for="learn_sidebar_{{ sidebar_kind }}_{{ group.key }}" class="togglelabel">{{ group.label }}</label>
+		<label for="learn_sidebar_{{ sidebar_kind }}_{{ group.key }}" class="togglelabel">{{ page.t.hubs.groups[group.key] | default: group.label }}</label>
 		<ul class="nobullet">
 			{%- for tutorial in group.items -%}
-				{%- assign tutorial_url = tutorial.path -%}
-				{%- assign tutorial_label = tutorial.name -%}
-				{%- unless nav_page_locale == "en" -%}
-					{%- if tutorial.locales contains nav_page_locale -%}
-						{%- assign tutorial_url = "/" | append: nav_locale_info.urlprefix | append: tutorial.path -%}
-					{%- else -%}
-						{%- assign tutorial_label = tutorial.name | append: " (English)" -%}
-					{%- endif -%}
-				{%- endunless -%}
+				{%- assign translation = include.translated_docs[tutorial.path] -%}
 			<li class="learn-sidebar-list-item">
-				<a href="{{ tutorial_url }}" class="learn-sidebar-link{% if page.url contains tutorial.path %} is-current{% endif %}"{% if page.url contains tutorial.path %} aria-current="page"{% endif %}>{{ tutorial_label }}</a>
+				<a href="{{ tutorial.path | localize_url: page }}" class="learn-sidebar-link{% if page.url contains tutorial.path %} is-current{% endif %}"{% if page.url contains tutorial.path %} aria-current="page"{% endif %}>{{ translation.title | default: tutorial.name | escape_once }}{% if nav_page_locale != "en" and translation == nil %} ({{ page.t.docs.english }}){% endif %}</a>
 			</li>
 			{%- endfor -%}
 		</ul>
@@ -112,11 +103,11 @@
 					{%- assign section_open = true -%}
 				{%- endif -%}
 				<details class="learn-mobile-category"{% if section_open %} open{% endif %}>
-					<summary class="learn-mobile-category-summary">{{ section.name }}</summary>
+					<summary class="learn-mobile-category-summary">{{ page.t.hubs.sections[section.name] | default: section.name }}</summary>
 					<ul class="learn-mobile-links nobullet">
 					{%- for manual in section.items -%}
 						<li>
-							<a href="{{ manual.link }}" class="learn-mobile-link{% if page.url contains manual.path %} is-current{% endif %}"{% if page.url contains manual.path %} aria-current="page"{% endif %}>{{ manual.label }}</a>
+							<a href="{{ manual.link }}" class="learn-mobile-link{% if page.url contains manual.path %} is-current{% endif %}"{% if page.url contains manual.path %} aria-current="page"{% endif %}>{{ manual.label | escape_once }}</a>
 						</li>
 					{%- endfor -%}
 					</ul>
@@ -132,20 +123,12 @@
 					{%- endif -%}
 				{%- endfor -%}
 				<details class="learn-mobile-category"{% if tutorial_group_open %} open{% endif %}>
-					<summary class="learn-mobile-category-summary">{{ group.label }}</summary>
+					<summary class="learn-mobile-category-summary">{{ page.t.hubs.groups[group.key] | default: group.label }}</summary>
 					<ul class="learn-mobile-links nobullet">
 					{%- for tutorial in group.items -%}
-						{%- assign tutorial_url = tutorial.path -%}
-						{%- assign tutorial_label = tutorial.name -%}
-						{%- unless nav_page_locale == "en" -%}
-							{%- if tutorial.locales contains nav_page_locale -%}
-								{%- assign tutorial_url = "/" | append: nav_locale_info.urlprefix | append: tutorial.path -%}
-							{%- else -%}
-								{%- assign tutorial_label = tutorial.name | append: " (English)" -%}
-							{%- endif -%}
-						{%- endunless -%}
+						{%- assign translation = include.translated_docs[tutorial.path] -%}
 						<li>
-							<a href="{{ tutorial_url }}" class="learn-mobile-link{% if page.url contains tutorial.path %} is-current{% endif %}"{% if page.url contains tutorial.path %} aria-current="page"{% endif %}>{{ tutorial_label }}</a>
+							<a href="{{ tutorial.path | localize_url: page }}" class="learn-mobile-link{% if page.url contains tutorial.path %} is-current{% endif %}"{% if page.url contains tutorial.path %} aria-current="page"{% endif %}>{{ translation.title | default: tutorial.name | escape_once }}{% if nav_page_locale != "en" and translation == nil %} ({{ page.t.docs.english }}){% endif %}</a>
 						</li>
 					{%- endfor -%}
 					</ul>

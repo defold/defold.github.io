@@ -1,8 +1,8 @@
 <div class="build-size-comparison">
 
 	<div class="build-size-header">
-		<h3>Empty Project Build Size</h3>
-		<p>Release builds · Default settings · No optimizations</p>
+		<h3>{{ page.t.product.build_size.title }}</h3>
+		<p>{{ page.t.product.build_size.subtitle }}</p>
 	</div>
 
 	<div class="build-size-legend">
@@ -174,11 +174,6 @@
 
 	</div>
 
-	<p class="build-size-note">
-		Test made using an empty project. Exported to the target platform using
-		default settings. Release builds with no additional optimizations.
-		Android and iOS values represent exported package size.
-		The HTML5 value represents uncached download size when compressed with gzip.
-	</p>
+	<p class="build-size-note">{{ page.t.product.build_size.note }}</p>
 
 </div>
