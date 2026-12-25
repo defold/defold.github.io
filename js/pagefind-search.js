@@ -98,7 +98,10 @@ const initSearch = () => {
 			updateQuery(event.target.value);
 		}
 	});
-	// Pagefind's Clear button does not dispatch an input event.
+	// Pagefind clears the field without an input event for both actions.
+	root.addEventListener("keydown", (event) => {
+		if (event.key === "Escape" && event.target.matches('input[type="text"]')) updateQuery("");
+	});
 	root.addEventListener("click", (event) => {
 		if (event.target.closest(".pagefind-ui__search-clear")) updateQuery("");
 	});

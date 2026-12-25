@@ -389,7 +389,9 @@
 
 .product-hub-feature-stack {
 	display: grid;
+	grid-template-columns: minmax(0, 1fr);
 	gap: var(--page-feature-row-space);
+	overflow-wrap: anywhere;
 }
 
 .product-hub-feature-stack .feature-row-spaced,

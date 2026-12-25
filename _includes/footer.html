@@ -15,7 +15,7 @@
 				</ul>
 			</div>
 			<div class="two columns">
-				<p><b>{{ nav.blog | upcase | escape }}</b></p>
+				<p><b>{{ nav.blog | escape }}</b></p>
 				<ul>
 					<li><a href="{{ '/blog' | localize_url: page }}">{{ nav.blog | escape }}</a></li>
 					<li><a href="{{ '/newsletter' | localize_url: page }}">{{ nav.newsletter | escape }}</a></li>
@@ -24,7 +24,7 @@
 				</ul>
 			</div>
 			<div class="two columns">
-				<p><b>{{ nav.get_involved | upcase | escape }}</b></p>
+				<p><b>{{ nav.get_involved | escape }}</b></p>
 				<ul>
 					<li><a href="{{ '/open' | localize_url: page }}">{{ nav.open_source | escape }}</a></li>
 					<li><a href="{{ '/donate' | localize_url: page }}">{{ nav.donate | escape }}</a></li>
@@ -33,7 +33,7 @@
 				</ul>
 			</div>
 			<div class="two columns">
-				<p><b>{{ nav.learn | upcase | escape }}</b></p>
+				<p><b>{{ nav.learn | escape }}</b></p>
 				<ul>
 					<li><a href="{{ '/ref/go' | localize_url: page }}">API</a></li>
 					<li><a href="{{ '/examples' | localize_url: page }}">{{ nav.examples | escape }}</a></li>
@@ -43,7 +43,7 @@
 				</ul>
 			</div>
 			<div class="two columns">
-				<p><b>{{ nav.community | upcase | escape }}</b></p>
+				<p><b>{{ nav.community | escape }}</b></p>
 				<ul>
 					<li><a href="{{ '/discord' | localize_url: page }}">Discord</a></li>
 					<!-- <li><a href="https://www.facebook.com/Defold" target="_blank">Facebook</a></li> -->
@@ -55,7 +55,7 @@
 				</ul>
 			</div>
 			<div class="two columns">
-				<p><b>{{ nav.legal | upcase | escape }}</b></p>
+				<p><b>{{ nav.legal | escape }}</b></p>
 				<ul>
 					<li><a href="{{ '/license' | localize_url: page }}">{{ nav.license | escape }}</a></li>
 					<li><a href="{{ '/logo-and-trademark' | localize_url: page }}">{{ nav.trademark | escape }}</a></li>

@@ -83,15 +83,18 @@ module Defold
     # Build the sidebar once per locale and use its section order to set the
     # previous and next links on each manual page in that locale.
     def build_manual_navigation(site, sections)
-      titles = site.pages.to_h { |page| [page.url.delete_suffix("/"), page.data["title"]] }
+      documents = site.pages.to_h { |page| [page.url.delete_suffix("/"), page.data] }
       pages = site.pages.select { |page| page.data["layout"] == "manual" }
       pages_by_locale = pages.group_by { |page| page.data["locale"] || "en" }
       site.data["manual_sections"] = {}
       site.data["localeindex"].each do |language|
         locale = language["locale"]
         localized = sections.map do |section|
+          counts = section["items"].map { |manual| manual["path"] }.tally
           items = section["items"].map do |manual|
-            manual_link(manual, section["name"], locale, titles, site.data)
+            # Keep distinct names for aliases such as PlayStation®4 and PlayStation®5.
+            aliased = counts[manual["path"]] > 1
+            manual_link(manual, section["name"], locale, documents, site.data, aliased)
           end
           section.merge("items" => items)
         end
@@ -101,35 +104,53 @@ module Defold
     end
 
     # Build a sidebar link and label, falling back to English when a translation
-    # is unavailable. Keep the fragment in the link but omit it when looking up
-    # the page title for the pager.
-    def manual_link(manual, section, locale, titles, data)
+    # is unavailable. A section shortcut should name the translated heading.
+    def manual_link(manual, section, locale, documents, data, aliased)
       path = manual["path"]
       link = LocalizedLinks.resolve(data, path, locale)
-      title = default(titles[link.split("#").first.delete_suffix("/")], manual["name"])
+      url, anchor = link.split("#", 2)
+      document = documents.fetch(url.delete_suffix("/"), {})
+      title = aliased ? manual["name"] : default(document["title"], manual["name"])
+      title = section_title(document["toc"], anchor) || title if anchor
       locales = default(manual["locales"], manual["languages"])
       label = manual["name"]
       if locale != "en"
         english = data.dig("i18n", locale, "docs", "english") || "English"
         label = link == path ? "#{label} (#{english})" : title
       end
-      {
-        "section" => section, "path" => path, "locales" => locales,
+      manual.merge(
+        "section" => section, "locales" => locales,
         "link" => link, "label" => label, "title" => title
-      }
+      )
     end
 
-    # Match pages by URL suffix to ignore locale prefixes. Assign each page its
-    # current manual and its neighbors in the combined list of sections.
+    def section_title(toc, anchor)
+      Array(toc).each do |entry|
+        if entry.is_a?(Hash)
+          return entry["title"] if entry["anchor"] == anchor
+        elsif entry.downcase.tr(" ", "-").delete("/") == anchor
+          return entry
+        end
+      end
+      nil
+    end
+
+    # Match the full resolved URL. An older /zh/manuals/extension-foo/ is a
+    # different manual from /extension-foo/ even when the last segment matches.
     def set_manual_pagers(pages, sections)
+      # Adjacent aliases are a single stop in the pager.
       items = sections.flat_map { |section| section["items"] }
-      suffixes = items.map { |item| "#{item['path']}/" }
+                      .chunk { |item| item["path"] }.map { |_, group| group.first }
+      paths = items.map { |item| item["link"].delete_suffix("/") }
       pages.each do |page|
         # A manual can appear in several sections. The pager follows the first
         # occurrence, while the sidebar opens the last matching section.
-        first = suffixes.index { |suffix| page.url.end_with?(suffix) } || items.size
-        last = suffixes.rindex { |suffix| page.url.end_with?(suffix) }
-        page.data["current_manual"] = items[last] if last
+        url = page.url.delete_suffix("/")
+        first = paths.index(url)
+        next unless first
+
+        last = paths.rindex(url)
+        page.data["current_manual"] = items[last]
         page.data["previous_manual"] = items[first - 1] if first.positive?
         page.data["next_manual"] = items[first + 1]
       end

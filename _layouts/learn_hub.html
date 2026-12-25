@@ -46,7 +46,7 @@ layout: page_with_learnnav
 			<div class="asset-hub-main">
 				{%- case hub_kind -%}
 				{%- when "manuals" -%}
-					{%- for section in site.data.learnindex.navigation.manuals -%}
+					{%- for section in site.data.manual_sections[page.locale] -%}
 						<section class="page-card-group learn-tag-group{% if section.divider %} learn-manual-group-divider{% endif %}" data-learn-tag-group>
 							<div class="page-card-group-heading">
 								<h3>{{ page.t.hubs.sections[section.name] | default: section.name }}</h3>

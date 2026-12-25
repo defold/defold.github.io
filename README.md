@@ -190,13 +190,13 @@ The [site catalogs](_data/i18n/) cover English, Simplified Chinese, French, Germ
 
 ### Add a language
 
-1. Pick an active `locale` from [the manuals registry](_data/localeindex.json). The documentation importer regenerates this file. Keep site translations in `_data/i18n/<locale>/` so they survive imports. For example, French uses `_data/i18n/fr/`. Greek keeps the existing `gr` directory and uses `el` in HTML and search metadata.
+1. Pick an active `locale` from [the manuals registry](_data/localeindex.json). The documentation importer regenerates this file. Keep site translations in `_data/i18n/<locale>/` so they survive imports. For example, French uses `_data/i18n/fr/`. Greek manuals keep the existing `gr` directory and use `el` in HTML and search metadata.
 2. Use [the Russian catalog](_data/i18n/ru/) as a guide to file names and keys. Start with `nav.yml` for the shared header and footer and `home.yml` for the homepage. The homepage also uses the learning cards in `learn.yml`. Translate `docs.yml` and `hubs.yml` for the documentation interface. The actual manuals, tutorials and FAQ still come from [defold/doc](https://github.com/defold/doc).
 3. Add each page file when its content is ready. Include a localized `title`, `description`, and visible page copy. A `front_matter` mapping can translate existing layout fields, as in [manuals.yml](_data/i18n/ru/manuals.yml). Keep placeholders such as `%name%` and `%total%`, game IDs, tag keys and link destinations intact. Keep internal links root-relative without a language prefix.
-4. In `showcase.yml`, use `date_format` for full dates and optionally `period_format` for a month or quarter and year. For example, [Japanese](_data/i18n/ja/showcase.yml) puts the year first. In `search.yml`, keep Pagefind placeholders such as `[COUNT]` and `[SEARCH_TERM]`.
+4. In `showcase.yml`, use `date_format` for full dates and optionally `period_format` for a month or quarter and year. [Japanese](_data/i18n/ja/showcase.yml) puts the year first. [French](_data/i18n/fr/showcase.yml) uses `first_day` for the first of each month. In `search.yml`, keep Pagefind placeholders such as `[COUNT]` and `[SEARCH_TERM]`.
 5. When the full set of pages is ready, add the language to `SITE_LANGUAGES` in [the localization tests](tests/test_localization.rb). Run `bundle exec ruby tests/test_localization.rb` and `./serve.sh`. Check the localized homepage, links to translated and untranslated content, mobile navigation, and the language menu on both sides of a translation.
 
-Translations can ship one page at a time. Missing UI strings fall back to [English](_data/i18n/en/). A missing page file creates no localized URL. For a partially translated catalog, links to content that is only available in English keep their English destinations.
+Translations can ship one page at a time. Missing UI strings fall back to [English](_data/i18n/en/). Omit the page file or set `front_matter: { published: false }` to keep that URL unpublished. Links to content that is only available in English keep their English destinations. Until a language has its own search page, Learn shows all local results in the search menu and offers a separate link to English search.
 
 ### Make a page translatable
 
@@ -207,7 +207,7 @@ Keep the English title and description in the original page. Give the page an `i
 <a href="{{ '/learn/' | localize_url: page }}">{{ page.t.nav.learn | escape }}</a>
 ```
 
-Use `localize_links: page` on trusted prose containing inline `<a href="/…">` links. The URL filter preserves query strings and fragments. [Manual fragment overrides](_data/manual_fragments.yml) handle older translated headings with different IDs. Prefer stable explicit IDs in the upstream manuals.
+Use `localize_links: page` on trusted prose containing inline `<a href="/…">` links. The URL filter also recognizes absolute links to `defold.com` and `www.defold.com`. It preserves query strings and fragments. [Manual fragment overrides](_data/manual_fragments.yml) map a heading to a localized ID, a shared replacement ID (`default`), or a new page (`path`). Prefer stable explicit IDs in the upstream manuals.
 
 [_plugins/localization.rb](_plugins/localization.rb) builds pages and groups existing documentation translations by URL. The page head emits self-canonicals, reciprocal absolute `hreflang` links including the page itself, and an English `x-default` when available. The sitemap lists the canonical pages once. Home menu fallbacks, redirects, and non-indexable pages never become alternate versions. See [Google's localized page guidance](https://developers.google.com/search/docs/specialty/international/localized-versions).
 

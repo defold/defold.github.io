@@ -160,9 +160,19 @@ const { createChannelFilter, channelLabel } = await import(`./pagefind-channel-f
 		window.addEventListener("resize", syncFixedPanelPosition, { passive: true });
 		document.addEventListener("scroll", syncFixedPanelPosition, { passive: true, capture: true });
 
-		form.addEventListener("submit", () => {
+		form.addEventListener("submit", (event) => {
+			// A partial translation may only have an English full-search page.
+			if (form.closest("[data-pagefind-inline-results]")) {
+				event.preventDefault();
+				window.clearTimeout(searchTimer);
+				triggerSearch();
+				return;
+			}
 			updateAllResultsLink();
 		});
+
+		// The visitor may have typed while the Pagefind modules were loading.
+		if (document.activeElement === input && getTerm()) queueSearch();
 
 		return true;
 	};

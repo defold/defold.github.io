@@ -29,6 +29,9 @@ layout: page_with_learnnav
 		{%- endif -%}
 	{%- endif -%}
 {%- endfor -%}
+{%- unless found_current_tutorial -%}
+	{%- assign previous_tutorial = nil -%}
+{%- endunless -%}
 {%- if page_locale != "en" -%}
 	{%- assign translated_docs = site.data.localized_docs[page_locale] -%}
 {%- endif -%}
@@ -40,7 +43,7 @@ layout: page_with_learnnav
 	<div class="container">
 		<div class="row">
 			<div class="columns three learn-detail-nav">
-				{% include learn_sidebar_nav.html kind="tutorials" browse_label=page.t.docs.browse_tutorials current_title=current_title page_locale=page_locale translated_docs=translated_docs %}
+				{% include learn_sidebar_nav.html kind="tutorials" browse_label=page.t.docs.browse_tutorials current_title=current_title page_locale=page_locale translated_docs=translated_docs current_path=current_tutorial.path %}
 			</div>
 			<div class="columns six learn-detail-main tutorial">
 				{% include learn_detail_backlink.html link="/tutorials" label="Tutorials" %}

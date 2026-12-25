@@ -30,6 +30,7 @@ class LocalizationTest < Minitest::Test
         FileUtils.cp_r(File.join(ROOT, "_data/i18n", locale), File.join(data, "i18n"))
       end
       FileUtils.cp(File.join(ROOT, "_data/localeindex.json"), data)
+      FileUtils.cp(File.join(ROOT, "_data/manual_fragments.yml"), data)
       File.write(File.join(data, "showcase_featured_full.yml"), "[family_bay, banana_kong]")
       File.write(File.join(data, "games.yml"), <<~YAML)
         - {id: family_bay, name: Family Bay, showcase: full, releasedate: March 2024}
@@ -52,6 +53,9 @@ class LocalizationTest < Minitest::Test
       end
       write(source, "manuals/tools.md", "manual", "en", "Tools")
       write(source, "ru/manuals/tools.md", "manual", "ru", "Инструменты", "noindex: true")
+      write(source, "zh/manuals/legacy.md", "manual", "zh", "旧版手册")
+      write(source, "extension-demo/index.md", "manual", "en", "Extension")
+      write(source, "extension-demo/zh/index.md", "manual", "zh", "扩展")
       write(source, "tutorials/demo.md", "tutorial", "en", "Demo")
       write(source, "ru/tutorials/demo.md", "tutorial", "ru", "Пример")
       write(source, "untranslated.html", "page", "en", "Untranslated", "language: Lua")
@@ -78,6 +82,9 @@ class LocalizationTest < Minitest::Test
       # #{title}
 
       [Install](/download?os=linux#install) [Tools](/manuals/tools) [Forum](//forum.defold.com)
+
+      [Product](https://defold.com/product/) [Learn](//www.defold.com/learn)
+      <a class="example" href='https://www.defold.com/download?os=linux#install'>Download</a>
     PAGE
   end
 
@@ -87,6 +94,36 @@ class LocalizationTest < Minitest::Test
 
   def alternates(path)
     html(path).scan(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/).to_h
+  end
+
+  # Check the raw catalogs before Jekyll fills in missing strings from English.
+  # The first full translation includes fields that English keeps in page front
+  # matter, the game database and the FAQ instead of the English catalog.
+  def test_full_catalogs_include_all_strings_and_placeholders
+    directory = File.join(ROOT, "_data/i18n")
+    Dir.glob(File.join(directory, "ru/*.yml")).each do |source|
+      expected = catalog_fields(YAML.load_file(source))
+      (SITE_LANGUAGES - %w[en ru]).each do |locale|
+        file = File.join(directory, locale, File.basename(source))
+        fields = catalog_fields(YAML.load_file(file))
+        missing = expected.keys - fields.keys
+        assert_empty missing, "#{file} is missing #{missing.join(', ')}"
+        changed = expected.keys.reject { |key| fields[key] == expected[key] }
+        assert_empty changed, "#{file} has different placeholders in #{changed.join(', ')}"
+      end
+    end
+  end
+
+  def catalog_fields(value, path = "", fields = {})
+    case value
+    when Hash
+      value.each { |key, entry| catalog_fields(entry, "#{path}.#{key}", fields) }
+    when Array
+      value.each_with_index { |entry, index| catalog_fields(entry, "#{path}[#{index}]", fields) }
+    else
+      fields[path] = value.scan(/%[a-z_]+%|\[[A-Z_]+\]/).sort if value.is_a?(String) && !value.strip.empty?
+    end
+    fields
   end
 
   def test_generated_pages_are_canonical_and_reciprocal
@@ -119,6 +156,7 @@ class LocalizationTest < Minitest::Test
     assert_includes html("/showcase/"), "March 2024"
     assert_includes html("/ru/showcase/"), "март 2024"
     assert_includes html("/ru/showcase/"), "1 ноября 2021"
+    assert_includes html("/fr/showcase/"), "1er novembre 2021"
     assert_includes html("/ja/showcase/"), "2024年3月"
     assert_includes html("/ja/showcase/"), "2021年11月1日"
   end
@@ -135,6 +173,13 @@ class LocalizationTest < Minitest::Test
     assert_includes greek, '<html lang="el">'
     assert_includes greek, '"inLanguage": "el"'
     assert_includes greek, "Switch to light mode"
+    assert_includes html(path), '<option lang="el" value="/gr/manuals/intro/"'
+    assert_includes greek, "data-pagefind-inline-results"
+    assert_includes greek, 'max-results="1"'
+    assert_includes greek, "Search the English documentation and API reference"
+    home_menu = html("/")[/<details class="topnav-mobile-menu topnav-language".*?<\/details>/m]
+    assert_equal SITE_LANGUAGES.sort, home_menu.scan(/hreflang="([^"]+)"/).flatten.sort
+    refute self.class.output.key?("/gr/search/index.html")
     russian = html("/ru#{path}")
     assert_includes russian, '<html lang="ru">'
     assert_includes russian, '"inLanguage": "ru"'
@@ -148,10 +193,52 @@ class LocalizationTest < Minitest::Test
     assert_includes russian, 'href="/manuals/tools"'
     refute_includes russian, 'href="/ru/manuals/tools/'
     assert_includes russian, 'href="//forum.defold.com"'
+    assert_includes russian, 'href="/ru/product/">Product</a>'
+    assert_includes russian, 'href="/ru/learn/">Learn</a>'
+    assert_includes russian, 'class="example" href="/ru/download/?os=linux#install">Download</a>'
+    refute_includes russian, "data-pagefind-inline-results"
     assert_includes html("/ru/manuals/"), 'href="/ru/manuals/intro/#setup"'
     assert_includes html("/ru/manuals/"), "Начало работы"
     assert_includes html("/ru/tutorials/"), 'href="/ru/tutorials/demo/"'
     assert_includes html("/ru/tutorials/"), "Пример"
+  end
+
+  def test_notices_and_alternates_for_imported_manuals
+    legacy = html("/zh/manuals/legacy/")
+    assert_empty alternates("/zh/manuals/legacy/")
+    assert_includes legacy, "本译文由社区成员提供"
+    refute_includes legacy, "阅读英文版手册"
+    refute_includes legacy, "⟵ 上一篇"
+
+    extension = html("/extension-demo/zh/")
+    assert_includes extension, '<html lang="zh">'
+    assert_includes extension, 'href="/extension-demo/" hreflang="en">阅读英文版手册'
+    assert_equal "#{ORIGIN}/extension-demo/zh/", alternates("/extension-demo/")["zh"]
+    assert_equal alternates("/extension-demo/"), alternates("/extension-demo/zh/")
+  end
+
+  def test_internal_links_handle_hostnames_and_translated_sections
+    data = {
+      "localized_urls" => { "ru" => { "" => "/ru/", "/manuals/atlas" => "/ru/manuals/atlas/",
+        "/manuals/optimization-size" => "/ru/manuals/optimization-size/" } },
+      "manual_fragments" => YAML.load_file(File.join(ROOT, "_data/manual_fragments.yml"))
+    }
+    resolve = ->(url) { Defold::LocalizedLinks.resolve(data, url, "ru") }
+    template = Liquid::Template.parse("{{ body | localize_links: page }}")
+    body = "<a href='/manuals/atlas'>Atlas</a>"
+    rendered = template.render!({ "page" => { "locale" => "ru" }, "body" => body },
+                                registers: { site: Struct.new(:data).new(data) })
+    assert_equal "<a href='/ru/manuals/atlas/'>Atlas</a>", rendered
+    assert_equal "/ru/", resolve.call("https://defold.com")
+    assert_equal "/ru/manuals/atlas/#свойства-изображения", resolve.call("/manuals/atlas#image-properties")
+    assert_equal "/ru/manuals/atlas/?from=search#свойства-изображения",
+                 resolve.call("https://www.defold.com/manuals/atlas/?from=search#image-properties")
+    assert_equal "/ru/manuals/optimization-size/?x=1",
+                 resolve.call("/manuals/optimization/?x=1#optimize-application-size")
+    %w[https://defold.com/untranslated/ //forum.defold.com/ https://defold.com.example/
+       https://defold.com@elsewhere.com/ /ru/manuals/atlas/ #image-properties].each do |url|
+      assert_equal url, resolve.call(url)
+    end
   end
 
   def test_search_filters_use_the_same_language_as_the_index
@@ -204,9 +291,47 @@ class LocalizationTest < Minitest::Test
       refute File.exist?(File.join(dest, "de/about/index.html"))
       refute File.exist?(File.join(dest, "francais/index.html"))
 
+      File.write(copy, "title: Équipe\ndescription: Notre équipe\nheading: Bonjour\nfront_matter: { published: false }")
+      Jekyll::Site.new(config).process
+      refute File.exist?(File.join(dest, "francais/about/index.html"))
+
       File.write(copy, "title: Équipe\ndescription: Notre équipe")
       error = assert_raises(Jekyll::Errors::FatalException) { Jekyll::Site.new(config).process }
       assert_includes error.message, "fr/about.yml"
+    end
+  end
+
+  def test_incremental_preview_refreshes_copy_and_reciprocal_alternates
+    Dir.mktmpdir("defold-preview") do |dir|
+      source = File.join(dir, "source")
+      dest = File.join(dir, "site")
+      data = File.join(source, "_data")
+      %w[en ru].each { |locale| FileUtils.mkdir_p(File.join(data, "i18n", locale)) }
+      FileUtils.cp(File.join(ROOT, "_data/localeindex.json"), data)
+      File.write(File.join(source, "index.html"), "---\ni18n: home\n---\n{{ page.t.home.heading }} {{ page.alternates | size }}")
+      config = Jekyll.configuration("source" => source, "destination" => dest, "permalink" => "pretty",
+                                    "cache_dir" => File.join(dir, "cache"), "incremental" => true, "quiet" => true)
+      english = File.join(data, "i18n/en/home.yml")
+      russian = File.join(data, "i18n/ru/home.yml")
+      File.write(english, "heading: Hello")
+      Jekyll::Site.new(config).process
+      assert_equal "Hello 0", File.read(File.join(dest, "index.html")).strip
+
+      # Start with a warm incremental cache and edit only the catalog.
+      Jekyll::Site.new(config).process
+      File.write(english, "heading: Welcome")
+      Jekyll::Site.new(config).process
+      assert_equal "Welcome 0", File.read(File.join(dest, "index.html")).strip
+
+      File.write(russian, "title: Дом\ndescription: Начало\nheading: Привет")
+      Jekyll::Site.new(config).process
+      assert_equal "Welcome 2", File.read(File.join(dest, "index.html")).strip
+      assert_equal "Привет 2", File.read(File.join(dest, "ru/index.html")).strip
+
+      FileUtils.mv(russian, File.join(dir, "draft.yml"))
+      Jekyll::Site.new(config).process
+      assert_equal "Welcome 0", File.read(File.join(dest, "index.html")).strip
+      refute File.exist?(File.join(dest, "ru/index.html"))
     end
   end
 end

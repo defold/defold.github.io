@@ -16,7 +16,7 @@
 {%- when "manuals" -%}
 	{%- assign manual = hub_item -%}
 	{%- assign manual_page = doc | default: english_doc -%}
-	{%- assign manual_card_title = manual_page.title | default: manual.name -%}
+	{%- assign manual_card_title = manual.title | default: manual.name -%}
 	{%- assign manual_description = manual_page.brief | default: manual.description | default: manual_page.excerpt | strip_html | strip_newlines | strip -%}
 	{%- if manual_description == "" -%}
 		{%- assign doc_lang = nil -%}

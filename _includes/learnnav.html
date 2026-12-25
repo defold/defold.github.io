@@ -1,4 +1,14 @@
-<div class="nav learn{% if include.theme == 'dark' %} learn-nav-dark{% endif %}"{% if page.t.search.pagefind %} data-pagefind-translations="{{ page.t.search.pagefind | jsonify | escape }}"{% endif %}>
+{%- assign search_url = '/search' | localize_url: page -%}
+{%- assign results_label = page.t.docs.all_results -%}
+{%- assign results_limit = 6 -%}
+{%- assign inline_results = false -%}
+{%- if page.locale != 'en' and search_url == '/search' -%}
+	{%- comment -%}Docs can have a local index before a translated search page exists.{%- endcomment -%}
+	{%- assign inline_results = true -%}
+	{%- assign results_limit = site.data.localized_docs[page.locale] | size -%}
+	{%- assign results_label = page.t.search.english -%}
+{%- endif -%}
+<div class="nav learn{% if include.theme == 'dark' %} learn-nav-dark{% endif %}"{% if inline_results %} data-pagefind-inline-results{% endif %}{% if page.t.search.pagefind %} data-pagefind-translations="{{ page.t.search.pagefind | jsonify | escape }}"{% endif %}>
 	<div class="container">
 		<div class="learnnav-desktop">
 			<div class="row">
@@ -19,14 +29,14 @@
 				</div>
 				<div class="three columns">
 					<div class="right sidemenu compact">
-						<form action="{{ '/search' | localize_url: page }}" class="learnnav-search-form pagefind-nav-search" data-pagefind-nav-search data-pagefind-search-instance="learnnav-search-desktop" data-pagefind-fixed-panel data-pagefind-panel-align="right" data-pagefind-ignore role="search">
+						<form action="{{ search_url }}" class="learnnav-search-form pagefind-nav-search" data-pagefind-nav-search data-pagefind-search-instance="learnnav-search-desktop" data-pagefind-fixed-panel data-pagefind-panel-align="right" data-pagefind-ignore role="search">
 							{% include catalog_search_field.html id="learnnav-search-desktop" name="q" wrapper_class="learnnav-search-field" data_attribute_name="data-pagefind-nav-search-input" placeholder=page.t.docs.search aria_label=page.t.docs.search_label %}
 							<div id="learnnav-search-desktop-results" class="pagefind-nav-results-panel" data-pagefind-nav-search-panel hidden>
 								{% include pagefind_channel_filter.html id="learnnav-search-desktop" %}
 								<pagefind-config instance="learnnav-search-desktop" bundle-path="/_pagefind/" excerpt-length="18"></pagefind-config>
 								<pagefind-summary instance="learnnav-search-desktop"></pagefind-summary>
-								<pagefind-results instance="learnnav-search-desktop" max-results="6" max-sub-results="3"></pagefind-results>
-								<a class="pagefind-nav-search-all-results" href="{{ '/search' | localize_url: page }}" data-pagefind-nav-search-all-results>{{ page.t.docs.all_results }}</a>
+								<pagefind-results instance="learnnav-search-desktop" max-results="{{ results_limit }}" max-sub-results="3"></pagefind-results>
+								<a class="pagefind-nav-search-all-results" href="{{ search_url }}" data-pagefind-nav-search-all-results>{{ results_label }}</a>
 							</div>
 						</form>
 					</div>
@@ -47,14 +57,14 @@
 					<a href="{{ '/courses' | localize_url: page }}" class="topnav-mobile-link{% if page.url contains 'courses' %} active{% endif %}">{{ page.t.docs.courses }}</a>
 					<a href="{{ '/faq/faq' | localize_url: page }}" class="topnav-mobile-link{% if page.url contains 'faq' %} active{% endif %}">{{ page.t.docs.faq }}</a>
 					<a href="{{ '/codepad/' | localize_url: page }}" class="topnav-mobile-link{% if page.url contains 'codepad' %} active{% endif %}">Codepad ↗</a>
-					<form action="{{ '/search' | localize_url: page }}" class="learnnav-mobile-search learnnav-search-form pagefind-nav-search" data-pagefind-nav-search data-pagefind-search-instance="learnnav-search-mobile" data-pagefind-ignore role="search">
+					<form action="{{ search_url }}" class="learnnav-mobile-search learnnav-search-form pagefind-nav-search" data-pagefind-nav-search data-pagefind-search-instance="learnnav-search-mobile" data-pagefind-ignore role="search">
 						{% include catalog_search_field.html id="learnnav-search-mobile" name="q" wrapper_class="learnnav-search-field" data_attribute_name="data-pagefind-nav-search-input" placeholder=page.t.docs.search aria_label=page.t.docs.search_label %}
 						<div id="learnnav-search-mobile-results" class="pagefind-nav-results-panel pagefind-nav-results-panel-mobile" data-pagefind-nav-search-panel hidden>
 							{% include pagefind_channel_filter.html id="learnnav-search-mobile" %}
 							<pagefind-config instance="learnnav-search-mobile" bundle-path="/_pagefind/" excerpt-length="18"></pagefind-config>
 							<pagefind-summary instance="learnnav-search-mobile"></pagefind-summary>
-							<pagefind-results instance="learnnav-search-mobile" max-results="6" max-sub-results="3"></pagefind-results>
-							<a class="pagefind-nav-search-all-results" href="{{ '/search' | localize_url: page }}" data-pagefind-nav-search-all-results>{{ page.t.docs.all_results }}</a>
+							<pagefind-results instance="learnnav-search-mobile" max-results="{{ results_limit }}" max-sub-results="3"></pagefind-results>
+							<a class="pagefind-nav-search-all-results" href="{{ search_url }}" data-pagefind-nav-search-all-results>{{ results_label }}</a>
 						</div>
 					</form>
 				</div>

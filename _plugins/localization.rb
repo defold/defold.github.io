@@ -6,28 +6,41 @@ module Defold
   # Only link to translations that Jekyll is actually publishing. Leave external
   # links, English fallbacks and already localized URLs untouched.
   module LocalizedLinks
+    SITE_ORIGIN = %r{\A(?:https?:)?//(?:www\.)?defold\.com(?=[/?#]|\z)}i
+
     def localize_url(url, page)
       LocalizedLinks.resolve(@context.registers[:site].data, url, page["locale"])
     end
 
     def self.resolve(data, url, locale)
-      return url if !locale || locale == "en" || !url.to_s.start_with?("/")
+      return url unless locale && url.is_a?(String)
+      return url unless url.start_with?("/") || SITE_ORIGIN.match?(url)
 
-      path, suffix = url.split(/(?=[?#])/, 2)
-      target = data.dig("localized_urls", locale, path.delete_suffix("/"))
+      href, hash, anchor = url.sub(SITE_ORIGIN, "").partition("#")
+      path, question, query = href.partition("?")
+      key = path.delete_suffix("/")
+      override = data.dig("manual_fragments", "#{key}/##{anchor}") unless anchor.empty?
+      return url if locale == "en" && !override
+
+      # Some older links point to sections that have moved to their own page.
+      if override && override["path"]
+        key = override["path"].delete_suffix("/")
+        hash = anchor = ""
+      elsif override
+        anchor = override[locale] || override["default"] || anchor
+      end
+      target = data.dig("localized_urls", locale, key)
       return url unless target
 
-      fragment = data.dig("manual_fragments", url, locale)
-      fragment ? "#{target}##{fragment}" : "#{target}#{suffix}"
+      "#{target}#{question}#{query}#{hash}#{anchor}"
     end
 
     # Kramdown and the translation files emit these simple quoted anchors.
     # Limit this filter to prose, before adding navigation and language links.
     def localize_links(html, page)
-      return html if !page["locale"] || page["locale"] == "en"
-
-      html.gsub(%r{<a href="(/[^"]*)"}) do
-        %(<a href="#{localize_url(Regexp.last_match(1), page)}")
+      html.gsub(/(<a\b[^>]*?\shref\s*=\s*)(["'])(.*?)\2/i) do
+        prefix, quote, url = Regexp.last_match.captures
+        "#{prefix}#{quote}#{localize_url(url, page)}#{quote}"
       end
     end
   end
@@ -52,9 +65,11 @@ module Defold
       generate_translations(site, languages, translations)
       groups = index_pages(site, languages)
       site.data["home_languages"] = groups.fetch("/", [])
+      refresh = site.incremental? && catalogs_changed?(site)
 
       # Documents (including posts) also render the shared navigation and footer.
       (site.pages + site.collections.values.flat_map(&:docs)).each do |page|
+        page.data["regenerate"] = true if refresh
         page.data["locale"] ||= "en"
         locale = page.data["locale"]
         lang = language_tag(locale)
@@ -67,6 +82,15 @@ module Defold
     end
 
     private
+
+    # Jekyll's incremental builder tracks includes but not data files. A catalog
+    # can change shared navigation and alternate links even in other languages.
+    def catalogs_changed?(site)
+      root = site.in_source_dir(site.config["data_dir"])
+      paths = Dir.glob(File.join(root, "{i18n,i18n/**/*,localeindex.*,manual_fragments.*}"))
+      # Visit every file and directory so additions and removals are tracked too.
+      paths.map { |path| site.regenerator.modified?(path) }.any?
+    end
 
     def language_tag(locale)
       locale == "gr" ? "el" : locale
@@ -85,6 +109,7 @@ module Defold
           key = source.data["i18n"]
           copy = translations.dig(locale, key)
           next unless copy
+          next if copy.dig("front_matter", "published") == false
 
           metadata = %w[title description]
           if metadata.any? { |field| copy[field].to_s.strip.empty? } || (copy.keys - metadata).empty?
@@ -130,9 +155,14 @@ module Defold
         urls[locale] = {}
         docs[locale] = {}
         pages.fetch(locale, []).each do |page|
-          next unless page.url.start_with?("#{prefix}/")
-
-          original = page.url.delete_prefix(prefix)
+          # Extension imports keep the language under the extension directory.
+          if page.url.start_with?("#{prefix}/")
+            original = page.url.delete_prefix(prefix)
+          elsif page.data["layout"] == "manual" && page.url.match?(%r{\A/extension-[^/]+#{Regexp.escape(prefix)}/})
+            original = page.url.sub("#{prefix}/", "/")
+          else
+            next
+          end
           page.data["default_url"] = original
           key = original.delete_suffix("/")
           urls[locale][key] = page.url

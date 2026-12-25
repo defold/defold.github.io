@@ -82,4 +82,30 @@ class NavigationTest < Minitest::Test
     assert_equal "Editor (на английском)", missing["label"]
     assert_equal "Intro", data["manual_sections"]["en"].first["items"].first["label"]
   end
+
+  def test_manual_shortcuts_aliases_and_unlisted_pages
+    items = [
+      { "name" => "Debugger", "path" => "/manuals/debug/#run" },
+      { "name" => "PS4", "path" => "/manuals/sony" },
+      { "name" => "PS5", "path" => "/manuals/sony" },
+      { "name" => "Xbox", "path" => "/manuals/xbox" }
+    ]
+    data = {
+      "localeindex" => [{ "locale" => "fr" }],
+      "localized_urls" => { "fr" => { "/manuals/debug" => "/fr/manuals/debug/", "/manuals/sony" => "/fr/manuals/sony/" } },
+      "learnindex" => { "navigation" => { "manuals" => [{ "name" => "Tools", "items" => items }] } }
+    }
+    debug = Page.new("/fr/manuals/debug/", { "title" => "Débogage", "toc" => [{ "anchor" => "run", "title" => "Débogueur" }] })
+    current = Page.new("/fr/manuals/sony/", { "layout" => "manual", "locale" => "fr", "title" => "Consoles Sony" })
+    unlisted = Page.new("/fr/old/manuals/sony/", { "layout" => "manual", "locale" => "fr" })
+    Defold::NavigationGenerator.new.generate(Site.new(data, [debug, current, unlisted]))
+
+    labels = data["manual_sections"]["fr"].first["items"].map { |manual| manual["label"] }
+    assert_equal ["Débogueur", "PS4", "PS5", "Xbox (English)"], labels
+    assert_equal "Débogueur", current.data["previous_manual"]["title"]
+    assert_equal "/manuals/xbox", current.data["next_manual"]["link"]
+    assert_nil unlisted.data["current_manual"]
+    assert_nil unlisted.data["previous_manual"]
+    assert_nil unlisted.data["next_manual"]
+  end
 end

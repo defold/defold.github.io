@@ -218,7 +218,7 @@ build_size:
   heading: 引擎体积对比
   title: 空项目构建包大小
   subtitle: 发布版 · 默认设置 · 无额外优化
-  note: 测试使用空项目，以默认设置为各目标平台导出发布版（Release），未进行额外优化。Android 和 iOS 的数值为导出安装包的大小，HTML5 的数值为无缓存时经 gzip 压缩后的下载量。
+  note: 测试使用空项目，以默认设置为各目标平台导出发布版（Release），未进行额外优化。Android 和 iOS 的数值为导出安装包的大小，HTML5 的数值为缓存为空时下载的压缩数据大小。
 
 extensions:
   heading: 原生扩展
