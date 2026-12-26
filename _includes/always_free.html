@@ -1,16 +1,16 @@
 <div class="section dark page-dark-section gradient-background-bottom-dark">
 	<div class="container">
 		<div class="page-section-heading">
-			<h2>Always free</h2>
+			<h2>{{ page.t.download.always_free_heading }}</h2>
 		</div>
 		<div class="page-text-panel page-surface-panel page-split-panel">
 			<div class="page-split-panel-media" aria-hidden="true">
 				<img src="/images/icons/ic-64-free.svg" alt="" loading="lazy" decoding="async">
 			</div>
 			<div class="page-split-panel-copy">
-				<p>Defold is, and will always remain, completely free to use. Defold will never change into a subscription model, request royalty payments, introduce licensing fees or in other ways charge for access to the main product. We can say this with absolute certainty as it is clearly stated in the objectives of the Foundation that Defold must be made available for free and that it may not be commercialised. The objectives are protected by Swedish foundation law and cannot be changed.</p>
+				<p>{{ page.t.download.always_free_intro }}</p>
 				<div class="page-text-panel-actions">
-					<a class="button tertiary" href="/foundation">Defold Foundation</a>
+					<a class="button tertiary" href="{{ '/foundation' | localize_url: page }}">Defold Foundation</a>
 				</div>
 			</div>
 		</div>

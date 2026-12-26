@@ -1,0 +1,31 @@
+<table class="{{ include.class }}">
+	{%- assign game_fields = include.fields | split: " " -%}
+	{%- for field in game_fields -%}
+		{%- assign value = include.game[field] -%}
+		{%- if value and value != "" -%}
+			{%- if field == "releasedate" and page.t.showcase.date_parts -%}
+				{%- comment -%}The catalog uses years, quarters, months and exact dates. Preserve unknown formats.{%- endcomment -%}
+				{%- assign parts = value | split: " " -%}
+				{%- assign period = page.t.showcase.date_parts[parts.first] -%}
+				{%- if period and parts.size == 2 -%}
+					{%- assign value = page.t.showcase.period_format | default: "%period% %year%" | replace: "%period%", period.first | replace: "%year%", parts.last -%}
+				{%- elsif period.size == 2 and parts.size == 3 and parts[1] contains "," -%}
+					{%- assign day = parts[1] | remove: "," -%}
+					{%- if day == "1" and page.t.showcase.first_day -%}
+						{%- assign day = page.t.showcase.first_day -%}
+					{%- endif -%}
+					{%- assign value = page.t.showcase.date_format | replace: "%day%", day | replace: "%month%", period.last | replace: "%year%", parts.last -%}
+				{%- endif -%}
+			{%- endif -%}
+			<tr>
+				<td>{{ page.t.showcase.metadata[field] }}</td>
+				<td class="lightest-text">{{ page.t.showcase.values[value] | default: value }}</td>
+			</tr>
+		{%- endif -%}
+	{%- endfor -%}
+	{%- if include.game.extrainfo and include.game.extrainfo != "" -%}
+	<tr>
+		<td colspan="2">{{ include.game.extrainfo }}</td>
+	</tr>
+	{%- endif -%}
+</table>

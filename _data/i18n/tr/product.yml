@@ -1,0 +1,267 @@
+title: 2B ve 3B oyun geliştirmek için Defold'un sunduğu özellikler
+description: Defold'da sahne düzenlemeyi, Lua betiklerini, animasyon ve fiziği keşfedin. Masaüstü, mobil, web ve konsollar için oyunlar derleyin.
+
+hero:
+  heading: Defold'a genel bakış
+  intro: Defold, oyun geliştirip yayımlamak için gereken her şeyi bir arada sunar. Düzenleyici, çalışma zamanı, betik araçları, derleme hattı ve dağıtım araçları ilk andan itibaren birlikte çalışmaya hazırdır.
+  image_alt: Defold düzenleyicisinden ekran görüntüleri
+  backdrop_alt: Defold sayfasının üst kısmındaki saydam arka plan
+
+graphics:
+  heading: 2B ve 3B oyunlar geliştirin
+  intro: Defold, özellikle 2B oyun geliştirmede öne çıkar. En başından beri 3B bir oyun motoru olarak tasarlanan Defold, farklı platformlarda çalışan hızlı ve hafif oyunlar geliştiren ekipler için sağlam bir temel sunar. Bileşen tabanlı mimarisi iş akışınızı basitleştirir, modüler ve yüksek performanslı oyunlar oluşturmanızı kolaylaştırır. 2B ve 3B öğeleri dilediğiniz gibi bir arada kullanabilirsiniz.
+
+components_3d:
+  heading: 3B bileşenler
+  intro: Defold'daki tüm görsel bileşenler aslında üç boyutludur. Modeller ve örgülerle oyuncuyu içine çeken dünyalar kurabilirsiniz. 3B'ye geçerken aynı iş akışını koruyun. Çalışma sırasında oluşturduğunuz geometriyi, aydınlatmayı, gölgelendiricileri ve parçacıkları aynı projede bir araya getirin.
+  image_alt: Defold düzenleyicisinde çalışan bir 3B sahne
+  points:
+    - Modeller ve animasyonlar
+    - Çalışma sırasında geometri oluşturmak için örgüler
+    - glTF desteği
+    - Özelleştirilebilir işleme hattı
+    - Özel materyaller
+    - GLSL gölgelendiricileri
+
+components_2d:
+  heading: 2B bileşenler
+  intro: En yaygın içerik türleri ve animasyon iş akışları için yerleşik destek sunan düzenleyicide 2B oyunlarınızı hızla geliştirin.
+  image_alt: Defold'da düzenlenen bir 2B oyun sahnesi
+  points:
+    - Kare dizisi animasyonlu sprite'lar
+    - Atlaslar
+    - Karo haritaları
+    - Karo kaynakları
+    - Parçacık efektleri
+    - Metin etiketleri
+    - Grafik kullanıcı arayüzü (GUI)
+    - Spine ve Rive eklentileri
+
+gui:
+  heading: Grafik kullanıcı arayüzleri
+  intro: Defold'un tasarımcılar için geliştirilmiş yerleşik görsel düzenleyicisiyle etkileyici kullanıcı arayüzleri, açılır pencereler, menüler ve daha fazlasını oluşturun. Tüm temel bileşenler ve gelişmiş özellikler elinizin altında.
+  image_alt: Arayüz düğümlerini ve yerleşim denetimlerini gösteren Defold GUI düzenleyicisi
+  points:
+    - Kutu düğümleri
+    - Metin düğümleri
+    - Daire dilimi düğümleri
+    - Katmanlar
+    - GUI betikleri
+    - Dokuz parçalı ölçekleme ile doku kaplama
+    - Kırpma ve şablon maskeleri
+    - Yeniden kullanılabilir şablonlar
+    - Bitmap ve uzaklık alanı yazı tipleri
+    - Parçacıklar ve Spine animasyonları
+    - Ekran yönü değişikliklerine otomatik olarak uyum sağlayan yerleşimler
+
+particles:
+  heading: Parçacık efektleri
+  intro: Defold'un parçacık efektleriyle görsellerinize canlılık katın. Yerleşik düzenleyicide efektlerinizi oluştururken yayıcıların ve değiştiricilerin nasıl davrandığını canlı önizlemede izleyin.
+  image_alt: Canlı önizlemeli Defold parçacık efektleri düzenleyicisi
+  points:
+    - 2B ve 3B parçacık efektleri
+    - 40'tan fazla özelleştirilebilir özellik
+    - Parçacıkların ömrü boyunca özelliklerini denetlemek için eğri düzenleyicisi
+    - <a href="/examples/material/billboarding/">Parçacıkları kameraya döndürme</a> desteği
+    - Birden çok yayıcı ve değiştirici
+    - Çalışma sırasında parçacık özelliklerini değiştirme
+
+design:
+  heading: Oyununuzu canlandırın
+  intro: Tasarımcıların rahatça kullanabileceği sahne düzenleyicisinde oyununuzun parçalarını bir araya getirip yerleştirin. Bölümleri, oyuncu karakterlerini, bölüm sonu düşmanlarını, ekranları ve arayüz bileşenlerini aynı yerde oluşturun. Sprite'lara, modellere, arayüz öğelerine ve betiklerdeki değerlere kolayca animasyon uygulayın.
+
+editor:
+  heading: Kolayca düzenleyin
+  intro: Bölümleri, karakterleri, eşyaları, bölüm sonu düşmanlarını, ekranları ve oyun nesnelerini her içerik türüne özel görsel düzenleyicilerde ince ayrıntılarına kadar ayarlayın.
+  image_alt: Oyun nesnelerinin ve varlıkların yerleştirildiği Defold görsel sahne düzenleyicisi
+  points:
+    - 3B görsel sahne düzenleyicisi
+    - Karo haritası düzenleyicisi
+    - Parçacık efektleri düzenleyicisi
+    - GUI düzenleyicisi
+    - Betikler, modüller ve gölgelendiriciler için kod düzenleyicisi
+    - Model ve sprite önizlemeleri
+    - Atlas ve karo kaynağı düzenleyicileri
+
+animation:
+  heading: Her şeye hareket katın
+  intro: Defold, görsel bileşenler ve betikler için güçlü bir animasyon sistemi sunar. Motordan çıkmadan veya ek araçlar geliştirmeden sprite'lara, modellere, arayüz öğelerine ve betiklerdeki değerlere animasyon uygulayın.
+  image_alt: Defold ile oluşturulmuş hareketli görsel efektler içeren bir oyun sahnesi
+  points:
+    - Sprite'lar, parçacık efektleri ve GUI için kare dizisi animasyonları
+    - Modeller için 3B animasyonlar
+    - Çalışma sırasında animasyon imlecini denetleme
+    - Çalışma sırasında doku değiştirme
+    - Tüm sprite ve GUI özelliklerine animasyon uygulama
+    - Özel betik özelliklerine animasyon uygulama
+    - Tüm özellik animasyonları için hazır veya özel geçiş eğrisi işlevleri
+
+skeletal:
+  heading: İskelet animasyonları ve daha fazlası
+  intro: Modeller için kemik animasyonlarını kullanın. Hareket, dönme, ara geçişler ve diğer değerler için özellik animasyonlarından yararlanın.
+  image_alt: Defold düzenleyicisinde iskelet animasyonu üzerinde çalışma
+  points:
+    - <a href="/extension-spine">Spine eklentisi</a> ile kemik ve model animasyonları, animasyon harmanlama, anahtar kare ve ters kinematik için tam destek
+    - <a href="/extension-rive">Rive eklentisi</a> ile durum makineleri, etkileşimli girdi, olaylar, metin ve çalışma sırasında animasyonları değiştirme desteği
+
+physics:
+  heading: Gelişmiş fizik simülasyonları
+  intro: Nesnelerinize çarpışma şekilleri ve fizik özellikleri ekleyerek gerçek zamanlı etkileşim kurmalarını sağlayın. Çarpışmalara nasıl tepki vereceklerini kodla belirleyerek karmaşık etkileşimler oluşturun.
+  image_alt: Defold düzenleyicisinde çalışan bir 3B fizik sahnesi
+  points:
+    - Yerleşik 2B ve 3B fizik motorları (Box2D ve Bullet)
+    - Statik, dinamik ve kinematik (betiklerle denetlenebilir) fizik nesneleri
+    - Eklem ve motor desteği
+    - Güvenilir tetikleyiciler
+    - Karo haritalarında hassas ve otomatik çarpışma algılama
+    - Şekillere ve ışın sorgularına dayalı çarpışma algılama
+
+platforms:
+  heading: Bir kez yazın, tüm platformlarda yayımlayın
+  intro: Defold, geliştirme döngüsünü kısaltmak için tasarlandı. Betiklerinizi yazın, hızla test edin ve her platform için ayrı bir süreç kurmadan geliştirmeden yayımlamaya geçin.
+
+lua:
+  heading: Lua ile yazın
+  intro: Oyununuzun tüm mantığını Lua betik diliyle yazın. Söz dizimi kolay öğrenilen ve yüksek performans sunan Lua, oyun geliştirmede yaygın olarak kullanılır.
+  image_alt: Defold betik düzenleyicisi ve proje çalışma alanı
+  points:
+    - Lua ile yazılan betikler
+    - Yerleşik kod düzenleyicisi
+    - Yerleşik hata ayıklayıcı
+    - Söz dizimi vurgulama
+    - Kod tamamlama ve statik kod analizi
+    - Kenar çubuğunda işlevleri ve verileri listeleyen betik yapısı görünümü
+    - Tepkisel programlama
+    - Oyun nesneleri arasında yerleşik ileti aktarımı
+    - Düşük düzeyde erişim sunan, bütünüyle betiklerle denetlenebilen işleme hattı
+    - Lua betikleriyle özelleştirilebilen düzenleyici iş akışı
+    - Yeniden kullanılabilir bileşenler sunan <a href="/assets/">Varlık portalı</a>
+    - <a href="/assets/teal">Teal</a> ile Lua'da isteğe bağlı statik tür desteği
+
+deployment:
+  heading: Birden çok platforma dağıtım
+  intro: Defold API'leri desteklenen tüm platformlarda çalışır. Bu sayede çoğu durumda her platform için dosya yollarını, işleme hatlarını, girdi yöntemlerini veya satın alma sistemlerini ayrı ayrı yönetmeniz gerekmez.
+  image_alt: Desteklenen çeşitli platformlara aktarılan bir Defold oyunu
+  points:
+    - Aynı kod ve içerikle tüm hedef platformlara tek tıkla dağıtım
+    - Masaüstü, mobil, web ve konsollarda yayımlama
+    - Eklentilerle Steam ve Facebook Instant Games gibi ek platformlar için destek
+    - macOS, Windows ve Linux'ta çalışan düzenleyici ve araçlar
+    - Başka programlara bağımlı olmayan hazır araçlar sayesinde Xcode veya Android Studio kurmadan mobil cihazlara dağıtım
+    - WebGL, WebGPU, OpenGL, Vulkan ve Metal desteği
+    - Derlemelere yalnızca kullanılan varlıkların dahil edilmesi
+
+speed:
+  heading: Hem geliştirirken hem oynarken hızlı
+  intro: Defold, hızla oyun geliştirmenizi ve düşük donanımlı cihazlarda bile yüksek performans elde etmenizi sağlayan modern bir oyun motorudur. Uzun bekleme süreleri verimliliği düşürür ve yaratıcılığı sekteye uğratır. Yeni fikirleri hemen deneyebilmeli, oyun mekaniklerini tekrar tekrar gözden geçirebilmeli ve bölümlerde ince ayar yapabilmelisiniz. Siz her cihazda hızlı çalışan oyunları kısa sürede geliştirebilin diye ayrıntılarla biz ilgileniyoruz.
+
+workflow:
+  heading: Hızlı iş akışı
+  intro: Verimli çalışmak için hızın çok önemli olduğuna inanıyoruz. Bu yüzden Defold'da bir derleme genellikle yalnızca birkaç saniye sürer. Hatta yeni veya güncellenmiş içerikleri ve oyun mantığını masaüstünde, telefonunuzda ya da konsolunuzda çalışmakta olan oyuna gönderebilirsiniz.
+  image_alt: Geliştirme sırasında çalışan bir Defold oyununun yeniden yükleme özelliğiyle güncellenmesi
+  points:
+    - Güncellenen varlıkları ve oyun mantığını <a href="/manuals/hot-reload/">çalışma sırasında yeniden yükleyerek</a> değişiklikleri oyunda anında görme
+    - Kablosuz bağlantıyla cihazda çalışma sırasında yeniden yükleme, profil çıkarma ve hata ayıklama
+    - Yeniden yükleme sırasında ayar ve inceleme için özel Lua işlevleri
+    - HTML5 dahil tüm hedef platformlar için saniyeler içinde derleme
+    - Varlık verilerini eşzamanlı veya eşzamansız yükleme
+    - Varlıkları otomatik olarak yeniden düzenleme
+    - Tüm verileri metin dosyalarında saklayarak sürüm kontrolü, yapay zekâ destekli geliştirme ve kodlama ajanlarıyla çalışma kolaylığı
+
+profiling:
+  heading: Profil çıkarma ve hata ayıklama
+  intro: Oyunlarınızdaki performans darboğazlarını ve diğer sorunları kolayca bulup gidermeniz için gereken tüm araçları sunuyoruz.
+  image_alt: Oyun performansını inceleyen Defold profil çıkarma ve analiz araçları
+  points:
+    - Oyun ekranında canlı verileri gösteren görsel profil çıkarıcı
+    - Kareleri görsel olarak örnekleyebilen web tabanlı uzaktan profil çıkarıcı
+    - Yerleşik oyun videosu kaydı
+    - Yerel kod çökme günlükleri için API'ler
+    - Kodu adım adım çalıştırıp değişkenleri inceleyebileceğiniz yerleşik hata ayıklayıcı
+    - Yerleşik kod düzenleyicisinde koşullu kesme noktaları
+    - Kesme noktalarını yönetmek için ayrı bir sekme
+
+performance:
+  heading: Yüksek performanslı ve kararlı
+  intro: Defold, düşük donanımlı cihazlarda bile çok az kaynak tüketerek yüksek performans sunmak üzere optimize edilmiş modern bir oyun motorudur. İyi tanımlanmış bir mimariye ve düzenli bir sürüm döngüsüne sahiptir.
+  image_alt: Mobil cihazda akıcı bir şekilde çalışan bir Defold oyunu
+  points:
+    - Düşük bellek ve işlemci kullanımı, hızlı açılış
+    - <a href="/examples/sprite/bunnymark/">Bunnymark performans testinde</a> on binlerce oyun nesnesini akıcı biçimde çizme
+    - Eski donanımlarda ve cep telefonu tarayıcılarında iyi performans
+    - Yoğun hesaplamalar için <a href="/manuals/compute">hesaplama gölgelendiricileri</a> desteği
+    - İki haftalık açık beta döneminin ardından her ay yeni bir kararlı sürüm
+    - Geriye dönük uyumluluğu bozan değişikliklerin çok seyrek olması sayesinde uzun vadeli kararlılık
+    - Özenli tasarım sayesinde son derece seyrek görülen motor çökmeleri
+
+production:
+  heading: Üretime hazır
+  intro: Defold, gerçek projelerde kendini kanıtlamış, üretime hazır bir oyun motorudur. Defold Vakfı, yaygın kullanılan üçüncü taraf analiz araçları, uygulama içi ekonomi sistemleri ve oyun hizmetleriyle entegrasyonlara resmî destek verir ve bakımlarını üstlenir.
+  image_alt: Defold ile geliştirilmiş ve üçüncü taraf hizmetlerle entegre edilmiş bir oyun
+  points:
+    - Google ve Apple anlık bildirim API'leri
+    - Google, Apple, Amazon ve Facebook uygulama içi satın alma API'leri
+    - Facebook SDK API'leri
+    - Google Play Game Services
+    - Google Play Asset Delivery
+    - Firebase Analytics
+    - AdMob, IronSource ve diğer reklam entegrasyonları ve arabuluculuk hizmetleri
+    - WebSocket bağlantıları
+    - Nakama, PlayFab, Colyseus, Photon ve diğer oyun sunucusu altyapıları
+    - <a href="/assets/">Varlık portalında</a> daha fazla eklenti
+
+customization:
+  heading: Motoru ihtiyaçlarınıza göre uyarlayın
+  intro: Tek bir <a href="/manuals/app-manifest">uygulama bildirimi dosyasıyla</a> kullanmadığınız özellikleri kaldırarak oyun boyutunu küçültün. <a href="/manuals/extensions/">Yerel kod eklentileriyle</a> motora yeni özellikler ekleyin ve ayrı bir iş akışı kurmadan üçüncü taraf SDK'larını projenize entegre edin. Kurulum gerektirmeyen bulutta derleme hizmetimizi kullanabilir veya <a href="/manuals/extender-local-setup/">kendi derleme hattınızı kolayca kurabilirsiniz</a>.
+
+build_size:
+  heading: Oyun motorlarının boyut karşılaştırması
+  title: Boş projenin derleme boyutu
+  subtitle: Yayın derlemeleri · Varsayılan ayarlar · Ek optimizasyon yok
+  note: Test için boş bir projeyi varsayılan ayarlarla hedef platformlara aktardık. Yayın derlemelerine ek optimizasyon uygulamadık. Android ve iOS değerleri dışa aktarılan paketin boyutunu gösterir. HTML5 değeri ise önbellek boşken indirilen sıkıştırılmış verinin boyutudur.
+
+extensions:
+  heading: Yerel kod eklentileri
+  intro: Defold SDK ile projeniz için ayrı bir iş akışı kurmadan C, C++, Objective-C, Java ve JavaScript dillerinde motor eklentileri yazabilirsiniz. Yüksek performans gerektiren hesaplamalar, mobil cihaz kameraları gibi donanımlara erişim ve reklam, analiz ve diğer hizmetler için haricî SDK'ların entegrasyonu yaygın kullanım alanlarındandır.
+  image_alt: Yerel kod eklentileri ve haricî SDK entegrasyonları kullanan bir Defold projesi
+  points:
+    - Eklentileri doğrudan Defold'da geliştirin
+    - Standart bulutta derleme sürecinde ek derleyici kurmadan çalışın
+    - Size özel motor derlemelerini bulutta otomatik olarak oluşturun
+    - Motorun temel özelliklerinin ötesine geçerek mobil donanıma, yerel API'lere ve platform özelliklerine erişin
+    - Analiz, reklam ve uygulama içi ekonomi SDK'larını, sunucu altyapılarını ve oyun hizmetlerini entegre edin
+    - Varlık portalından anlık bildirimler, uygulama içi satın alma, Facebook API'leri, Firebase Analytics, oyun sunucuları ve daha fazlası için üretime hazır entegrasyonlar edinin
+  more: Yerel kod eklentileri hakkında daha fazla bilgi
+
+customize:
+  heading: Genişletilebilir ve özelleştirilebilir
+  intro: Projenize kolayca kütüphane ekleyin. Yerel kod eklentileri, düzenleyici betikleri ve özel arayüz öğeleriyle motoru ve düzenleyiciyi ihtiyaçlarınıza göre genişletip özelleştirin.
+  image_alt: Haricî kurulum gerektirmeyen yerleşik araçlarıyla Defold düzenleyicisi
+  points:
+    - Projeler arasında kütüphane paylaşımı
+    - Yeniden kullanılabilir bileşenler sunan Varlık portalı
+    - C, C++, Objective-C, Java veya JavaScript ile yerel kod eklentileri yazma
+    - Düzenleyici betikleri ve arayüz öğeleriyle düzenleyiciyi iş akışınıza uyarlama
+    - Özel iş akışları için bağımsız derleme hattı
+    - Kendi betiklerinizle veya sürekli entegrasyon (CI) sisteminizle bütünleştirme
+    - Motorun ve düzenleyicinin tüm kaynak koduna çevrimiçi erişim
+
+updates:
+  heading: Live Update
+  intro: Defold ile önce küçük bir temel paket yayımlayıp ek içerikleri daha sonra oyun çalışırken indirebilir ve oyuna bağlayabilirsiniz. Bu özellik HTML5 oyunlarının daha hızlı açılmasını sağlamak, oyunları bölüm bölüm yayımlamak, isteğe bağlı bölüm paketleri sunmak veya büyük görsellerin, videoların ve diğer kaynakların indirilmesini ertelemek için idealdir.
+  image_alt: Defold'un Live Update özelliğiyle dağıtılan oyun içeriği
+  points:
+    - Seçtiğiniz koleksiyonları ve kaynakları paketin dışında bırakıp daha sonra yükleme
+    - İlk indirmeyi küçük tutup kalan içeriği ihtiyaç duyuldukça aktarma
+    - İçeriği birden fazla arşive ayırma
+    - Google Play Asset Delivery desteği
+    - Birden fazla arşive öncelik atayarak bu arşivleri oyuna bağlama
+    - Özelleştirilebilir yerleşik içerik doğrulama
+    - Farklı ortamlar için ayrı Live Update ayarları
+  more: Live Update hakkında daha fazla bilgi
+
+why:
+  heading: Neden Defold'u seçmelisiniz?
+  intro: Bu soruyla zaman zaman karşılaşıyoruz. Yanıtlamak için Defold'un tasarım felsefesinden biraz söz etmek gerekiyor. Her oyunun ihtiyaçları farklıdır ve bazı oyunlar için en iyi motorun Defold olduğunu düşünüyoruz. Oyun geliştirme sürecinin bazı temel adımlarını olabildiğince sorunsuz ve zahmetsiz hâle getirmek için çok zaman ve emek harcadık. Defold'u diğerlerinden ayıran şeyin bu olduğuna inanıyoruz. Ayrıntılar için okumaya devam edin.
+  image_alt: Elinde büyüteç tutan fasulye biçimindeki Defold karakteri
+  more: Neden Defold?

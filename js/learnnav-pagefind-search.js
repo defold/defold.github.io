@@ -9,16 +9,15 @@ const { createChannelFilter, channelLabel } = await import(`./pagefind-channel-f
 		return manager && manager.getInstance(instanceName);
 	};
 
-	const buildSearchUrl = (term, channel) => {
-		const params = new URLSearchParams();
+	const buildSearchUrl = (form, term, channel) => {
+		const url = new URL(form.action);
 		if (term) {
-			params.set("q", term);
+			url.searchParams.set("q", term);
 		}
 		if (channel) {
-			params.set("channel", channel);
+			url.searchParams.set("channel", channel);
 		}
-		const query = params.toString();
-		return query ? `/search?${query}` : "/search";
+		return url.href;
 	};
 
 	const initSearch = (form) => {
@@ -38,6 +37,8 @@ const { createChannelFilter, channelLabel } = await import(`./pagefind-channel-f
 		}
 
 		form.dataset.pagefindNavSearchReady = "true";
+		const translations = form.closest("[data-pagefind-translations]")?.dataset.pagefindTranslations;
+		if (translations) instance.setTranslations(JSON.parse(translations));
 		const fixedPanel = form.hasAttribute("data-pagefind-fixed-panel");
 		if (fixedPanel) {
 			// Keep the overlay outside scrolling ancestors that can clip fixed descendants.
@@ -100,7 +101,7 @@ const { createChannelFilter, channelLabel } = await import(`./pagefind-channel-f
 
 		const updateAllResultsLink = () => {
 			if (allResultsLink) {
-				allResultsLink.href = buildSearchUrl(getTerm(), channelFilter.getValue());
+				allResultsLink.href = buildSearchUrl(form, getTerm(), channelFilter.getValue());
 			}
 		};
 
@@ -129,10 +130,12 @@ const { createChannelFilter, channelLabel } = await import(`./pagefind-channel-f
 		input.addEventListener("input", queueSearch);
 
 		input.addEventListener("focus", () => {
-			instance.triggerLoad();
-			updateAllResultsLink();
 			if (getTerm()) {
-				setPanelOpen(true);
+				// The full search may have changed channels since the panel closed.
+				triggerSearch();
+			} else {
+				instance.triggerLoad();
+				updateAllResultsLink();
 			}
 		});
 
@@ -159,9 +162,19 @@ const { createChannelFilter, channelLabel } = await import(`./pagefind-channel-f
 		window.addEventListener("resize", syncFixedPanelPosition, { passive: true });
 		document.addEventListener("scroll", syncFixedPanelPosition, { passive: true, capture: true });
 
-		form.addEventListener("submit", () => {
+		form.addEventListener("submit", (event) => {
+			// A partial translation may only have an English full-search page.
+			if (form.closest("[data-pagefind-inline-results]")) {
+				event.preventDefault();
+				window.clearTimeout(searchTimer);
+				triggerSearch();
+				return;
+			}
 			updateAllResultsLink();
 		});
+
+		// The visitor may have typed while the Pagefind modules were loading.
+		if (document.activeElement === input && getTerm()) queueSearch();
 
 		return true;
 	};

@@ -624,11 +624,22 @@ body a:hover {
 	color: var(--lightest)
 }
 
+/* Allow long translated words to fit next to icons and inside narrow cards. */
+#pagecontent :is(h1, h2, h3, h4) {
+	hyphens: auto;
+	overflow-wrap: anywhere;
+}
+
 /*******************************************************************************
 * Page footer
 ******************************************************************************/
 footer {
 	font-size: smaller;
+	hyphens: auto;
+	overflow-wrap: anywhere;
+}
+footer b {
+	text-transform: uppercase;
 }
 .footer-brand {
 	display: inline-flex;
@@ -754,9 +765,10 @@ input[type="checkbox"].toggle:checked + .togglelabel::after {
 	border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
 .topnav-shell {
+	--topnav-gap: clamp(0.8rem, 5vw - 5.3rem, 2rem);
 	display: flex;
 	align-items: center;
-	gap: clamp(1rem, 1.8vw, 2rem);
+	gap: var(--topnav-gap);
 	min-height: 42px;
 }
 
@@ -798,7 +810,7 @@ input[type="checkbox"].toggle:checked + .togglelabel::after {
 .topnav-actions ul {
 	display: flex;
 	align-items: center;
-	gap: clamp(1rem, 1.5vw, 2rem);
+	gap: var(--topnav-gap);
 	margin: 0;
 	padding: 0;
 	list-style: none;
@@ -837,18 +849,13 @@ input[type="checkbox"].toggle:checked + .togglelabel::after {
 	flex: 0 0 auto;
 }
 
-.topnav-actions-theme {
-	display: none;
-	align-items: center;
-	line-height: 0;
-	margin-top: 0;
-}
-
 .theme-toggle-button {
 	--theme-toggle-track-bg: rgba(255, 255, 255, 0.12);
 	--theme-toggle-track-border: rgba(255, 255, 255, 0.18);
 	--theme-toggle-track-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.28);
 	display: none;
+	flex: 0 0 auto;
+	min-height: 36px;
 	align-items: center;
 	justify-content: center;
 	padding: 0;
@@ -861,14 +868,6 @@ input[type="checkbox"].toggle:checked + .togglelabel::after {
 	appearance: none;
 	-webkit-appearance: none;
 	transition: opacity 160ms ease;
-}
-
-.js .topnav-actions-theme {
-	display: flex;
-}
-
-.topnav-actions-theme .theme-toggle-button {
-	min-height: 36px;
 }
 
 .js .theme-toggle-button {
@@ -1053,15 +1052,90 @@ input[type="checkbox"].toggle:checked + .togglelabel::after {
 	margin-left: 0.35rem;
 }
 
-.topnav-mobile-theme-toggle {
+.topnav-language {
+	position: relative;
 	flex: 0 0 auto;
-	align-self: stretch;
-	min-height: 36px;
-	padding-inline: 0.1rem;
 }
 
-.js .topnav-mobile-theme-toggle {
+.topnav-language .topnav-mobile-trigger {
+	gap: 0.45rem;
+}
+
+.topnav-shell .topnav-mobile-panel {
+	max-height: 70vh;
+	overflow-y: auto;
+}
+
+.topnav-language .topnav-mobile-panel {
+	position: absolute;
+	right: 0;
+	width: min(21rem, 70vw);
+}
+
+.topnav-language-caption {
+	padding: 0.4rem 0.65rem;
+	font-size: 1.25rem;
+	font-weight: 600;
+	opacity: 0.8;
+}
+
+/* Keep keyboard focus clear of the fixed prompt without moving page content. */
+html:has(.language-suggestion:not([hidden])) {
+	scroll-padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 7rem);
+}
+
+.language-suggestion:not([hidden]) {
+	position: fixed;
+	z-index: 1100;
+	bottom: calc(env(safe-area-inset-bottom, 0px) + 1.4rem);
+	left: max(env(safe-area-inset-left, 0px), 1.4rem);
+	right: 1.4rem;
+	width: fit-content;
+	max-width: calc(100vw - 2.8rem);
+	box-sizing: border-box;
+	display: flex;
+	align-items: center;
+	border: 1px solid var(--surface-border-strong);
+	border-radius: 12px;
+	background: var(--surface-bg), var(--theme-page-bg);
+	box-shadow: var(--surface-shadow);
+}
+
+.language-suggestion a,
+.language-suggestion button {
 	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.8rem;
+	min-height: 44px;
+	padding: 0 1.2rem;
+	color: var(--theme-heading-color);
+	border-radius: 10px;
+	font-size: 1.4rem;
+	font-weight: 600;
+	line-height: 1.3;
+	text-decoration: none;
+}
+
+.language-suggestion a .site-icon {
+	color: var(--defold-blue);
+}
+
+.language-suggestion button {
+	min-width: 44px;
+	margin: 0;
+	border: 0;
+	background: transparent;
+	color: var(--theme-muted-color);
+	cursor: pointer;
+}
+
+.language-suggestion :is(a, button):hover {
+	background: rgba(57, 163, 228, 0.12);
+}
+
+.language-suggestion :is(a, button):focus-visible {
+	outline: 2px solid var(--defold-blue);
 }
 
 .page-scroll-top-button {
@@ -1171,7 +1245,7 @@ input[type="checkbox"].toggle:checked + .togglelabel::after {
 	.dropdownmenu { display: inline-block; }
 }
 
-@media (max-width: 1000px) {
+@media (max-width: 1200px) {
 	:root {
 		--topnav-sticky-offset: 54px;
 	}
@@ -1184,9 +1258,6 @@ input[type="checkbox"].toggle:checked + .togglelabel::after {
 	}
 
 	.topnav-shell {
-		display: grid;
-		grid-template-columns: auto minmax(0, 1fr);
-		gap: 0.8rem 1rem;
 		align-items: start;
 	}
 
@@ -1195,20 +1266,11 @@ input[type="checkbox"].toggle:checked + .togglelabel::after {
 		display: none;
 	}
 
-	.topnav-brand {
-		align-self: start;
-	}
-
 	.topnav-mobile {
-		display: flex;
-		align-items: center;
-		gap: 0.8rem;
+		display: block;
+		flex: 1 1 auto;
 		min-width: 0;
-		align-self: start;
-		margin-left: 0.2rem;
-		margin-right: clamp(0.75rem, 2.4vw, 1.5rem);
 	}
-
 }
 
 @media (max-width: 520px) {
@@ -1219,10 +1281,6 @@ input[type="checkbox"].toggle:checked + .togglelabel::after {
 
 	.topnav-brand-image {
 		width: 26px;
-	}
-
-	.topnav-mobile {
-		margin-right: clamp(1rem, 4vw, 1.6rem);
 	}
 }
 
@@ -3907,6 +3965,15 @@ img[alt="icon"] {
 	height: 96px;
 	flex: 0 0 96px;
 	margin-right: 32px;
+}
+
+@media (max-width: 520px), (min-width: 800px) and (max-width: 980px) {
+	.features-section .feature-heading-icon {
+		width: 56px;
+		height: 56px;
+		flex-basis: 56px;
+		margin-right: 0;
+	}
 }
 
 .features-section .feature-row-spaced {

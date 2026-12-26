@@ -1,48 +1,15 @@
 {%- assign game=include.game -%}
 {%- assign game_image_src = "/images/games/" | append: game.images.half -%}
-{%- assign game_image_alt = game.name | append: " screenshot" -%}
+{%- assign game_image_alt = page.t.showcase.screenshot | replace: "%game%", game.name -%}
 <div class="game">
 	<a href="{{ game.url }}" target="_blank">
 		{%- include webp_picture.html src=game_image_src class="hoverflash" width="100%" loading="lazy" alt=game_image_alt -%}
 	</a>
-		<br/><br/>
-			<div class="compact showcase-game-copy">
-				<h4 class="showcase-game-title">{{ game.name }}</h4>
-				<p>{{ game.description }}</p>
-			</div>
-		<table class="showcase-half-meta">
-		<tr>
-			<td>Developer</td>
-			<td class="lightest-text">{{ game.developer }}</td>
-		</tr>
-		{%- if game.publisher and game.publisher != "" -%}
-		<tr>
-			<td>Publisher</td>
-			<td class="lightest-text">{{ game.publisher }}</td>
-		</tr>
-		{%- endif -%}
-			{%- if game.releasedate and game.releasedate != "" -%}
-			<tr>
-				<td>Release date</td>
-				<td class="lightest-text">{{ game.releasedate }}</td>
-			</tr>
-			{%- endif -%}
-			{%- if game.license and game.license != "" -%}
-			<tr>
-				<td>License</td>
-				<td class="lightest-text">{{ game.license }}</td>
-			</tr>
-			{%- endif -%}
-			{%- if game.platforms and game.platforms != "" -%}
-			<tr>
-				<td>Platforms</td>
-				<td class="lightest-text">{{ game.platforms }}</td>
-			</tr>
-			{%- endif -%}
-			{%- if game.extrainfo and game.extrainfo != "" -%}
-			<tr>
-				<td colspan="2">{{ game.extrainfo }}</td>
-		</tr>
-		{%- endif -%}
-	</table>
+	<br/><br/>
+	<div class="compact showcase-game-copy">
+		<h4 class="showcase-game-title">{{ game.name }}</h4>
+		{%- assign game_description = page.t.showcase.descriptions[game.id] -%}
+		<p{% unless game_description or page.lang == "en" %} lang="en"{% endunless %}>{{ game_description | default: game.description }}</p>
+	</div>
+	{% include game_metadata.html game=game fields="developer publisher releasedate license platforms" class="showcase-half-meta" %}
 </div>

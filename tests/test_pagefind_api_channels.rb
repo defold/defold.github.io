@@ -17,7 +17,7 @@ class PagefindApiChannelsTest < Minitest::Test
       destination = File.join(directory, "site")
       %w[_includes _layouts _data].each { |path| FileUtils.mkdir_p(File.join(source, path)) }
       %w[head.html search_engine_metadata.html googleanalytics.html googletagmanager_head.html
-         api_channel_switcher.html pagefind_channel_filter.html].each do |name|
+         api_channel_switcher.html pagefind_channel_filter.html learnnav.html].each do |name|
         FileUtils.cp(File.join(ROOT, "_includes", name), File.join(source, "_includes", name))
       end
       %w[topnav.html catalog_search_field.html marksearchhits.html copy-icon-for-code-snippets.html].each do |name|
@@ -30,6 +30,10 @@ class PagefindApiChannelsTest < Minitest::Test
                  '<html><head>{% include head.html %}</head><body>{{ content }}</body></html>')
       FileUtils.cp(File.join(ROOT, "_layouts", "api.html"), File.join(source, "_layouts"))
       FileUtils.cp(File.join(ROOT, "_layouts", "redirect.html"), File.join(source, "_layouts"))
+      File.write(File.join(source, "_layouts", "learn.html"), "{% include learnnav.html showmenu=true %}")
+      %w[en gr].each do |locale|
+        write_page(source, "#{locale}/learn.html", "layout" => "learn", "locale" => locale)
+      end
       File.write(File.join(source, "_data", "engine_versions.yml"), VERSIONS.to_yaml)
       File.write(File.join(source, "_data", "branchindex.yml"), VERSIONS.keys.to_yaml)
       refs = VERSIONS.keys.map do |branch|
@@ -118,6 +122,14 @@ class PagefindApiChannelsTest < Minitest::Test
       end
     end
     refute_includes html("/ref/stable/fixture-lua/"), 'data-pagefind-body'
+  end
+
+  def test_only_inline_search_offers_an_explicit_switch_to_english
+    %w[desktop mobile].each do |viewport|
+      panel = %r{<div id="learnnav-search-#{viewport}-results".*?<a [^>]+data-pagefind-nav-search-all-results>}m
+      assert_includes html("/gr/learn/")[panel], 'href="/search" hreflang="en"'
+      refute_includes html("/en/learn/")[panel], "hreflang"
+    end
   end
 
   def test_api_navigation_uses_the_current_channel_and_switches_to_the_matching_reference

@@ -40,6 +40,9 @@ jobs:
       - name: Test example script resolution
         run: python -m unittest test_example_scripts.py
 
+      - name: Test language switching and search
+        run: node --test tests/test_*.js
+
       - name: Test author profiles, reference docs, and import boundaries
         run: |
           bundle exec ruby -I_plugins/defold-author-profiles/lib tests/test_author_profiles.rb
@@ -47,6 +50,7 @@ jobs:
           bundle exec ruby tests/test_api_lua_v2_rendering.rb
           bundle exec ruby tests/test_manual_heading_ids.rb
           bundle exec ruby tests/test_navigation.rb
+          bundle exec ruby tests/test_localization.rb
           bundle exec ruby tests/test_search_engine_indexing.rb
           bundle exec ruby tests/test_platform_images.rb
           bundle exec ruby tests/test_pagefind_api_channels.rb

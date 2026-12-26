@@ -1,5 +1,6 @@
 ---
 layout: page
+i18n: home
 title: Defold - Official Homepage - Free, small and truly cross platform game engine
 description: Defold is a free, cross-platform game engine for building 2D and 3D games on desktop, web, mobile, and consoles with one streamlined workflow.
 nav: floating
@@ -21,21 +22,21 @@ deferred_stylesheets:
 			<div class="frontpage-hero-layout">
 				<div class="frontpage-hero-copy-column">
 					<span class="frontpage-hero-logo">
-						<img class="frontpage-hero-logo-image frontpage-hero-logo-image-dark" src="/images/logo/defold/logo_with_text_tagline/logo-hor-classic-bright-tagline.svg" alt="Defold logo with tagline" loading="eager" fetchpriority="high" decoding="async"/>
+						<img class="frontpage-hero-logo-image frontpage-hero-logo-image-dark" src="/images/logo/defold/logo_with_text_tagline/logo-hor-classic-bright-tagline.svg" alt="{{ page.t.home.hero.logo_alt | escape }}" loading="eager" fetchpriority="high" decoding="async"/>
 						<img class="frontpage-hero-logo-image frontpage-hero-logo-image-light" src="/images/logo/defold/logo_with_text_tagline/logo-hor-classic-dark_tagline.svg" alt="" aria-hidden="true" loading="eager" fetchpriority="high" decoding="async"/>
 					</span>
 					<div class="frontpage-hero-copy">
-						<h1>Lightweight and performant.</h1>
-						<p>Defold is a free, powerful, all-in-one game engine for building truly cross-platform&nbsp;2D and&nbsp;3D games.</p>
+						<h1>{{ page.t.home.hero.heading }}</h1>
+						<p>{{ page.t.home.hero.intro }}</p>
 					</div>
 					<div class="frontpage-top-banner-cta frontpage-top-download-cta">
 						<div class="frontpage-top-banner-actions">
-							{% include primary_button.html link="/download" text="DOWNLOAD DEFOLD NOW" %}
+							{% include primary_button.html link="/download" text=page.t.home.hero.download %}
 						</div>
 					</div>
 				</div>
 				<div class="frontpage-hero-showcase-column">
-					{% include showcase_carousel.html image_sizes=site.data.image_sizes.showcase label="Games made with Defold" wrapper_class="frontpage-hero-showcase-split" source_location="frontpage_hero" card_click_source="frontpage_banner" %}
+					{% include showcase_carousel.html image_sizes=site.data.image_sizes.showcase label=page.t.home.carousel.title wrapper_class="frontpage-hero-showcase-split" source_location="frontpage_hero" card_click_source="frontpage_banner" %}
 				</div>
 			</div>
 			<div class="frontpage-feature-icons">
@@ -43,25 +44,25 @@ deferred_stylesheets:
 					<span class="frontpage-feature-pill-icon">
 						<img src="/images/icons/ic-32-fire.svg" alt="" aria-hidden="true" loading="eager" fetchpriority="high" decoding="async"/>
 					</span>
-					<span class="frontpage-feature-pill-title">Free forever</span>
+					<span class="frontpage-feature-pill-title">{{ page.t.home.hero.free }}</span>
 				</a>
 				<a href="#cross-platform" class="frontpage-feature-pill no-decoration">
 					<span class="frontpage-feature-pill-icon">
 						<img src="/images/icons/ic-32-newest.svg" alt="" aria-hidden="true" loading="eager" fetchpriority="high" decoding="async"/>
 					</span>
-					<span class="frontpage-feature-pill-title">Cross-platform</span>
+					<span class="frontpage-feature-pill-title">{{ page.t.home.hero.platforms }}</span>
 				</a>
 				<a href="#production-ready" class="frontpage-feature-pill no-decoration">
 					<span class="frontpage-feature-pill-icon">
 						<img src="/images/icons/ic-32-star.svg" alt="" aria-hidden="true" loading="eager" fetchpriority="high" decoding="async"/>
 					</span>
-					<span class="frontpage-feature-pill-title">Production ready</span>
+					<span class="frontpage-feature-pill-title">{{ page.t.home.hero.production }}</span>
 				</a>
 				<a href="#custom-configuration" class="frontpage-feature-pill no-decoration">
 					<span class="frontpage-feature-pill-icon">
 						<img src="/images/icons/ic-32-magglass.svg" alt="" aria-hidden="true" loading="eager" fetchpriority="high" decoding="async"/>
 					</span>
-					<span class="frontpage-feature-pill-title">Source available</span>
+					<span class="frontpage-feature-pill-title">{{ page.t.home.hero.source }}</span>
 				</a>
 			</div>
 		</div>
@@ -76,7 +77,7 @@ deferred_stylesheets:
 		{%- for n in news -%}
 		{%- assign title = n.title -%}
 		{%- assign body = n.body -%}
-		{%- assign url = n.url -%}
+		{%- assign url = n.url | localize_url: page -%}
 		{%- assign icon = n.icon -%}
 		{%- assign topicon = n.topicon -%}
 		{%- assign banner = n.banner -%}

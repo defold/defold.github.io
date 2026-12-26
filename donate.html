@@ -1,5 +1,6 @@
 ---
 layout: page
+i18n: donate
 title: Support Defold
 description: Support the Defold Foundation through community donations, GitHub Sponsors, Patreon, PayPal, or corporate partnerships that help keep the engine sustainable and free.
 nav: floating
@@ -10,57 +11,57 @@ stylesheets:
 ---
 
 {%- capture page_hero_copy -%}
-<p>Defold is and always will be free. We offer free cloud builds as well, and we cover its infrastructure costs from the donations. The Defold Foundation is dedicated to the engine development, maintenance, and support, and funds it through community donations, corporate partnerships, partnership deals, and support contracts.</p>
-<p>Your support helps keep Defold sustainable, actively developed, and free to use for everyone.</p>
+<p>{{ page.t.donate.intro }}</p>
+<p>{{ page.t.donate.support }}</p>
 {%- endcapture -%}
 
 {%- capture page_hero_actions -%}
-{% include primary_button.html link="#donate-now" text="I want to support Defold!" %}
-{% include secondary_button.html link="/corporate-partnerships" text="Corporate Partnerships" %}
+{% include primary_button.html link="#donate-now" text=page.t.donate.donate %}
+{% include secondary_button.html link="/corporate-partnerships" text=page.t.donate.partnerships %}
 {%- endcapture -%}
 
 {%- capture page_hero_panel -%}
-<img class="page-hero-graphic" src="/images/icons/icon-heart.svg" alt="Defold support illustration" loading="eager" fetchpriority="high">
+<img class="page-hero-graphic" src="/images/icons/icon-heart.svg" alt="{{ page.t.donate.image_alt }}" loading="eager" fetchpriority="high">
 {%- endcapture -%}
 
-{% include page_hub_hero.html hero_class="donate-hub-hero" title="Help Defold grow" copy=page_hero_copy actions=page_hero_actions panel=page_hero_panel aria_label="Defold support illustration" %}
+{% include page_hub_hero.html hero_class="donate-hub-hero" title=page.t.donate.heading copy=page_hero_copy actions=page_hero_actions panel=page_hero_panel aria_label=page.t.donate.image_alt %}
 
 <div class="section dark page-dark-section gradient-background-top-dark">
 	<div class="container">
 		<div class="page-section-heading">
-			<h2>Why support Defold?</h2>
-			<p>As a software foundation, we rely on community donations and corporate partnerships to make long-term Defold development sustainable.</p>
+			<h2>{{ page.t.donate.why_heading }}</h2>
+			<p>{{ page.t.donate.why_intro }}</p>
 		</div>
 
 		<div class="page-feature-grid page-grid-four page-grid-flush">
 			<article class="page-text-feature-item">
-				<h3>To pay developers</h3>
-				<p>Funding helps pay developers working directly on the engine, editor, documentation, and surrounding tooling.</p>
+				<h3>{{ page.t.donate.developers_heading }}</h3>
+				<p>{{ page.t.donate.developers_body }}</p>
 			</article>
 
 			<article class="page-text-feature-item">
-				<h3>To run core services</h3>
-				<p>Support covers hosting and infrastructure used by build services, websites, forums, and other shared community systems.</p>
+				<h3>{{ page.t.donate.services_heading }}</h3>
+				<p>{{ page.t.donate.services_body }}</p>
 			</article>
 
 			<article class="page-text-feature-item">
-				<h3>To buy test hardware</h3>
-				<p>Funding helps purchase hardware and devices needed for platform testing, debugging, and engine development.</p>
+				<h3>{{ page.t.donate.hardware_heading }}</h3>
+				<p>{{ page.t.donate.hardware_body }}</p>
 			</article>
 
 			<article class="page-text-feature-item">
-				<h3>To promote Defold</h3>
-				<p>Support helps cover travel and event costs when the Defold team visits conferences and meets developers in person.</p>
+				<h3>{{ page.t.donate.outreach_heading }}</h3>
+				<p>{{ page.t.donate.outreach_body }}</p>
 			</article>
 		</div>
 	</div>
 </div>
 
-<div class="section dark page-dark-section gradient-background-bottom-dark">
+<div class="section dark page-dark-section gradient-background-bottom-dark" id="donate-now">
 	<div class="container">
 		<div class="page-section-heading">
-			<h2>Choose a support option</h2>
-			<p>Support Defold with recurring or one-time community funding, or start a corporate partnership if your team wants a deeper collaboration path.</p>
+			<h2>{{ page.t.donate.options_heading }}</h2>
+			<p>{{ page.t.donate.options_body }}</p>
 		</div>
 
 		<div class="page-text-panel page-surface-panel donate-hub-panel">
@@ -69,24 +70,26 @@ stylesheets:
 					<img src="/images/icons/icon-github.svg" alt="" loading="lazy" decoding="async">
 				</span>
 				<div>
-					<h3>Support Defold directly via GitHub Sponsors:</h3>
-					<p>Start supporting Defold development with a monthly amount or make a one-time contribution, as a thank-you letter ❤️:</p>
+					<h3>{{ page.t.donate.sponsors_heading }}</h3>
+					<p>{{ page.t.donate.sponsors_body }}</p>
 				</div>
 			</div>
 			<div class="page-button-grid">
-				<a class="button secondary" href="https://github.com/sponsors/defold?frequency=recurring&amount=5" target="_blank" rel="noopener">$5 / month</a>
-				<a class="button secondary" href="https://github.com/sponsors/defold?frequency=recurring&amount=10" target="_blank" rel="noopener">$10 / month</a>
-				<a class="button secondary" href="https://github.com/sponsors/defold?frequency=recurring&amount=15" target="_blank" rel="noopener">$15 / month</a>
-				<a class="button secondary" href="https://github.com/sponsors/defold?frequency=recurring&amount=25" target="_blank" rel="noopener">$25 / month</a>
-				<a class="button tertiary" href="https://github.com/sponsors/defold?frequency=recurring" target="_blank" rel="noopener">Other recurring amount</a>
-				<a class="button secondary" href="https://github.com/sponsors/defold?frequency=one-time" target="_blank" rel="noopener">One-time donation</a>
+				{% assign amounts = "5,10,15,25" | split: "," -%}
+				{% for amount in amounts -%}
+				{% assign dollars = amount | prepend: "$" -%}
+				{% assign monthly = page.t.donate.monthly | replace: '%amount%', dollars -%}
+				<a class="button secondary" href="https://github.com/sponsors/defold?frequency=recurring&amount={{ amount }}" target="_blank" rel="noopener">{{ monthly }}</a>
+				{% endfor -%}
+				<a class="button tertiary" href="https://github.com/sponsors/defold?frequency=recurring" target="_blank" rel="noopener">{{ page.t.donate.other_amount }}</a>
+				<a class="button secondary" href="https://github.com/sponsors/defold?frequency=one-time" target="_blank" rel="noopener">{{ page.t.donate.one_time }}</a>
 			</div>
 		</div>
 
 		<div class="page-feature-grid page-grid-flush">
-			{% include page_feature_card.html title="Patreon" body="Support Defold through a Patreon subscription. ↗" link="https://www.patreon.com/bePatron?u=25380529" icon="/images/icons/icon-patreon.svg" card_class="page-feature-card-patreon" target="_blank" rel="noopener" %}
-			{% include page_feature_card.html title="PayPal" body="Make a direct donation through PayPal. ↗" link="https://www.paypal.com/donate/?hosted_button_id=G8L5TY724HQGE" icon="/images/icons/icon-paypal.svg" card_class="page-feature-card-paypal" target="_blank" rel="noopener" %}
-			{% include page_feature_card.html title="Partnership" body="Support Defold via a dedicated sponsorship." link="/corporate-partnerships" icon="/images/icons/icon-handshake.svg" card_class="page-feature-card-partnership" %}
+			{% include page_feature_card.html title="Patreon" body=page.t.donate.patreon_body link="https://www.patreon.com/bePatron?u=25380529" icon="/images/icons/icon-patreon.svg" card_class="page-feature-card-patreon" target="_blank" rel="noopener" %}
+			{% include page_feature_card.html title="PayPal" body=page.t.donate.paypal_body link="https://www.paypal.com/donate/?hosted_button_id=G8L5TY724HQGE" icon="/images/icons/icon-paypal.svg" card_class="page-feature-card-paypal" target="_blank" rel="noopener" %}
+			{% include page_feature_card.html title=page.t.donate.partnership_title body=page.t.donate.partnership_body link="/corporate-partnerships" icon="/images/icons/icon-handshake.svg" card_class="page-feature-card-partnership" %}
 		</div>
 	</div>
 </div>
@@ -94,14 +97,14 @@ stylesheets:
 <div class="section dark page-dark-section gradient-background-top-dark">
 	<div class="container">
 		<div class="page-section-heading">
-			<h2>Other ways to help</h2>
-			<p>If you cannot support Defold financially right now, you can still help by contributing code, examples, assets, improving and translating documentation, helping other developers, and sharing what you build!</p>
+			<h2>{{ page.t.donate.help_heading }}</h2>
+			<p>{{ page.t.donate.help_body }}</p>
 		</div>
 
 		<div class="page-feature-grid">
-			{% include page_feature_card.html title="Contribute" body="Improve the engine, editor, extensions, and docs through issues, pull requests, and other open contributions." link="/contribute" icon="/images/icons/ic-64-feather.svg" card_class="page-feature-card-contribute" %}
-			{% include page_feature_card.html title="Help Community" body="Answer questions, share workarounds, and support developers who are getting unstuck with Defold." link="/community" icon="/images/icons/ic-64-community.svg" card_class="page-feature-card-forum" %}
-			{% include page_feature_card.html title="Learn and share" body="Build with Defold, publish your work, share it online, and help more people discover what the engine can do." link="/learn/" icon="/images/icons/icons-learn-export_ic-learn-documents.svg" card_class="page-feature-card-manuals" %}
+			{% include page_feature_card.html title=page.t.donate.contribute_title body=page.t.donate.contribute_body link="/contribute" icon="/images/icons/ic-64-feather.svg" card_class="page-feature-card-contribute" %}
+			{% include page_feature_card.html title=page.t.donate.community_title body=page.t.donate.community_body link="/community" icon="/images/icons/ic-64-community.svg" card_class="page-feature-card-forum" %}
+			{% include page_feature_card.html title=page.t.donate.learn_title body=page.t.donate.learn_body link="/learn/" icon="/images/icons/icons-learn-export_ic-learn-documents.svg" card_class="page-feature-card-manuals" %}
 		</div>
 
 		<div class="page-illustration-panel page-illustration-banner" aria-hidden="true">

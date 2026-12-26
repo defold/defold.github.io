@@ -1,16 +1,5 @@
-{%- assign page_locale = page.locale | default: page.language -%}
-{%- if page_locale -%}
-{%- if page.layout == "manual" or page.layout == "tutorial" or page.layout == "faq" -%}
 <!DOCTYPE html>
-<html lang="{{ page_locale }}">
-{%- else -%}
-<!DOCTYPE html>
-<html lang="en">
-{%- endif -%}
-{%- else -%}
-<!DOCTYPE html>
-<html lang="en">
-{%- endif -%}
+<html lang="{{ page.lang | default: 'en' }}">
 <head>
 	{% include head.html %}
 
@@ -83,8 +72,8 @@
 					var button = buttons[i];
 					button.dataset.theme = theme;
 					button.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
-					button.setAttribute('aria-label', nextTheme === 'dark' ? 'Switch to dark mode' : 'Switch to light mode');
-					button.title = nextTheme === 'dark' ? 'Switch to dark mode' : 'Switch to light mode';
+					button.title = nextTheme === 'dark' ? {{ page.t.nav.theme_dark | jsonify }} : {{ page.t.nav.theme_light | jsonify }};
+					button.setAttribute('aria-label', button.title);
 				}
 			}
 
@@ -152,7 +141,7 @@
 <body>
 {%- include googletagmanager_body.html -%}
 {{ content }}
-<button class="page-scroll-top-button" type="button" data-scroll-top aria-label="Scroll to top" title="Scroll to top">
+<button class="page-scroll-top-button" type="button" data-scroll-top aria-label="{{ page.t.nav.scroll_top | escape }}" title="{{ page.t.nav.scroll_top | escape }}">
 	{% include site_icon.html name="arrow-up" class="page-scroll-top-icon" %}
 </button>
 <script src="/js/scroll-top-button.js" defer></script>

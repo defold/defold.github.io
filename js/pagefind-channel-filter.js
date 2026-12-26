@@ -34,12 +34,28 @@ const getApiCounts = (query) => {
 };
 
 export const createChannelFilter = (element, onChange) => {
+	// Only the English index includes the API. Preserve the selected channel
+	// across language switches without displaying empty counts in other indexes.
+	const hasApi = document.documentElement.lang === "en";
+	if (!hasApi) element.hidden = true;
 	const inputs = [...element.querySelectorAll('input[name="channel"]')];
 	const getValue = () => inputs.find((input) => input.checked).value;
 	const setValue = (value) => {
 		const channel = inputs.some((input) => input.value === value) ? value : "stable";
 		inputs.forEach((input) => { input.checked = input.value === channel; });
 	};
+
+	// On search pages the navigation forms share the full search's channel,
+	// even when their channel controls are hidden for a translated index.
+	const pageChannel = document.getElementById("search-channel");
+	if (pageChannel) {
+		setValue(new URLSearchParams(window.location.search).get("channel"));
+		if (element !== pageChannel) {
+			pageChannel.addEventListener("change", (event) => {
+				if (event.target.checked) setValue(event.target.value);
+			});
+		}
+	}
 
 	element.addEventListener("change", (event) => {
 		if (inputs.includes(event.target) && event.target.checked) onChange(getValue());
@@ -56,6 +72,7 @@ export const createChannelFilter = (element, onChange) => {
 	};
 
 	const updateCounts = (term) => {
+		if (!hasApi) return;
 		const query = term.trim();
 		if (query === currentQuery) return;
 		currentQuery = query;
@@ -79,5 +96,5 @@ export const createChannelFilter = (element, onChange) => {
 		}, 180);
 	};
 
-	return { getValue, setValue, updateCounts };
+	return { getValue, updateCounts, hasApi };
 };

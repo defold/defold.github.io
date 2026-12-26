@@ -1,4 +1,14 @@
 (() => {
+	const language = document.documentElement.lang || "en";
+	const collator = new Intl.Collator(language);
+
+	// Match localized words and English identifiers (e.g. GİRİŞ, GUI) in the
+	// same search field. URL slugs keep their language-independent casing.
+	const normalizeText = (value) => {
+		const text = (value || "").normalize().toLocaleLowerCase(language);
+		return language === "tr" ? text.replace(/ı/g, "i") : text;
+	};
+
 	const normalize = (value) =>
 		(value || "")
 			.toString()
@@ -9,25 +19,11 @@
 		normalize(value)
 			.replace(/\s+/g, "-");
 
-	const toLabel = (tag) => {
-		const map = {
-			"ui-art": "UI / Art",
-			"2d": "2D",
-			"two-d": "2D",
-			"3d": "3D",
-			"three-d": "3D",
-			"gui": "GUI",
-			"ios": "iOS"
-		};
-		if (map[tag]) {
-			return map[tag];
-		}
-
-		return tag
+	const toLabel = (tag) =>
+		tag
 			.split("-")
 			.map((word) => word.charAt(0).toUpperCase() + word.slice(1))
 			.join(" ");
-	};
 
 	const parseTags = (raw) =>
 		(raw || "")
@@ -107,41 +103,15 @@
 		return counts;
 	};
 
-	const updateResultLabel = (resultEl, visibleCount, totalCount, selectedTag, filterSingular, resultItems, rawQuery) => {
+	const updateResultLabel = (resultEl, messages, values) => {
 		if (!resultEl) {
 			return;
 		}
 
-		if (!visibleCount) {
-			if (selectedTag !== "all" && rawQuery) {
-				resultEl.textContent = `No ${resultItems} match the current ${filterSingular} and text filter.`;
-				return;
-			}
-
-			if (selectedTag !== "all") {
-				resultEl.textContent = `No ${resultItems} match the current ${filterSingular}.`;
-				return;
-			}
-
-			if (rawQuery) {
-				resultEl.textContent = `No ${resultItems} match the current text filter.`;
-				return;
-			}
-		}
-
-		if (selectedTag === "all" && !rawQuery) {
-			resultEl.textContent = `Showing ${visibleCount} of ${totalCount} ${resultItems}.`;
-			return;
-		}
-
-		const parts = [`Showing ${visibleCount} of ${totalCount} ${resultItems}`];
-		if (selectedTag !== "all") {
-			parts.push(`for ${filterSingular}: ${toLabel(selectedTag)}`);
-		}
-		if (rawQuery) {
-			parts.push(`matching "${rawQuery}"`);
-		}
-		resultEl.textContent = `${parts.join(" ")}.`;
+		// Translate complete sentences so the word order can vary by language.
+		const filters = ["tag", "query"].filter((key) => values[key]).join("_");
+		const key = !filters ? "all" : values.visible ? filters : `empty_${filters}`;
+		resultEl.textContent = messages[key].replace(/%(\w+)%/g, (_, field) => values[field]);
 	};
 
 	document.addEventListener("DOMContentLoaded", () => {
@@ -200,15 +170,17 @@
 			}
 
 			const excludedTags = new Set(parseTags(filterRoot.dataset.filterExcludedTags));
+			const labels = JSON.parse(filterRoot.dataset.filterLabels);
+			const tagLabel = (tag) => labels.tags?.[tag] || toLabel(tag);
 			const tagStats = buildTagStats(items, excludedTags);
 			const sortedTags = Array.from(tagStats.entries())
-				.sort((a, b) => toLabel(a[0]).localeCompare(toLabel(b[0])))
+				.sort((a, b) => collator.compare(tagLabel(a[0]), tagLabel(b[0])))
 				.map(([tag]) => tag);
 
 			const totalCount = items.length;
 			const filterSingular = filterRoot.dataset.filterSingular || "tag";
 			const resultItems = filterRoot.dataset.resultItems || "resources";
-			const defaultTitle = catalog.dataset.defaultTitle || `All ${resultItems}`;
+			const defaultTitle = catalog.dataset.defaultTitle || `${labels.all} ${resultItems}`;
 			const initialSort = normalize(catalog.dataset.initialSort) || (sortButtons[0]?.dataset.learnSort || "");
 			let selectedTag = "all";
 			let sortOrder = initialSort;
@@ -273,6 +245,8 @@
 				const hash = hashTag && (hashTag === "all" || tagStats.has(hashTag)) ? "" : window.location.hash;
 				const nextUrl = `${window.location.pathname}${search ? `?${search}` : ""}${hash}`;
 				window.history.replaceState(window.history.state, "", nextUrl);
+				// replaceState doesn't fire popstate. Keep translated URLs copyable.
+				document.dispatchEvent(new Event("defoldlearnfilterchange"));
 			};
 
 			const sortItems = () => {
@@ -289,7 +263,7 @@
 						}
 					}
 
-					return (a.dataset.learnTitle || "").localeCompare(b.dataset.learnTitle || "");
+					return collator.compare(a.dataset.learnTitle || "", b.dataset.learnTitle || "");
 				});
 
 				ordered.forEach((item) => sortGrid.appendChild(item));
@@ -297,6 +271,14 @@
 
 			const renderChips = () => {
 				if (hasPreRenderedTagChips && !forceGeneratedTagChips) {
+					// Liquid orders chips by their English slugs. Keep the existing
+					// icons and counts but order translated labels alphabetically.
+					if (language !== "en") {
+						const chips = new Map(preRenderedChips.map((chip) => [chip.dataset.tag, chip]));
+						for (const tag of sortedTags) {
+							if (chips.has(tag)) chipRow.appendChild(chips.get(tag));
+						}
+					}
 					return;
 				}
 
@@ -306,7 +288,7 @@
 				allChip.className = "learn-tag-chip filter";
 				allChip.dataset.tag = "all";
 				allChip.appendChild(createDefaultFilterIcon());
-				allChip.appendChild(createFilterText(`All (${totalCount})`));
+				allChip.appendChild(createFilterText(`${labels.all} (${totalCount})`));
 				chipRow.appendChild(allChip);
 
 				sortedTags.forEach((tag) => {
@@ -315,7 +297,7 @@
 					chip.className = "learn-tag-chip filter";
 					chip.dataset.tag = tag;
 					chip.appendChild(createDefaultFilterIcon());
-					chip.appendChild(createFilterText(`${toLabel(tag)} (${tagStats.get(tag)})`));
+					chip.appendChild(createFilterText(`${tagLabel(tag)} (${tagStats.get(tag)})`));
 					chipRow.appendChild(chip);
 				});
 			};
@@ -323,14 +305,14 @@
 			const applyFilter = () => {
 				sortItems();
 				const rawQuery = (searchInput?.value || "").trim();
-				const query = normalize(rawQuery);
+				const query = normalizeText(rawQuery);
 				let visibleCount = 0;
 
 				items.forEach((item) => {
 					const tags = parseTags(item.dataset.learnTags);
-					const title = normalize(item.dataset.learnTitle);
-					const description = normalize(item.dataset.learnDescription);
-					const author = normalize(item.dataset.learnAuthor);
+					const title = normalizeText(item.dataset.learnTitle);
+					const description = normalizeText(item.dataset.learnDescription);
+					const author = normalizeText(item.dataset.learnAuthor);
 					const matchesTag = selectedTag === "all" || tags.includes(selectedTag);
 					const matchesQuery = !query || title.includes(query) || description.includes(query) || author.includes(query);
 					const visible = matchesTag && matchesQuery;
@@ -361,11 +343,18 @@
 					if (selectedTag === "all") {
 						resultTitleEl.textContent = defaultTitle;
 					} else {
-						resultTitleEl.textContent = toLabel(selectedTag);
+						resultTitleEl.textContent = tagLabel(selectedTag);
 					}
 				}
 
-				updateResultLabel(resultEl, visibleCount, totalCount, selectedTag, filterSingular, resultItems, rawQuery);
+				updateResultLabel(resultEl, labels.results, {
+					visible: visibleCount,
+					total: totalCount,
+					items: resultItems,
+					filter: filterSingular,
+					tag: selectedTag === "all" ? "" : tagLabel(selectedTag),
+					query: rawQuery
+				});
 			};
 
 			readUrlState();

@@ -2,36 +2,31 @@
 layout: page_with_learnnav
 ---
 <!-- Pagefind metadata and filters for manuals -->
-<div class="pagefind-hidden-meta" data-pagefind-filter="section">Manuals</div>
-<div class="pagefind-hidden-meta" data-pagefind-meta="section">Manuals</div>
+<div class="pagefind-hidden-meta" data-pagefind-filter="{{ page.t.search.section | escape }}">{{ page.t.docs.manuals }}</div>
+<div class="pagefind-hidden-meta" data-pagefind-meta="section">{{ page.t.docs.manuals }}</div>
 
 {%- assign page_locale = page.locale | default: "en" -%}
-{%- assign locale_info = site.data.localeindex | where: "locale", page_locale | first -%}
 <div class="section learn-detail-shell manual-layout-shell has-left-nav">
 	<div class="container">
 		<div class="row">
 			<div class="columns three learn-detail-nav">
-				{% include learn_sidebar_nav.html kind="manuals" browse_label="Browse manuals" current_title=page.title current_section_name=page.current_manual.section page_locale=page_locale %}
+				{% include learn_sidebar_nav.html kind="manuals" browse_label=page.t.docs.browse_manuals current_title=page.title current_section_name=page.current_manual.section page_locale=page_locale %}
 			</div>
 			<div class="columns six learn-detail-main manual">
 				{% include learn_detail_backlink.html link="/manuals" label="Manuals" %}
-				{%- if page_locale != "en" -%}
-				{%- capture urlprefix -%}/{{ locale_info.urlprefix }}/{%- endcapture -%}
-				<div class="sidenote">
-					<p>This translation is community contributed and may not be up to date. We only maintain the English version of the documentation. <a href="{{ page.url | replace: urlprefix, "/" }}">Read this manual in English</a></p>
-				</div>
-				{%- endif -%}
+				{% include learn_detail_notice.html %}
 				<div class="content-flow" data-pagefind-body>
-					{% include anchor_headings.html html=content anchorClass="anchor-link" %}
-					{% include learn_detail_pager.html previous_link=page.previous_manual.link previous_title=page.previous_manual.title hub_link="/manuals" hub_title="All manuals" next_link=page.next_manual.link next_title=page.next_manual.title %}
+					{%- assign localized_content = content | localize_links: page -%}
+					{% include anchor_headings.html html=localized_content anchorClass="anchor-link" %}
+					{% include learn_detail_pager.html previous_link=page.previous_manual.link previous_title=page.previous_manual.title hub_link="/manuals" hub_title=page.t.docs.all_manuals next_link=page.next_manual.link next_title=page.next_manual.title %}
 				</div>
 			</div>
 			<div class="columns three learn-detail-sidebar">
 				<div class="learn-detail-sidebar-stack">
-					{%- include learn_detail_languages.html locales=page.current_manual.locales path=page.current_manual.path %}
+					{%- include learn_detail_languages.html %}
 					<div class="learn-detail-panel learn-detail-sections learn-sidebar-panel page-surface-panel page-text-panel">
 						<input class="toggle" type="checkbox" checked/>
-						<label class="togglelabel">On this page</label>
+						<label class="togglelabel">{{ page.t.docs.on_this_page }}</label>
 						<ul class="nobullet">
 						{%- for t in page.toc -%}
 							{%- assign toc_title = t.title | default: t -%}

@@ -1,0 +1,134 @@
+const assert = require("node:assert/strict");
+const { readFileSync } = require("node:fs");
+const { test } = require("node:test");
+const vm = require("node:vm");
+
+const script = new vm.Script(readFileSync(require.resolve("../js/topnav-language.js"), "utf8"));
+
+// Run the actual menu script with only the browser interfaces it uses.
+function visit(languages, { saved, blocked = false, current = "en", hash = "heading", sections, sync = true } = {}) {
+	const url = (lang) => new URL(`${lang === "en" ? "" : "/" + (lang === "el" ? "gr" : lang)}/manuals/intro/`, "https://defold.com");
+	const location = url(current);
+	location.search = "?q=test";
+	location.hash = hash;
+	const links = ["en", "ru", "fr", "el"].map(lang => Object.assign(url(lang), {
+		hreflang: lang, dataset: lang === "en" ? {} : { suggestion: lang }
+	}));
+	const menu = { querySelectorAll: () => links, hasAttribute: () => sync };
+	const label = {};
+	const link = Object.assign(new URL(location), { querySelector: () => label });
+	const events = {};
+	const button = { addEventListener: (_, handler) => { events.dismiss = handler; } };
+	const suggestion = {
+		querySelector: selector => selector === "a" ? link : button,
+		hidden: true
+	};
+	const addEventListener = (name, handler) => { events[name] = handler; };
+	const selector = { options: links.map(a => ({ lang: a.hreflang })), addEventListener };
+	const notice = Object.assign(url("en"), { hreflang: "en" });
+	const document = {
+		documentElement: { lang: current },
+		querySelector: selector => selector === ".topnav-language" ? menu : suggestion,
+		querySelectorAll: () => [notice],
+		getElementById: id => id === "learn-detail-language" ? selector : sections && { textContent: JSON.stringify(sections) },
+		addEventListener
+	};
+	const storage = new Map([["defold-language", saved]]);
+	const browserStorage = {
+		getItem: key => storage.get(key),
+		setItem: (key, value) => storage.set(key, value)
+	};
+	script.runInNewContext({
+		window: { addEventListener }, document, location, navigator: { languages, language: "ru-RU" },
+		localStorage: blocked ? null : browserStorage, sessionStorage: blocked ? null : browserStorage
+	});
+	return { link, links, suggestion, label, events, storage, location, selector, notice };
+}
+
+test("the first available browser language wins, including English", () => {
+	assert.equal(visit(["sv-SE", "fr-CA", "ru"]).link.lang, "fr");
+	assert.equal(visit(["sv", "en-US", "fr"]).suggestion.hidden, true);
+	assert.equal(visit(["sv", "ar"]).suggestion.hidden, true);
+	assert.equal(visit([]).link.lang, "ru");
+});
+
+test("use the published URL and its native label without redirecting", () => {
+	const { link, label, location } = visit(["el-GR"]);
+	assert.equal(link.href, "https://defold.com/gr/manuals/intro/?q=test#heading");
+	assert.equal(label.textContent, "el");
+	assert.equal(location.href, "https://defold.com/manuals/intro/?q=test#heading");
+});
+
+test("manual choices take priority, including when returning from history", () => {
+	const { link, events, storage, suggestion } = visit(["ru"], { saved: "fr" });
+	assert.equal(link.lang, "fr");
+	storage.clear();
+	events.click({ target: { closest: () => link } });
+	assert.equal(storage.get("defold-language"), "fr");
+	storage.set("defold-language", "en");
+	events.pageshow({ persisted: true });
+	assert.equal(suggestion.hidden, true);
+	assert.equal(visit(["ru"], { saved: "ja" }).suggestion.hidden, true);
+});
+
+test("dismissal lasts for the session and blocked storage is harmless", () => {
+	const page = visit(["fr"]);
+	page.events.dismiss();
+	assert.equal(page.storage.get("defold-language-dismissed"), "1");
+	page.events.pageshow({ persisted: true });
+	assert.equal(page.suggestion.hidden, true);
+	const blocked = visit(["ru-RU"], { blocked: true });
+	assert.equal(blocked.link.lang, "ru");
+	blocked.events.click({ target: { closest: () => blocked.link } });
+	blocked.events.dismiss();
+	blocked.events.hashchange();
+	assert.equal(blocked.suggestion.hidden, true);
+});
+
+test("live filters update copyable language links without modifying homepage fallbacks", () => {
+	const { location, events, links, link } = visit(["ru"]);
+	location.search = "?tags=ads&q=game";
+	location.hash = "";
+	events.defoldlearnfilterchange();
+	assert.equal(links[1].href, "https://defold.com/ru/manuals/intro/?tags=ads&q=game");
+	assert.equal(link.href, links[1].href);
+	location.search = "";
+	events.popstate();
+	assert.equal(link.search, "");
+	assert.equal(visit(["ru"], { sync: false }).links[1].search, "");
+});
+
+test("translated anchors work in both directions in the menu, suggestion, selector and English notice", () => {
+	const sections = [
+		{ languages: ["en", "fr"], levels: "12", ids: ["intro", "heading"] },
+		{ languages: ["ru"], levels: "12", ids: ["введение", "раздел"] },
+		{ languages: ["el"], levels: "123", ids: ["intro", "other", "more"] }
+	];
+	const { link, location, events, links, selector } = visit(["ru"], { sections });
+	const translated = "/ru/manuals/intro/?q=test#" + encodeURIComponent("раздел");
+	assert.equal(link.href, "https://defold.com" + translated);
+	assert.equal(links[1].href, link.href);
+	assert.equal(selector.options[1].value, translated);
+	assert.equal(links[2].hash, "#heading");
+	assert.equal(links[3].hash, "");
+	location.hash = "intro";
+	events.hashchange();
+	assert.equal(links[3].hash, "#intro");
+	assert.equal(decodeURIComponent(link.hash), "#введение");
+	const reverse = visit(["en"], { sections, current: "ru", hash: "раздел" });
+	assert.equal(reverse.notice.href, "https://defold.com/manuals/intro/?q=test#heading");
+	assert.equal(reverse.selector.options[0].value, "/manuals/intro/?q=test#heading");
+});
+
+test("a repeated explicit heading ID cannot target the second section", () => {
+	const sections = [
+		{ languages: ["en"], levels: "122", ids: ["intro", "max-count", "max-count-1"] },
+		{ languages: ["fr"], levels: "122", ids: ["intro", "max-count", "max-count"] },
+		{ languages: ["ru"], levels: "122", ids: ["intro", "max-count-1", "max-count-1"] }
+	];
+	const { link, links } = visit(["fr"], { sections, hash: "max-count-1" });
+	assert.equal(link.hash, "");
+	assert.equal(links[1].hash, "");
+	const reverse = visit(["en"], { sections, current: "ru", hash: "max-count-1" });
+	assert.equal(reverse.notice.hash, "#max-count");
+});
