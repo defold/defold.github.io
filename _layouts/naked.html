@@ -4,9 +4,11 @@
 	{% include head.html %}
 </head>
 <body>
+{% include cookie_consent.html %}
 <div id="page">
 	<div id="pagecontent">
-	{{ content }}
+	{{ content | defer_external_embeds }}
+	<button type="button" data-cookie-settings data-pagefind-ignore hidden>Cookie settings</button>
 	</div>
 </div>
 </body>
