@@ -6,6 +6,7 @@
 {%- if page.locale == "en" and page.alternates == nil and language_options.size > 1 -%}
 	{%- assign localize_navigation = true -%}
 	<script src="/js/navigation-languages.js"></script>
+	<script>{% include localize_navigation.js %}</script>
 {%- endif -%}
 {%- assign suggest_language = false -%}
 {%- if page.locale == "en" and page.alternates -%}
@@ -104,6 +105,6 @@
 	{% include learnnav.html showmenu=true theme="dark" %}
 {%- endif -%}
 <script>
-	{% if localize_navigation %}{% include localize_navigation.js %}{% endif %}
+	{% if localize_navigation %}document.dispatchEvent(new Event("defoldnavigationready"));{% endif %}
 	window.DefoldTheme.syncButtons();
 </script>

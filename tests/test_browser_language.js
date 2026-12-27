@@ -112,7 +112,7 @@ test("dismissal lasts for the session and blocked storage is harmless", () => {
 });
 
 // English-only pages keep their canonical URL and offer homepage links.
-function untranslated(storage, session = new Map()) {
+function untranslated(storage, session = new Map(), { parsing = false } = {}) {
 	const location = new URL("https://defold.com/assets/?tag=gui");
 	const support = Object.assign(new URL("/support", location), { dataset: { navLabel: "support" }, textContent: "Support" });
 	const blog = new URL("/blog", location);
@@ -141,8 +141,10 @@ function untranslated(storage, session = new Map()) {
 	const scroll = { setAttribute() {} };
 	const events = {};
 	const addEventListener = (name, handler) => { events[name] = handler; };
+	const classes = new Set();
 	const document = {
-		documentElement: { lang: "en" }, addEventListener,
+		documentElement: { lang: "en", classList: { add: name => classes.add(name), remove: name => classes.delete(name) } },
+		addEventListener,
 		querySelector: selector => ({ ".topnav-shell": header, footer, "[data-scroll-top]": scroll })[selector],
 		querySelectorAll: selector => ({
 			"[data-learn-label]": [...manuals, learn], "a[data-nav-link]": [apiLogo]
@@ -159,7 +161,8 @@ function untranslated(storage, session = new Map()) {
 		window: { DefoldNavigation: catalog, DefoldTheme: { syncButtons() {} }, addEventListener }, document, location,
 		localStorage: browserStorage(storage), sessionStorage: browserStorage(session)
 	});
-	return { menu, support, blog, document, location, manuals, learn, footerLink, apiLogo, events };
+	if (!parsing) events.defoldnavigationready?.();
+	return { menu, support, blog, document, location, manuals, learn, footerLink, apiLogo, events, classes };
 }
 
 test("English-only pages retain the tab's navigation without overriding a saved preference", () => {
@@ -179,6 +182,15 @@ test("English-only pages use a saved language in a new tab and tolerate unavaila
 	assert.equal(untranslated(new Map([["defold-language", "ru"]])).support.pathname, "/ru/support/");
 	assert.equal(untranslated(new Map([["defold-language", "el"]])).support.pathname, "/support");
 	assert.equal(untranslated(null, null).support.pathname, "/support");
+});
+
+test("streamed menus stay hidden only while waiting for a translation", () => {
+	const page = untranslated(new Map([["defold-language", "ru"]]), new Map(), { parsing: true });
+	assert.equal(page.classes.has("localizing-navigation"), true);
+	page.events.defoldnavigationready();
+	assert.equal(page.support.textContent, "Поддержка");
+	assert.equal(page.classes.has("localizing-navigation"), false);
+	assert.equal(untranslated(null, null, { parsing: true }).classes.size, 0);
 });
 
 test("both Learn menus follow the tab language before DOMContentLoaded", () => {

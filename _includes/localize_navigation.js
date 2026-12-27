@@ -1,4 +1,4 @@
-// Runs immediately after the menus, before a long page can paint English links.
+// Read the tab language before the browser starts parsing the menus.
 (() => {
 	const catalog = window.DefoldNavigation;
 	if (!catalog) return;
@@ -71,7 +71,16 @@
 	}
 
 	if (language !== "en") {
-		localizeHeader();
+		// The HTML can arrive in chunks. Reveal both menus as soon as they're
+		// translated, without waiting for the rest of the page to load.
+		document.documentElement.classList.add("localizing-navigation");
+		document.addEventListener("defoldnavigationready", () => {
+			try {
+				localizeHeader();
+			} finally {
+				document.documentElement.classList.remove("localizing-navigation");
+			}
+		}, { once: true });
 		document.addEventListener("DOMContentLoaded", localizeContentLinks);
 	}
 

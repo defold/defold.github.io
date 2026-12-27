@@ -275,9 +275,12 @@ class LocalizationTest < Minitest::Test
     fallback = html("/untranslated/")
     # Apply the header before the browser starts parsing the catalog.
     assert_includes fallback, %(<script src="#{script}"></script>)
-    assert_operator fallback.index(script), :<, fallback.index('class="topnav-shell"')
-    assert_operator fallback.index('data-theme-toggle aria-pressed'), :<, fallback.index('window.DefoldTheme.syncButtons()')
-    assert_operator fallback.index('window.DefoldTheme.syncButtons()'), :<, fallback.index('id="pagecontent"')
+    start = fallback.index('classList.add("localizing-navigation")')
+    ready = fallback.index('dispatchEvent(new Event("defoldnavigationready"))')
+    assert_operator fallback.index(script), :<, start
+    assert_operator start, :<, fallback.index('class="topnav-shell"')
+    assert_operator fallback.index('data-theme-toggle aria-pressed'), :<, ready
+    assert_operator ready, :<, fallback.index('id="pagecontent"')
     refute_includes html("/ru/"), %(src="#{script}")
     refute_includes html("/search/"), %(src="#{script}")
     refute_includes html("/zh/manuals/legacy/"), %(src="#{script}")
@@ -299,8 +302,11 @@ class LocalizationTest < Minitest::Test
       assert_equal 2, page.scan(%(data-learn-label="#{item}")).size, item
     end
     assert_includes page, 'data-learn-label="learn"'
-    assert_operator page.index('class="learnnav-mobile"'), :<, page.index("window.DefoldTheme.syncButtons()")
-    assert_operator page.index("window.DefoldTheme.syncButtons()"), :<, page.index('id="pagecontent"')
+    ready = page.index('dispatchEvent(new Event("defoldnavigationready"))')
+    assert_operator page.index('class="learnnav-mobile"'), :<, ready
+    sync = page.index("window.DefoldTheme.syncButtons()", ready)
+    assert_operator ready, :<, sync
+    assert_operator sync, :<, page.index('id="pagecontent"')
     assert_equal 2, page.scan('action="/search"').size
     catalog = navigation_catalog
     assert_equal "Руководства", catalog.dig("ru", "learn", "manuals")
