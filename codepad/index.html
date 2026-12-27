@@ -74,54 +74,13 @@
     </div>
 
 
-    <!-- -->
     <script id='engine-loader' type='text/javascript' src="dmloader.js"></script>
-    <!-- -->
-    <script id='engine-setup' type='text/javascript'>
-        var extra_params = {
-            archive_location_filter: function( path ) {
-                return ("archive" + path + "");
-            },
-            engine_arguments: ["--verify-graphics-calls=false",],
-            custom_heap_size: 268435456,
-            full_screen_container: "#app-container",
-            resize_window_callback: function() {
-                if (typeof fix_canvas_size === "function") {
-                    fix_canvas_size();
-                }
-            },
-            disable_context_menu: true
-        }
-        if (typeof CUSTOM_PARAMETERS !== "undefined") {
-            CUSTOM_PARAMETERS.full_screen_container = "#app-container";
-            CUSTOM_PARAMETERS.resize_window_callback = function() {
-                if (typeof fix_canvas_size === "function") {
-                    fix_canvas_size();
-                }
-            };
-        }
-
-        Module['onRuntimeInitialized'] = function() {
-            Module.runApp("canvas", extra_params);
-        };
-
-        Module["locateFile"] = function(path, scriptDirectory)
-        {
-            // dmengine*.wasm is hardcoded in the built JS loader for WASM,
-            // we need to replace it here with the correct project name.
-            if (path == "dmengine.wasm" || path == "dmengine_release.wasm" || path == "dmengine_headless.wasm") {
-                path = "DefoldCodePad.wasm";
-            }
-            return scriptDirectory + path;
-        };
-    </script>
-
     <script src="static/codepad.js"></script>
     <script src="static/outline.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/lz-string/1.4.4/lz-string.min.js" type="text/javascript"></script>
 
 
-    <script type='text/javascript'>
+    <script id='engine-setup' type='text/javascript'>
         function view_source() {
             window.open(window.location, "_blank");
         }
@@ -131,6 +90,8 @@
         }
 
         codepad_start(function() {
+            CUSTOM_PARAMETERS.full_screen_container = "#app-container";
+            CUSTOM_PARAMETERS.resize_window_callback = fix_canvas_size;
             EngineLoader.load("canvas", "DefoldCodePad");
         });
     </script>
