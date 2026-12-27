@@ -6,6 +6,7 @@
 	const selector = document.getElementById("learn-detail-language");
 	const links = new Map(Array.from(menu.querySelectorAll("a[hreflang]"), link => [link.hreflang.toLowerCase(), link]));
 	const preferenceKey = "defold-language";
+	const navigationKey = "defold-navigation-language";
 	const dismissKey = "defold-language-dismissed";
 
 	function rememberLanguage(language) {
@@ -14,6 +15,25 @@
 		} catch {
 			// Language links still work when storage is disabled.
 		}
+	}
+
+	// A direct visit to a translation sets this tab's navigation language
+	// without changing the visitor's explicit, persistent preference.
+	function rememberNavigation() {
+		try {
+			sessionStorage.setItem(navigationKey, document.documentElement.lang);
+		} catch {
+			// The static navigation still works without browser storage.
+		}
+	}
+
+	if (suggestion || document.documentElement.lang !== "en") {
+		rememberNavigation();
+		window.addEventListener("pageshow", (event) => {
+			if (!event.persisted) return;
+			rememberNavigation();
+			if (suggestion) updateSuggestion();
+		});
 	}
 
 	function preferredLink() {
@@ -69,14 +89,16 @@
 			} catch {
 				return "";
 			}
-			// A shared ID is reliable only if it is unique on both pages.
 			const position = source.ids.indexOf(id);
+			if (position < 0) return "";
+			// A generated ID can name the title in one language and a subsection in another.
 			const match = target.ids.indexOf(id);
-			if (match >= 0 && target.ids.lastIndexOf(id) === match && source.ids.lastIndexOf(id) === position) {
+			if (match >= 0 && source.levels[position] === target.levels[match] &&
+				source.ids.lastIndexOf(id) === position && target.ids.lastIndexOf(id) === match) {
 				return location.hash;
 			}
 			// Match by position only when the two outlines have identical nesting.
-			if (position < 0 || target.levels !== source.levels) return "";
+			if (target.levels !== source.levels) return "";
 			// A repeated explicit ID would scroll to its first occurrence.
 			const translated = target.ids[position];
 			if (target.ids.indexOf(translated) !== position) return "";
@@ -100,7 +122,8 @@
 			if (suggestion && !suggestion.hidden) updateSuggestion();
 		}
 		syncLanguageLinks();
-		document.addEventListener("defoldlearnfilterchange", syncLanguageLinks);
+		// pushState and replaceState don't fire hashchange or popstate.
+		document.addEventListener("defoldurlchange", syncLanguageLinks);
 		window.addEventListener("hashchange", syncLanguageLinks);
 		window.addEventListener("popstate", syncLanguageLinks);
 	}
@@ -115,9 +138,6 @@
 			}
 		});
 		updateSuggestion();
-		window.addEventListener("pageshow", (event) => {
-			if (event.persisted) updateSuggestion();
-		});
 		window.addEventListener("storage", (event) => {
 			if (event.key === preferenceKey) updateSuggestion();
 		});

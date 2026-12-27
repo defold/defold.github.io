@@ -72,7 +72,9 @@
 					var button = buttons[i];
 					button.dataset.theme = theme;
 					button.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
-					button.title = nextTheme === 'dark' ? {{ page.t.nav.theme_dark | jsonify }} : {{ page.t.nav.theme_light | jsonify }};
+					button.title = nextTheme === 'dark'
+						? button.dataset.themeDark || {{ page.t.nav.theme_dark | jsonify }}
+						: button.dataset.themeLight || {{ page.t.nav.theme_light | jsonify }};
 					button.setAttribute('aria-label', button.title);
 				}
 			}

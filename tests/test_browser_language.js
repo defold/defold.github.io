@@ -4,14 +4,22 @@ const { test } = require("node:test");
 const vm = require("node:vm");
 
 const script = new vm.Script(readFileSync(require.resolve("../js/topnav-language.js"), "utf8"));
+const navigation = new vm.Script(readFileSync(require.resolve("../_includes/localize_navigation.js"), "utf8"));
+
+function browserStorage(values) {
+	return values && {
+		getItem: key => values.get(key),
+		setItem: (key, value) => values.set(key, value)
+	};
+}
 
 // Run the actual menu script with only the browser interfaces it uses.
-function visit(languages, { saved, blocked = false, current = "en", hash = "heading", sections, sync = true } = {}) {
-	const url = (lang) => new URL(`${lang === "en" ? "" : "/" + (lang === "el" ? "gr" : lang)}/manuals/intro/`, "https://defold.com");
+function visit(languages, { saved, blocked = false, current = "en", path = "/manuals/intro/", hash = "heading", sections, sync = true } = {}) {
+	const url = (lang) => new URL(`${lang === "en" ? "" : "/" + (lang === "el" ? "gr" : lang)}${path}`, "https://defold.com");
 	const location = url(current);
 	location.search = "?q=test";
 	location.hash = hash;
-	const links = ["en", "ru", "fr", "el"].map(lang => Object.assign(url(lang), {
+	const links = ["en", "ru", "fr", "el", "pl"].map(lang => Object.assign(url(lang), {
 		hreflang: lang, dataset: lang === "en" ? {} : { suggestion: lang }
 	}));
 	const menu = { querySelectorAll: () => links, hasAttribute: () => sync };
@@ -34,15 +42,12 @@ function visit(languages, { saved, blocked = false, current = "en", hash = "head
 		addEventListener
 	};
 	const storage = new Map([["defold-language", saved]]);
-	const browserStorage = {
-		getItem: key => storage.get(key),
-		setItem: (key, value) => storage.set(key, value)
-	};
+	const session = new Map();
 	script.runInNewContext({
 		window: { addEventListener }, document, location, navigator: { languages, language: "ru-RU" },
-		localStorage: blocked ? null : browserStorage, sessionStorage: blocked ? null : browserStorage
+		localStorage: blocked ? null : browserStorage(storage), sessionStorage: blocked ? null : browserStorage(session)
 	});
-	return { link, links, suggestion, label, events, storage, location, selector, notice };
+	return { link, links, suggestion, label, events, storage, session, location, selector, notice };
 }
 
 test("the first available browser language wins, including English", () => {
@@ -74,7 +79,7 @@ test("manual choices take priority, including when returning from history", () =
 test("dismissal lasts for the session and blocked storage is harmless", () => {
 	const page = visit(["fr"]);
 	page.events.dismiss();
-	assert.equal(page.storage.get("defold-language-dismissed"), "1");
+	assert.equal(page.session.get("defold-language-dismissed"), "1");
 	page.events.pageshow({ persisted: true });
 	assert.equal(page.suggestion.hidden, true);
 	const blocked = visit(["ru-RU"], { blocked: true });
@@ -85,17 +90,129 @@ test("dismissal lasts for the session and blocked storage is harmless", () => {
 	assert.equal(blocked.suggestion.hidden, true);
 });
 
+// English-only pages keep their canonical URL and offer homepage links.
+function untranslated(storage, session = new Map()) {
+	const location = new URL("https://defold.com/assets/?tag=gui");
+	const support = Object.assign(new URL("/support", location), { dataset: { navLabel: "support" } });
+	const blog = new URL("/blog", location);
+	const links = ["en", "ru"].map(lang => ({
+		hreflang: lang, classList: { toggle: (_, active) => { if (active) menu.active = lang; } }
+	}));
+	const menu = {
+		dataset: {}, setAttribute() {}, hasAttribute: () => false,
+		querySelector: () => menu, querySelectorAll: () => links
+	};
+	const header = {
+		querySelector: () => menu,
+		querySelectorAll: selector => {
+			if (selector === "[data-nav-label]") return [support];
+			if (selector === "a:not([hreflang])") return [support, blog];
+			return [];
+		}
+	};
+	const document = {
+		documentElement: { lang: "en" }, addEventListener() {},
+		querySelector: selector => selector === ".topnav-shell" ? header : null
+	};
+	const catalog = { ru: { labels: { support: "Поддержка" }, urls: { "/support": "/ru/support/" } } };
+	navigation.runInNewContext({
+		window: { DefoldNavigation: catalog }, document, location,
+		localStorage: browserStorage(storage), sessionStorage: browserStorage(session)
+	});
+	return { menu, support, blog, document, location };
+}
+
+test("English-only pages retain the tab's navigation without overriding a saved preference", () => {
+	const { storage, session } = visit(["en"], { current: "ru", saved: "fr" });
+	const { menu, support, blog, document, location } = untranslated(storage, session);
+	assert.equal(menu.active, "ru");
+	assert.equal(menu.textContent, "RU");
+	assert.equal(support.textContent, "Поддержка");
+	assert.equal(support.pathname, "/ru/support/");
+	assert.equal(blog.pathname, "/blog");
+	assert.equal(document.documentElement.lang, "en");
+	assert.equal(location.href, "https://defold.com/assets/?tag=gui");
+	assert.equal(storage.get("defold-language"), "fr");
+});
+
+test("English-only pages use a saved language in a new tab and tolerate unavailable storage", () => {
+	assert.equal(untranslated(new Map([["defold-language", "ru"]])).support.pathname, "/ru/support/");
+	assert.equal(untranslated(new Map([["defold-language", "el"]])).support.pathname, "/support");
+	assert.equal(untranslated(null, null).support.pathname, "/support");
+});
+
+test("reopening Assets avoids a reload but still allows filter resets and new tabs", () => {
+	const location = new URL("https://defold.com/assets/");
+	let clicks = 0;
+	const assets = { pathname: "/assets", addEventListener: (_, click) => { assets.click = click; }, closest: () => null };
+	const blog = { pathname: "/blog" };
+	const catalog = { querySelector: () => null, querySelectorAll: () => [] };
+	const document = {
+		addEventListener: (_, ready) => ready(),
+		querySelectorAll: selector => selector === "[data-asset-catalog]" ? [catalog] : [assets, blog]
+	};
+	vm.runInNewContext(readFileSync(require.resolve("../js/asset-portal-filter.js"), "utf8"), {
+		document, window: { location, scrollTo() {} }
+	});
+	const click = { button: 0, preventDefault: () => { clicks++; } };
+	assets.click(click);
+	assert.equal(clicks, 1);
+	assets.click({ ...click, metaKey: true });
+	location.search = "?q=gui";
+	assets.click(click);
+	assert.equal(clicks, 1);
+});
+
 test("live filters update copyable language links without modifying homepage fallbacks", () => {
 	const { location, events, links, link } = visit(["ru"]);
 	location.search = "?tags=ads&q=game";
 	location.hash = "";
-	events.defoldlearnfilterchange();
+	events.defoldurlchange();
 	assert.equal(links[1].href, "https://defold.com/ru/manuals/intro/?tags=ads&q=game");
 	assert.equal(link.href, links[1].href);
 	location.search = "";
 	events.popstate();
 	assert.equal(link.search, "");
 	assert.equal(visit(["ru"], { sync: false }).links[1].search, "");
+});
+
+test("homepage feature links update the language menu and suggestion after pushState", () => {
+	const { location, events, links, link } = visit(["ru"], { path: "/", hash: "" });
+	const homepage = readFileSync(require.resolve("../index.html"), "utf8");
+	const handlers = {};
+	const addEventListener = (name, handler) => { handlers[name] = handler; };
+	const pill = { getAttribute: () => "#cross-platform", addEventListener };
+	vm.runInNewContext(homepage.match(/<script>([\s\S]*?)<\/script>/)[1], {
+		Event,
+		document: {
+			addEventListener,
+			querySelectorAll: () => [pill],
+			querySelector: () => ({ scrollIntoView() {} }),
+			dispatchEvent: event => events[event.type]?.()
+		},
+		window: {
+			matchMedia: () => ({ matches: true }),
+			history: { pushState: (_, title, hash) => { location.hash = hash; } }
+		}
+	});
+	handlers.DOMContentLoaded();
+	handlers.click({ preventDefault() {} });
+	assert.equal(links[1].href, "https://defold.com/ru/?q=test#cross-platform");
+	assert.equal(link.href, links[1].href);
+});
+
+test("a shared ID on a different heading level falls back to the matching section", () => {
+	const sections = [
+		{ languages: ["en"], levels: "12", ids: ["texture-profiles", "texture-profiles-1"] },
+		{ languages: ["pl"], levels: "12", ids: ["profile-tekstur", "texture-profiles"] },
+		{ languages: ["fr"], levels: "123", ids: ["profils", "texture-profiles", "extra"] }
+	];
+	const page = { sections, path: "/manuals/texture-profiles/", hash: "texture-profiles" };
+	const polish = visit(["en"], { ...page, current: "pl" });
+	assert.equal(polish.notice.hash, "#texture-profiles-1");
+	const english = visit(["pl"], page);
+	assert.equal(english.link.hash, "#profile-tekstur");
+	assert.equal(english.links[2].hash, "");
 });
 
 test("translated anchors work in both directions in the menu, suggestion, selector and English notice", () => {

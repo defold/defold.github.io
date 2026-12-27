@@ -2,6 +2,11 @@
 {%- assign language_options = page.alternates | default: site.data.home_languages -%}
 {%- assign home_url = "/" | localize_url: page -%}
 {%- assign main_links = "product showcase learn assets community blog support" | split: " " -%}
+{%- assign localize_navigation = false -%}
+{%- if page.locale == "en" and page.alternates == nil and language_options.size > 1 -%}
+	{%- assign localize_navigation = true -%}
+	<script src="/js/navigation-languages.js"></script>
+{%- endif -%}
 {%- assign suggest_language = false -%}
 {%- if page.locale == "en" and page.alternates -%}
 	{%- assign suggest_language = true -%}
@@ -13,27 +18,27 @@
 <div class="nav {% if include.style == "floating" %}nav-floating{% else %}nav-solid{% endif %}">
 	<div class="container">
 		<div class="topnav-shell">
-			<a href="{{ home_url }}" class="topnav-brand" aria-label="{{ nav.brand | escape }}">
+			<a href="{{ home_url }}" class="topnav-brand" data-nav-aria="brand" aria-label="{{ nav.brand | escape }}">
 				<span class="topnav-brand-mark">
 					<img class="topnav-brand-image topnav-brand-image-dark" src="/images/logo/defold/logo/logo-ver-outline-bright.svg" alt="" aria-hidden="true" loading="eager" fetchpriority="high" decoding="async"/>
 					<img class="topnav-brand-image topnav-brand-image-light" src="/images/logo/defold/logo/logo-ver-outline-dark.svg" alt="" aria-hidden="true" loading="eager" fetchpriority="low" decoding="async"/>
 				</span>
 			</a>
 
-			<nav class="topnav-main-links" aria-label="{{ nav.primary | escape }}">
+			<nav class="topnav-main-links" data-nav-aria="primary" aria-label="{{ nav.primary | escape }}">
 				<ul>
 					{%- for item in main_links -%}
-					<li><a href="{{ item | prepend: '/' | localize_url: page }}">{{ nav[item] | escape }}</a></li>
+					<li><a href="{{ item | prepend: '/' | localize_url: page }}" data-nav-label="{{ item }}">{{ nav[item] | escape }}</a></li>
 					{%- endfor -%}
 				</ul>
 			</nav>
 
-			<div class="topnav-actions" aria-label="{{ nav.quick_links | escape }}">
+			<div class="topnav-actions" data-nav-aria="quick_links" aria-label="{{ nav.quick_links | escape }}">
 				<ul>
 					<li><a href="{{ '/ref/overview_defoldlua' | localize_url: page }}">API</a></li>
-					<li><a href="{{ '/open' | localize_url: page }}">{{ nav.open | escape }}</a></li>
-					<li><a href="{{ '/download' | localize_url: page }}">{{ nav.download | escape }}</a></li>
-					<li><a href="{{ '/donate' | localize_url: page }}" class="nav-donate-link">{{ nav.donate | escape }}&nbsp;&nbsp;<span class="nav-donate-heart" aria-hidden="true">❤️</span></a></li>
+					<li><a href="{{ '/open' | localize_url: page }}" data-nav-label="open">{{ nav.open | escape }}</a></li>
+					<li><a href="{{ '/download' | localize_url: page }}" data-nav-label="download">{{ nav.download | escape }}</a></li>
+					<li><a href="{{ '/donate' | localize_url: page }}" class="nav-donate-link"><span data-nav-label="donate">{{ nav.donate | escape }}</span>&nbsp;&nbsp;<span class="nav-donate-heart" aria-hidden="true">❤️</span></a></li>
 				</ul>
 			</div>
 
@@ -43,22 +48,22 @@
 						<span class="topnav-mobile-trigger-label">DEFOLD</span>
 					</summary>
 					<div class="topnav-mobile-panel">
-						<a href="{{ home_url }}" class="topnav-mobile-link{% if page.url == home_url %} active{% endif %}">{{ nav.home | escape }}</a>
+						<a href="{{ home_url }}" class="topnav-mobile-link{% if page.url == home_url %} active{% endif %}" data-nav-label="home">{{ nav.home | escape }}</a>
 						{%- assign active_section = page.url -%}
 						{%- if page.layout == 'post' or page.layout == 'post-with-example' -%}
 							{%- assign active_section = 'blog' -%}
 						{%- endif -%}
 						{%- for item in main_links -%}
-							{%- assign label = nav[item] -%}
+							{%- assign label = item -%}
 							{%- if item == 'assets' -%}
-								{%- assign label = nav.asset_portal -%}
+								{%- assign label = "asset_portal" -%}
 							{%- endif -%}
-							<a href="{{ item | prepend: '/' | localize_url: page }}" class="topnav-mobile-link{% if active_section contains item %} active{% endif %}">{{ label | escape }}</a>
+							<a href="{{ item | prepend: '/' | localize_url: page }}" class="topnav-mobile-link{% if active_section contains item %} active{% endif %}" data-nav-label="{{ label }}">{{ nav[label] | escape }}</a>
 						{%- endfor -%}
 						<a href="{{ '/ref/overview_defoldlua' | localize_url: page }}" class="topnav-mobile-link{% if page.url contains 'ref' %} active{% endif %}">API</a>
-						<a href="{{ '/open' | localize_url: page }}" class="topnav-mobile-link{% if page.url contains 'open' %} active{% endif %}">{{ nav.open | escape }}</a>
-						<a href="{{ '/download' | localize_url: page }}" class="topnav-mobile-link{% if page.url contains 'download' %} active{% endif %}">{{ nav.download | escape }}</a>
-						<a href="{{ '/donate' | localize_url: page }}" class="topnav-mobile-link topnav-mobile-link-donate{% if page.url contains 'donate' %} active{% endif %}">{{ nav.donate | escape }}&nbsp;&nbsp;<span class="nav-donate-heart" aria-hidden="true">❤️</span></a>
+						<a href="{{ '/open' | localize_url: page }}" class="topnav-mobile-link{% if page.url contains 'open' %} active{% endif %}" data-nav-label="open">{{ nav.open | escape }}</a>
+						<a href="{{ '/download' | localize_url: page }}" class="topnav-mobile-link{% if page.url contains 'download' %} active{% endif %}" data-nav-label="download">{{ nav.download | escape }}</a>
+						<a href="{{ '/donate' | localize_url: page }}" class="topnav-mobile-link topnav-mobile-link-donate{% if page.url contains 'donate' %} active{% endif %}"><span data-nav-label="donate">{{ nav.donate | escape }}</span>&nbsp;&nbsp;<span class="nav-donate-heart" aria-hidden="true">❤️</span></a>
 					</div>
 				</details>
 			</div>
@@ -71,7 +76,7 @@
 				</summary>
 				<div class="topnav-mobile-panel">
 					{%- unless page.alternates -%}
-					<span class="topnav-language-caption">{{ nav.language_home | escape }}</span>
+					<span class="topnav-language-caption" data-nav-label="language_home">{{ nav.language_home | escape }}</span>
 					{%- endunless -%}
 					{%- for option in language_options -%}
 					<a class="topnav-mobile-link{% if option.locale == page.locale %} active{% endif %}" href="{{ option.url | escape }}" lang="{{ option.lang | escape }}" hreflang="{{ option.lang | escape }}"
@@ -92,6 +97,10 @@
 					<span class="theme-toggle-button-thumb"></span>
 				</span>
 			</button>
+			<script>
+				{% if localize_navigation %}{% include localize_navigation.js %}{% endif %}
+				window.DefoldTheme.syncButtons();
+			</script>
 		</div>
 	</div>
 </div>

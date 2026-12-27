@@ -130,6 +130,7 @@ deferred_stylesheets:
 
 				if (window.history && window.history.pushState) {
 					window.history.pushState(null, "", targetId);
+					document.dispatchEvent(new Event("defoldurlchange"));
 				} else {
 					window.location.hash = targetId;
 				}

@@ -68,6 +68,7 @@ module Defold
       generate_translations(site, languages, translations)
       groups = index_pages(site, languages)
       site.data["home_languages"] = groups.fetch("/", [])
+      generate_navigation_catalog(site, dictionaries)
       refresh = site.incremental? && catalogs_changed?(site)
       refresh_documentation(site, groups) if site.incremental?
 
@@ -86,6 +87,26 @@ module Defold
     end
 
     private
+
+    # English-only pages share one cacheable navigation catalog. Include the
+    # published landing pages and footer FAQ, not every translated document.
+    def generate_navigation_catalog(site, dictionaries)
+      catalog = {}
+      site.data["home_languages"].each do |home|
+        locale = home["locale"]
+        next if locale == "en"
+
+        urls = site.data["localized_urls"][locale].select { |path, _| path.count("/") <= 1 || path == "/faq/faq" }
+        catalog[home["lang"]] = { "labels" => dictionaries.fetch(locale)["nav"], "urls" => urls }
+      end
+      return if catalog.empty?
+
+      script = Jekyll::PageWithoutAFile.new(site, site.source, "js", "navigation-languages.js")
+      script.data["layout"] = nil
+      script.data["regenerate"] = true
+      script.content = "window.DefoldNavigation = #{JSON.generate(catalog)};\n"
+      site.pages << script
+    end
 
     # Jekyll's incremental builder tracks includes but not data files. A catalog
     # can change shared navigation and alternate links even in other languages.

@@ -264,6 +264,27 @@ class LocalizationTest < Minitest::Test
     refute_includes self.class.output.fetch("/sitemap.xml"), "/ru/manuals/tools/"
   end
 
+  def test_untranslated_pages_share_only_published_navigation_links
+    script = "/js/navigation-languages.js"
+    fallback = html("/untranslated/")
+    # Apply the header before the browser starts parsing the catalog.
+    assert_includes fallback, %(<script src="#{script}"></script>)
+    assert_operator fallback.index(script), :<, fallback.index('class="topnav-shell"')
+    assert_operator fallback.index('data-theme-toggle aria-pressed'), :<, fallback.index('window.DefoldTheme.syncButtons()')
+    assert_operator fallback.index('window.DefoldTheme.syncButtons()'), :<, fallback.index('id="pagecontent"')
+    refute_includes html("/ru/"), %(src="#{script}")
+    refute_includes html("/search/"), %(src="#{script}")
+    refute_includes html("/zh/manuals/legacy/"), %(src="#{script}")
+    catalog = JSON.parse(self.class.output.fetch(script).delete_prefix("window.DefoldNavigation = ").delete_suffix(";\n"))
+    assert_equal (SITE_LANGUAGES - ["en"]).sort, catalog.keys.sort
+    ukrainian = catalog.fetch("uk")
+    assert_equal "Підтримка", ukrainian["labels"]["support"]
+    assert_equal "/uk/", ukrainian["urls"][""]
+    assert_equal "/uk/support/", ukrainian["urls"]["/support"]
+    refute ukrainian["urls"].key?("/blog")
+    refute ukrainian["urls"].key?("/manuals/intro")
+  end
+
   def test_language_suggestions_require_a_translation_of_the_current_english_page
     home = html("/")
     assert_includes home, 'class="language-suggestion" hidden data-pagefind-ignore>'

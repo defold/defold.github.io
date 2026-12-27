@@ -7,47 +7,47 @@
 		<div class="row">
 			<div class="two columns">
 				<ul>
-					<li><a href="{{ '/about' | localize_url: page }}">{{ nav.about | escape }}</a></li>
-					<li><a href="{{ '/contact' | localize_url: page }}">{{ nav.contact | escape }}</a></li>
-					<li><a href="{{ '/foundation' | localize_url: page }}">{{ nav.foundation | escape }}</a></li>
-					<li><a href="{{ '/faq/faq' | localize_url: page }}">{{ nav.faq | escape }}</a></li>
-					<li><a href="{{ '/status' | localize_url: page }}">{{ nav.status | escape }}</a></li>
+					<li><a href="{{ '/about' | localize_url: page }}" data-nav-label="about">{{ nav.about | escape }}</a></li>
+					<li><a href="{{ '/contact' | localize_url: page }}" data-nav-label="contact">{{ nav.contact | escape }}</a></li>
+					<li><a href="{{ '/foundation' | localize_url: page }}" data-nav-label="foundation">{{ nav.foundation | escape }}</a></li>
+					<li><a href="{{ '/faq/faq' | localize_url: page }}" data-nav-label="faq">{{ nav.faq | escape }}</a></li>
+					<li><a href="{{ '/status' | localize_url: page }}" data-nav-label="status">{{ nav.status | escape }}</a></li>
 				</ul>
 			</div>
 			<div class="two columns">
-				<p><b>{{ nav.blog | escape }}</b></p>
+				<p><b data-nav-label="blog">{{ nav.blog | escape }}</b></p>
 				<ul>
-					<li><a href="{{ '/blog' | localize_url: page }}">{{ nav.blog | escape }}</a></li>
-					<li><a href="{{ '/newsletter' | localize_url: page }}">{{ nav.newsletter | escape }}</a></li>
-					<li><a href="https://forum.defold.com/c/releasenotes">{{ nav.releases | escape }} ↗</a></li>
-					<li><a href="{{ '/press' | localize_url: page }}">{{ nav.press | escape }}</a></li>
+					<li><a href="{{ '/blog' | localize_url: page }}" data-nav-label="blog">{{ nav.blog | escape }}</a></li>
+					<li><a href="{{ '/newsletter' | localize_url: page }}" data-nav-label="newsletter">{{ nav.newsletter | escape }}</a></li>
+					<li><a href="https://forum.defold.com/c/releasenotes"><span data-nav-label="releases">{{ nav.releases | escape }}</span> ↗</a></li>
+					<li><a href="{{ '/press' | localize_url: page }}" data-nav-label="press">{{ nav.press | escape }}</a></li>
 				</ul>
 			</div>
 			<div class="two columns">
-				<p><b>{{ nav.get_involved | escape }}</b></p>
+				<p><b data-nav-label="get_involved">{{ nav.get_involved | escape }}</b></p>
 				<ul>
-					<li><a href="{{ '/open' | localize_url: page }}">{{ nav.open_source | escape }}</a></li>
-					<li><a href="{{ '/donate' | localize_url: page }}">{{ nav.donate | escape }}</a></li>
-					<li><a href="{{ '/contribute' | localize_url: page }}">{{ nav.contribute | escape }}</a></li>
-					<li><a href="{{ '/corporate-partnerships' | localize_url: page }}">{{ nav.partnership | escape }}</a></li>
+					<li><a href="{{ '/open' | localize_url: page }}" data-nav-label="open_source">{{ nav.open_source | escape }}</a></li>
+					<li><a href="{{ '/donate' | localize_url: page }}" data-nav-label="donate">{{ nav.donate | escape }}</a></li>
+					<li><a href="{{ '/contribute' | localize_url: page }}" data-nav-label="contribute">{{ nav.contribute | escape }}</a></li>
+					<li><a href="{{ '/corporate-partnerships' | localize_url: page }}" data-nav-label="partnership">{{ nav.partnership | escape }}</a></li>
 				</ul>
 			</div>
 			<div class="two columns">
-				<p><b>{{ nav.learn | escape }}</b></p>
+				<p><b data-nav-label="learn">{{ nav.learn | escape }}</b></p>
 				<ul>
 					<li><a href="{{ '/ref/go' | localize_url: page }}">API</a></li>
-					<li><a href="{{ '/examples' | localize_url: page }}">{{ nav.examples | escape }}</a></li>
-					<li><a href="{{ '/manuals' | localize_url: page }}">{{ nav.manuals | escape }}</a></li>
-					<li><a href="{{ '/tutorials' | localize_url: page }}">{{ nav.tutorials | escape }}</a></li>
-					<li><a href="{{ '/videos' | localize_url: page }}">{{ nav.videos | escape }}</a></li>
+					<li><a href="{{ '/examples' | localize_url: page }}" data-nav-label="examples">{{ nav.examples | escape }}</a></li>
+					<li><a href="{{ '/manuals' | localize_url: page }}" data-nav-label="manuals">{{ nav.manuals | escape }}</a></li>
+					<li><a href="{{ '/tutorials' | localize_url: page }}" data-nav-label="tutorials">{{ nav.tutorials | escape }}</a></li>
+					<li><a href="{{ '/videos' | localize_url: page }}" data-nav-label="videos">{{ nav.videos | escape }}</a></li>
 				</ul>
 			</div>
 			<div class="two columns">
-				<p><b>{{ nav.community | escape }}</b></p>
+				<p><b data-nav-label="community">{{ nav.community | escape }}</b></p>
 				<ul>
 					<li><a href="{{ '/discord' | localize_url: page }}">Discord</a></li>
 					<!-- <li><a href="https://www.facebook.com/Defold" target="_blank">Facebook</a></li> -->
-					<li><a href="https://forum.defold.com" target="_blank">{{ nav.forum | escape }} ↗</a></li>
+					<li><a href="https://forum.defold.com" target="_blank"><span data-nav-label="forum">{{ nav.forum | escape }}</span> ↗</a></li>
 					<li><a href="https://www.linkedin.com/company/defold-foundation" target="_blank">LinkedIn ↗</a></li>
 					<li><a href="https://mastodon.gamedev.place/@defold" target="_blank" rel="me">Mastodon ↗</a></li>
 					<li><a href="https://www.reddit.com/r/defold/" target="_blank">Reddit ↗</a></li>
@@ -55,19 +55,19 @@
 				</ul>
 			</div>
 			<div class="two columns">
-				<p><b>{{ nav.legal | escape }}</b></p>
+				<p><b data-nav-label="legal">{{ nav.legal | escape }}</b></p>
 				<ul>
-					<li><a href="{{ '/license' | localize_url: page }}">{{ nav.license | escape }}</a></li>
-					<li><a href="{{ '/logo-and-trademark' | localize_url: page }}">{{ nav.trademark | escape }}</a></li>
-					<li><a href="{{ '/terms-and-conditions' | localize_url: page }}">{{ nav.terms | escape }}</a></li>
-					<li><a href="{{ '/community-terms' | localize_url: page }}">{{ nav.community_terms | escape }}</a></li>
-					<li><a href="{{ '/privacy-policy' | localize_url: page }}">{{ nav.privacy | escape }}</a></li>
+					<li><a href="{{ '/license' | localize_url: page }}" data-nav-label="license">{{ nav.license | escape }}</a></li>
+					<li><a href="{{ '/logo-and-trademark' | localize_url: page }}" data-nav-label="trademark">{{ nav.trademark | escape }}</a></li>
+					<li><a href="{{ '/terms-and-conditions' | localize_url: page }}" data-nav-label="terms">{{ nav.terms | escape }}</a></li>
+					<li><a href="{{ '/community-terms' | localize_url: page }}" data-nav-label="community_terms">{{ nav.community_terms | escape }}</a></li>
+					<li><a href="{{ '/privacy-policy' | localize_url: page }}" data-nav-label="privacy">{{ nav.privacy | escape }}</a></li>
 				</ul>
 			</div>
 		</div>
 		<div class="row center">
-			<p>{{ nav.microsoft | escape }}</p>
-			<p>{{ nav.playstation | escape }}</p>
+			<p data-nav-label="microsoft">{{ nav.microsoft | escape }}</p>
+			<p data-nav-label="playstation">{{ nav.playstation | escape }}</p>
 			<p>Copyright © {{ "now" | date: "%Y" }} Defold Foundation.</p>
 		</div>
 	</div>
