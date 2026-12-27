@@ -27,12 +27,17 @@ function visit(languages, { saved, blocked = false, current = "en", path = "/man
 	const link = Object.assign(new URL(location), { querySelector: () => label });
 	const events = {};
 	const button = { addEventListener: (_, handler) => { events.dismiss = handler; } };
-	const suggestion = {
+	const suggestion = current === "en" ? {
 		querySelector: selector => selector === "a" ? link : button,
 		hidden: true
-	};
+	} : null;
 	const addEventListener = (name, handler) => { events[name] = handler; };
-	const selector = { options: links.map(a => ({ lang: a.hreflang })), addEventListener };
+	const selector = {
+		options: links.map(a => ({ lang: a.hreflang })),
+		selectedIndex: links.findIndex(a => a.hreflang === current),
+		get selectedOptions() { return [this.options[this.selectedIndex]]; },
+		addEventListener
+	};
 	const notice = Object.assign(url("en"), { hreflang: "en" });
 	const document = {
 		documentElement: { lang: current },
@@ -74,6 +79,22 @@ test("manual choices take priority, including when returning from history", () =
 	events.pageshow({ persisted: true });
 	assert.equal(suggestion.hidden, true);
 	assert.equal(visit(["ru"], { saved: "ja" }).suggestion.hidden, true);
+});
+
+test("history restores the document language in the sidebar without overwriting the user's choice", () => {
+	for (const persisted of [true, false]) {
+		for (const current of ["en", "ru"]) {
+			const { selector, events, storage } = visit(["en"], { current });
+			const urls = selector.options.map(option => option.value);
+			selector.selectedIndex = selector.options.findIndex(option => option.lang === "fr");
+			events.change();
+
+			events.pageshow({ persisted });
+			assert.equal(selector.selectedOptions[0].lang, current);
+			assert.equal(storage.get("defold-language"), "fr");
+			assert.deepEqual(selector.options.map(option => option.value), urls);
+		}
+	}
 });
 
 test("dismissal lasts for the session and blocked storage is harmless", () => {

@@ -30,6 +30,10 @@
 	if (suggestion || document.documentElement.lang !== "en") {
 		rememberNavigation();
 		window.addEventListener("pageshow", (event) => {
+			// History can restore the old form selection even without the back/forward cache.
+			if (selector) {
+				selector.selectedIndex = [...selector.options].findIndex(option => option.lang === document.documentElement.lang);
+			}
 			if (!event.persisted) return;
 			rememberNavigation();
 			if (suggestion) updateSuggestion();
