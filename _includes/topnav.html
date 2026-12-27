@@ -97,10 +97,13 @@
 					<span class="theme-toggle-button-thumb"></span>
 				</span>
 			</button>
-			<script>
-				{% if localize_navigation %}{% include localize_navigation.js %}{% endif %}
-				window.DefoldTheme.syncButtons();
-			</script>
 		</div>
 	</div>
 </div>
+{%- if include.learn -%}
+	{% include learnnav.html showmenu=true theme="dark" %}
+{%- endif -%}
+<script>
+	{% if localize_navigation %}{% include localize_navigation.js %}{% endif %}
+	window.DefoldTheme.syncButtons();
+</script>

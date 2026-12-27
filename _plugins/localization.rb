@@ -88,18 +88,22 @@ module Defold
 
     private
 
-    # English-only pages share one cacheable navigation catalog. Include the
-    # published landing pages and footer FAQ, not every translated document.
+    # English-only pages share one cacheable navigation catalog. English labels
+    # let history restores undo a prior translation using the original URLs.
     def generate_navigation_catalog(site, dictionaries)
+      return if site.data["home_languages"].size < 2
+
       catalog = {}
       site.data["home_languages"].each do |home|
         locale = home["locale"]
-        next if locale == "en"
-
+        copy = dictionaries.fetch(locale)
         urls = site.data["localized_urls"][locale].select { |path, _| path.count("/") <= 1 || path == "/faq/faq" }
-        catalog[home["lang"]] = { "labels" => dictionaries.fetch(locale)["nav"], "urls" => urls }
+        catalog[home["lang"]] = {
+          "labels" => copy["nav"],
+          "learn" => copy.fetch("docs", {}).slice("learn", "manuals", "tutorials", "examples", "videos", "courses", "faq"),
+          "urls" => locale == "en" ? {} : urls
+        }
       end
-      return if catalog.empty?
 
       script = Jekyll::PageWithoutAFile.new(site, site.source, "js", "navigation-languages.js")
       script.data["layout"] = nil

@@ -61,6 +61,7 @@ class LocalizationTest < Minitest::Test
       File.open(File.join(source, "tutorials/demo.md"), "a") { |f| f.puts "\n## Properties\n\n## Properties" }
       File.open(File.join(source, "ru/tutorials/demo.md"), "a") { |f| f.puts "\n## Settings\n\n## Settings" }
       write(source, "untranslated.html", "page", "en", "Untranslated", "language: Lua")
+      write(source, "examples.html", "page_with_learnnav", "en", "Examples")
 
       Jekyll::Site.new(Jekyll.configuration(
         "source" => source, "destination" => dest, "cache_dir" => File.join(dir, "cache"),
@@ -96,6 +97,11 @@ class LocalizationTest < Minitest::Test
 
   def alternates(path)
     html(path).scan(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/).to_h
+  end
+
+  def navigation_catalog
+    script = self.class.output.fetch("/js/navigation-languages.js")
+    JSON.parse(script.delete_prefix("window.DefoldNavigation = ").delete_suffix(";\n"))
   end
 
   # Check the raw catalogs before Jekyll fills in missing strings from English.
@@ -275,14 +281,32 @@ class LocalizationTest < Minitest::Test
     refute_includes html("/ru/"), %(src="#{script}")
     refute_includes html("/search/"), %(src="#{script}")
     refute_includes html("/zh/manuals/legacy/"), %(src="#{script}")
-    catalog = JSON.parse(self.class.output.fetch(script).delete_prefix("window.DefoldNavigation = ").delete_suffix(";\n"))
-    assert_equal (SITE_LANGUAGES - ["en"]).sort, catalog.keys.sort
+    catalog = navigation_catalog
+    assert_equal SITE_LANGUAGES.sort, catalog.keys.sort
+    assert_equal "Support", catalog.dig("en", "labels", "support")
+    assert_empty catalog.dig("en", "urls")
     ukrainian = catalog.fetch("uk")
     assert_equal "Підтримка", ukrainian["labels"]["support"]
     assert_equal "/uk/", ukrainian["urls"][""]
     assert_equal "/uk/support/", ukrainian["urls"]["/support"]
     refute ukrainian["urls"].key?("/blog")
     refute ukrainian["urls"].key?("/manuals/intro")
+  end
+
+  def test_untranslated_learn_pages_localize_both_menus_before_the_content
+    page = html("/examples/")
+    %w[manuals tutorials examples videos courses faq].each do |item|
+      assert_equal 2, page.scan(%(data-learn-label="#{item}")).size, item
+    end
+    assert_includes page, 'data-learn-label="learn"'
+    assert_operator page.index('class="learnnav-mobile"'), :<, page.index("window.DefoldTheme.syncButtons()")
+    assert_operator page.index("window.DefoldTheme.syncButtons()"), :<, page.index('id="pagecontent"')
+    assert_equal 2, page.scan('action="/search"').size
+    catalog = navigation_catalog
+    assert_equal "Руководства", catalog.dig("ru", "learn", "manuals")
+    assert_equal "Manuals", catalog.dig("en", "learn", "manuals")
+    assert_equal "/ru/manuals/", catalog.dig("ru", "urls", "/manuals")
+    refute catalog["ru"]["urls"].key?("/examples")
   end
 
   def test_language_suggestions_require_a_translation_of_the_current_english_page

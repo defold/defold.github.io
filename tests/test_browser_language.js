@@ -93,9 +93,9 @@ test("dismissal lasts for the session and blocked storage is harmless", () => {
 // English-only pages keep their canonical URL and offer homepage links.
 function untranslated(storage, session = new Map()) {
 	const location = new URL("https://defold.com/assets/?tag=gui");
-	const support = Object.assign(new URL("/support", location), { dataset: { navLabel: "support" } });
+	const support = Object.assign(new URL("/support", location), { dataset: { navLabel: "support" }, textContent: "Support" });
 	const blog = new URL("/blog", location);
-	const links = ["en", "ru"].map(lang => ({
+	const links = ["en", "ru", "fr"].map(lang => ({
 		hreflang: lang, classList: { toggle: (_, active) => { if (active) menu.active = lang; } }
 	}));
 	const menu = {
@@ -110,16 +110,35 @@ function untranslated(storage, session = new Map()) {
 			return [];
 		}
 	};
+	const manuals = [0, 1].map(() => Object.assign(new URL("/manuals?x=1#intro", location), {
+		dataset: { learnLabel: "manuals" }, textContent: "Manuals"
+	}));
+	const learn = { dataset: { learnLabel: "learn" } };
+	const apiLogo = new URL("/learn", location);
+	const footerLink = new URL("/manuals", location);
+	const footer = { querySelectorAll: selector => selector === "a:not([hreflang])" ? [footerLink] : [] };
+	const scroll = { setAttribute() {} };
+	const events = {};
+	const addEventListener = (name, handler) => { events[name] = handler; };
 	const document = {
-		documentElement: { lang: "en" }, addEventListener() {},
-		querySelector: selector => selector === ".topnav-shell" ? header : null
+		documentElement: { lang: "en" }, addEventListener,
+		querySelector: selector => ({ ".topnav-shell": header, footer, "[data-scroll-top]": scroll })[selector],
+		querySelectorAll: selector => ({
+			"[data-learn-label]": [...manuals, learn], "a[data-nav-link]": [apiLogo]
+		})[selector] || []
 	};
-	const catalog = { ru: { labels: { support: "Поддержка" }, urls: { "/support": "/ru/support/" } } };
+	const catalog = {
+		en: { labels: { support: "Support" }, learn: { manuals: "Manuals", learn: "LEARN" }, urls: {} },
+		ru: { labels: { support: "Поддержка" }, learn: { manuals: "Руководства", learn: "ОБУЧЕНИЕ" },
+			urls: { "/support": "/ru/support/", "/manuals": "/ru/manuals/", "/learn": "/ru/learn/" } },
+		fr: { labels: { support: "Assistance" }, learn: { manuals: "Manuels", learn: "APPRENDRE" },
+			urls: { "/support": "/fr/support/", "/manuals": "/fr/manuals/" } }
+	};
 	navigation.runInNewContext({
-		window: { DefoldNavigation: catalog }, document, location,
+		window: { DefoldNavigation: catalog, DefoldTheme: { syncButtons() {} }, addEventListener }, document, location,
 		localStorage: browserStorage(storage), sessionStorage: browserStorage(session)
 	});
-	return { menu, support, blog, document, location };
+	return { menu, support, blog, document, location, manuals, learn, footerLink, apiLogo, events };
 }
 
 test("English-only pages retain the tab's navigation without overriding a saved preference", () => {
@@ -139,6 +158,39 @@ test("English-only pages use a saved language in a new tab and tolerate unavaila
 	assert.equal(untranslated(new Map([["defold-language", "ru"]])).support.pathname, "/ru/support/");
 	assert.equal(untranslated(new Map([["defold-language", "el"]])).support.pathname, "/support");
 	assert.equal(untranslated(null, null).support.pathname, "/support");
+});
+
+test("both Learn menus follow the tab language before DOMContentLoaded", () => {
+	const page = untranslated(new Map([["defold-language", "ru"]]));
+	assert.equal(page.learn.textContent, "ОБУЧЕНИЕ");
+	for (const link of page.manuals) {
+		assert.equal(link.textContent, "Руководства");
+		assert.equal(link.href, "https://defold.com/ru/manuals/?x=1#intro");
+	}
+});
+
+test("cached pages restore navigation from the original links across language changes", () => {
+	const session = new Map();
+	const page = untranslated(new Map(), session);
+	page.events.DOMContentLoaded?.();
+	for (const [lang, label, title, path] of [
+		["ru", "Поддержка", "Руководства", "/ru/manuals/"],
+		["fr", "Assistance", "Manuels", "/fr/manuals/"],
+		["en", "Support", "Manuals", "/manuals"]
+	]) {
+		session.set("defold-navigation-language", lang);
+		page.events.pageshow({ persisted: true });
+		assert.equal(page.menu.active, lang);
+		assert.equal(page.support.textContent, label);
+		assert.equal(page.footerLink.pathname, path);
+		assert.equal(page.apiLogo.pathname, lang === "ru" ? "/ru/learn/" : "/learn");
+		for (const link of page.manuals) {
+			assert.equal(link.textContent, title);
+			assert.equal(link.pathname, path);
+		}
+		assert.equal(page.blog.pathname, "/blog");
+		assert.equal(page.document.documentElement.lang, "en");
+	}
 });
 
 test("reopening Assets avoids a reload but still allows filter resets and new tabs", () => {

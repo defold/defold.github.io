@@ -1,3 +1,4 @@
+{%- assign learn_paths = "/manuals /tutorials /examples /videos /courses /faq/faq" | split: " " -%}
 {%- assign search_url = '/search' | localize_url: page -%}
 {%- assign results_label = page.t.docs.all_results -%}
 {%- assign results_limit = 6 -%}
@@ -15,12 +16,10 @@
 				<div class="nine columns">
 					{%- if include.showmenu -%}
 					<ul class="sidemenu">
-						<li><a href="{{ '/manuals' | localize_url: page }}" class="{% if page.url contains 'manuals' %}bold{% endif %}">{{ page.t.docs.manuals }}</a></li>
-						<li><a href="{{ '/tutorials' | localize_url: page }}" class="{% if page.url contains 'tutorials' %}bold{% endif %}">{{ page.t.docs.tutorials }}</a></li>
-						<li><a href="{{ '/examples' | localize_url: page }}" class="{% if page.url contains 'examples' %}bold{% endif %}">{{ page.t.docs.examples }}</a></li>
-						<li><a href="{{ '/videos' | localize_url: page }}" class="{% if page.url contains 'videos' %}bold{% endif %}">{{ page.t.docs.videos }}</a></li>
-						<li><a href="{{ '/courses' | localize_url: page }}" class="{% if page.url contains 'courses' %}bold{% endif %}">{{ page.t.docs.courses }}</a></li>
-						<li><a href="{{ '/faq/faq' | localize_url: page }}" class="{% if page.url contains 'faq' %}bold{% endif %}">{{ page.t.docs.faq }}</a></li>
+						{%- for path in learn_paths -%}
+						{%- assign item = path | split: "/" | last -%}
+						<li><a href="{{ path | localize_url: page }}" data-learn-label="{{ item }}" class="{% if page.url contains item %}bold{% endif %}">{{ page.t.docs[item] }}</a></li>
+						{%- endfor -%}
 						<li><a href="{{ '/codepad/' | localize_url: page }}" class="{% if page.url contains 'codepad' %}bold{% endif %}">Codepad</a></li>
 					</ul>
 					{%- else -%}
@@ -47,15 +46,13 @@
 		<div class="learnnav-mobile">
 			<details class="topnav-mobile-menu">
 				<summary class="topnav-mobile-trigger">
-					<span class="topnav-mobile-trigger-label">{{ page.t.docs.learn }}</span>
+					<span class="topnav-mobile-trigger-label" data-learn-label="learn">{{ page.t.docs.learn }}</span>
 				</summary>
 				<div class="topnav-mobile-panel">
-					<a href="{{ '/manuals' | localize_url: page }}" class="topnav-mobile-link{% if page.url contains 'manuals' %} active{% endif %}">{{ page.t.docs.manuals }}</a>
-					<a href="{{ '/tutorials' | localize_url: page }}" class="topnav-mobile-link{% if page.url contains 'tutorials' %} active{% endif %}">{{ page.t.docs.tutorials }}</a>
-					<a href="{{ '/examples' | localize_url: page }}" class="topnav-mobile-link{% if page.url contains 'examples' %} active{% endif %}">{{ page.t.docs.examples }}</a>
-					<a href="{{ '/videos' | localize_url: page }}" class="topnav-mobile-link{% if page.url contains 'videos' %} active{% endif %}">{{ page.t.docs.videos }}</a>
-					<a href="{{ '/courses' | localize_url: page }}" class="topnav-mobile-link{% if page.url contains 'courses' %} active{% endif %}">{{ page.t.docs.courses }}</a>
-					<a href="{{ '/faq/faq' | localize_url: page }}" class="topnav-mobile-link{% if page.url contains 'faq' %} active{% endif %}">{{ page.t.docs.faq }}</a>
+					{%- for path in learn_paths -%}
+					{%- assign item = path | split: "/" | last -%}
+					<a href="{{ path | localize_url: page }}" data-learn-label="{{ item }}" class="topnav-mobile-link{% if page.url contains item %} active{% endif %}">{{ page.t.docs[item] }}</a>
+					{%- endfor -%}
 					<a href="{{ '/codepad/' | localize_url: page }}" class="topnav-mobile-link{% if page.url contains 'codepad' %} active{% endif %}">Codepad ↗</a>
 					<form action="{{ search_url }}" class="learnnav-mobile-search learnnav-search-form pagefind-nav-search" data-pagefind-nav-search data-pagefind-search-instance="learnnav-search-mobile" data-pagefind-ignore role="search">
 						{% include catalog_search_field.html id="learnnav-search-mobile" name="q" wrapper_class="learnnav-search-field" data_attribute_name="data-pagefind-nav-search-input" placeholder=page.t.docs.search aria_label=page.t.docs.search_label %}
