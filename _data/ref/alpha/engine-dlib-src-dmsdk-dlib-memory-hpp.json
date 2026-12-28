@@ -1,17 +1,19 @@
 {
     "elements": [
         {
-            "brief": "Frees a block of memory that was allocated with dm...",
-            "description": "Frees a block of memory that was allocated with dmMemory::AlignedMalloc",
+            "brief": "Frees a block from dmMemory::AlignedMalloc.",
+            "description": "Frees a block from dmMemory::AlignedMalloc.",
             "error": "",
             "examples": "",
             "language": "",
             "members": [],
             "name": "AlignedFree",
-            "notes": [],
+            "notes": [
+                "Deprecated. Use ::AlignedFree(memptr) instead."
+            ],
             "parameters": [
                 {
-                    "doc": "A pointer to the memory block that was returned by dmMemory::AlignedMalloc",
+                    "doc": "A pointer to the aligned block. Null is allowed.",
                     "is_optional": "False",
                     "name": "memptr",
                     "types": [
@@ -32,7 +34,9 @@
             "language": "",
             "members": [],
             "name": "AlignedMalloc",
-            "notes": [],
+            "notes": [
+                "Deprecated. Use AlignedAlloc(alignment, size) and check the returned pointer for null."
+            ],
             "parameters": [
                 {
                     "doc": "Pointer to a void* where the allocated pointer address should be stored.",
@@ -108,14 +112,14 @@
     "info": {
         "api_language": "C++",
         "brief": "Memory API documentation",
-        "description": "Memory allocation functions",
-        "description_html": "<p>Memory allocation functions</p>",
-        "file": "memory.h",
-        "include": "dmsdk/dlib/memory.h",
+        "description": "Legacy aligned allocation functions. Use AlignedAlloc and AlignedFree from <dmsdk/dlib/memory.h>.",
+        "description_html": "<p>Legacy aligned allocation functions. Use AlignedAlloc and AlignedFree from <dmsdk/dlib/memory.h>.</p>",
+        "file": "memory.hpp",
+        "include": "dmsdk/dlib/memory.hpp",
         "name": "Memory",
         "namespace": "dmMemory",
         "notes": [],
-        "path": "engine/dlib/src/dmsdk/dlib/memory.h",
+        "path": "engine/dlib/src/dmsdk/dlib/memory.hpp",
         "type": "Defold C++"
     }
 }

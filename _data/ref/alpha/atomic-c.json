@@ -187,6 +187,38 @@
             "type": "FUNCTION"
         },
         {
+            "brief": "load an integer with acquire ordering",
+            "description": "Observes data published by a matching dmAtomicStoreRelease32.",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "dmAtomicLoadAcquire32",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "Address to read.",
+                    "is_optional": "False",
+                    "name": "ptr",
+                    "types": [
+                        "int32_atomic_t*"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [
+                {
+                    "doc": "Current value.",
+                    "name": "value",
+                    "types": [
+                        "int32_t"
+                    ]
+                }
+            ],
+            "tparams": [],
+            "type": "FUNCTION"
+        },
+        {
             "brief": "Atomic set (or exchange) of an int32_atomic_t.",
             "description": "Atomic set (or exchange) of an int32_atomic_t.",
             "error": "",
@@ -223,6 +255,38 @@
                     ]
                 }
             ],
+            "tparams": [],
+            "type": "FUNCTION"
+        },
+        {
+            "brief": "store an integer with release ordering",
+            "description": "Publishes preceding writes to readers using dmAtomicLoadAcquire32.",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "dmAtomicStoreRelease32",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "Address to update.",
+                    "is_optional": "False",
+                    "name": "ptr",
+                    "types": [
+                        "int32_atomic_t*"
+                    ]
+                },
+                {
+                    "doc": "Value to store.",
+                    "is_optional": "False",
+                    "name": "value",
+                    "types": [
+                        "int32_t"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [],
             "tparams": [],
             "type": "FUNCTION"
         },

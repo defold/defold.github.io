@@ -2714,11 +2714,11 @@
     {
         "api_language": "Lua",
         "branch": "alpha",
-        "filename": "extension-spine_gui",
+        "filename": "extension-spine_resource",
         "name": "extension-spine",
-        "namespace": "gui",
+        "namespace": "resource",
         "type": "Extension",
-        "url": "/extension-spine/gui_api"
+        "url": "/extension-spine/resource_api"
     },
     {
         "api_language": "Lua",
@@ -2732,20 +2732,20 @@
     {
         "api_language": "Lua",
         "branch": "alpha",
-        "filename": "extension-spine_resource",
-        "name": "extension-spine",
-        "namespace": "resource",
-        "type": "Extension",
-        "url": "/extension-spine/resource_api"
-    },
-    {
-        "api_language": "Lua",
-        "branch": "beta",
         "filename": "extension-spine_gui",
         "name": "extension-spine",
         "namespace": "gui",
         "type": "Extension",
         "url": "/extension-spine/gui_api"
+    },
+    {
+        "api_language": "Lua",
+        "branch": "beta",
+        "filename": "extension-spine_resource",
+        "name": "extension-spine",
+        "namespace": "resource",
+        "type": "Extension",
+        "url": "/extension-spine/resource_api"
     },
     {
         "api_language": "Lua",
@@ -2759,20 +2759,20 @@
     {
         "api_language": "Lua",
         "branch": "beta",
-        "filename": "extension-spine_resource",
-        "name": "extension-spine",
-        "namespace": "resource",
-        "type": "Extension",
-        "url": "/extension-spine/resource_api"
-    },
-    {
-        "api_language": "Lua",
-        "branch": "stable",
         "filename": "extension-spine_gui",
         "name": "extension-spine",
         "namespace": "gui",
         "type": "Extension",
         "url": "/extension-spine/gui_api"
+    },
+    {
+        "api_language": "Lua",
+        "branch": "stable",
+        "filename": "extension-spine_resource",
+        "name": "extension-spine",
+        "namespace": "resource",
+        "type": "Extension",
+        "url": "/extension-spine/resource_api"
     },
     {
         "api_language": "Lua",
@@ -2786,11 +2786,11 @@
     {
         "api_language": "Lua",
         "branch": "stable",
-        "filename": "extension-spine_resource",
+        "filename": "extension-spine_gui",
         "name": "extension-spine",
-        "namespace": "resource",
+        "namespace": "gui",
         "type": "Extension",
-        "url": "/extension-spine/resource_api"
+        "url": "/extension-spine/gui_api"
     },
     {
         "api_language": "Lua",
@@ -4415,13 +4415,46 @@
     {
         "api_language": "C++",
         "branch": "alpha",
+        "file": "memprofile.hpp",
+        "filename": "engine-dlib-src-dmsdk-dlib-memprofile-hpp",
+        "name": "Memory scope macros",
+        "namespace": "Memoryscopemacros",
+        "path": "engine/dlib/src/dmsdk/dlib/memprofile.hpp",
+        "type": "Defold C++",
+        "url": "/ref/alpha/engine-dlib-src-dmsdk-dlib-memprofile-hpp"
+    },
+    {
+        "api_language": "C",
+        "branch": "alpha",
+        "file": "memprofile.h",
+        "filename": "memoryscopes-c",
+        "name": "Memory scopes",
+        "namespace": "Memoryscopes",
+        "path": "engine/dlib/src/dmsdk/dlib/memprofile.h",
+        "type": "Defold C",
+        "url": "/ref/alpha/memoryscopes-c"
+    },
+    {
+        "api_language": "C",
+        "branch": "alpha",
         "file": "memory.h",
-        "filename": "engine-dlib-src-dmsdk-dlib-memory-h",
+        "filename": "memory-c",
+        "name": "Memory",
+        "namespace": "Memory",
+        "path": "engine/dlib/src/dmsdk/dlib/memory.h",
+        "type": "Defold C",
+        "url": "/ref/alpha/memory-c"
+    },
+    {
+        "api_language": "C++",
+        "branch": "alpha",
+        "file": "memory.hpp",
+        "filename": "engine-dlib-src-dmsdk-dlib-memory-hpp",
         "name": "Memory",
         "namespace": "dmMemory",
-        "path": "engine/dlib/src/dmsdk/dlib/memory.h",
+        "path": "engine/dlib/src/dmsdk/dlib/memory.hpp",
         "type": "Defold C++",
-        "url": "/ref/alpha/engine-dlib-src-dmsdk-dlib-memory-h"
+        "url": "/ref/alpha/engine-dlib-src-dmsdk-dlib-memory-hpp"
     },
     {
         "api_language": "C++",

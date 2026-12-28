@@ -1,9 +1,9 @@
 ---
 layout: api
 branch: alpha
-ref: engine-dlib-src-dmsdk-dlib-memory-h
-api_language: C++
+ref: memory-c
+api_language: C
 title: API reference (Memory)
-type: Defold C++
+type: Defold C
 ---
 {% include anchor_headings.html html=content %}

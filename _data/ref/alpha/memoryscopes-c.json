@@ -1,0 +1,207 @@
+{
+    "elements": [
+        {
+            "brief": "handle to a registered memory scope",
+            "description": "Handles remain valid for the lifetime of the process. Zero denotes Unscoped.",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "HMemoryScope",
+            "notes": [],
+            "parameters": [],
+            "replaces": "",
+            "returnvalues": [],
+            "tparams": [],
+            "type": "TYPEDEF"
+        },
+        {
+            "brief": "begin a child scope",
+            "description": "Pair each call with MemoryScopeEnd on the same thread, including on early return.",
+            "error": "",
+            "examples": "<div class=\"codehilite\"><pre><span></span><code><span class=\"n\">HMemoryScope</span><span class=\"w\"> </span><span class=\"n\">previous</span><span class=\"w\"> </span><span class=\"o\">=</span><span class=\"w\"> </span><span class=\"n\">MemoryScopeBegin</span><span class=\"p\">(</span><span class=\"s\">&quot;Decoder&quot;</span><span class=\"p\">);</span><span class=\"w\"></span>\n<span class=\"n\">DecodeImage</span><span class=\"p\">(</span><span class=\"n\">data</span><span class=\"p\">);</span><span class=\"w\"></span>\n<span class=\"n\">MemoryScopeEnd</span><span class=\"p\">(</span><span class=\"n\">previous</span><span class=\"p\">);</span><span class=\"w\"></span>\n</code></pre></div>",
+            "language": "",
+            "members": [],
+            "name": "MemoryScopeBegin",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "Local name under the current scope.",
+                    "is_optional": "False",
+                    "name": "name",
+                    "types": [
+                        "const char*"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [
+                {
+                    "doc": "Previous scope to pass to MemoryScopeEnd.",
+                    "name": "previous",
+                    "types": [
+                        "HMemoryScope"
+                    ]
+                }
+            ],
+            "tparams": [],
+            "type": "FUNCTION"
+        },
+        {
+            "brief": "begin a previously registered scope",
+            "description": "Select an absolute path independent of the current thread's active scope.",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "MemoryScopeBeginHandle",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "Handle returned by MemoryScopeRegister or MemoryScopeGetCurrent.",
+                    "is_optional": "False",
+                    "name": "scope",
+                    "types": [
+                        "HMemoryScope"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [
+                {
+                    "doc": "Previous scope to pass to MemoryScopeEnd.",
+                    "name": "previous",
+                    "types": [
+                        "HMemoryScope"
+                    ]
+                }
+            ],
+            "tparams": [],
+            "type": "FUNCTION"
+        },
+        {
+            "brief": "restore the previous memory scope",
+            "description": "End nested scopes in reverse order.",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "MemoryScopeEnd",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "Handle returned by MemoryScopeBegin or MemoryScopeBeginHandle.",
+                    "is_optional": "False",
+                    "name": "previous",
+                    "types": [
+                        "HMemoryScope"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [],
+            "tparams": [],
+            "type": "FUNCTION"
+        },
+        {
+            "brief": "get the active memory scope",
+            "description": "get the active memory scope",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "MemoryScopeGetCurrent",
+            "notes": [],
+            "parameters": [],
+            "replaces": "",
+            "returnvalues": [
+                {
+                    "doc": "Current thread's scope or zero if disabled.",
+                    "name": "handle",
+                    "types": [
+                        "HMemoryScope"
+                    ]
+                }
+            ],
+            "tparams": [],
+            "type": "FUNCTION"
+        },
+        {
+            "brief": "check if the engine is tracking memory scopes",
+            "description": "check if the engine is tracking memory scopes",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "MemoryScopeIsEnabled",
+            "notes": [],
+            "parameters": [],
+            "replaces": "",
+            "returnvalues": [
+                {
+                    "doc": "True while collecting allocations.",
+                    "name": "enabled",
+                    "types": [
+                        "bool"
+                    ]
+                }
+            ],
+            "tparams": [],
+            "type": "FUNCTION"
+        },
+        {
+            "brief": "register a reusable memory scope",
+            "description": "The registry copies the name and returns the same handle for repeated\nregistrations of a path. Use a bounded set of names. The path separator\n'/' is reserved and cannot appear in a local name.",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "MemoryScopeRegister",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "Parent handle or zero for a root.",
+                    "is_optional": "False",
+                    "name": "parent",
+                    "types": [
+                        "HMemoryScope"
+                    ]
+                },
+                {
+                    "doc": "Local name of the scope.",
+                    "is_optional": "False",
+                    "name": "name",
+                    "types": [
+                        "const char*"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [
+                {
+                    "doc": "Registered handle or zero if unavailable.",
+                    "name": "handle",
+                    "types": [
+                        "HMemoryScope"
+                    ]
+                }
+            ],
+            "tparams": [],
+            "type": "FUNCTION"
+        }
+    ],
+    "format_version": 2,
+    "info": {
+        "api_language": "C",
+        "brief": "Memory scopes",
+        "description": "Tag native allocations on the current thread. Enable Detailed Memory in\nthe profiler settings of game.project to collect allocations in a debug build.",
+        "description_html": "<p>Tag native allocations on the current thread. Enable Detailed Memory in\nthe profiler settings of game.project to collect allocations in a debug build.</p>",
+        "file": "memprofile.h",
+        "include": "dmsdk/dlib/memprofile.h",
+        "name": "Memory scopes",
+        "namespace": "Memoryscopes",
+        "notes": [],
+        "path": "engine/dlib/src/dmsdk/dlib/memprofile.h",
+        "type": "Defold C"
+    }
+}

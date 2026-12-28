@@ -276,6 +276,36 @@
             "type": "FUNCTION"
         },
         {
+            "brief": "show or hide memory in the on-screen profiler",
+            "description": "The Memory section and the memory readings in the minimized header are visible by default.\nThis also applies to recorded frames.\nThe setting leaves allocation tracking and other profiler reports unchanged.",
+            "error": "",
+            "examples": "<div class=\"codehilite\"><pre><span></span><code><span class=\"n\">profiler</span><span class=\"p\">.</span><span class=\"n\">enable_ui</span><span class=\"p\">(</span><span class=\"kc\">true</span><span class=\"p\">)</span>\n<span class=\"n\">profiler</span><span class=\"p\">.</span><span class=\"n\">set_ui_memory_visible</span><span class=\"p\">(</span><span class=\"kc\">false</span><span class=\"p\">)</span>\n</code></pre></div>",
+            "language": "",
+            "members": [],
+            "name": "profiler.set_ui_memory_visible",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "whether to show the Memory section",
+                    "is_optional": "False",
+                    "name": "visible",
+                    "types": [
+                        "boolean"
+                    ],
+                    "types_html": [
+                        "<a href=\"../../../manuals/lua/#variables-and-data-types\">boolean</a>"
+                    ],
+                    "types_table_html": [
+                        "<a href=\"../../../manuals/lua/#variables-and-data-types\">boolean</a>"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [],
+            "tparams": [],
+            "type": "FUNCTION"
+        },
+        {
             "brief": "sets the the on-screen profiler ui mode",
             "description": "Set the on-screen profile mode - run, pause, record or show peak frame",
             "error": "",
@@ -297,6 +327,36 @@
                     ],
                     "types_table_html": [
                         "<a href=\"#profiler.MODE\">profiler.MODE</a>"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [],
+            "tparams": [],
+            "type": "FUNCTION"
+        },
+        {
+            "brief": "show or hide properties in the on-screen profiler",
+            "description": "The Properties section is visible by default. Hiding it leaves Memory and\nthe frame header visible. This also applies to recorded frames.",
+            "error": "",
+            "examples": "<div class=\"codehilite\"><pre><span></span><code><span class=\"n\">profiler</span><span class=\"p\">.</span><span class=\"n\">enable_ui</span><span class=\"p\">(</span><span class=\"kc\">true</span><span class=\"p\">)</span>\n<span class=\"n\">profiler</span><span class=\"p\">.</span><span class=\"n\">set_ui_properties_visible</span><span class=\"p\">(</span><span class=\"kc\">false</span><span class=\"p\">)</span>\n</code></pre></div>",
+            "language": "",
+            "members": [],
+            "name": "profiler.set_ui_properties_visible",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "whether to show the Properties section",
+                    "is_optional": "False",
+                    "name": "visible",
+                    "types": [
+                        "boolean"
+                    ],
+                    "types_html": [
+                        "<a href=\"../../../manuals/lua/#variables-and-data-types\">boolean</a>"
+                    ],
+                    "types_table_html": [
+                        "<a href=\"../../../manuals/lua/#variables-and-data-types\">boolean</a>"
                     ]
                 }
             ],
@@ -377,7 +437,7 @@
                     "name": "profiler.VIEW_MODE_FULL"
                 },
                 {
-                    "doc": "hide the sample timeline and keep the profiler header visible",
+                    "doc": "show only the header with FPS, frame times, draw calls, available memory readings when enabled, and profiler mode",
                     "name": "profiler.VIEW_MODE_MINIMIZED"
                 }
             ],
