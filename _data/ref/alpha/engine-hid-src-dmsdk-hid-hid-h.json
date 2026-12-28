@@ -89,6 +89,126 @@
             "type": "FUNCTION"
         },
         {
+            "brief": "Deletes a virtual gamepad and invalidates its handle.",
+            "description": "Deletes a virtual gamepad and invalidates its handle.",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "DeleteVirtualGamepad",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "owning HID context",
+                    "is_optional": "False",
+                    "name": "context",
+                    "types": [
+                        "dmHID::HContext"
+                    ]
+                },
+                {
+                    "doc": "virtual gamepad handle",
+                    "is_optional": "False",
+                    "name": "gamepad",
+                    "types": [
+                        "dmHID::HGamepad"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [
+                {
+                    "doc": "true if the context owned and deleted the virtual gamepad",
+                    "name": "deleted",
+                    "types": [
+                        "bool"
+                    ]
+                }
+            ],
+            "tparams": [],
+            "type": "FUNCTION"
+        },
+        {
+            "brief": "Deletes a virtual keyboard and invalidates its handle.",
+            "description": "Deletes a virtual keyboard and invalidates its handle.",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "DeleteVirtualKeyboard",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "owning HID context",
+                    "is_optional": "False",
+                    "name": "context",
+                    "types": [
+                        "dmHID::HContext"
+                    ]
+                },
+                {
+                    "doc": "virtual keyboard handle",
+                    "is_optional": "False",
+                    "name": "keyboard",
+                    "types": [
+                        "dmHID::HKeyboard"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [
+                {
+                    "doc": "true if the context owned and deleted the virtual keyboard",
+                    "name": "deleted",
+                    "types": [
+                        "bool"
+                    ]
+                }
+            ],
+            "tparams": [],
+            "type": "FUNCTION"
+        },
+        {
+            "brief": "Deletes a virtual mouse and invalidates its handle.",
+            "description": "Deletes a virtual mouse and invalidates its handle.",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "DeleteVirtualMouse",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "owning HID context",
+                    "is_optional": "False",
+                    "name": "context",
+                    "types": [
+                        "dmHID::HContext"
+                    ]
+                },
+                {
+                    "doc": "virtual mouse handle",
+                    "is_optional": "False",
+                    "name": "mouse",
+                    "types": [
+                        "dmHID::HMouse"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [
+                {
+                    "doc": "true if the context owned and deleted the virtual mouse",
+                    "name": "deleted",
+                    "types": [
+                        "bool"
+                    ]
+                }
+            ],
+            "tparams": [],
+            "type": "FUNCTION"
+        },
+        {
             "brief": "HID context handle",
             "description": "HID context handle",
             "error": "",
@@ -239,6 +359,21 @@
             "type": "CONSTANT"
         },
         {
+            "brief": "Device name buffer size in bytes including the terminating zero.",
+            "description": "Device name buffer size in bytes including the terminating zero.",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "dmHID::MAX_DEVICE_NAME_LENGTH",
+            "notes": [],
+            "parameters": [],
+            "replaces": "",
+            "returnvalues": [],
+            "tparams": [],
+            "type": "CONSTANT"
+        },
+        {
             "brief": "Maximum number of gamepad axis supported",
             "description": "Maximum number of gamepad axis supported",
             "error": "",
@@ -269,28 +404,13 @@
             "type": "CONSTANT"
         },
         {
-            "brief": "Maximum number of gamepads supported",
-            "description": "Maximum number of gamepads supported",
+            "brief": "Maximum number of native gamepads supported",
+            "description": "Maximum number of native gamepads supported",
             "error": "",
             "examples": "",
             "language": "",
             "members": [],
             "name": "dmHID::MAX_GAMEPAD_COUNT [type: uint32_t]",
-            "notes": [],
-            "parameters": [],
-            "replaces": "",
-            "returnvalues": [],
-            "tparams": [],
-            "type": "CONSTANT"
-        },
-        {
-            "brief": "max number of characters for a guid",
-            "description": "max number of characters for a guid",
-            "error": "",
-            "examples": "",
-            "language": "",
-            "members": [],
-            "name": "dmHID::MAX_GAMEPAD_GUID_LENGTH",
             "notes": [],
             "parameters": [],
             "replaces": "",
@@ -329,8 +449,23 @@
             "type": "CONSTANT"
         },
         {
-            "brief": "Maximum number of keyboards supported",
-            "description": "Maximum number of keyboards supported",
+            "brief": "Gamepad name buffer size in bytes including the terminating zero.",
+            "description": "Gamepad name buffer size in bytes including the terminating zero.",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "dmHID::MAX_GAMEPAD_NAME_LENGTH",
+            "notes": [],
+            "parameters": [],
+            "replaces": "",
+            "returnvalues": [],
+            "tparams": [],
+            "type": "CONSTANT"
+        },
+        {
+            "brief": "Maximum number of native keyboards supported",
+            "description": "Maximum number of native keyboards supported",
             "error": "",
             "examples": "",
             "language": "",
@@ -344,8 +479,8 @@
             "type": "CONSTANT"
         },
         {
-            "brief": "Maximum number of mice supported",
-            "description": "Maximum number of mice supported",
+            "brief": "Maximum number of native mice supported",
+            "description": "Maximum number of native mice supported",
             "error": "",
             "examples": "",
             "language": "",
@@ -665,8 +800,8 @@
             "type": "FUNCTION"
         },
         {
-            "brief": "Retrieves the platform-specific device name of a g...",
-            "description": "Retrieves the platform-specific device name of a given gamepad.",
+            "brief": "Gets the name of a virtual gamepad or the platform...",
+            "description": "Gets the name of a virtual gamepad or the platform-specific name of a native gamepad.",
             "error": "",
             "examples": "",
             "language": "",
@@ -793,6 +928,46 @@
             "type": "FUNCTION"
         },
         {
+            "brief": "Checks whether a key was down when the keyboard packet was captured.",
+            "description": "Checks whether a key was down when the keyboard packet was captured.",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "GetKey",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "packet from <code>dmHID::GetKeyboardPacket</code>",
+                    "is_optional": "False",
+                    "name": "packet",
+                    "types": [
+                        "dmHID::KeyboardPacket*"
+                    ]
+                },
+                {
+                    "doc": "key to check",
+                    "is_optional": "False",
+                    "name": "key",
+                    "types": [
+                        "dmHID::Key"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [
+                {
+                    "doc": "true if the key was down",
+                    "name": "down",
+                    "types": [
+                        "bool"
+                    ]
+                }
+            ],
+            "tparams": [],
+            "type": "FUNCTION"
+        },
+        {
             "brief": "gets a keyboard handle",
             "description": "gets a keyboard handle",
             "error": "",
@@ -826,6 +1001,86 @@
                     "name": "keyboard",
                     "types": [
                         "dmHID::HKeyboard"
+                    ]
+                }
+            ],
+            "tparams": [],
+            "type": "FUNCTION"
+        },
+        {
+            "brief": "Gets the name of a virtual keyboard or an empty string for a native keyboard.",
+            "description": "Gets the name of a virtual keyboard or an empty string for a native keyboard.",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "GetKeyboardDeviceName",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "owning HID context",
+                    "is_optional": "False",
+                    "name": "context",
+                    "types": [
+                        "dmHID::HContext"
+                    ]
+                },
+                {
+                    "doc": "keyboard handle",
+                    "is_optional": "False",
+                    "name": "keyboard",
+                    "types": [
+                        "dmHID::HKeyboard"
+                    ]
+                },
+                {
+                    "doc": "output buffer of size dmHID::MAX_DEVICE_NAME_LENGTH",
+                    "is_optional": "False",
+                    "name": "device_name",
+                    "types": [
+                        "char*"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [],
+            "tparams": [],
+            "type": "FUNCTION"
+        },
+        {
+            "brief": "Copies the current key state of a native or virtual keyboard.",
+            "description": "Copies the current key state of a native or virtual keyboard.",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "GetKeyboardPacket",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "keyboard handle",
+                    "is_optional": "False",
+                    "name": "keyboard",
+                    "types": [
+                        "dmHID::HKeyboard"
+                    ]
+                },
+                {
+                    "doc": "output packet, unchanged on failure",
+                    "is_optional": "False",
+                    "name": "out_packet",
+                    "types": [
+                        "dmHID::KeyboardPacket*"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [
+                {
+                    "doc": "true if the keyboard is connected and the packet was copied",
+                    "name": "success",
+                    "types": [
+                        "bool"
                     ]
                 }
             ],
@@ -913,6 +1168,46 @@
             "type": "FUNCTION"
         },
         {
+            "brief": "Gets the name of a virtual mouse or an empty string for a native mouse.",
+            "description": "Gets the name of a virtual mouse or an empty string for a native mouse.",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "GetMouseDeviceName",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "owning HID context",
+                    "is_optional": "False",
+                    "name": "context",
+                    "types": [
+                        "dmHID::HContext"
+                    ]
+                },
+                {
+                    "doc": "mouse handle",
+                    "is_optional": "False",
+                    "name": "mouse",
+                    "types": [
+                        "dmHID::HMouse"
+                    ]
+                },
+                {
+                    "doc": "output buffer of size dmHID::MAX_DEVICE_NAME_LENGTH",
+                    "is_optional": "False",
+                    "name": "device_name",
+                    "types": [
+                        "char*"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [],
+            "tparams": [],
+            "type": "FUNCTION"
+        },
+        {
             "brief": "Obtain a mouse packet reflecting the current input...",
             "description": "Obtain a mouse packet reflecting the current input state of a HID context.",
             "error": "",
@@ -986,6 +1281,126 @@
                     "name": "device",
                     "types": [
                         "dmHID::HTouchDevice"
+                    ]
+                }
+            ],
+            "tparams": [],
+            "type": "FUNCTION"
+        },
+        {
+            "brief": "Gets a virtual gamepad by index.",
+            "description": "Gets a virtual gamepad by index.",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "GetVirtualGamepad",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "owning HID context",
+                    "is_optional": "False",
+                    "name": "context",
+                    "types": [
+                        "dmHID::HContext"
+                    ]
+                },
+                {
+                    "doc": "zero-based virtual gamepad index",
+                    "is_optional": "False",
+                    "name": "index",
+                    "types": [
+                        "uint32_t"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [
+                {
+                    "doc": "gamepad handle or dmHID::INVALID_GAMEPAD_HANDLE",
+                    "name": "gamepad",
+                    "types": [
+                        "dmHID::HGamepad"
+                    ]
+                }
+            ],
+            "tparams": [],
+            "type": "FUNCTION"
+        },
+        {
+            "brief": "Gets a virtual keyboard by index.",
+            "description": "Gets a virtual keyboard by index.",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "GetVirtualKeyboard",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "owning HID context",
+                    "is_optional": "False",
+                    "name": "context",
+                    "types": [
+                        "dmHID::HContext"
+                    ]
+                },
+                {
+                    "doc": "zero-based virtual keyboard index",
+                    "is_optional": "False",
+                    "name": "index",
+                    "types": [
+                        "uint32_t"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [
+                {
+                    "doc": "keyboard handle or dmHID::INVALID_KEYBOARD_HANDLE",
+                    "name": "keyboard",
+                    "types": [
+                        "dmHID::HKeyboard"
+                    ]
+                }
+            ],
+            "tparams": [],
+            "type": "FUNCTION"
+        },
+        {
+            "brief": "Gets a virtual mouse by index.",
+            "description": "Gets a virtual mouse by index.",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "GetVirtualMouse",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "owning HID context",
+                    "is_optional": "False",
+                    "name": "context",
+                    "types": [
+                        "dmHID::HContext"
+                    ]
+                },
+                {
+                    "doc": "zero-based virtual mouse index",
+                    "is_optional": "False",
+                    "name": "index",
+                    "types": [
+                        "uint32_t"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [
+                {
+                    "doc": "mouse handle or dmHID::INVALID_MOUSE_HANDLE",
+                    "name": "mouse",
+                    "types": [
+                        "dmHID::HMouse"
                     ]
                 }
             ],
@@ -1810,6 +2225,126 @@
             "type": "STRUCT"
         },
         {
+            "brief": "Creates a virtual gamepad with raw buttons, axes and hats.",
+            "description": "The first packet reports a connection. Virtual gamepads have no hardware\nGUID, platform user or driver mapping and do not trigger native connection callbacks.",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "NewVirtualGamepad",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "owning HID context",
+                    "is_optional": "False",
+                    "name": "context",
+                    "types": [
+                        "dmHID::HContext"
+                    ]
+                },
+                {
+                    "doc": "device name. Pass 0 or an empty string for \"Virtual Gamepad\".",
+                    "is_optional": "False",
+                    "name": "name",
+                    "types": [
+                        "const char*"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [
+                {
+                    "doc": "virtual gamepad handle",
+                    "name": "gamepad",
+                    "types": [
+                        "dmHID::HGamepad"
+                    ]
+                }
+            ],
+            "tparams": [],
+            "type": "FUNCTION"
+        },
+        {
+            "brief": "Creates a virtual keyboard.",
+            "description": "Use <code>dmHID::SetKey</code> to press or release keys on this keyboard.",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "NewVirtualKeyboard",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "owning HID context",
+                    "is_optional": "False",
+                    "name": "context",
+                    "types": [
+                        "dmHID::HContext"
+                    ]
+                },
+                {
+                    "doc": "device name. Pass 0 or an empty string for \"Virtual Keyboard\".",
+                    "is_optional": "False",
+                    "name": "name",
+                    "types": [
+                        "const char*"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [
+                {
+                    "doc": "virtual keyboard handle",
+                    "name": "keyboard",
+                    "types": [
+                        "dmHID::HKeyboard"
+                    ]
+                }
+            ],
+            "tparams": [],
+            "type": "FUNCTION"
+        },
+        {
+            "brief": "Creates a virtual mouse with its own cursor, buttons and wheel.",
+            "description": "Creates a virtual mouse with its own cursor, buttons and wheel.",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "NewVirtualMouse",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "owning HID context",
+                    "is_optional": "False",
+                    "name": "context",
+                    "types": [
+                        "dmHID::HContext"
+                    ]
+                },
+                {
+                    "doc": "device name. Pass 0 or an empty string for \"Virtual Mouse\".",
+                    "is_optional": "False",
+                    "name": "name",
+                    "types": [
+                        "const char*"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [
+                {
+                    "doc": "virtual mouse handle",
+                    "name": "mouse",
+                    "types": [
+                        "dmHID::HMouse"
+                    ]
+                }
+            ],
+            "tparams": [],
+            "type": "FUNCTION"
+        },
+        {
             "brief": "touch phase enumeration",
             "description": "touch phase enumeration",
             "error": "",
@@ -1933,6 +2468,46 @@
             "type": "FUNCTION"
         },
         {
+            "brief": "Sets the direction of a gamepad hat.",
+            "description": "Sets the direction of a gamepad hat.",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "SetGamepadHat",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "gamepad handle",
+                    "is_optional": "False",
+                    "name": "gamepad",
+                    "types": [
+                        "dmHID::HGamepad"
+                    ]
+                },
+                {
+                    "doc": "hat index in the range [0, dmHID::MAX_GAMEPAD_HAT_COUNT)",
+                    "is_optional": "False",
+                    "name": "hat",
+                    "types": [
+                        "uint32_t"
+                    ]
+                },
+                {
+                    "doc": "direction bitmask (up 1, right 2, down 4, left 8). Use 0 for centered.",
+                    "is_optional": "False",
+                    "name": "value",
+                    "types": [
+                        "uint8_t"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [],
+            "tparams": [],
+            "type": "FUNCTION"
+        },
+        {
             "brief": "Sets the state of a key.",
             "description": "Sets the state of a key.",
             "error": "",
@@ -1943,7 +2518,7 @@
             "notes": [],
             "parameters": [
                 {
-                    "doc": "context handle",
+                    "doc": "keyboard handle",
                     "is_optional": "False",
                     "name": "keyboard",
                     "types": [
@@ -2159,13 +2734,13 @@
     "format_version": 2,
     "info": {
         "api_language": "C++",
-        "brief": "Hid API documentation",
-        "description": "Used to add input to the engine",
-        "description_html": "<p>Used to add input to the engine</p>",
+        "brief": "HID API documentation",
+        "description": "Read and set input device state from native extensions.\n\nVirtual keyboards, mice and gamepads have their own input state. They connect\nimmediately and retain their state across platform polls. Use the same setters\nas for native devices. Virtual devices are separate from native device slots\nand do not automatically generate input actions.\n\nThe HID context owns its virtual devices. Each handle remains valid until\nthe device or its context is deleted. Enumerate each device type from index\nzero until the first invalid handle. Removing a device can change indices.\n\nVirtual devices copy their UTF-8 names at creation. Names may be shared and\nare truncated at a character boundary to fit in dmHID::MAX_DEVICE_NAME_LENGTH\nbytes including the terminating zero. Use handles to identify devices.",
+        "description_html": "<p>Read and set input device state from native extensions.</p>\n<p>Virtual keyboards, mice and gamepads have their own input state. They connect\nimmediately and retain their state across platform polls. Use the same setters\nas for native devices. Virtual devices are separate from native device slots\nand do not automatically generate input actions.</p>\n<p>The HID context owns its virtual devices. Each handle remains valid until\nthe device or its context is deleted. Enumerate each device type from index\nzero until the first invalid handle. Removing a device can change indices.</p>\n<p>Virtual devices copy their UTF-8 names at creation. Names may be shared and\nare truncated at a character boundary to fit in dmHID::MAX_DEVICE_NAME_LENGTH\nbytes including the terminating zero. Use handles to identify devices.</p>",
         "file": "hid.h",
         "include": "dmsdk/hid/hid.h",
         "name": "Hid",
-        "namespace": "dmHid",
+        "namespace": "dmHID",
         "notes": [],
         "path": "engine/hid/src/dmsdk/hid/hid.h",
         "type": "Defold C++"
