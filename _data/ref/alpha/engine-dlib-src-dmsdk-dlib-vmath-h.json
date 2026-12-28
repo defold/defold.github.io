@@ -1,6 +1,38 @@
 {
     "elements": [
         {
+            "brief": "Invert an affine matrix, including non-uniform scale and shear.",
+            "description": "Invert an affine matrix, including non-uniform scale and shear.",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "AffineInverse",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "matrix with bottom row (0, 0, 0, 1)",
+                    "is_optional": "False",
+                    "name": "m",
+                    "types": [
+                        "Matrix4"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [
+                {
+                    "doc": "inverse matrix",
+                    "name": "r",
+                    "types": [
+                        "Matrix4"
+                    ]
+                }
+            ],
+            "tparams": [],
+            "type": "FUNCTION"
+        },
+        {
             "brief": "post multiply scale",
             "description": "post multiply scale",
             "error": "",
@@ -74,6 +106,78 @@
                     "name": "v",
                     "types": [
                         "Vector3"
+                    ]
+                }
+            ],
+            "tparams": [],
+            "type": "FUNCTION"
+        },
+        {
+            "brief": "Determinant of a 4x4 matrix.",
+            "description": "Determinant of a 4x4 matrix.",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "Determinant",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "the matrix",
+                    "is_optional": "False",
+                    "name": "m",
+                    "types": [
+                        "Matrix4"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [
+                {
+                    "doc": "determinant",
+                    "name": "determinant",
+                    "types": [
+                        "float"
+                    ]
+                }
+            ],
+            "tparams": [],
+            "type": "FUNCTION"
+        },
+        {
+            "brief": "Squared distance between points.",
+            "description": "Squared distance between points.",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "DistSqr",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "first point",
+                    "is_optional": "False",
+                    "name": "a",
+                    "types": [
+                        "Point3"
+                    ]
+                },
+                {
+                    "doc": "second point",
+                    "is_optional": "False",
+                    "name": "b",
+                    "types": [
+                        "Point3"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [
+                {
+                    "doc": "squared distance",
+                    "name": "distance",
+                    "types": [
+                        "float"
                     ]
                 }
             ],
@@ -241,6 +345,46 @@
             "type": "FUNCTION"
         },
         {
+            "brief": "dot product between two quaternions",
+            "description": "dot product between two quaternions",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "Dot",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "the first quaternion",
+                    "is_optional": "False",
+                    "name": "a",
+                    "types": [
+                        "Quat"
+                    ]
+                },
+                {
+                    "doc": "the second quaternion",
+                    "is_optional": "False",
+                    "name": "b",
+                    "types": [
+                        "Quat"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [
+                {
+                    "doc": "the dot product",
+                    "name": "dot_product",
+                    "types": [
+                        "float"
+                    ]
+                }
+            ],
+            "tparams": [],
+            "type": "FUNCTION"
+        },
+        {
             "brief": "Converts euler angles (x, y, z) in degrees into a ...",
             "description": "Converts euler angles (x, y, z) in degrees into a quaternion\nThe error is guaranteed to be less than 0.001.",
             "error": "",
@@ -322,102 +466,6 @@
                     "name": "r",
                     "types": [
                         "Matrix4"
-                    ]
-                }
-            ],
-            "tparams": [],
-            "type": "FUNCTION"
-        },
-        {
-            "brief": "calculate length of a vector",
-            "description": "calculate length of a vector",
-            "error": "",
-            "examples": "",
-            "language": "",
-            "members": [],
-            "name": "Length",
-            "notes": [],
-            "parameters": [
-                {
-                    "doc": "the vector",
-                    "is_optional": "False",
-                    "name": "v",
-                    "types": [
-                        "Vector3"
-                    ]
-                }
-            ],
-            "replaces": "",
-            "returnvalues": [
-                {
-                    "doc": "the length",
-                    "name": "length",
-                    "types": [
-                        "float"
-                    ]
-                }
-            ],
-            "tparams": [],
-            "type": "FUNCTION"
-        },
-        {
-            "brief": "calculate length of a vector",
-            "description": "calculate length of a vector",
-            "error": "",
-            "examples": "",
-            "language": "",
-            "members": [],
-            "name": "Length",
-            "notes": [],
-            "parameters": [
-                {
-                    "doc": "the vector",
-                    "is_optional": "False",
-                    "name": "v",
-                    "types": [
-                        "Vector3"
-                    ]
-                }
-            ],
-            "replaces": "",
-            "returnvalues": [
-                {
-                    "doc": "the length",
-                    "name": "length",
-                    "types": [
-                        "float"
-                    ]
-                }
-            ],
-            "tparams": [],
-            "type": "FUNCTION"
-        },
-        {
-            "brief": "calculate length of a quaternion",
-            "description": "calculate length of a quaternion",
-            "error": "",
-            "examples": "",
-            "language": "",
-            "members": [],
-            "name": "Length",
-            "notes": [],
-            "parameters": [
-                {
-                    "doc": "the quaternion",
-                    "is_optional": "False",
-                    "name": "v",
-                    "types": [
-                        "Quat"
-                    ]
-                }
-            ],
-            "replaces": "",
-            "returnvalues": [
-                {
-                    "doc": "the length",
-                    "name": "length",
-                    "types": [
-                        "float"
                     ]
                 }
             ],
@@ -511,6 +559,102 @@
             "returnvalues": [
                 {
                     "doc": "the squared length",
+                    "name": "length",
+                    "types": [
+                        "float"
+                    ]
+                }
+            ],
+            "tparams": [],
+            "type": "FUNCTION"
+        },
+        {
+            "brief": "calculate length of a vector",
+            "description": "calculate length of a vector",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "Length",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "the vector",
+                    "is_optional": "False",
+                    "name": "v",
+                    "types": [
+                        "Vector3"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [
+                {
+                    "doc": "the length",
+                    "name": "length",
+                    "types": [
+                        "float"
+                    ]
+                }
+            ],
+            "tparams": [],
+            "type": "FUNCTION"
+        },
+        {
+            "brief": "calculate length of a vector",
+            "description": "calculate length of a vector",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "Length",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "the vector",
+                    "is_optional": "False",
+                    "name": "v",
+                    "types": [
+                        "Vector3"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [
+                {
+                    "doc": "the length",
+                    "name": "length",
+                    "types": [
+                        "float"
+                    ]
+                }
+            ],
+            "tparams": [],
+            "type": "FUNCTION"
+        },
+        {
+            "brief": "calculate length of a quaternion",
+            "description": "calculate length of a quaternion",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "Length",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "the quaternion",
+                    "is_optional": "False",
+                    "name": "v",
+                    "types": [
+                        "Quat"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [
+                {
+                    "doc": "the length",
                     "name": "length",
                     "types": [
                         "float"
@@ -632,13 +776,13 @@
                 "16 byte aligned",
                 "Implemented as 3 x Vector3",
                 "Column major",
-                "Currently scalar implementation is used on most platforms"
+                "rotationZYX() takes (x, y, z) angles in radians and returns Rz * Ry * Rx."
             ],
             "parameters": [],
             "replaces": "",
             "returnvalues": [],
             "tparams": [],
-            "type": "TYPEDEF"
+            "type": "STRUCT"
         },
         {
             "brief": "4x4 matrix",
@@ -652,13 +796,157 @@
                 "16 byte aligned",
                 "Implemented as 4 x Vector4",
                 "Column major",
-                "Currently scalar implementation is used on most platforms"
+                "rotationZYX() takes (x, y, z) angles in radians and returns Rz * Ry * Rx."
             ],
             "parameters": [],
             "replaces": "",
             "returnvalues": [],
             "tparams": [],
-            "type": "TYPEDEF"
+            "type": "STRUCT"
+        },
+        {
+            "brief": "Largest component of a vector.",
+            "description": "Largest component of a vector.",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "MaxElem",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "input vector",
+                    "is_optional": "False",
+                    "name": "v",
+                    "types": [
+                        "Vector3"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [
+                {
+                    "doc": "maximum of x, y and z",
+                    "name": "value",
+                    "types": [
+                        "float"
+                    ]
+                }
+            ],
+            "tparams": [],
+            "type": "FUNCTION"
+        },
+        {
+            "brief": "Maximum of corresponding components.",
+            "description": "Maximum of corresponding components.",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "MaxPerElem",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "first vector",
+                    "is_optional": "False",
+                    "name": "a",
+                    "types": [
+                        "Vector3"
+                    ]
+                },
+                {
+                    "doc": "second vector",
+                    "is_optional": "False",
+                    "name": "b",
+                    "types": [
+                        "Vector3"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [
+                {
+                    "doc": "component maxima",
+                    "name": "v",
+                    "types": [
+                        "Vector3"
+                    ]
+                }
+            ],
+            "tparams": [],
+            "type": "FUNCTION"
+        },
+        {
+            "brief": "Smallest component of a vector.",
+            "description": "Smallest component of a vector.",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "MinElem",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "input vector",
+                    "is_optional": "False",
+                    "name": "v",
+                    "types": [
+                        "Vector3"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [
+                {
+                    "doc": "minimum of x, y and z",
+                    "name": "value",
+                    "types": [
+                        "float"
+                    ]
+                }
+            ],
+            "tparams": [],
+            "type": "FUNCTION"
+        },
+        {
+            "brief": "Minimum of corresponding components.",
+            "description": "Minimum of corresponding components.",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "MinPerElem",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "first vector",
+                    "is_optional": "False",
+                    "name": "a",
+                    "types": [
+                        "Vector3"
+                    ]
+                },
+                {
+                    "doc": "second vector",
+                    "is_optional": "False",
+                    "name": "b",
+                    "types": [
+                        "Vector3"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [
+                {
+                    "doc": "component minima",
+                    "name": "v",
+                    "types": [
+                        "Vector3"
+                    ]
+                }
+            ],
+            "tparams": [],
+            "type": "FUNCTION"
         },
         {
             "brief": "multiply two vectors per element",
@@ -734,6 +1022,46 @@
                     "name": "v",
                     "types": [
                         "Vector4"
+                    ]
+                }
+            ],
+            "tparams": [],
+            "type": "FUNCTION"
+        },
+        {
+            "brief": "multiply two points per element",
+            "description": "Multiply two points per element: <code>Point3(a.x * b.x, a.y * b.y, a.z * b.z)</code>",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "MulPerElem",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "the first point",
+                    "is_optional": "False",
+                    "name": "a",
+                    "types": [
+                        "Point3"
+                    ]
+                },
+                {
+                    "doc": "the second point",
+                    "is_optional": "False",
+                    "name": "b",
+                    "types": [
+                        "Point3"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [
+                {
+                    "doc": "the result point",
+                    "name": "v",
+                    "types": [
+                        "Point3"
                     ]
                 }
             ],
@@ -942,33 +1270,31 @@
             "name": "Point3",
             "notes": [
                 "16 byte aligned",
-                "Always size of 4 float32",
-                "Currently scalar implementation is used on most platforms"
+                "Always size of 4 float32"
             ],
             "parameters": [],
             "replaces": "",
             "returnvalues": [],
             "tparams": [],
-            "type": "TYPEDEF"
+            "type": "STRUCT"
         },
         {
             "brief": "4-tuple representing a rotation",
-            "description": "A 4-tuple representing a rotation rotation. The <code>xyz</code> represents the axis, and the <code>w</code> represents the angle.",
+            "description": "For a unit rotation, <code>xyz</code> is the unit axis times the sine of the half angle\nand <code>w</code> is the cosine of the half angle.",
             "error": "",
-            "examples": "<div class=\"codehilite\"><pre><span></span><code><span class=\"n\">dmVMath</span><span class=\"o\">::</span><span class=\"n\">Quat</span><span class=\"w\"> </span><span class=\"n\">p</span><span class=\"w\"> </span><span class=\"o\">=</span><span class=\"w\"> </span><span class=\"n\">dmVMath</span><span class=\"o\">::</span><span class=\"n\">Quat</span><span class=\"p\">(</span><span class=\"n\">x</span><span class=\"p\">,</span><span class=\"w\"> </span><span class=\"n\">y</span><span class=\"p\">,</span><span class=\"w\"> </span><span class=\"n\">z</span><span class=\"p\">,</span><span class=\"w\"> </span><span class=\"n\">w</span><span class=\"p\">);</span><span class=\"w\"> </span><span class=\"c1\">// Create new rotation. W is the angle</span>\n</code></pre></div>",
+            "examples": "<div class=\"codehilite\"><pre><span></span><code><span class=\"n\">dmVMath</span><span class=\"o\">::</span><span class=\"n\">Quat</span><span class=\"w\"> </span><span class=\"n\">p</span><span class=\"w\"> </span><span class=\"o\">=</span><span class=\"w\"> </span><span class=\"n\">dmVMath</span><span class=\"o\">::</span><span class=\"n\">Quat</span><span class=\"p\">(</span><span class=\"n\">x</span><span class=\"p\">,</span><span class=\"w\"> </span><span class=\"n\">y</span><span class=\"p\">,</span><span class=\"w\"> </span><span class=\"n\">z</span><span class=\"p\">,</span><span class=\"w\"> </span><span class=\"n\">w</span><span class=\"p\">);</span><span class=\"w\"></span>\n</code></pre></div>",
             "language": "",
             "members": [],
             "name": "Quat",
             "notes": [
                 "16 byte aligned",
-                "Always size of 4 float32",
-                "Currently scalar implementation is used on most platforms"
+                "Always size of 4 float32"
             ],
             "parameters": [],
             "replaces": "",
             "returnvalues": [],
             "tparams": [],
-            "type": "TYPEDEF"
+            "type": "STRUCT"
         },
         {
             "brief": "construct a quaternion from an axis index and angle",
@@ -1058,6 +1384,38 @@
                 {
                     "doc": "euler angles in degrees",
                     "name": "euler",
+                    "types": [
+                        "Vector3"
+                    ]
+                }
+            ],
+            "tparams": [],
+            "type": "FUNCTION"
+        },
+        {
+            "brief": "Component-wise reciprocal of a vector.",
+            "description": "Component-wise reciprocal of a vector.",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "RecipPerElem",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "input vector",
+                    "is_optional": "False",
+                    "name": "v",
+                    "types": [
+                        "Vector3"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [
+                {
+                    "doc": "reciprocals",
+                    "name": "r",
                     "types": [
                         "Vector3"
                     ]
@@ -1259,6 +1617,38 @@
             "type": "FUNCTION"
         },
         {
+            "brief": "Sum the components of a vector.",
+            "description": "Sum the components of a vector.",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "Sum",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "input vector",
+                    "is_optional": "False",
+                    "name": "v",
+                    "types": [
+                        "Vector4"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [
+                {
+                    "doc": "sum of x, y, z and w",
+                    "name": "value",
+                    "types": [
+                        "float"
+                    ]
+                }
+            ],
+            "tparams": [],
+            "type": "FUNCTION"
+        },
+        {
             "brief": "transpose matrix",
             "description": "transpose matrix",
             "error": "",
@@ -1332,14 +1722,13 @@
             "name": "Vector3",
             "notes": [
                 "16 byte aligned",
-                "Always size of 4 float32",
-                "Currently scalar implementation is used on most platforms"
+                "Always size of 4 float32"
             ],
             "parameters": [],
             "replaces": "",
             "returnvalues": [],
             "tparams": [],
-            "type": "TYPEDEF"
+            "type": "STRUCT"
         },
         {
             "brief": "4-tuple",
@@ -1351,22 +1740,21 @@
             "name": "Vector4",
             "notes": [
                 "16 byte aligned",
-                "Always size of 4 float32",
-                "Currently scalar implementation is used on most platforms"
+                "Always size of 4 float32"
             ],
             "parameters": [],
             "replaces": "",
             "returnvalues": [],
             "tparams": [],
-            "type": "TYPEDEF"
+            "type": "STRUCT"
         }
     ],
     "format_version": 2,
     "info": {
         "api_language": "C++",
         "brief": "Vector Math API documentation",
-        "description": "Vector Math functions.",
-        "description_html": "<p>Vector Math functions.</p>",
+        "description": "Vector Math functions.\nArithmetic uses four-lane SIMD where available and scalar math on Emscripten.\nAll types require 16-byte alignment, including those stored in raw buffers.\nUse memcpy when reading or writing an unaligned byte stream.\nThe old Vectormath::Aos type names and length() are deprecated. Use\ndmVMath types and dmVMath::Length() instead.",
+        "description_html": "<p>Vector Math functions.\nArithmetic uses four-lane SIMD where available and scalar math on Emscripten.\nAll types require 16-byte alignment, including those stored in raw buffers.\nUse memcpy when reading or writing an unaligned byte stream.\nThe old Vectormath::Aos type names and length() are deprecated. Use\ndmVMath types and dmVMath::Length() instead.</p>",
         "file": "vmath.h",
         "include": "dmsdk/dlib/vmath.h",
         "name": "Vector Math",
