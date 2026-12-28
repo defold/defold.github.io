@@ -28,11 +28,12 @@ We are updating our Terms of Service and Privacy Policy. The changes are made to
 ### [Privacy Policy](https://defold.com/privacy-policy/)
 
 - **Consent wording.** We’ve removed wording that treated using Defold as consent to data processing and cookies. For uses that rely on consent, such as sending newsletters, we’ll ask separately for each purpose and explain how to withdraw it.
+- **Website analytics.** [Analytics on defold.com](/privacy-policy/#website-and-cookies) now start only if you agree. You can change your choice at any time in **Cookie settings** at the bottom of the page. Your choice applies only to the website.
 - **Privacy requests.** We’ve replaced instructions to close your forum account. You can request access, correction or deletion at [info@defold.se](mailto:info@defold.se) without having or closing an account.
 
 ### Future updates
 
-- **Analytics consent.** We plan to update our website and tools so analytics starts only after you agree. This choice isn’t available yet.
+- **Analytics in our tools.** We plan to make analytics opt-in in our tools too. This choice isn’t available in Editor 1.14.2.
 - **Terms and services.** We’ll give affected users at least [30 days’ notice](https://defold.com/terms-and-conditions/#13-changes-to-these-terms) of material changes to either set of terms or to how you access or use a service.
 - **Existing content.** Changes to the terms won’t give us new rights in content you’ve already submitted unless you expressly agree.
 - **Privacy Policy.** For material updates, we aim to give at least 30 days’ notice where practicable.
@@ -44,7 +45,7 @@ We are updating our Terms of Service and Privacy Policy. The changes are made to
 - **Forum access.** The rules now have their own page. You need an account to participate. You can read public posts, download Defold and make games without one.
 - **Public posts and attachments.** You keep your rights. Our existing permission to share and adapt public posts and attachments to run our services and promote Defold continues after account closure, subject to your privacy rights. It excludes private messages.
 - **Editor data.** We incorrectly described usage data and error reports as anonymous. [Editor 1.14.2](https://defold.com/privacy-policy/#defold-editor) already sends usage events to Google Analytics and can automatically send error reports to Sentry. Both use a shared ID that can link sessions. We treat these records as personal data. This version has no built-in opt-out.
-- **Website and forum data.** We explain which Google tags load automatically, what other providers receive and why deleted posts can remain in backups.
+- **Website and forum data.** We explain when Google tags load on the website and forum, what other providers receive and why deleted posts can remain in backups.
 - **Cloud builds.** Sending files lets us process them for your build. It gives us no right to publish them or use them for promotion. We explain the [retention rules](https://defold.com/privacy-policy/#cloud-builds) for working files, results, cached uploads and logs.
 - **Your rights.** We explain how to object to direct marketing, withdraw consent and make a complaint. Your mandatory consumer and GDPR rights, including the right to compensation where applicable, remain unchanged.
 

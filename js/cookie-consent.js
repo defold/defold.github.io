@@ -3,28 +3,34 @@
 
 	const measurementId = 'G-09BQGLZ20Q';
 	const disableKey = 'ga-disable-' + measurementId;
-	let analyticsLoaded = false;
-	let analyticsEnabled = false;
+	const containerUrl = 'https://www.googletagmanager.com/gtm.js?id=GTM-TK7DKT73';
+	let consentUntil = 0;
+	let preloading = false;
+	let containerStarted = false;
 
-	function enableAnalytics(remaining) {
-		if (analyticsEnabled) return;
-		analyticsEnabled = true;
-		const cookieExpires = Math.floor(remaining / 1000);
-		if (analyticsLoaded) {
-			window[disableKey] = false;
-			window.gtag('set', 'cookie_expires', cookieExpires);
-			window.gtag('consent', 'update', { analytics_storage: 'granted' });
+	function cookieFlags() {
+		return 'Expires=' + new Date(consentUntil).toUTCString();
+	}
+
+	function enableAnalytics(expiresAt) {
+		if (consentUntil === expiresAt) return;
+		const renewing = consentUntil > 0;
+		consentUntil = expiresAt;
+		if (containerStarted || renewing) {
+			window.gtag('set', 'cookie_flags', cookieFlags());
+			if (!renewing) {
+				window[disableKey] = false;
+				window.gtag('consent', 'update', { analytics_storage: 'granted' });
+			}
 			return;
 		}
-		analyticsLoaded = true;
 
-		// Leave both globals absent until opt-in. Existing event helpers will
-		// skip earlier interactions instead of queuing them for later.
+		// Only queue interactions after opt-in, including those during the download.
 		window.dataLayer = [];
 		window.gtag = function() {
 			if (arguments[0] === 'event') {
 				// Keep gtag defined so event helpers don't fall back to dataLayer.
-				if (!analyticsEnabled) return;
+				if (consentUntil <= Date.now()) return;
 				// GTM configures the property, but direct events need a destination.
 				arguments[2] = Object.assign({ send_to: measurementId }, arguments[2]);
 			}
@@ -39,21 +45,51 @@
 		window.gtag('set', {
 			allow_google_signals: false,
 			allow_ad_personalization_signals: false,
-			cookie_expires: cookieExpires
+			// Keep the site's cookies separate from the forum's shared _ga.
+			cookie_prefix: 'defold',
+			// GA resets relative lifetimes on later hits. Supply only a fixed deadline.
+			cookie_expires: 0,
+			cookie_flags: cookieFlags()
 		});
 
-		// Load the container once. A second Google tag would duplicate page views.
 		window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
-		const script = document.createElement('script');
-		script.async = true;
-		script.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-TK7DKT73';
-		document.head.appendChild(script);
+		if (!preloading) preloadContainer();
+	}
+
+	function preloadContainer() {
+		// GTM loads Analytics during initialization, before script.onload. Fetch the
+		// container without executing it so we can recheck consent on arrival.
+		preloading = true;
+		const preload = document.createElement('link');
+		preload.rel = 'preload';
+		preload.as = 'script';
+		preload.href = containerUrl;
+		preload.onload = function() {
+			preloading = false;
+			if (consentUntil <= Date.now()) return disableAnalytics();
+			containerStarted = true;
+			const script = document.createElement('script');
+			script.async = true;
+			script.src = containerUrl;
+			document.head.appendChild(script);
+		};
+		preload.onerror = function() {
+			preloading = false;
+			disableAnalytics();
+		};
+		document.head.appendChild(preload);
 	}
 
 	function disableAnalytics() {
-		if (!analyticsEnabled) return;
+		if (!consentUntil) return;
+		consentUntil = 0;
+		if (!containerStarted) {
+			// Discard the unsent queue, even if the visitor accepts again later.
+			delete window.gtag;
+			delete window.dataLayer;
+			return;
+		}
 		// Stop automatic measurement too, without reloading open forms.
-		analyticsEnabled = false;
 		window[disableKey] = true;
 		window.gtag('consent', 'update', { analytics_storage: 'denied' });
 	}
@@ -61,9 +97,9 @@
 	// Only the automatic prompt and tracking depend on this optional script.
 	// Browsers that block cookie notices can still offer manual settings.
 	window.addEventListener('defoldanalyticschange', function(event) {
-		const { choice, remaining } = event.detail;
-		if (choice === 'accepted') {
-			enableAnalytics(remaining);
+		const { choice, expiresAt } = event.detail;
+		if (choice === 'accepted' && expiresAt > Date.now()) {
+			enableAnalytics(expiresAt);
 		} else {
 			disableAnalytics();
 			if (!choice) document.getElementById('cookie-consent').hidden = false;

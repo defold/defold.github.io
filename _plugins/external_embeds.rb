@@ -19,6 +19,13 @@ module Defold
         provider, kind = PROVIDERS[host]
         next frame unless provider
 
+        # A standalone YouTube player requires a referrer. Link to the watch
+        # page for new tabs and visitors without JS, keeping the iframe intact.
+        if provider == "YouTube"
+          video_id = url[%r{\Ahttps://[^/]+/embed/([\w-]{11})(?:[?#]|\z)}, 1]
+          url = "https://www.youtube.com/watch?v=#{video_id}" if video_id && video_id != "videoseries"
+        end
+
         recipients = provider == "Brevo" ? "Brevo and Google reCAPTCHA" : provider
         <<~HTML
           <div class="external-embed" lang="en" data-pagefind-ignore>

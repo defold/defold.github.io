@@ -108,12 +108,12 @@ If you break these terms, you’re responsible for the resulting losses and reas
 
 Our [Privacy Policy](/privacy-policy/) explains how we collect, use, share and keep personal data and how to [exercise your rights](/privacy-policy/#your-rights).
 
-**Analytics today.** Our [website](/privacy-policy/#website-and-cookies) and the [Defold Editor](/privacy-policy/#defold-editor) automatically collect usage data without asking for your consent first.
+**Analytics today.** Our [website](/privacy-policy/#website-and-cookies) runs analytics only if you agree. The [Defold Editor](/privacy-policy/#defold-editor) automatically collects usage data without asking for your consent first.
 {: id="7-data-collection"}
 
 The Editor also starts error reporting automatically. Editor 1.14.2 has no built-in switch to turn off analytics or error reporting. Both use the same random ID stored on your device. This ID can link activity across sessions. We treat these records as personal data. They help us understand which features people use, diagnose problems and improve Defold.
 
-**Future updates.** We plan to update our website and tools so analytics starts only after you agree. This choice isn’t available yet.
+**Future updates.** We plan to update our tools so analytics starts only after you agree. This choice isn’t available yet.
 
 **Consent is separate.** Using Defold or accepting these terms or the [Community Terms](/community-terms/) doesn’t give us consent to process personal data. When we rely on consent, for example to send newsletters, we’ll ask separately for each purpose and explain how to withdraw it.
 

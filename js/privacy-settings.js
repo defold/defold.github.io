@@ -28,7 +28,8 @@
 		try {
 			for (const cookie of document.cookie.split(';')) {
 				const name = cookie.trim().split('=')[0];
-				if (!/^(_ga|_gid|_gat|_gac)(_|$)/.test(name)) continue;
+				// Include the old site session cookie. The forum still uses the shared _ga.
+				if (name !== 'defold_ga' && name !== 'defold_ga_09BQGLZ20Q' && name !== '_ga_09BQGLZ20Q') continue;
 
 				const expired = name + '=; Max-Age=0; Path=/';
 				document.cookie = expired;
@@ -45,12 +46,12 @@
 	function applyChoice(saved) {
 		clearTimeout(expiryTimer);
 		const choice = saved && saved.choice;
-		const remaining = saved ? saved.time + lifetime - Date.now() : 0;
+		const expiresAt = saved ? saved.time + lifetime : 0;
 		banner.hidden = true;
 		status.textContent = '';
 		if (saved) {
 			// Recheck long-lived tabs within the browser's maximum timer delay.
-			expiryTimer = setTimeout(syncChoice, Math.min(remaining, 2147483647));
+			expiryTimer = setTimeout(syncChoice, Math.min(expiresAt - Date.now(), 2147483647));
 			status.textContent = choice === 'accepted' ? 'You’ve accepted analytics.' : 'You’ve rejected analytics.';
 		}
 		if (choice !== 'accepted') clearAnalyticsCookies();
@@ -58,7 +59,7 @@
 		// The visitor can always manage their choice, even without the optional
 		// prompt script. Saving a preference here never loads third-party code.
 		window.dispatchEvent(new CustomEvent('defoldanalyticschange', {
-			detail: { choice, remaining }
+			detail: { choice, expiresAt }
 		}));
 	}
 
