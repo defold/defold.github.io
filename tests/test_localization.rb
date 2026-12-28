@@ -54,6 +54,7 @@ class LocalizationTest < Minitest::Test
       write(source, "manuals/tools.md", "manual", "en", "Tools")
       write(source, "ru/manuals/tools.md", "manual", "ru", "Инструменты", "noindex: true")
       write(source, "zh/manuals/legacy.md", "manual", "zh", "旧版手册")
+      write(source, "zh/manuals/untitled.md", "manual", "zh", nil, "toc: [{title: Linux 开发, anchor: linux}]")
       write(source, "extension-demo/index.md", "manual", "en", "Extension")
       write(source, "extension-demo/zh/index.md", "manual", "zh", "扩展")
       write(source, "tutorials/demo.md", "tutorial", "en", "Demo")
@@ -135,7 +136,7 @@ class LocalizationTest < Minitest::Test
   end
 
   def test_generated_pages_are_canonical_and_reciprocal
-    PAGES.each do |name|
+    (PAGES - ["search"]).each do |name|
       path = name == "index" ? "/" : "/#{name}/"
       versions = SITE_LANGUAGES.to_h { |lang| [lang, lang == "en" ? path : "/#{lang}#{path}"] }
       expected = versions.transform_values { |version| ORIGIN + version }.merge("x-default" => ORIGIN + path)
@@ -157,6 +158,27 @@ class LocalizationTest < Minitest::Test
     assert_includes html("/ru/download/"), 'property="og:locale:alternate" content="en_US"'
     assert_includes html("/ru/manuals/"), '"@type": "CollectionPage"'
     refute self.class.output.key?("/gr/index.html")
+  end
+
+  def test_search_pages_keep_language_links_but_stay_out_of_web_indexes
+    versions = SITE_LANGUAGES.to_h { |lang| [lang, lang == "en" ? "/search/" : "/#{lang}/search/"] }
+    versions.each do |lang, path|
+      page = html(path)
+      assert_includes page, %(<html lang="#{lang}">)
+      assert_includes page, %(<link rel="canonical" href="#{ORIGIN}#{path}">)
+      assert_includes page, '<meta name="robots" content="noindex, follow">'
+      assert_empty alternates(path)
+      refute_includes page, 'property="og:locale:alternate"'
+      refute_includes self.class.output.fetch("/sitemap.xml"), "<loc>#{ORIGIN}#{path}</loc>"
+      menu = page[/<details class="topnav-mobile-menu topnav-language".*?<\/details>/m]
+      assert_equal versions, menu.scan(/href="([^"]+)" lang="[^"]+" hreflang="([^"]+)"/).to_h.invert
+    end
+  end
+
+  def test_localized_manual_metadata_falls_back_to_the_document_heading
+    page = html("/zh/manuals/untitled/")
+    assert_includes page, "<title>Linux 开发 | Defold</title>"
+    assert_includes page, '<meta name="description" content="Defold 手册中有关“Linux 开发”的指南。">'
   end
 
   def test_regional_metadata_and_showcase_dates

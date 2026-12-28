@@ -12,6 +12,7 @@ from unittest import mock
 import yaml
 from PIL import Image
 from scripts.frontpage_images import regenerate_game_images
+from utils import read_as_string, write_as_string
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -79,6 +80,22 @@ def write_json(path: Path, value):
 
 
 class UpdateImportBoundaryTests(unittest.TestCase):
+    def test_manual_metadata_survives_leading_blank_lines(self):
+        namespace = {
+            "read_as_string": read_as_string, "write_as_string": write_as_string,
+            "yaml": yaml, "dict_to_yaml": yaml.safe_dump,
+        }
+        exec(function_source("append_frontmatter"), namespace)
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / "linux.md"
+            path.write_text("\n---\ntitle: Linux 开发\nbrief: 构建和运行\n---\n\n# Linux", encoding="utf-8")
+            namespace["append_frontmatter"](path, {"layout": "manual", "locale": "zh"})
+            _, header, body = read_as_string(path).split("---", 2)
+            self.assertEqual(yaml.safe_load(header), {
+                "layout": "manual", "locale": "zh", "title": "Linux 开发", "brief": "构建和运行",
+            })
+            self.assertEqual(body.strip(), "# Linux")
+
     def test_generated_catalogs_preserve_only_stable_attribution(self):
         assets = [
             json.loads(path.read_text(encoding="utf-8"))

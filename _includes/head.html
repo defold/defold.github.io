@@ -12,7 +12,8 @@
 {%- include search_engine_metadata.html page=page -%}
 {%- assign default_url = page.default_url | default: page.url -%}
 
-{%- assign page_title = page.title | default: site.name | strip_html | normalize_whitespace | strip -%}
+{%- assign first_heading = page.toc.first.title | default: page.toc.first -%}
+{%- assign page_title = page.title | default: first_heading | default: site.name | strip_html | normalize_whitespace | strip -%}
 {%- assign page_title_downcase = page_title | downcase -%}
 {%- if page.seo_title -%}
 	{%- assign seo_title = page.seo_title | strip_html | normalize_whitespace | strip -%}
@@ -52,7 +53,11 @@
 {%- elsif page.layout == "assetportal" -%}
 	{%- assign page_description = "Browse Defold extensions, templates, tools, and reusable assets from the community." -%}
 {%- elsif page.locale and page.locale != "en" -%}
-	{%- assign page_description = page_title -%}
+	{%- if page.layout == "manual" and page.t.hubs.manual_reference -%}
+		{%- assign page_description = page.t.hubs.manual_reference | replace: "%title%", page_title -%}
+	{%- else -%}
+		{%- assign page_description = page_title -%}
+	{%- endif -%}
 {%- else -%}
 	{%- assign page_description = site.description -%}
 {%- endif -%}
@@ -172,10 +177,11 @@
 {%- if search_engine_noindex -%}
 <meta name="robots" content="noindex, follow">
 {%- else -%}
+{%- assign seo_alternates = page.alternates -%}
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 {%- endif -%}
 <link rel="canonical" href="{{ canonical_url }}">
-{%- for translation in page.alternates -%}
+{%- for translation in seo_alternates -%}
 <link rel="alternate" hreflang="{{ translation.lang }}" href="{{ translation.url | absolute_url | escape }}">
 {%- if translation.locale == "en" -%}
 <link rel="alternate" hreflang="x-default" href="{{ translation.url | absolute_url | escape }}">
@@ -190,7 +196,7 @@
 <meta property="og:url" content="{{ canonical_url }}">
 {%- if page.og_locale -%}
 <meta property="og:locale" content="{{ page.og_locale }}">
-{%- for translation in page.alternates -%}
+{%- for translation in seo_alternates -%}
 {%- if translation.og_locale and translation.locale != page.locale -%}
 <meta property="og:locale:alternate" content="{{ translation.og_locale }}">
 {%- endif -%}
