@@ -174,14 +174,17 @@ class LocalizationTest < Minitest::Test
     expected = alternates("/").transform_values { |url| url.delete_suffix("/") + path }
     expected["el"] = "#{ORIGIN}/gr#{path}"
     expected.except("x-default").each_value do |url|
-      assert_equal expected, alternates(url.delete_prefix(ORIGIN))
+      manual_path = url.delete_prefix(ORIGIN)
+      assert_equal expected, alternates(manual_path)
+      refute_includes html(manual_path), 'id="learn-detail-language"'
     end
     assert_equal %w[en ru x-default], alternates("/tutorials/demo/").keys.sort
+    assert_includes html("/tutorials/demo/"), '<option lang="ru" value="/ru/tutorials/demo/"'
     greek = html("/gr#{path}")
     assert_includes greek, '<html lang="el">'
     assert_includes greek, '"inLanguage": "el"'
     assert_includes greek, "Switch to light mode"
-    assert_includes html(path), '<option lang="el" value="/gr/manuals/intro/"'
+    assert_includes html(path), 'href="/gr/manuals/intro/" lang="el" hreflang="el"'
     assert_includes greek, "data-pagefind-inline-results"
     assert_includes greek, 'max-results="1"'
     assert_includes greek, "Search the English documentation and API reference"

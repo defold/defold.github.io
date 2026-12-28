@@ -32,12 +32,12 @@ function visit(languages, { saved, blocked = false, current = "en", path = "/man
 		hidden: true
 	} : null;
 	const addEventListener = (name, handler) => { events[name] = handler; };
-	const selector = {
+	const selector = path.startsWith("/tutorials/") ? {
 		options: links.map(a => ({ lang: a.hreflang })),
 		selectedIndex: links.findIndex(a => a.hreflang === current),
 		get selectedOptions() { return [this.options[this.selectedIndex]]; },
 		addEventListener
-	};
+	} : null;
 	const notice = Object.assign(url("en"), { hreflang: "en" });
 	const document = {
 		documentElement: { lang: current },
@@ -81,10 +81,10 @@ test("manual choices take priority, including when returning from history", () =
 	assert.equal(visit(["ru"], { saved: "ja" }).suggestion.hidden, true);
 });
 
-test("history restores the document language in the sidebar without overwriting the user's choice", () => {
+test("history restores the tutorial sidebar language without overwriting the user's choice", () => {
 	for (const persisted of [true, false]) {
 		for (const current of ["en", "ru"]) {
-			const { selector, events, storage } = visit(["en"], { current });
+			const { selector, events, storage } = visit(["en"], { current, path: "/tutorials/demo/" });
 			const urls = selector.options.map(option => option.value);
 			selector.selectedIndex = selector.options.findIndex(option => option.lang === "fr");
 			events.change();
@@ -306,8 +306,9 @@ test("translated anchors work in both directions in the menu, suggestion, select
 		{ languages: ["ru"], levels: "12", ids: ["введение", "раздел"] },
 		{ languages: ["el"], levels: "123", ids: ["intro", "other", "more"] }
 	];
-	const { link, location, events, links, selector } = visit(["ru"], { sections });
-	const translated = "/ru/manuals/intro/?q=test#" + encodeURIComponent("раздел");
+	const path = "/tutorials/demo/";
+	const { link, location, events, links, selector } = visit(["ru"], { sections, path });
+	const translated = "/ru/tutorials/demo/?q=test#" + encodeURIComponent("раздел");
 	assert.equal(link.href, "https://defold.com" + translated);
 	assert.equal(links[1].href, link.href);
 	assert.equal(selector.options[1].value, translated);
@@ -317,9 +318,9 @@ test("translated anchors work in both directions in the menu, suggestion, select
 	events.hashchange();
 	assert.equal(links[3].hash, "#intro");
 	assert.equal(decodeURIComponent(link.hash), "#введение");
-	const reverse = visit(["en"], { sections, current: "ru", hash: "раздел" });
-	assert.equal(reverse.notice.href, "https://defold.com/manuals/intro/?q=test#heading");
-	assert.equal(reverse.selector.options[0].value, "/manuals/intro/?q=test#heading");
+	const reverse = visit(["en"], { sections, path, current: "ru", hash: "раздел" });
+	assert.equal(reverse.notice.href, "https://defold.com/tutorials/demo/?q=test#heading");
+	assert.equal(reverse.selector.options[0].value, "/tutorials/demo/?q=test#heading");
 });
 
 test("a repeated explicit heading ID cannot target the second section", () => {
