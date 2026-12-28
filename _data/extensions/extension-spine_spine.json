@@ -247,8 +247,8 @@
             "type": "FUNCTION"
         },
         {
-            "description": "Sets the spine skin on a spine model.",
-            "examples": "",
+            "description": "Sets the spine skin on a spine model. To combine skins, pass a list of them. If several skins have an attachment for the same place in a slot, the last one in the list is used. The skins in the list aren't changed.",
+            "examples": "<p>Combine several skins</p>\n<div class=\"codehilite\"><pre><span></span><code><span class=\"kr\">function</span> <span class=\"nf\">init</span><span class=\"p\">(</span><span class=\"n\">self</span><span class=\"p\">)</span>\n  <span class=\"n\">spine</span><span class=\"p\">.</span><span class=\"n\">set_skin</span><span class=\"p\">(</span><span class=\"s2\">&quot;#spinemodel&quot;</span><span class=\"p\">,</span> <span class=\"p\">{</span> <span class=\"s2\">&quot;monster_body&quot;</span><span class=\"p\">,</span> <span class=\"s2\">&quot;monster_head&quot;</span><span class=\"p\">,</span> <span class=\"s2\">&quot;hat&quot;</span> <span class=\"p\">})</span>\n<span class=\"kr\">end</span>\n</code></pre></div>",
             "name": "spine.set_skin",
             "parameters": [
                 {
@@ -261,11 +261,12 @@
                     ]
                 },
                 {
-                    "doc": "Id of the corresponding skin",
+                    "doc": "Id of the corresponding skin, or a list of ids. An empty list or nil sets the default skin.",
                     "name": "skin",
                     "types": [
                         "string",
-                        "hash"
+                        "hash",
+                        "table"
                     ]
                 }
             ],
@@ -273,7 +274,7 @@
             "type": "FUNCTION"
         },
         {
-            "description": "Adds one spine skin on a spine model to another on the same model.",
+            "description": "Adds one spine skin on a spine model to another on the same model. This changes the skin for everything using the same spine scene. Models already wearing it can crash, unless spine.set_skin is called on each of them right after. To combine skins for a single model, pass a list of skins to spine.set_skin.",
             "examples": "",
             "name": "spine.add_skin",
             "parameters": [
@@ -307,7 +308,7 @@
             "type": "FUNCTION"
         },
         {
-            "description": "Copies one spine skin on a spine model to another on the same model.",
+            "description": "Copies one spine skin on a spine model to another on the same model. This changes the skin for everything using the same spine scene. Models already wearing it can crash, unless spine.set_skin is called on each of them right after. To combine skins for a single model, pass a list of skins to spine.set_skin.",
             "examples": "",
             "name": "spine.copy_skin",
             "parameters": [
@@ -341,7 +342,7 @@
             "type": "FUNCTION"
         },
         {
-            "description": "Clear all attachments and constraints from a skin on a spine model",
+            "description": "Clear all attachments and constraints from a skin on a spine model This changes the skin for everything using the same spine scene. Models already wearing it can crash, unless spine.set_skin is called on each of them right after.",
             "examples": "",
             "name": "spine.clear_skin",
             "parameters": [

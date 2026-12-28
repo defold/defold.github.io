@@ -292,8 +292,8 @@
             "type": "FUNCTION"
         },
         {
-            "description": "Sets the spine skin on a spine node.",
-            "examples": "<p>Change skin of a Spine node</p>\n<div class=\"codehilite\"><pre><span></span><code><span class=\"kr\">function</span> <span class=\"nf\">init</span><span class=\"p\">(</span><span class=\"n\">self</span><span class=\"p\">)</span>\n  <span class=\"n\">gui</span><span class=\"p\">.</span><span class=\"n\">set_spine_skin</span><span class=\"p\">(</span><span class=\"n\">gui</span><span class=\"p\">.</span><span class=\"n\">get_node</span><span class=\"p\">(</span><span class=\"s2\">&quot;spine_node&quot;</span><span class=\"p\">),</span> <span class=\"s2\">&quot;monster&quot;</span><span class=\"p\">)</span>\n<span class=\"kr\">end</span>\n</code></pre></div>",
+            "description": "Sets the spine skin on a spine node. To combine skins, pass a list of them. If several skins have an attachment for the same place in a slot, the last one in the list is used. The skins in the list aren't changed.",
+            "examples": "<p>Change skin of a Spine node</p>\n<div class=\"codehilite\"><pre><span></span><code><span class=\"kr\">function</span> <span class=\"nf\">init</span><span class=\"p\">(</span><span class=\"n\">self</span><span class=\"p\">)</span>\n  <span class=\"n\">gui</span><span class=\"p\">.</span><span class=\"n\">set_spine_skin</span><span class=\"p\">(</span><span class=\"n\">gui</span><span class=\"p\">.</span><span class=\"n\">get_node</span><span class=\"p\">(</span><span class=\"s2\">&quot;spine_node&quot;</span><span class=\"p\">),</span> <span class=\"s2\">&quot;monster&quot;</span><span class=\"p\">)</span>\n<span class=\"kr\">end</span>\n</code></pre></div>\n<p>Combine several skins</p>\n<div class=\"codehilite\"><pre><span></span><code><span class=\"kr\">function</span> <span class=\"nf\">init</span><span class=\"p\">(</span><span class=\"n\">self</span><span class=\"p\">)</span>\n  <span class=\"n\">gui</span><span class=\"p\">.</span><span class=\"n\">set_spine_skin</span><span class=\"p\">(</span><span class=\"n\">gui</span><span class=\"p\">.</span><span class=\"n\">get_node</span><span class=\"p\">(</span><span class=\"s2\">&quot;spine_node&quot;</span><span class=\"p\">),</span> <span class=\"p\">{</span> <span class=\"s2\">&quot;monster_body&quot;</span><span class=\"p\">,</span> <span class=\"s2\">&quot;monster_head&quot;</span><span class=\"p\">,</span> <span class=\"s2\">&quot;hat&quot;</span> <span class=\"p\">})</span>\n<span class=\"kr\">end</span>\n</code></pre></div>",
             "name": "gui.set_spine_skin",
             "parameters": [
                 {
@@ -304,11 +304,12 @@
                     ]
                 },
                 {
-                    "doc": "spine skin id",
+                    "doc": "spine skin id, or a list of ids. An empty list sets the default skin.",
                     "name": "spine_skin",
                     "types": [
                         "string",
-                        "hash"
+                        "hash",
+                        "table"
                     ]
                 }
             ],
@@ -316,7 +317,7 @@
             "type": "FUNCTION"
         },
         {
-            "description": "Add a spine skin on a spine node to another skin on the same node.",
+            "description": "Add a spine skin on a spine node to another skin on the same node. This changes the skin for everything using the same spine scene. Nodes already wearing it can crash, unless gui.set_spine_skin is called on each of them right after. To combine skins for a single node, pass a list of skins to gui.set_spine_skin.",
             "examples": "<p>Add skin of a Spine node to another skin</p>\n<div class=\"codehilite\"><pre><span></span><code><span class=\"kr\">function</span> <span class=\"nf\">init</span><span class=\"p\">(</span><span class=\"n\">self</span><span class=\"p\">)</span>\n  <span class=\"n\">gui</span><span class=\"p\">.</span><span class=\"n\">add_spine_skin</span><span class=\"p\">(</span><span class=\"n\">gui</span><span class=\"p\">.</span><span class=\"n\">get_node</span><span class=\"p\">(</span><span class=\"s2\">&quot;spine_node&quot;</span><span class=\"p\">),</span> <span class=\"s2\">&quot;monster_head&quot;</span><span class=\"p\">,</span> <span class=\"s2\">&quot;monster_body&quot;</span><span class=\"p\">)</span>\n<span class=\"kr\">end</span>\n</code></pre></div>",
             "name": "gui.add_spine_skin",
             "parameters": [
@@ -348,7 +349,7 @@
             "type": "FUNCTION"
         },
         {
-            "description": "Copy a spine skin on a spine node to another skin on the same node.",
+            "description": "Copy a spine skin on a spine node to another skin on the same node. This changes the skin for everything using the same spine scene. Nodes already wearing it can crash, unless gui.set_spine_skin is called on each of them right after. To combine skins for a single node, pass a list of skins to gui.set_spine_skin.",
             "examples": "<p>Copy skin of a Spine node to another skin</p>\n<div class=\"codehilite\"><pre><span></span><code><span class=\"kr\">function</span> <span class=\"nf\">init</span><span class=\"p\">(</span><span class=\"n\">self</span><span class=\"p\">)</span>\n  <span class=\"n\">gui</span><span class=\"p\">.</span><span class=\"n\">copy_spine_skin</span><span class=\"p\">(</span><span class=\"n\">gui</span><span class=\"p\">.</span><span class=\"n\">get_node</span><span class=\"p\">(</span><span class=\"s2\">&quot;spine_node&quot;</span><span class=\"p\">),</span> <span class=\"s2\">&quot;monster_head&quot;</span><span class=\"p\">,</span> <span class=\"s2\">&quot;monster_body&quot;</span><span class=\"p\">)</span>\n<span class=\"kr\">end</span>\n</code></pre></div>",
             "name": "gui.copy_spine_skin",
             "parameters": [
@@ -380,7 +381,7 @@
             "type": "FUNCTION"
         },
         {
-            "description": "Clear a spine skin on a spine node of all attachments and constraints",
+            "description": "Clear a spine skin on a spine node of all attachments and constraints This changes the skin for everything using the same spine scene. Nodes already wearing it can crash, unless gui.set_spine_skin is called on each of them right after.",
             "examples": "<p>Clear skin of a Spine node</p>\n<div class=\"codehilite\"><pre><span></span><code><span class=\"kr\">function</span> <span class=\"nf\">init</span><span class=\"p\">(</span><span class=\"n\">self</span><span class=\"p\">)</span>\n  <span class=\"n\">gui</span><span class=\"p\">.</span><span class=\"n\">clear_spine_skin</span><span class=\"p\">(</span><span class=\"n\">gui</span><span class=\"p\">.</span><span class=\"n\">get_node</span><span class=\"p\">(</span><span class=\"s2\">&quot;spine_node&quot;</span><span class=\"p\">),</span> <span class=\"s2\">&quot;monster&quot;</span><span class=\"p\">)</span>\n<span class=\"kr\">end</span>\n</code></pre></div>",
             "name": "gui.clear_spine_skin",
             "parameters": [
