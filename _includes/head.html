@@ -1,12 +1,3 @@
-{%- include googleanalytics.html -%}
-{%- include googletagmanager_head.html -%}
-
-{%- assign page_heatmap = page.heatmap | default: false -%}
-{%- assign layout_heatmap = layout.heatmap | default: false -%}
-{%- assign heatmap = page_heatmap == true and layout_heatmap == true -%}
-{%- if page_heatmap == true or layout_heatmap == true -%}
-{%- endif -%}
-
 {%- assign site_url = site.url | default: "https://defold.com" -%}
 {%- include search_engine_metadata.html page=page -%}
 
@@ -203,9 +194,6 @@
 
 <!-- web monetization -->
 <meta name="monetization" content="$ilp.uphold.com/QkG86UgXzKq8">
-
-<!-- Analytics preconnect -->
-<link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
 
 {%- if page.preload_image -%}
 <link rel="preload" as="image" href="{{ page.preload_image }}"{% if page.preload_image_type %} type="{{ page.preload_image_type }}"{% endif %} fetchpriority="high">

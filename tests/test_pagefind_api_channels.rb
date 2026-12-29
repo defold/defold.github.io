@@ -16,7 +16,7 @@ class PagefindApiChannelsTest < Minitest::Test
       source = File.join(directory, "source")
       destination = File.join(directory, "site")
       %w[_includes _layouts _data].each { |path| FileUtils.mkdir_p(File.join(source, path)) }
-      %w[head.html search_engine_metadata.html googleanalytics.html googletagmanager_head.html
+      %w[head.html search_engine_metadata.html
          api_channel_switcher.html pagefind_channel_filter.html].each do |name|
         FileUtils.cp(File.join(ROOT, "_includes", name), File.join(source, "_includes", name))
       end

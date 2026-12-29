@@ -18,13 +18,13 @@ This revised Privacy Policy takes effect on **19 January 2027**, 30 days after p
 ### Overview
 
 * You can download Defold, make games and read public forum posts without an account.
-* **Analytics today.** Our [website](#website-and-cookies) and the [Defold Editor](#defold-editor) automatically collect usage data without asking for your consent first.
+* **Analytics today.** Our [website](#website-and-cookies) runs analytics only if you agree. The [Defold Editor](#defold-editor) automatically collects usage data without asking for your consent first.
 * The Editor also starts error reporting automatically. Editor analytics and error reports share an identifier that can link activity across sessions. We treat these records as personal data.
 * [Public forum posts](#community-forum) may stay visible after your account closes.
 * Our [cloud build service](#cloud-builds) uses your files to build your project and report errors.
 * Email [info@defold.se](mailto:info@defold.se) to [exercise your privacy rights](#your-rights), even if you’ve never had an account.
 
-**Future updates.** We plan to add a choice to our website and tools so analytics starts only after you agree. This choice isn’t available yet.
+**Future updates.** We plan to add a choice to our tools so analytics starts only after you agree. This choice isn’t available yet.
 
 **Consent is separate.** Using Defold or accepting the [Terms of Service](/terms-and-conditions/) or [Community Terms](/community-terms/) doesn’t give us consent to process personal data. For uses that rely on consent, such as sending newsletters, we’ll ask separately for each purpose and explain how to withdraw it.
 
@@ -44,7 +44,7 @@ The [Defold Games Privacy Policy](/games/privacy-policy/) covers player data in 
 
 **Preferences and sign-in.** Your browser saves your light or dark theme in local storage as `defold-theme` until you change or clear it. Forum cookies keep you signed in. Clearing site data can reset preferences and sign you out.
 
-**Analytics.** When you open a page that uses our standard layout, it loads Google Analytics and Google Tag Manager without a consent prompt. The forum also loads a Google tag. To understand what’s useful, we may record page paths, filters, sort options, games shown or clicked, video plays and links followed on event pages.
+**Analytics.** Our website loads Google Analytics and Google Tag Manager only if you choose **Accept**. We remember your choice for 180 days in local storage when available. To withdraw consent, open **Cookie settings** and choose **Reject**. The forum loads a Google tag automatically. To understand what’s useful, we may record page paths, filters, sort options, games shown or clicked, video plays and links followed on event pages.
 
 **Embedded content.** Your browser may load fonts, thumbnails, videos or widgets from Google Fonts, YouTube, Steam and others. The newsletter form loads Brevo and Google reCAPTCHA. When this content loads, providers receive connection details such as your IP address, even if you never play a video or subscribe.
 
