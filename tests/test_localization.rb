@@ -4,6 +4,7 @@ require "fileutils"
 require "jekyll"
 require "minitest/autorun"
 require "tmpdir"
+require_relative "../_plugins/external_embeds"
 require_relative "../_plugins/localization"
 require_relative "../_plugins/navigation"
 
@@ -191,6 +192,31 @@ class LocalizationTest < Minitest::Test
     assert_includes html("/ja/showcase/"), "2021年11月1日"
   end
 
+  def test_cookie_controls_and_deferred_embeds_use_the_page_language
+    SITE_LANGUAGES.each do |lang|
+      prefix = lang == "en" ? "" : "/#{lang}"
+      nav = YAML.load_file(File.join(ROOT, "_data/i18n", lang, "nav.yml"))
+      embeds = YAML.load_file(File.join(ROOT, "_data/i18n", lang, "embeds.yml"))
+      home = html("#{prefix}/")
+      assert_includes home, %(<section id="cookie-consent" lang="#{lang}")
+      assert_includes home, 'href="/privacy-policy/#website-and-cookies"'
+      %w[settings title message reject accept close accepted rejected].each do |key|
+        assert_includes home, CGI.escapeHTML(nav.fetch("cookie_#{key}"))
+      end
+      { "showcase" => "YouTube", "download" => "Steam" }.each do |path, provider|
+        content = html("#{prefix}/#{path}/")
+        assert_includes content, %(class="external-embed" lang="#{lang}")
+        assert_includes content, CGI.escapeHTML(embeds.fetch(provider.downcase))
+        assert_includes content, CGI.escapeHTML(embeds.fetch("notice").sub("%provider%", provider))
+        assert_includes content, "<template><iframe"
+        refute_includes content.gsub(/<template>.*?<\/template>/m, ""), "<iframe"
+      end
+    end
+    greek = html("/gr/manuals/intro/")
+    assert_includes greek, '<section id="cookie-consent" lang="en"'
+    assert_includes greek, "Analytics cookies"
+  end
+
   def test_document_languages_use_actual_pages_and_preserve_links
     path = "/manuals/intro/"
     expected = alternates("/").transform_values { |url| url.delete_suffix("/") + path }
@@ -369,6 +395,17 @@ class LocalizationTest < Minitest::Test
       assert_equal %w[settings settings-1], outlines.find { |entry| entry["languages"].include?("ru") }["ids"].last(2)
     end
     refute_includes html("/manuals/tools/"), "language-sections"
+  end
+
+  def test_document_sections_skip_the_cookie_banner_when_a_manual_starts_with_h2
+    content = <<~HTML
+      <h2 id="cookie-title">Analytics cookies</h2>
+      <div class="content-flow" data-pagefind-body>
+        <h2 id="http-requests">HTTP requests</h2>
+        <h3 id="http-get">HTTP GET</h3>
+      </div>
+    HTML
+    assert_equal %w[http-requests http-get], Defold::DocumentSections.outline(content)["ids"]
   end
 
   def test_incremental_preview_refreshes_translated_headings

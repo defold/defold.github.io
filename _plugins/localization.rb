@@ -80,6 +80,8 @@ module Defold
         lang = language_tag(locale)
         page.data["t"] = dictionaries.fetch(locale, english)
         page.data["lang"] = lang
+        # Some documentation languages have no site interface yet.
+        page.data["ui_lang"] = translations.dig(locale, "nav") ? lang : "en"
         page.data["og_locale"] = OG_LOCALES[lang]
         variants = groups[page.data["default_url"]]
         page.data["alternates"] = variants if variants && variants.size > 1

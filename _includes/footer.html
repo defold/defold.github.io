@@ -62,7 +62,7 @@
 					<li><a href="{{ '/terms-and-conditions' | localize_url: page }}" data-nav-label="terms">{{ nav.terms | escape }}</a></li>
 					<li><a href="{{ '/community-terms' | localize_url: page }}" data-nav-label="community_terms">{{ nav.community_terms | escape }}</a></li>
 					<li><a href="{{ '/privacy-policy' | localize_url: page }}" data-nav-label="privacy">{{ nav.privacy | escape }}</a></li>
-					<li><button type="button" data-cookie-settings hidden>Cookie settings</button></li>
+					<li><button type="button" data-cookie-settings data-pagefind-ignore lang="{{ page.ui_lang }}" hidden>{{ page.t.nav.cookie_settings | escape }}</button></li>
 				</ul>
 			</div>
 		</div>

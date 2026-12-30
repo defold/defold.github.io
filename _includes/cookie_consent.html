@@ -1,14 +1,16 @@
-<section id="cookie-consent" lang="en" aria-labelledby="cookie-title" tabindex="-1" data-pagefind-ignore hidden>
+{%- assign nav = page.t.nav -%}
+<section id="cookie-consent" lang="{{ page.ui_lang }}" aria-labelledby="cookie-title" tabindex="-1" data-pagefind-ignore hidden>
 	<div>
-		<h2 id="cookie-title">Analytics cookies</h2>
-		<p>May we use Google Analytics cookies to see which pages you visit and which links you click? You can change your choice anytime in Cookie settings. <a href="/privacy-policy/#website-and-cookies">Privacy policy</a></p>
-		<p data-cookie-status></p>
+		<h2 id="cookie-title" data-nav-label="cookie_title">{{ nav.cookie_title | escape }}</h2>
+		<p><span data-nav-label="cookie_message">{{ nav.cookie_message | escape }}</span> <a href="{{ '/privacy-policy/#website-and-cookies' | localize_url: page }}" data-nav-label="privacy">{{ nav.privacy | escape }}</a></p>
+		<p data-cookie-status="accepted" data-nav-label="cookie_accepted" hidden>{{ nav.cookie_accepted | escape }}</p>
+		<p data-cookie-status="rejected" data-nav-label="cookie_rejected" hidden>{{ nav.cookie_rejected | escape }}</p>
 	</div>
 	<div class="cookie-actions">
-		<button type="button" data-cookie-choice="rejected">Reject</button>
-		<button type="button" data-cookie-choice="accepted">Accept</button>
+		<button type="button" data-cookie-choice="rejected" data-nav-label="cookie_reject">{{ nav.cookie_reject | escape }}</button>
+		<button type="button" data-cookie-choice="accepted" data-nav-label="cookie_accept">{{ nav.cookie_accept | escape }}</button>
 	</div>
-	<button type="button" class="cookie-close" aria-label="Close without changing your choice">&times;</button>
+	<button type="button" class="cookie-close" data-nav-aria="cookie_close" aria-label="{{ nav.cookie_close | escape }}">&times;</button>
 </section>
 <script src="/js/cookie-consent.js" defer></script>
 <script src="/js/privacy-settings.js" defer></script>

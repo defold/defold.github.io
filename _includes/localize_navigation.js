@@ -63,6 +63,13 @@
 	function localizeContentLinks() {
 		const footer = document.querySelector("footer");
 		if (footer) localizeRegion(footer);
+		const consent = document.querySelector("#cookie-consent");
+		if (consent) localizeRegion(consent);
+		// The API reference has its own settings button outside the footer.
+		for (const button of document.querySelectorAll("[data-cookie-settings]")) {
+			button.lang = language;
+			button.textContent = catalog[language].labels.cookie_settings;
+		}
 		for (const link of document.querySelectorAll("a[data-nav-link]")) localizeLink(link);
 		const scroll = document.querySelector("[data-scroll-top]");
 		scroll.lang = language;

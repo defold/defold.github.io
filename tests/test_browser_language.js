@@ -138,6 +138,9 @@ function untranslated(storage, session = new Map(), { parsing = false } = {}) {
 	const apiLogo = new URL("/learn", location);
 	const footerLink = new URL("/manuals", location);
 	const footer = { querySelectorAll: selector => selector === "a:not([hreflang])" ? [footerLink] : [] };
+	const settings = {};
+	const title = { dataset: { navLabel: "cookie_title" } };
+	const consent = { querySelectorAll: selector => selector === "[data-nav-label]" ? [title] : [] };
 	const scroll = { setAttribute() {} };
 	const events = {};
 	const addEventListener = (name, handler) => { events[name] = handler; };
@@ -145,14 +148,16 @@ function untranslated(storage, session = new Map(), { parsing = false } = {}) {
 	const document = {
 		documentElement: { lang: "en", classList: { add: name => classes.add(name), remove: name => classes.delete(name) } },
 		addEventListener,
-		querySelector: selector => ({ ".topnav-shell": header, footer, "[data-scroll-top]": scroll })[selector],
+		querySelector: selector => ({ ".topnav-shell": header, footer, "#cookie-consent": consent, "[data-scroll-top]": scroll })[selector],
 		querySelectorAll: selector => ({
-			"[data-learn-label]": [...manuals, learn], "a[data-nav-link]": [apiLogo]
+			"[data-learn-label]": [...manuals, learn], "a[data-nav-link]": [apiLogo], "[data-cookie-settings]": [settings]
 		})[selector] || []
 	};
 	const catalog = {
-		en: { labels: { support: "Support" }, learn: { manuals: "Manuals", learn: "LEARN" }, urls: {} },
-		ru: { labels: { support: "Поддержка" }, learn: { manuals: "Руководства", learn: "ОБУЧЕНИЕ" },
+		en: { labels: { support: "Support", cookie_title: "Analytics cookies", cookie_settings: "Cookie settings" },
+			learn: { manuals: "Manuals", learn: "LEARN" }, urls: {} },
+		ru: { labels: { support: "Поддержка", cookie_title: "Аналитические файлы cookie", cookie_settings: "Настройки cookie" },
+			learn: { manuals: "Руководства", learn: "ОБУЧЕНИЕ" },
 			urls: { "/support": "/ru/support/", "/manuals": "/ru/manuals/", "/learn": "/ru/learn/" } },
 		fr: { labels: { support: "Assistance" }, learn: { manuals: "Manuels", learn: "APPRENDRE" },
 			urls: { "/support": "/fr/support/", "/manuals": "/fr/manuals/" } }
@@ -162,8 +167,22 @@ function untranslated(storage, session = new Map(), { parsing = false } = {}) {
 		localStorage: browserStorage(storage), sessionStorage: browserStorage(session)
 	});
 	if (!parsing) events.defoldnavigationready?.();
-	return { menu, support, blog, document, location, manuals, learn, footerLink, apiLogo, events, classes };
+	return { menu, support, blog, document, location, manuals, learn, footerLink, apiLogo, events, classes, consent, settings, title };
 }
+
+test("cookie settings and consent follow the tab language on English-only pages", () => {
+	const session = new Map([["defold-navigation-language", "ru"]]);
+	const page = untranslated(new Map(), session);
+	page.events.DOMContentLoaded();
+	assert.equal(page.consent.lang, "ru");
+	assert.equal(page.title.textContent, "Аналитические файлы cookie");
+	assert.equal(page.settings.textContent, "Настройки cookie");
+	session.set("defold-navigation-language", "en");
+	page.events.pageshow({ persisted: true });
+	assert.equal(page.settings.lang, "en");
+	assert.equal(page.title.textContent, "Analytics cookies");
+	assert.equal(page.settings.textContent, "Cookie settings");
+});
 
 test("English-only pages retain the tab's navigation without overriding a saved preference", () => {
 	const { storage, session } = visit(["en"], { current: "ru", saved: "fr" });

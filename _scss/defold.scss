@@ -1082,15 +1082,20 @@ input[type="checkbox"].toggle:checked + .togglelabel::after {
 	opacity: 0.8;
 }
 
-/* Keep keyboard focus clear of the fixed prompt without moving page content. */
+/* Keep focus and the language suggestion clear of the consent banner. */
+html:has(:where(#cookie-consent):not([hidden])) {
+	--consent-space: calc(var(--cookie-banner-height, 0px) + 1.6rem);
+	scroll-padding-bottom: calc(env(safe-area-inset-bottom, 0px) + var(--consent-space) + 1rem);
+}
+
 html:has(.language-suggestion:not([hidden])) {
-	scroll-padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 7rem);
+	scroll-padding-bottom: calc(env(safe-area-inset-bottom, 0px) + var(--consent-space, 0px) + 7rem);
 }
 
 .language-suggestion:not([hidden]) {
 	position: fixed;
 	z-index: 1100;
-	bottom: calc(env(safe-area-inset-bottom, 0px) + 1.4rem);
+	bottom: calc(env(safe-area-inset-bottom, 0px) + var(--consent-space, 0px) + 1.4rem);
 	left: max(env(safe-area-inset-left, 0px), 1.4rem);
 	right: 1.4rem;
 	width: fit-content;

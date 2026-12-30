@@ -201,7 +201,7 @@ layout: base
 			{%- else -%}
 				{%- include api_c.html ref=ref -%}
 			{%- endif -%}
-			<button type="button" data-cookie-settings data-pagefind-ignore hidden>Cookie settings</button>
+			<button type="button" data-cookie-settings data-pagefind-ignore lang="{{ page.ui_lang }}" hidden>{{ page.t.nav.cookie_settings | escape }}</button>
 		</div>
 	</div>
 </div>

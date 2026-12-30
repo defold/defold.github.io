@@ -15,7 +15,10 @@ module Defold
     end
 
     def self.outline(html)
-      headings = html.scan(/<h([1-6])\b[^>]*\sid="([^"]+)"/i)
+      # Start at the document body so headings in shared UI, such as the
+      # cookie banner, stay out of manuals that start with an h2.
+      body = html.index("data-pagefind-body") || 0
+      headings = html[body..].scan(/<h([1-6])\b[^>]*\sid="([^"]+)"/i)
       # Some older translations have a preamble before the document title.
       start = headings.index { |level, _| level == "1" }
       headings = headings.drop(start) if start

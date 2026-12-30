@@ -142,7 +142,7 @@
 </head>
 <body>
 {% include cookie_consent.html %}
-{{ content | defer_external_embeds }}
+{{ content | defer_external_embeds: page }}
 <button class="page-scroll-top-button" type="button" data-scroll-top aria-label="{{ page.t.nav.scroll_top | escape }}" title="{{ page.t.nav.scroll_top | escape }}">
 	{% include site_icon.html name="arrow-up" class="page-scroll-top-icon" %}
 </button>

@@ -2,11 +2,19 @@
 	'use strict';
 
 	const banner = document.getElementById('cookie-consent');
-	const status = banner.querySelector('[data-cookie-status]');
+	const statuses = banner.querySelectorAll('[data-cookie-status]');
 	const storageKey = 'defold-analytics-consent-v1';
 	const lifetime = 180 * 24 * 60 * 60 * 1000;
 	let settingsButton;
 	let expiryTimer;
+
+	// Reserve space for keyboard focus and the language suggestion while
+	// the banner is open. Its height varies with the language and viewport.
+	if (window.ResizeObserver) {
+		new ResizeObserver(function() {
+			document.documentElement.style.setProperty('--cookie-banner-height', banner.offsetHeight + 'px');
+		}).observe(banner);
+	}
 
 	function readChoice() {
 		try {
@@ -48,11 +56,10 @@
 		const choice = saved && saved.choice;
 		const expiresAt = saved ? saved.time + lifetime : 0;
 		banner.hidden = true;
-		status.textContent = '';
+		for (const status of statuses) status.hidden = status.dataset.cookieStatus !== choice;
 		if (saved) {
 			// Recheck long-lived tabs within the browser's maximum timer delay.
 			expiryTimer = setTimeout(syncChoice, Math.min(expiresAt - Date.now(), 2147483647));
-			status.textContent = choice === 'accepted' ? 'You’ve accepted analytics.' : 'You’ve rejected analytics.';
 		}
 		if (choice !== 'accepted') clearAnalyticsCookies();
 

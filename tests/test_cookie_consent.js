@@ -43,6 +43,7 @@ function loadPage(storage = new Map(), cookies = '', blockPrompt = false) {
 	const window = new EventTarget();
 	const banner = element(), settings = element(), close = element();
 	const accept = element('accepted'), reject = element('rejected');
+	const statuses = ['accepted', 'rejected'].map(cookieStatus => ({ dataset: { cookieStatus } }));
 	const preloads = [], scripts = [], deleted = [];
 	const clock = { now };
 	const location = { hostname: 'www.defold.com', reloaded: false, reload() { this.reloaded = true; } };
@@ -55,7 +56,7 @@ function loadPage(storage = new Map(), cookies = '', blockPrompt = false) {
 		set cookie(value) { deleted.push(value); }
 	};
 	banner.querySelector = selector => selector === '.cookie-close' ? close : element();
-	banner.querySelectorAll = () => [reject, accept];
+	banner.querySelectorAll = selector => selector === '[data-cookie-status]' ? statuses : [reject, accept];
 	const localStorage = {
 		getItem: name => storage.get(name) ?? null,
 		setItem: (name, value) => storage.set(name, value),
@@ -68,8 +69,20 @@ function loadPage(storage = new Map(), cookies = '', blockPrompt = false) {
 	});
 	if (!blockPrompt) vm.runInContext(prompt, context);
 	vm.runInContext(preferences, context);
-	return { window, preloads, scripts, banner, settings, close, accept, reject, location, deleted, clock };
+	return { window, preloads, scripts, banner, settings, close, accept, reject, statuses, location, deleted, clock };
 }
+
+test('only the localized status for the current choice is shown in settings', () => {
+	const page = loadPage();
+	const visible = () => page.statuses.filter(status => !status.hidden).map(status => status.dataset.cookieStatus);
+	assert.deepEqual(visible(), []);
+	page.reject.click();
+	page.settings.click();
+	assert.deepEqual(visible(), ['rejected']);
+	page.accept.click();
+	page.settings.click();
+	assert.deepEqual(visible(), ['accepted']);
+});
 
 function assertOff(page, preloads = 0) {
 	assert.equal(page.window.gtag, undefined);
