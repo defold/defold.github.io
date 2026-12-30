@@ -1,0 +1,218 @@
+{
+    "elements": [
+        {
+            "brief": "allocate aligned memory",
+            "description": "Release the returned block with AlignedFree.",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "AlignedAlloc",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "Power of two in bytes, at least the size of a pointer.",
+                    "is_optional": "False",
+                    "name": "alignment",
+                    "types": [
+                        "size_t"
+                    ]
+                },
+                {
+                    "doc": "Number of bytes to allocate.",
+                    "is_optional": "False",
+                    "name": "size",
+                    "types": [
+                        "size_t"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [
+                {
+                    "doc": "Aligned storage, or null on failure.",
+                    "name": "ptr",
+                    "types": [
+                        "void*"
+                    ]
+                }
+            ],
+            "tparams": [],
+            "type": "FUNCTION"
+        },
+        {
+            "brief": "free aligned memory",
+            "description": "free aligned memory",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "AlignedFree",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "A block from AlignedAlloc. Null is allowed.",
+                    "is_optional": "False",
+                    "name": "ptr",
+                    "types": [
+                        "void*"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [],
+            "tparams": [],
+            "type": "FUNCTION"
+        },
+        {
+            "brief": "allocate memory",
+            "description": "allocate memory",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "Alloc",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "Number of bytes to allocate.",
+                    "is_optional": "False",
+                    "name": "size",
+                    "types": [
+                        "size_t"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [
+                {
+                    "doc": "Uninitialized storage, or null on failure.",
+                    "name": "ptr",
+                    "types": [
+                        "void*"
+                    ]
+                }
+            ],
+            "tparams": [],
+            "type": "FUNCTION"
+        },
+        {
+            "brief": "allocate zeroed memory",
+            "description": "allocate zeroed memory",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "Calloc",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "Number of elements.",
+                    "is_optional": "False",
+                    "name": "count",
+                    "types": [
+                        "size_t"
+                    ]
+                },
+                {
+                    "doc": "Size of each element in bytes.",
+                    "is_optional": "False",
+                    "name": "size",
+                    "types": [
+                        "size_t"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [
+                {
+                    "doc": "Zeroed storage, or null on overflow or allocation failure.",
+                    "name": "ptr",
+                    "types": [
+                        "void*"
+                    ]
+                }
+            ],
+            "tparams": [],
+            "type": "FUNCTION"
+        },
+        {
+            "brief": "free memory",
+            "description": "free memory",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "Free",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "A block from Alloc, Calloc or Realloc. Null is allowed.",
+                    "is_optional": "False",
+                    "name": "ptr",
+                    "types": [
+                        "void*"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [],
+            "tparams": [],
+            "type": "FUNCTION"
+        },
+        {
+            "brief": "resize an allocation",
+            "description": "The allocation keeps its original memory scope even if it moves.\nA failed resize to a nonzero size leaves the original block valid.",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "Realloc",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "A block from Alloc, Calloc or Realloc, or null to allocate a new block.",
+                    "is_optional": "False",
+                    "name": "ptr",
+                    "types": [
+                        "void*"
+                    ]
+                },
+                {
+                    "doc": "New size in bytes. Use Free to release the block.",
+                    "is_optional": "False",
+                    "name": "size",
+                    "types": [
+                        "size_t"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [
+                {
+                    "doc": "Resized storage, or null on failure.",
+                    "name": "ptr",
+                    "types": [
+                        "void*"
+                    ]
+                }
+            ],
+            "tparams": [],
+            "type": "FUNCTION"
+        }
+    ],
+    "format_version": 2,
+    "info": {
+        "api_language": "C",
+        "brief": "Memory allocation",
+        "description": "Allocations are attributed to the active memory scope when tracking is enabled.\nRelease ordinary blocks with Free and aligned blocks with AlignedFree.",
+        "description_html": "<p>Allocations are attributed to the active memory scope when tracking is enabled.\nRelease ordinary blocks with Free and aligned blocks with AlignedFree.</p>",
+        "file": "memory.h",
+        "include": "dmsdk/dlib/memory.h",
+        "name": "Memory",
+        "namespace": "Memory",
+        "notes": [],
+        "path": "engine/dlib/src/dmsdk/dlib/memory.h",
+        "type": "Defold C"
+    }
+}

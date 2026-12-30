@@ -141,8 +141,8 @@
 	</script>	
 </head>
 <body>
-{%- include googletagmanager_body.html -%}
-{{ content }}
+{% include cookie_consent.html %}
+{{ content | defer_external_embeds }}
 <button class="page-scroll-top-button" type="button" data-scroll-top aria-label="{{ page.t.nav.scroll_top | escape }}" title="{{ page.t.nav.scroll_top | escape }}">
 	{% include site_icon.html name="arrow-up" class="page-scroll-top-icon" %}
 </button>

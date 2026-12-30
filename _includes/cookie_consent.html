@@ -1,0 +1,15 @@
+<section id="cookie-consent" lang="en" aria-labelledby="cookie-title" tabindex="-1" data-pagefind-ignore hidden>
+	<div>
+		<h2 id="cookie-title">Analytics cookies</h2>
+		<p>May we use Google Analytics cookies to see which pages you visit and which links you click? You can change your choice anytime in Cookie settings. <a href="/privacy-policy/#website-and-cookies">Privacy policy</a></p>
+		<p data-cookie-status></p>
+	</div>
+	<div class="cookie-actions">
+		<button type="button" data-cookie-choice="rejected">Reject</button>
+		<button type="button" data-cookie-choice="accepted">Accept</button>
+	</div>
+	<button type="button" class="cookie-close" aria-label="Close without changing your choice">&times;</button>
+</section>
+<script src="/js/cookie-consent.js" defer></script>
+<script src="/js/privacy-settings.js" defer></script>
+{% if content contains '<iframe' %}<script src="/js/external-embeds.js" defer></script>{% endif %}

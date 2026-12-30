@@ -1,0 +1,120 @@
+{
+    "elements": [
+        {
+            "brief": "Supported SIMD instruction set families.",
+            "description": "SSE versions form an ascending capability chain; NEON and Wasm are separate\nfamilies. AVX-512 requires Foundation, Dword/Qword, Byte/Word and Vector\nLength subsets, including instructions emitted by compiler lowering. Capability\nreporting does not change compile-time backend selection or register types.",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "dsimd_version_t",
+            "notes": [],
+            "parameters": [],
+            "replaces": "",
+            "returnvalues": [],
+            "tparams": [],
+            "type": "ENUM"
+        },
+        {
+            "brief": "Get the native number of 32-bit lanes for a SIMD version.",
+            "description": "This describes register width, not CPU support or consumer loop unrolling.",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "SimdGetLaneCount",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "instruction set",
+                    "is_optional": "False",
+                    "name": "version",
+                    "types": [
+                        "dsimd_version_t"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [
+                {
+                    "doc": "1 for scalar, 4, 8 or 16 for SIMD; 0 for an unknown version",
+                    "name": "lanes",
+                    "types": [
+                        "uint32_t"
+                    ]
+                }
+            ],
+            "tparams": [],
+            "type": "FUNCTION"
+        },
+        {
+            "brief": "Query the highest SIMD family supported by both the CPU and OS at runtime.",
+            "description": "Query the highest SIMD family supported by both the CPU and OS at runtime.",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "SimdGetVersion",
+            "notes": [],
+            "parameters": [],
+            "replaces": "",
+            "returnvalues": [
+                {
+                    "doc": "CPU/OS capability, independent of\nDM_SIMD_FORCE_SCALAR and the compiled consumer backend.\nWasm probes host SIMD support; unsupported SIMD modules must still be\nrejected/selected by the host before instantiation. Consumers must compile\ntheir dispatcher to the platform baseline and isolate higher-ISA kernels.",
+                    "name": "version",
+                    "types": [
+                        "dsimd_version_t"
+                    ]
+                }
+            ],
+            "tparams": [],
+            "type": "FUNCTION"
+        },
+        {
+            "brief": "Get the display name of a SIMD version for diagnostics.",
+            "description": "Get the display name of a SIMD version for diagnostics.",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "SimdGetVersionName",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "selected instruction set",
+                    "is_optional": "False",
+                    "name": "version",
+                    "types": [
+                        "dsimd_version_t"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [
+                {
+                    "doc": "static string; never freed by the caller",
+                    "name": "name",
+                    "types": [
+                        "const char*"
+                    ]
+                }
+            ],
+            "tparams": [],
+            "type": "FUNCTION"
+        }
+    ],
+    "format_version": 2,
+    "info": {
+        "api_language": "C",
+        "brief": "SIMD primitive API",
+        "description": "128-bit float, integer and byte registers with scalar, SSE2/SSE3/SSE4.2, NEON\nand Wasm implementations.\nSimd* uses 128-bit registers. Include simd_128.h for explicit Simd128* names.\nThe element type determines the lane count.\nArithmetic functions are static inline and allocate no memory. Registers are temporary\ncomputation values; their representation/alignment depends on the backend.\nDM_SIMD_NATIVE is defined for a native 128-bit backend and undefined for scalar.\nDM_SIMD_FORCE_SCALAR=1 forces scalar primitives. Capability macros remain\nindependent of this choice. In C++, dmSimd provides the float operations\nused by dmVMath, which stay scalar on Emscripten even with Wasm SIMD128.",
+        "description_html": "<p>128-bit float, integer and byte registers with scalar, SSE2/SSE3/SSE4.2, NEON\nand Wasm implementations.\nSimd<em> uses 128-bit registers. Include simd_128.h for explicit Simd128</em> names.\nThe element type determines the lane count.\nArithmetic functions are static inline and allocate no memory. Registers are temporary\ncomputation values; their representation/alignment depends on the backend.\nDM_SIMD_NATIVE is defined for a native 128-bit backend and undefined for scalar.\nDM_SIMD_FORCE_SCALAR=1 forces scalar primitives. Capability macros remain\nindependent of this choice. In C++, dmSimd provides the float operations\nused by dmVMath, which stay scalar on Emscripten even with Wasm SIMD128.</p>",
+        "file": "simd.h",
+        "include": "dmsdk/dlib/simd.h",
+        "name": "SIMD",
+        "namespace": "SIMD",
+        "notes": [],
+        "path": "engine/dlib/src/dmsdk/dlib/simd.h",
+        "type": "Defold C"
+    }
+}

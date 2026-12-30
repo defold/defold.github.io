@@ -1,0 +1,67 @@
+{
+    "elements": [
+        {
+            "brief": "scope allocations under a literal name or path",
+            "description": "A single name is relative to the current scope, or starts a root when\nnone is active. A slash-separated path always starts at the root.\nThe call site caches the resolved handle and restores the caller on exit.",
+            "error": "",
+            "examples": "<div class=\"codehilite\"><pre><span></span><code><span class=\"n\">DM_MEMORY_SCOPE</span><span class=\"p\">(</span><span class=\"s\">&quot;Decoder&quot;</span><span class=\"p\">);</span><span class=\"w\"></span>\n<span class=\"n\">DecodeImage</span><span class=\"p\">(</span><span class=\"n\">data</span><span class=\"p\">);</span><span class=\"w\"></span>\n</code></pre></div>",
+            "language": "",
+            "members": [],
+            "name": "DM_MEMORY_SCOPE",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "A string literal such as \"Decoder\" or \"Sound/Decoder\".",
+                    "is_optional": "False",
+                    "name": "name",
+                    "types": [
+                        "const char*"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [],
+            "tparams": [],
+            "type": "MACRO"
+        },
+        {
+            "brief": "scope allocations using a runtime name or a registered handle",
+            "description": "A name creates a child of the current scope. A handle selects its\nregistered path directly, independent of the current scope.",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "DM_MEMORY_SCOPE_DYN",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "A name from a bounded set or a registered handle.",
+                    "is_optional": "False",
+                    "name": "scope",
+                    "types": [
+                        "const char*",
+                        "HMemoryScope"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [],
+            "tparams": [],
+            "type": "MACRO"
+        }
+    ],
+    "format_version": 2,
+    "info": {
+        "api_language": "C++",
+        "brief": "Memory scope macros",
+        "description": "Tag allocations on the current thread until the surrounding block exits.\nThe previous scope is restored automatically, including on early return.",
+        "description_html": "<p>Tag allocations on the current thread until the surrounding block exits.\nThe previous scope is restored automatically, including on early return.</p>",
+        "file": "memprofile.hpp",
+        "include": "dmsdk/dlib/memprofile.hpp",
+        "name": "Memory scope macros",
+        "namespace": "Memoryscopemacros",
+        "notes": [],
+        "path": "engine/dlib/src/dmsdk/dlib/memprofile.hpp",
+        "type": "Defold C++"
+    }
+}

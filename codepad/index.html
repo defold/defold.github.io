@@ -15,25 +15,19 @@
     <div id="splash"><div>LOADING</div></div>
     <div id="icons" style="display: none;">
         <div id="icon-script">
-            <img src="static/icon-script.svg" class="svg-image" loading="lazy" decoding="async">
+            <img src="static/icon-script.svg" class="svg-image">
         </div>
     </div>
-    <div id="toolbar">
-        <div class="toolbar-main">
-            <img src="static/icon-logo.svg" class="svg-image toolbar-logo" alt="Defold logo" loading="lazy" decoding="async">
-            <span class="toolbar-label">Example:</span>
-            <div class="toolbar-select-wrap">
-                <select id="scene" onchange="codepad_change_scene()">
-                    <!-- This will be populated at run-time -->
-                </select>
-            </div>
-            <button type="button" onclick="codepad_restart()"><img src="static/icon-reload.svg" class="svg-image" alt="" loading="lazy" decoding="async"><span class="label">Restart</span></button>
-            <button type="button" onclick="codepad_reload()"><span class="toolbar-glyph" aria-hidden="true">🔥</span><span class="label">Hot Reload</span></button>
-            <span id="defold_version"></span>
-        </div>
-        <div id="share-wrap" class="toolbar-actions">
-            <button type="button" id="codepad_share_button" onclick="codepad_share()"><img src="static/icon-share.svg" class="svg-image" loading="lazy" decoding="async"><span class="label">Share</span></button>
-            <button type="button" onclick="codepad_save()"><span class="toolbar-glyph" aria-hidden="true">⤓</span><span class="label">Download</span></button>
+    <div id="toolbar">Collection:
+        <select id="scene" onchange="codepad_change_scene()">
+            <!-- This will be populated at run-time -->
+        </select>
+        <button onclick="codepad_restart()">Restart</button>
+        <span id="defold_version"></span>
+        <div id="share-wrap">
+            <button id="codepad_share_button" onclick="codepad_share()"><img src="static/icon-share.svg" class="svg-image"><span class="label">Share</span></button>
+            <button onclick="codepad_save()"><img src="static/icon-share.svg" class="svg-image">Save</button>
+            <img src="static/icon-logo.svg" class="svg-image">
         </div>
     </div>
 
@@ -43,13 +37,14 @@
                 <div class="tabs-wrap"><input type="radio" id="console_tab" name="console_tab" value="console_tab" checked><label for="console_tab">Console</label></div>
                 <div id="console-wrap">
                     <div id="console"></div>
-                    <button type="button" onclick="codepad_clear_console()"><img src="static/icon-trash.svg" class="svg-image" alt="" loading="lazy" decoding="async"><span class="label">Clear</span></button>
+                    <button onclick="codepad_clear_console()">Clear</button>
                 </div>
             </div>
             <div id="pane-editor" class="split split-horizontal">
                 <div id="files" class="tabs-wrap"></div>
                 <div id="editor-wrap">
                     <div id="editor"></div>
+                    <button onclick="codepad_reload()"><img src="static/icon-reload.svg" class="svg-image">Reload</button>
                 </div>
             </div>
         </div>
@@ -79,54 +74,13 @@
     </div>
 
 
-    <!-- -->
     <script id='engine-loader' type='text/javascript' src="dmloader.js"></script>
-    <!-- -->
-    <script id='engine-setup' type='text/javascript'>
-        var extra_params = {
-            archive_location_filter: function( path ) {
-                return ("archive" + path + "");
-            },
-            engine_arguments: ["--verify-graphics-calls=false",],
-            custom_heap_size: 268435456,
-            full_screen_container: "#app-container",
-            resize_window_callback: function() {
-                if (typeof fix_canvas_size === "function") {
-                    fix_canvas_size();
-                }
-            },
-            disable_context_menu: true
-        }
-        if (typeof CUSTOM_PARAMETERS !== "undefined") {
-            CUSTOM_PARAMETERS.full_screen_container = "#app-container";
-            CUSTOM_PARAMETERS.resize_window_callback = function() {
-                if (typeof fix_canvas_size === "function") {
-                    fix_canvas_size();
-                }
-            };
-        }
-
-        Module['onRuntimeInitialized'] = function() {
-            Module.runApp("canvas", extra_params);
-        };
-
-        Module["locateFile"] = function(path, scriptDirectory)
-        {
-            // dmengine*.wasm is hardcoded in the built JS loader for WASM,
-            // we need to replace it here with the correct project name.
-            if (path == "dmengine.wasm" || path == "dmengine_release.wasm" || path == "dmengine_headless.wasm") {
-                path = "DefoldCodePad.wasm";
-            }
-            return scriptDirectory + path;
-        };
-    </script>
-
     <script src="static/codepad.js"></script>
     <script src="static/outline.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/lz-string/1.4.4/lz-string.min.js" type="text/javascript"></script>
 
 
-    <script type='text/javascript'>
+    <script id='engine-setup' type='text/javascript'>
         function view_source() {
             window.open(window.location, "_blank");
         }
@@ -136,6 +90,8 @@
         }
 
         codepad_start(function() {
+            CUSTOM_PARAMETERS.full_screen_container = "#app-container";
+            CUSTOM_PARAMETERS.resize_window_callback = fix_canvas_size;
             EngineLoader.load("canvas", "DefoldCodePad");
         });
     </script>

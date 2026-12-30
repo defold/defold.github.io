@@ -84,12 +84,12 @@ Returns the spine scene id of the supplied node. This is currently only useful f
 
 ### gui.set_spine_skin
 *Type:* FUNCTION
-Sets the spine skin on a spine node.
+Sets the spine skin on a spine node. To combine skins, pass a list of them. If several skins have an attachment for the same place in a slot, the last one in the list is used. The skins in the list aren't changed.
 
 **Parameters**
 
 - `node` (node) - node to set the spine skin on
-- `spine_skin` (string | hash) - spine skin id
+- `spine_skin` (string | hash | table) - spine skin id, or a list of ids. An empty list sets the default skin.
 
 **Examples**
 
@@ -100,10 +100,17 @@ function init(self)
 end
 
 ```
+Combine several skins
+```
+function init(self)
+  gui.set_spine_skin(gui.get_node("spine_node"), { "monster_body", "monster_head", "hat" })
+end
+
+```
 
 ### gui.add_spine_skin
 *Type:* FUNCTION
-Add a spine skin on a spine node to another skin on the same node.
+Add a spine skin on a spine node to another skin on the same node. This changes the skin for everything using the same spine scene. Nodes already wearing it can crash, unless gui.set_spine_skin is called on each of them right after. To combine skins for a single node, pass a list of skins to gui.set_spine_skin.
 
 **Parameters**
 
@@ -123,7 +130,7 @@ end
 
 ### gui.copy_spine_skin
 *Type:* FUNCTION
-Copy a spine skin on a spine node to another skin on the same node.
+Copy a spine skin on a spine node to another skin on the same node. This changes the skin for everything using the same spine scene. Nodes already wearing it can crash, unless gui.set_spine_skin is called on each of them right after. To combine skins for a single node, pass a list of skins to gui.set_spine_skin.
 
 **Parameters**
 
@@ -143,7 +150,7 @@ end
 
 ### gui.clear_spine_skin
 *Type:* FUNCTION
-Clear a spine skin on a spine node of all attachments and constraints
+Clear a spine skin on a spine node of all attachments and constraints This changes the skin for everything using the same spine scene. Nodes already wearing it can crash, unless gui.set_spine_skin is called on each of them right after.
 
 **Parameters**
 

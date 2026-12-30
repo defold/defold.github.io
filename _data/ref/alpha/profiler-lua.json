@@ -47,7 +47,7 @@
         },
         {
             "brief": "enables or disables the on-screen profiler ui",
-            "description": "Creates and shows or hides and destroys the on-sceen profiler ui\nThe profiler is a real-time tool that shows the numbers of milliseconds spent\nin each scope per frame as well as counters. The profiler is very useful for\ntracking down performance and resource problems.",
+            "description": "Creates and shows or hides and destroys the on-sceen profiler ui\nThe profiler shows counters and the time spent in each scope per frame.\nThe header reports frames per second (FPS) averaged over half-second intervals.\nFrame and Max show the current and peak sample durations in milliseconds.\nThese durations can exclude time spent waiting between frames.",
             "error": "",
             "examples": "<div class=\"codehilite\"><pre><span></span><code><span class=\"c1\">-- Show the profiler UI</span>\n<span class=\"n\">profiler</span><span class=\"p\">.</span><span class=\"n\">enable_ui</span><span class=\"p\">(</span><span class=\"kc\">true</span><span class=\"p\">)</span>\n</code></pre></div>",
             "language": "",
@@ -276,6 +276,36 @@
             "type": "FUNCTION"
         },
         {
+            "brief": "show or hide memory in the on-screen profiler",
+            "description": "The Memory section and the memory readings in the minimized header are visible by default.\nThis also applies to recorded frames.\nThe setting leaves allocation tracking and other profiler reports unchanged.",
+            "error": "",
+            "examples": "<div class=\"codehilite\"><pre><span></span><code><span class=\"n\">profiler</span><span class=\"p\">.</span><span class=\"n\">enable_ui</span><span class=\"p\">(</span><span class=\"kc\">true</span><span class=\"p\">)</span>\n<span class=\"n\">profiler</span><span class=\"p\">.</span><span class=\"n\">set_ui_memory_visible</span><span class=\"p\">(</span><span class=\"kc\">false</span><span class=\"p\">)</span>\n</code></pre></div>",
+            "language": "",
+            "members": [],
+            "name": "profiler.set_ui_memory_visible",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "whether to show the Memory section",
+                    "is_optional": "False",
+                    "name": "visible",
+                    "types": [
+                        "boolean"
+                    ],
+                    "types_html": [
+                        "<a href=\"../../../manuals/lua/#variables-and-data-types\">boolean</a>"
+                    ],
+                    "types_table_html": [
+                        "<a href=\"../../../manuals/lua/#variables-and-data-types\">boolean</a>"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [],
+            "tparams": [],
+            "type": "FUNCTION"
+        },
+        {
             "brief": "sets the the on-screen profiler ui mode",
             "description": "Set the on-screen profile mode - run, pause, record or show peak frame",
             "error": "",
@@ -297,6 +327,36 @@
                     ],
                     "types_table_html": [
                         "<a href=\"#profiler.MODE\">profiler.MODE</a>"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [],
+            "tparams": [],
+            "type": "FUNCTION"
+        },
+        {
+            "brief": "show or hide properties in the on-screen profiler",
+            "description": "The Properties section is visible by default. Hiding it leaves Memory and\nthe frame header visible. This also applies to recorded frames.",
+            "error": "",
+            "examples": "<div class=\"codehilite\"><pre><span></span><code><span class=\"n\">profiler</span><span class=\"p\">.</span><span class=\"n\">enable_ui</span><span class=\"p\">(</span><span class=\"kc\">true</span><span class=\"p\">)</span>\n<span class=\"n\">profiler</span><span class=\"p\">.</span><span class=\"n\">set_ui_properties_visible</span><span class=\"p\">(</span><span class=\"kc\">false</span><span class=\"p\">)</span>\n</code></pre></div>",
+            "language": "",
+            "members": [],
+            "name": "profiler.set_ui_properties_visible",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "whether to show the Properties section",
+                    "is_optional": "False",
+                    "name": "visible",
+                    "types": [
+                        "boolean"
+                    ],
+                    "types_html": [
+                        "<a href=\"../../../manuals/lua/#variables-and-data-types\">boolean</a>"
+                    ],
+                    "types_table_html": [
+                        "<a href=\"../../../manuals/lua/#variables-and-data-types\">boolean</a>"
                     ]
                 }
             ],
@@ -337,7 +397,7 @@
         },
         {
             "brief": "Shows or hides the vsync wait time in the on-screen profiler ui",
-            "description": "Shows or hides the time the engine waits for vsync in the on-screen profiler\nEach frame the engine waits for vsync and depending on your vsync settings and how much time\nyour game logic takes this time can dwarf the time in the game logic making it hard to\nsee details in the on-screen profiler graph and lists.\nAlso, by hiding this the FPS times in the header show the time spent each time excuding the\ntime spent waiting for vsync. This shows you how long time your game is spending actively\nworking each frame.\nThis setting also effects the display of recorded frames but does not affect the actual\nrecorded frames so it is possible to toggle this on and off when viewing recorded frames.\nBy default the vsync wait times is displayed in the profiler.",
+            "description": "Shows or hides the time the engine waits for vsync in the on-screen profiler\nEach frame the engine waits for vsync and depending on your vsync settings and how much time\nyour game logic takes this time can dwarf the time in the game logic making it hard to\nsee details in the on-screen profiler graph and lists.\nThe FPS counter includes the time spent waiting between frames regardless of this setting.\nThis setting also effects the display of recorded frames but does not affect the actual\nrecorded frames so it is possible to toggle this on and off when viewing recorded frames.\nBy default the vsync wait times is displayed in the profiler.",
             "error": "",
             "examples": "<div class=\"codehilite\"><pre><span></span><code><span class=\"c1\">-- Exclude frame wait time form the profiler ui</span>\n<span class=\"n\">profiler</span><span class=\"p\">.</span><span class=\"n\">set_ui_vsync_wait_visible</span><span class=\"p\">(</span><span class=\"kc\">false</span><span class=\"p\">)</span>\n</code></pre></div>",
             "language": "",
@@ -377,7 +437,7 @@
                     "name": "profiler.VIEW_MODE_FULL"
                 },
                 {
-                    "doc": "show only the header with FPS counters and profiler mode",
+                    "doc": "show only the header with FPS, frame times, draw calls, available memory readings when enabled, and profiler mode",
                     "name": "profiler.VIEW_MODE_MINIMIZED"
                 }
             ],
