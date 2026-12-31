@@ -392,4 +392,6 @@ layout: page
 		</div>
 	</div>
 </div>
-<script src="/js/asset-detail.js"></script>
+{% if has_release_packages or asset.library_url.size > 0 %}
+<script src="/js/asset-detail.js" defer></script>
+{% endif %}
