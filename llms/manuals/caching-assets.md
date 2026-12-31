@@ -1,4 +1,4 @@
-# Caching assets {#manuals:caching-assets}
+# Caching assets
 
 Games created with Defold usually build in a matter of seconds, but as a project grows so does the amount of assets. Compiling fonts and compressing textures can take a significant amount of time in a large project and the asset cache exists to speed up builds by only rebuilding assets that have changed while using already compiled assets from the cache for assets that hasn't changed.
 
@@ -17,6 +17,7 @@ The project cache can be deleted manually by deleting the files in `build/defaul
 ## Local cache
 
 The local cache is an optional second cache where compiled assets are stored in an external file location on the same machine or on a network drive. Thanks to its external location the contents of the cache survives a cleanup of the project cache. It can also be shared by multiple developers working on the same project. The cache is currently only available when building using the command line tools. It is enabled through the `resource-cache-local` option:
+
 ```sh
 java -jar bob.jar --resource-cache-local /Users/john.doe/defold_local_cache
 ```
@@ -28,6 +29,7 @@ Files stored in the local cache are stored indefinitely. It is up to the develop
 ## Remote cache
 
 The remote cache is an optional third cache where compiled assets are stored on a server and accessed through HTTP request. The cache is currently only available when building using the command line tools. It is enabled through the `resource-cache-remote` option:
+
 ```sh
 java -jar bob.jar --resource-cache-remote http://192.168.0.100/
 ```

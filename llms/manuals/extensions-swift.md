@@ -1,4 +1,4 @@
-# Swift in native extensions {#manuals:extensions-swift}
+# Swift in native extensions
 
 Many Apple APIs, such as StoreKit 2 or CryptoKit, are only available from Swift. A native extension can include its own Swift source files next to its Objective-C++ files. The build server compiles them together with the rest of the extension and links the result into the engine. This is separate from [Swift packages](https://defold.com/llms/manuals/extensions-spm.md) and [CocoaPods](https://defold.com/llms/manuals/extensions-cocoapods.md), which provide ready-made dependencies.
 
@@ -7,6 +7,7 @@ Swift code is compiled for macOS (`arm64` and `x86_64`) and for iOS (devices and
 ## Adding Swift sources
 
 Put the `.swift` files in the `src` folder of the extension, next to the C++ and Objective-C++ files:
+
 ```
 myextension/
 ├── ext.manifest
@@ -23,11 +24,12 @@ The name of the module must differ from the modules that the code imports. An ex
 
 ## Calling Swift from Objective-C++
 
-The entry point of an extension is still a C++ function registered with `DM_DECLARE_EXTENSION`, so an extension needs at least one `.cpp` or `.mm` file. Swift is called from this file through the generated `-Swift.h` header.
+The entry point of an extension is still a C++ function registered with `DM_DECLARE_EXTENSION`, so an extension needs at least one `.cpp` or `.mm` file. Swift is called from this file through the generated `<Module>-Swift.h` header.
 
 Only classes, protocols and methods marked with `@objc` are visible from Objective-C. Mark the classes `public` and derive them from `NSObject`:
 
 `src/Greeter.swift`:
+
 ```swift
 import Foundation
 
@@ -40,6 +42,7 @@ public class Greeter: NSObject {
 ```
 
 `src/myextension.mm`:
+
 ```cpp
 #include <dmsdk/sdk.h>
 #import <Foundation/Foundation.h>
@@ -62,7 +65,8 @@ DM_DECLARE_EXTENSION(MyExtension, "MyExtension", AppInitializeMyExtension, 0, 0,
 
 ## Calling Objective-C from Swift
 
-To use Objective-C or C declarations from Swift, add a bridging header named `-Bridging-Header.h` to the `src` folder, for example `src/MyExtension-Bridging-Header.h`:
+To use Objective-C or C declarations from Swift, add a bridging header named `<Module>-Bridging-Header.h` to the `src` folder, for example `src/MyExtension-Bridging-Header.h`:
+
 ```cpp
 #import "mynative.h"
 ```
@@ -74,6 +78,7 @@ Apple frameworks, such as `Foundation`, `UIKit` or `StoreKit`, are imported from
 ## Using Swift packages from Swift
 
 The products of the [Swift packages](https://defold.com/llms/manuals/extensions-spm.md) that the extension declares in `SwiftPackages.json` are available to its Swift code. Import the module in a Swift file:
+
 ```swift
 import Foundation
 import Sentry
@@ -91,6 +96,7 @@ public class CrashReporter: NSObject {
 The Objective-C headers of a package can be imported in the bridging header, in the same way as from an `.mm` file:
 
 `src/MyExtension-Bridging-Header.h`:
+
 ```cpp
 #import <Sentry/Sentry.h>
 ```
@@ -100,6 +106,7 @@ Declare the package in the `SwiftPackages.json` of the extension that uses it. T
 ## Compiler options
 
 Options for the Swift compiler are set in the `ext.manifest` file, in the same `context` as the options for the C++ compiler:
+
 ```yaml
 name: MyExtension
 
@@ -117,15 +124,15 @@ platforms:
 
 * `defines` - The defines set for C++ are passed to Swift as conditional compilation names, so `#if MY_DEFINE` works in Swift. The value of a define, such as `MY_DEFINE=1`, is dropped, as Swift only supports names.
 * `swiftFlags` - Additional flags for the Swift compiler. Each flag and each value is a separate list item. The flags are filtered by an allow list, and all other flags fail the build with an `Invalid flag - 'swiftFlags'` error. A value with whitespace, a backslash or template syntax, or one that names a response file, fails with an `invalid 'swiftFlags' value` error instead. The allowed flags are:
-  * `-enable-upcoming-feature ` - Enable an upcoming language feature, for example `["-enable-upcoming-feature", "ExistentialAny"]`.
+  * `-enable-upcoming-feature <Feature>` - Enable an upcoming language feature, for example `["-enable-upcoming-feature", "ExistentialAny"]`.
   * `-strict-concurrency=minimal|targeted|complete`
   * `-enforce-exclusivity=checked|unchecked`
   * `-O`, `-Osize` and `-Onone` - The optimization level. The default is `-O`.
   * `-suppress-warnings`
 * `additionalSwiftIncludePaths` - Folders that the Swift compiler searches for headers and modules, in addition to the `include` folder of the extension.
-* `additionalFrameworkSearchPaths` - Folders that are searched for frameworks, in addition to the `lib/` folder of the extension. This is not specific to Swift: the folders are used by the Swift compiler, by the C++ and Objective-C++ compiler for the sources of the extension, and by the linker.
+* `additionalFrameworkSearchPaths` - Folders that are searched for frameworks, in addition to the `lib/<platform>` folder of the extension. This is not specific to Swift: the folders are used by the Swift compiler, by the C++ and Objective-C++ compiler for the sources of the extension, and by the linker.
 
-The paths are relative to the extension folder, must stay inside of it, and may only contain letters, digits and `._+-/`. Only the `include`, `src`, `commonsrc`, `pluginsrc`, `lib/`, `manifests/` and `res/` folders of an extension are sent to the build server, so the paths must point into one of them. Files in other folders, such as a `vendor` folder at the top of the extension, are not available during the build.
+The paths are relative to the extension folder, must stay inside of it, and may only contain letters, digits and `._+-/`. Only the `include`, `src`, `commonsrc`, `pluginsrc`, `lib/<platform>`, `manifests/<platform>` and `res/<platform>` folders of an extension are sent to the build server, so the paths must point into one of them. Files in other folders, such as a `vendor` folder at the top of the extension, are not available during the build.
 
 The Swift keys of the `ios` platform apply to both devices and the simulator. A build server that predates Swift support rejects them with a `Manifest context variable unsupported` error, and the project then fails to build until the Defold version and the build server are updated.
 
@@ -143,7 +150,7 @@ The minimum version of a build is the one that the engine supports, which is set
 * Using CocoaPods dependencies from Swift code is not supported. Use them from the Objective-C++ file and pass what is needed to the Swift code.
 * Only the Swift 5 language mode is supported. C++ interoperability is not enabled.
 * Swift sources are supported from Defold 1.14.2. A build server with an older SDK fails with a `Swift sources are not supported by this Defold SDK version` error.
-* Swift sources are not compiled when building the `library` artifact (`--build-artifacts library` in [Bob](https://defold.com/llms/manuals/bob.md)), so an Objective-C++ file that imports `-Swift.h` fails to compile there.
+* Swift sources are not compiled when building the `library` artifact (`--build-artifacts library` in [Bob](https://defold.com/llms/manuals/bob.md)), so an Objective-C++ file that imports `<Module>-Swift.h` fails to compile there.
 
 ## Troubleshooting
 

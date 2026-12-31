@@ -1,4 +1,4 @@
-# Best Practices {#manuals:extensions-best-practices}
+# Best Practices
 
 Writing cross platform code can be difficult, but there are some ways to make it easier to both develop and maintain such code.
 
@@ -11,6 +11,7 @@ When creating an extension, there are a few things that help out in developing i
 There should only be one Lua API, and one implementation of it. This makes it a lot easier to have the same behaviour for all platforms.
 
 If the platform in question shouldn't support the extension, it is recommended to simply not registering a Lua module at all. That way you can detect support by checking for `nil`:
+
 ```lua
     if myextension ~= nil then
         myextension.do_something()
@@ -20,6 +21,7 @@ If the platform in question shouldn't support the extension, it is recommended t
 ### Folder structure
 
 The following folder structure is used frequently for extensions:
+
 ```
     /root
         /input
@@ -41,7 +43,7 @@ The following folder structure is used frequently for extensions:
             /res                         -- Any resources needed for a platform
             /external
                 README.md                -- Notes/scripts on how to build or package any external libraries
-        /bundleres                       -- Resources that should be bundles for (see game.project and the [bundle_resources setting]([physics scale setting](https://defold.com/llms/manuals/project-settings.md))
+        /bundleres                       -- Resources that should be bundles for (see game.project and the [bundle_resources setting]([physics scale setting](/manuals/project-settings/#project))
             /<platform>
         game.project
         game.appmanifest                 -- Any extra app configuration info

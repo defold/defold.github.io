@@ -1,4 +1,4 @@
-# Automating the Defold editor {#manuals:editor-http-api}
+# Automating the Defold editor
 
 The Defold Editor opens up a special server for automated actions. HTTP API controls the opened project. Use it for editor commands, builds, project resources, previews, preferences, console output, documentation search, or editor-script integrations. To inspect or control the running game instead, use the [engine service or a runtime automation API](https://defold.com/llms/manuals/engine-service.md).
 
@@ -8,17 +8,20 @@ The editor HTTP API is experimental and may change between Defold versions. The 
 
 An external tool needs the editor executable and the absolute path to the project's `game.project` file.
 
-Installed Defold versions can be located through `installations.json`, as described in the [Editor manual](https://defold.com/llms/manuals/editor.md). Its `launcherPath` field contains the executable to start. Pass the `game.project` path as the first positional argument to open that project directly.
+Installed Defold versions can be located through `installations.json`, as described in the [Editor manual](https://defold.com/llms/manuals/editor.md#editor-installation-metadata). Its `launcherPath` field contains the executable to start. Pass the `game.project` path as the first positional argument to open that project directly.
 
 The optional `--port` or `-p` argument selects the editor server port. Omitting it lets Defold choose an available port and is usually preferable when several projects may be open.
+
 ```sh
 # Linux
 /path/to/Defold/Defold --port 8181 /absolute/path/to/project/game.project
 ```
+
 ```sh
 # macOS
 /path/to/Defold.app/Contents/MacOS/Defold --port 8181 /absolute/path/to/project/game.project
 ```
+
 ```powershell
 # Windows
 C:\path\to\Defold\Defold.exe --port 8181 C:\absolute\path\to\project\game.project
@@ -33,11 +36,13 @@ After starting the editor, wait until the project has opened and `.internal/edit
 The editor starts a local HTTP server while a project is open. Select `Help ▸ Open Editor Server` to open its home page in the default browser:
 
 The selected port is written inside the project to:
+
 ```text
 .internal/editor.port
 ```
 
 The examples and commands in this manual will from now on refer to these shell variables:
+
 ```sh
 PORT="$(cat .internal/editor.port)"
 BASE_URL="http://127.0.0.1:$PORT"
@@ -50,6 +55,7 @@ The editor server is a trusted local control interface. Do not expose it through
 ## Discovering operations through OpenAPI
 
 The only Defold-specific bootstrap information an external tool should need is the editor port and the OpenAPI document:
+
 ```sh
 curl -sS "http://127.0.0.1:$(cat .internal/editor.port)/openapi.json"
 ```
@@ -57,12 +63,14 @@ curl -sS "http://127.0.0.1:$(cat .internal/editor.port)/openapi.json"
 The returned OpenAPI 3.0.3 document describes the operations supported by the running editor version, including paths, methods, parameters, command names, request formats, responses, status codes, and authentication requirements.
 
 List the documented paths:
+
 ```sh
 curl -sS "$BASE_URL/openapi.json" |
   jq -r '.paths | keys[]'
 ```
 
 List the documented editor command paths:
+
 ```sh
 curl -sS "$BASE_URL/openapi.json" |
   jq -r '.paths | keys[] | select(startswith("/command/"))'
@@ -77,12 +85,14 @@ Project-defined routes also appear in `/openapi.json` when their editor scripts 
 ## Executing editor commands
 
 Invoke editor commands by sending a `POST` request to the command's documented path, for example:
+
 ```text
 POST /command/compile
 POST /command/run
 ```
 
 To compile the project without running it:
+
 ```sh
 curl -sS \
   -X POST \
@@ -91,6 +101,7 @@ curl -sS \
 ```
 
 To compile and run the project:
+
 ```sh
 curl -sS \
   -X POST \
@@ -103,6 +114,7 @@ These pipelines display the response body. In automation scripts, also check the
 Since Defold 1.13.2, `/command/build` is a deprecated compatibility alias for `/command/run` and is not listed in OpenAPI. Use `/command/run` in new integrations.
 
 A successful compile returns HTTP status `200` with a structured result:
+
 ```json
 {
   "success": true,
@@ -111,6 +123,7 @@ A successful compile returns HTTP status `200` with a structured result:
 ```
 
 A failed build returns HTTP status `422` with issues such as:
+
 ```json
 {
   "success": false,
@@ -186,6 +199,7 @@ An HTTP `202` response is not proof that the requested result exists. Wait for t
 ### Building HTML5
 
 If the current OpenAPI document lists `/command/build-html5`, invoke it through that path. In a shell script, capture the HTTP status separately from the response body and stop on a failed request or build:
+
 ```sh
 build_response_file="$(mktemp)" || exit 1
 if ! build_http_status="$(curl -sS \
@@ -208,17 +222,19 @@ rm -f "$build_response_file"
 ```
 
 In Defold 1.13.2 and later, this request waits for the build to finish and returns a structured result. The example prints the response body, including any build issues, and proceeds only on HTTP `200` with `success: true`. After a successful build, the editor opens the game in a browser and serves it at:
+
 ```text
 http://127.0.0.1:<editor-port>/html5/
 ```
 
-A completed build does not mean that the game has finished loading in the browser. Wait for the canvas and application readiness before sending input or checking gameplay. See [Browser tests for HTML5](https://defold.com/llms/manuals/automated-testing.md) for more details.
+A completed build does not mean that the game has finished loading in the browser. Wait for the canvas and application readiness before sending input or checking gameplay. See [Browser tests for HTML5](https://defold.com/llms/manuals/automated-testing.md#browser-tests-for-html5) for more details.
 
 ## Searching API documentation
 
 When present in `/openapi.json`, the `/ref` operation searches API documentation included with the running editor version. It provides names and signatures that match that version.
 
 For example, to search for a function, use:
+
 ```sh
 curl -sS \
   --get \
@@ -228,6 +244,7 @@ curl -sS \
 ```
 
 Filter by environment and language:
+
 ```sh
 curl -sS \
   --get \
@@ -256,6 +273,7 @@ AI agents should prefer though specified searches instead of retrieving an entir
 ## Reading console output
 
 Read the editor console as JSON:
+
 ```sh
 curl -sS "$BASE_URL/console" | jq
 ```
@@ -263,17 +281,19 @@ curl -sS "$BASE_URL/console" | jq
 The response contains console text in `lines` and semantic regions in `regions`, including errors, evaluation results, and resource references.
 
 To follow console output continuously, use:
+
 ```sh
 curl -N "$BASE_URL/console/stream"
 ```
 
 The stream includes existing console lines and then remains open for new output. Close it after receiving a completion marker or error, detecting process termination, or reaching a timeout or line limit.
 
-For test-result framing and failure classification, see [Automated testing and verification](https://defold.com/llms/manuals/automated-testing.md).
+For test-result framing and failure classification, see [Automated testing and verification](https://defold.com/llms/manuals/automated-testing.md#structured-test-results).
 
 ## Rendering scene previews
 
 The Defold editor (since 1.13.1) can render a supported scene resource "screenshot" to PNG through command `/preview/{path}`:
+
 ```sh
 mkdir -p build/automation
 
@@ -285,6 +305,7 @@ curl -sS \
 This renders the main collection from the open Basic 3D template project in a default initial view:
 
 You can use render to get previews of resources that utilise the visual scene editor, for example one can render a model component in the same way, that allows to verify it's look or e.g. shader correctness:
+
 ```sh
 curl -sS \
   "$BASE_URL/preview/assets/models/cube.model?width=1280&height=720" \
@@ -302,16 +323,18 @@ The path after `/preview/` does not include a leading slash. The optional dimens
 
 Previews might be very useful for visual analysis of the project - checking level layouts, GUI layouts, shader and lighting setup, visual regressions, or create documentation thumbnails.
 
-An editor preview is not a screenshot of the running game. It does not verify dynamically created objects, runtime post-processing, or platform-specific rendering. Use a [runtime screenshot](https://defold.com/llms/manuals/automated-testing.md) when those elements are needed.
+An editor preview is not a screenshot of the running game. It does not verify dynamically created objects, runtime post-processing, or platform-specific rendering. Use a [runtime screenshot](https://defold.com/llms/manuals/automated-testing.md#editor-previews-and-runtime-screenshots) when those elements are needed.
 
 ## Executing editor Lua
 
 The authenticated `POST /eval` operation executes Lua in the editor extension environment. The per-session bearer token is stored in:
+
 ```text
 .internal/editor.token
 ```
 
 Read the token and execute code:
+
 ```sh
 TOKEN="$(cat .internal/editor.token)"
 
@@ -333,7 +356,7 @@ Printed output and return values are returned as text. Typical responses are:
 
 A client may retry after `503`, but it should use a bounded number of attempts. Correct the code before repeating a request that returned `422`.
 
-Evaluated code can use the [Editor API](https://defold.com/ref/editor-lua/) and the editor scripting environment. It cannot use game runtime APIs such as `go.*` to manipulate a running game. Use a runtime test, debugger, browser test, or [runtime automation API](https://defold.com/llms/manuals/engine-service.md) for gameplay.
+Evaluated code can use the [Editor API](https://defold.com/ref/editor-lua/) and the editor scripting environment. It cannot use game runtime APIs such as `go.*` to manipulate a running game. Use a runtime test, debugger, browser test, or [runtime automation API](https://defold.com/llms/manuals/engine-service.md#automation-bridge-extension) for gameplay.
 
 ### Modifying resources and files
 
@@ -349,6 +372,7 @@ Many Defold source resources use text formats and can be edited via any text edi
 | CI-only transformation | Standalone script run before Bob |
 
 Inspect a resource before changing it:
+
 ```sh
 curl -sS \
   -H "Authorization: Bearer $TOKEN" \
@@ -364,6 +388,7 @@ curl -sS \
 Check `editor.can_get()`, `editor.can_set()`, and the other `editor.can_*()` functions before performing a transaction.
 
 Use `editor.execute()` in editor Lua to run a formatter, validator, or generator:
+
 ```lua
 local output = editor.execute(
   "python3",
@@ -385,11 +410,13 @@ Do not modify files in `.internal/` or generated content in `build/`.
 Editor preferences can be read and written through the path documented in OpenAPI, currently `/prefs/{path}`.
 
 You can for example read the configured code font size:
+
 ```sh
 curl -sS "$BASE_URL/prefs/code/font/size" | jq
 ```
 
 Or set it to e.g. 16:
+
 ```sh
 curl -sS \
   -X POST \
@@ -404,7 +431,7 @@ Preferences are persistent user or project-user settings, not project configurat
 
 ## Project-defined routes
 
-Editor scripts can define additional routes with [`get_http_server_routes()`](https://defold.com/llms/manuals/editor-scripts.md). An optional OpenAPI operation table exposes a route through the same `/openapi.json` document as built-in operations.
+Editor scripts can define additional routes with [`get_http_server_routes()`](https://defold.com/llms/manuals/editor-scripts.md#http-server). An optional OpenAPI operation table exposes a route through the same `/openapi.json` document as built-in operations.
 
 Project-defined routes can provide content generation, validation, reports, localization checks, resource analysis, project-specific tests, or a smaller interface for an IDE or external controller.
 
@@ -415,6 +442,7 @@ Project-defined routes are not automatically protected by the `/eval` token. Add
 ## Lifecycle hooks
 
 Hooks are functions that can be run before and after builds, before and after bundle creation, and when a game process starts or terminates. A project can contain one `hooks.editor_script` file in its root. Only the root hook file receives these events, giving the project one place to define their order.
+
 ```lua
 local M = {}
 

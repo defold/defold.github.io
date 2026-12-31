@@ -1,4 +1,4 @@
-# Tile source {#manuals:tilesource}
+# Tile source
 
 A *Tile Source* can be used by a [Tilemap component](https://defold.com/llms/manuals/tilemap.md) to paint tiles onto a grid area or it can be used as the graphics source for a [Sprite](https://defold.com/llms/manuals/sprite.md) or [Particle Effect component](https://defold.com/llms/manuals/particlefx.md). You can also use the *Collision Shapes* from the tile source in a Tilemap for [collision detection and physics simulation](https://defold.com/llms/manuals/physics.md) ([example](https://defold.com/examples/tilemap/collisions/)).
 
@@ -59,7 +59,7 @@ Frames
 
 The editor displays consecutive runs of at least three frames as ranges. For example, `1, 2, 3` becomes `1-3`, while `1, 2` stays as two tile numbers. Frame order and repetitions are preserved. The list must contain at least one frame, and every tile number must exist in the source image.
 
-*Frames* replaces *Start Tile* and *End Tile*. The editor converts valid ranges in older tile source files to frame lists. For editor scripts, use the `frames` integer array instead of `start_tile` and `end_tile`; see [Editing tilesources](https://defold.com/llms/manuals/editor-scripts.md).
+*Frames* replaces *Start Tile* and *End Tile*. The editor converts valid ranges in older tile source files to frame lists. For editor scripts, use the `frames` integer array instead of `start_tile` and `end_tile`; see [Editing tilesources](https://defold.com/llms/manuals/editor-scripts.md#editing-tilesources).
 
 Playback
 : Specifies how the animation should play through the *Frames* list:

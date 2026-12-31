@@ -1,4 +1,4 @@
-# Properties {#manuals:properties}
+# Properties
 
 Defold exposes properties for game objects, components and GUI nodes that can be read, set and animated. The following types of properties exist:
 
@@ -12,12 +12,14 @@ Numeric properties display a drag handle when you hover over their input field. 
 Depending on where a property is found, you access it via a generic function, or a property-specific function. Many of the properties can be automatically animated. Animating properties through the built-in system is highly recommended over manipulating the properties yourself (inside an `update()` function), both for performance reasons as well as convenience.
 
 Composite properties of type `vector3`, `vector4` or `quaternion` also expose their sub-components (`x`, `y`, `z` and `w`). You can address the components individually by suffixing the name with a dot (`.`) and the name of the component. For example, to set the x-component of a game object's position:
+
 ```lua
 -- Set the x position of "game_object" to 10.
 go.set("game_object", "position.x", 10)
 ```
 
 The functions `go.get()`, `go.set()` and `go.animate()` take a reference as their first parameter and a property identifier as their second. The reference identifies the game object or component and can be a string, a hash or a URL. URLs are explained in detail in the [addressing manual](https://defold.com/llms/manuals/addressing.md). The property identifier is a string or hash that names the property:
+
 ```lua
 -- Set the x-scale of the sprite component
 local url = msg.url("#sprite")
@@ -26,6 +28,7 @@ go.set(url, prop, 2.0)
 ```
 
 For GUI nodes, the node is provided as the first parameter to either a property-specific function or the generic `gui.get()` and `gui.set()` functions:
+
 ```lua
 -- Get the color of the button
 local node = gui.get_node("button")

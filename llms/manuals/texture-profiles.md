@@ -1,4 +1,4 @@
-# Texture profiles {#manuals:texture-profiles}
+# Texture profiles
 
 Defold supports automatic texture processing and compression of image data (in *Atlas*, *Tile sources*, *Cubemaps* and stand-alone textures used for models, GUI etc).
 
@@ -68,7 +68,7 @@ To add texture compression:
 - Change the *texture_profiles* entry in *game.project* to point to the new file.
 - Open the *.texture_profiles* file and configure it according to your requirements.
 
-To apply texture compression when building from the editor, select `File ▸ Preferences...` and check **Enable Texture Compression** in the *General* tab. For builds made with Bob, pass [`--texture-compression`](https://defold.com/llms/manuals/bob.md). Profile settings such as image size and mipmaps still apply when compression is disabled.
+To apply texture compression when building from the editor, select `File ▸ Preferences...` and check **Enable Texture Compression** in the *General* tab. For builds made with Bob, pass [`--texture-compression`](https://defold.com/llms/manuals/bob.md#usage). Profile settings such as image size and mipmaps still apply when compression is disabled.
 
 ## Path Settings
 
@@ -144,7 +144,7 @@ The editor flags invalid compressor and preset settings. Bob reports them as bui
 
 ## HDR source textures
 
-Use Radiance `.hdr` files as [model textures](https://defold.com/llms/manuals/model.md). Opening an HDR image in the editor shows a tone-mapped preview. The compiled texture preserves the high dynamic range for use by your material.
+Use Radiance `.hdr` files as [model textures](https://defold.com/llms/manuals/model.md#model-properties). Opening an HDR image in the editor shows a tone-mapped preview. The compiled texture preserves the high dynamic range for use by your material.
 
 The built-in profiles match `**/*.hdr` before the catch-all rule. If you use custom profiles, add an HDR rule ahead of broader patterns and use the **Uncompressed** compressor with **RGBA16F** (16-bit floating point per channel) or **RGBA32F** (32-bit floating point per channel). The default is **RGBA32F**. Verify format support on your target graphics adapters.
 
@@ -162,6 +162,7 @@ Select the profile and platform, then choose how to process the KTX2 input:
 | Disabled (default) | Source images are decoded and encoded using the profile's *Format*, *Compressor* and *Compressor Preset*, even if the chosen encoding is the same as the source. |
 
 For example, this profile matches KTX2 sources, keeps their format and mipmaps, and disables alpha premultiplication:
+
 ```protobuf
 path_settings { path: "**/*.ktx2" profile: "KTX2" }
 profiles {

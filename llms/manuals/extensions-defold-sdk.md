@@ -1,15 +1,17 @@
-# The Defold SDK {#manuals:extensions-defold-sdk}
+# The Defold SDK
 
 The Defold SDK contains the required functionality to declare a native extension as well as interface with the low-level native platform layer on which the application runs and the high-level Lua layer in which the game logic is created.
 
 ## Usage
 
 C++ extensions can include the aggregate `dmsdk/sdk.h` header file:
+
 ```cpp
 #include <dmsdk/sdk.h>
 ```
 
 The aggregate header includes C++ declarations and cannot be included from a C source file. C source files should include the individual C-compatible `.h` headers they require, for example:
+
 ```c
 #include <dmsdk/extension/extension.h>
 #include <dmsdk/dlib/configfile.h>
@@ -23,6 +25,7 @@ Only part of dmSDK currently has a pure-C interface; not every C++ subsystem has
 The engine normally installs its graphics adapter before initializing extensions. The following migration applies to custom engine hosts and native code that owns graphics initialization; ordinary extensions should use the engine's existing graphics context.
 
 From Defold 1.14.2, `dmGraphics::InstallAdapter()` returns `dmGraphics::Result` instead of `bool`. Success is `dmGraphics::RESULT_OK`, whose value is zero. Replace boolean success checks with an explicit comparison:
+
 ```cpp
 #include <dmsdk/graphics/graphics.h>
 

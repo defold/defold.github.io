@@ -1,4 +1,4 @@
-# Mesh component {#manuals:mesh}
+# Mesh component
 
 Defold is at its core a 3D engine. Even when you work with 2D material only all rendering is done in 3D, but orthographically projected onto the screen. Defold allows you to utilize full 3D content by adding and creating 3D meshes at run-time in your collections. You can build games in strictly 3D with only 3D assets, or you can mix 3D and 2D content as you wish.
 
@@ -40,6 +40,7 @@ With the mesh component in place you are free to edit and manipulate the compone
 ## Runtime manipulation
 
 You can manipulate meshes at runtime using Defold buffers. Example of creating a cube from triangle strips:
+
 ```Lua
 
 -- cube
@@ -81,13 +82,14 @@ Refer to the [forum announcement post for more information](https://forum.defold
 ## Frustum culling
 
 Mesh components are not automatically culled due to their dynamic nature and the fact that it is not possible to know for sure how the positional data is encoded. In order to cull a mesh the axis-aligned bounding box of the mesh needs to be set as meta data on the buffer using 6 floats (AABB min/max):
+
 ```lua
 buffer.set_metadata(buf, hash("AABB"), { 0, 0, 0, 1, 1, 1 }, buffer.VALUE_TYPE_FLOAT32)
 ```
 
 ## Material constants
 
-The default mesh material has the following constants that can be changed using [go.set()](https://defold.com/ref/go/#go.set) or [go.animate()](https://defold.com/ref/go/#go.animate) (refer to the [Material manual for more details](https://defold.com/llms/manuals/material.md)). Examples:
+The default mesh material has the following constants that can be changed using [go.set()](https://defold.com/ref/go/#go.set) or [go.animate()](https://defold.com/ref/go/#go.animate) (refer to the [Material manual for more details](https://defold.com/llms/manuals/material.md#vertex-and-fragment-constants)). Examples:
 ```lua
 go.set("#mesh", "tint", vmath.vector4(1,0,0,1))
 go.animate("#mesh", "tint", go.PLAYBACK_LOOP_PINGPONG, vmath.vector4(1,0,0,1), go.EASING_LINEAR, 2)

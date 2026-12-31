@@ -31,6 +31,7 @@ The glTF model has two material slots, `Base` and `TestMaterial`. Both slots use
 ## How It Works
 
 `morph_target.script` stores the animation names in a small table. In `init()`, it acquires input focus and starts `TheWave` with:
+
 ```lua
 model.play_anim("#model", "TheWave", go.PLAYBACK_LOOP_FORWARD)
 ```

@@ -1,4 +1,4 @@
-# Scripts {#manuals:script}
+# Scripts
 
 Script components allows you to create game logic using the [Lua programming language](https://defold.com/llms/manuals/lua.md).
 
@@ -23,6 +23,7 @@ Defold executes Lua scripts as part of the engine lifecycle and exposes the life
 
 #### `init(self)`
 Called when the component is initialized.
+
 ```lua
 function init(self)
   -- These variables are available through the lifetime of the component instance
@@ -33,6 +34,7 @@ end
 
 #### `final(self)`
 Called when the component is deleted. This is useful for cleaning up purposes, for instance if you have spawned game objects that should be deleted when the component is deleted.
+
 ```lua
 function final(self)
   if self.my_var == "something" then
@@ -43,6 +45,7 @@ end
 
 #### `fixed_update(self, dt)`
 Frame-rate independent update. Parameter `dt` contains the delta time since the last update. This function is called `0-N` times depending on a frame timing and the fixed update frequency. It is called only when `Physics`-->`Use Fixed Timestep` is enabled, and `Engine`-->`Fixed Update Frequency` is larger than 0 in *game.project*. Useful when you wish to manipulate physics objects at regular intervals to achieve a stable physics simulation.
+
 ```lua
 function fixed_update(self, dt)
   msg.post("#co", "apply_force", {force = vmath.vector3(1, 0, 0), position = go.get_world_position()})
@@ -51,6 +54,7 @@ end
 
 #### `update(self, dt)`
 Called once each frame after `fixed_update` callback of all scripts (if Fixed Timestep is enabled). Parameter `dt` contains the delta time since the last frame.
+
 ```lua
 function update(self, dt)
   self.age = self.age + dt -- increase age with the timestep
@@ -59,6 +63,7 @@ end
 
 #### `late_update(self, dt)`
 Called once each frame after `update` callback of all scripts, but just before render. Parameter `dt` contains the delta time since the last frame.
+
 ```lua
 function late_update(self, dt)
   go.set_position("/camera", self.final_camera_position)
@@ -67,6 +72,7 @@ end
 
 #### on_message(self, message_id, message, sender)
 When messages are sent to the script component through [`msg.post()`](https://defold.com/ref/msg#msg.post) the engine calls this function of the receiver component. Learn [more about message passing](https://defold.com/llms/manuals/message-passing.md).
+
 ```lua
 function on_message(self, message_id, message, sender)
     if message_id == hash("increase_score") then
@@ -77,6 +83,7 @@ end
 
 #### `on_input(self, action_id, action)`
 If this component has acquired input focus (see [`acquire_input_focus`](https://defold.com/ref/go/#acquire_input_focus)) the engine calls this function when input is registered. Learn [more about input handling](https://defold.com/llms/manuals/input.md).
+
 ```lua
 function on_input(self, action_id, action)
     if action_id == hash("touch") and action.pressed then
@@ -87,6 +94,7 @@ end
 
 #### `on_reload(self)`
 This function is called when the script is reloaded through the hot reload editor function (`File ▸ Hot Reload`). It is very useful for debugging, testing and tweaking purposes. Learn [more about hot-reload](https://defold.com/llms/manuals/hot-reload.md).
+
 ```lua
 function on_reload(self)
   print(self.age) -- print the age of this game object
@@ -100,6 +108,7 @@ A game object with a script component implements some logic. Often, that logic i
 The `update()` function allows you to implement complex behaviors defined as a state machine running each frame---sometimes that is the adequate approach. But there is a cost associated with each call to `update()`. Unless you really need the function you should delete it and instead try to build your logic _reactively_. It is cheaper to passively wait for some message to trigger a response than it is to actively probe the game world for data to respond to. Furthermore, solving a design problem reactively also often leads to cleaner and more stable design and implementation.
 
 Let's look at a concrete example. Suppose that you want a script component to send a message 2 seconds after it has been initiated. It should then wait for a certain response message and after receiving the response, it should send another message 5 seconds later. The non reactive code for that would look something like this:
+
 ```lua
 function init(self)
     -- Counter to keep track of time.
@@ -134,6 +143,7 @@ end
 ```
 
 Even in this quite simple case we get fairly tangled up logic. It's possible to make this look better with the help of coroutines in a module (see below), but let's instead try to make this reactive and use a built-in timing mechanism.
+
 ```lua
 local function send_first()
 	msg.post("some_object", "some_message")
@@ -161,6 +171,7 @@ This is cleaner and easier to follow. We get rid of internal state variables tha
 ## Preprocessing
 
 It is possible to use a Lua preprocessor and special markup to conditionally include code based on the build variant. Example:
+
 ```lua
 -- Use one of the following keywords: RELEASE, DEBUG or HEADLESS
 --#IF DEBUG

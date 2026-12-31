@@ -1,4 +1,4 @@
-# Lua in Defold {#manuals:lua}
+# Lua in Defold
 
 The Defold engine has the Lua language embedded for scripting. Lua is a lightweight dynamic language that is powerful, fast, and easy to embed. It is widely used as a videogame scripting language. Lua programs are written in a simple procedural syntax. The language is dynamically typed and is run by a bytecode interpreter. It features automatic memory management with incremental garbage collection.
 
@@ -55,6 +55,7 @@ All libraries are documented in the [reference API documentation](https://defold
 ## Syntax
 
 Programs have simple, easy-to-read syntax. Statements are written one on each line and there is no need to mark the end of a statement. You can optionally use semicolons `;` to separate statements. Blocks of code are keyword delimited, ending with the `end` keyword. Comments can be either written in a block or until the end of the line:
+
 ```lua
 --[[
 Here is a block of comments that can run
@@ -80,12 +81,14 @@ There are eight basic types in Lua:
 
 `nil`
 : This type only has the value `nil`. It usually represents the absence of a useful value, for example, unassigned variables.
+
   ```lua
   print(my_var) -- will print 'nil' since 'my_var' is not yet assigned a value
   ```
 
 boolean
 : Has either the value `true` or `false`. Conditions that are `false` or `nil` are made false. Any other value makes it true.
+
   ```lua
   flag = true
   if flag then
@@ -105,6 +108,7 @@ boolean
 
 number
 : Numbers are internally represented as either 64 bit _integers_ or 64 bit _floating point_ numbers. Lua automatically converts between these representations as needed so you generally don't have to worry about it.
+
   ```lua
   print(10) --> prints '10'
   print(10.0) --> '10'
@@ -135,6 +139,7 @@ string
   | `\[`     | left square bracket    |
   | `\]`     | right square bracket   |
   | `\ddd`   | character denoted by its numeric value where `ddd` is a sequence of up to three _decimal_ digits |
+
   ```lua
   my_string = "hello"
   another_string = 'world'
@@ -157,6 +162,7 @@ string
 
 function
 : Functions are first-class values in Lua, meaning that you can pass them as parameters to functions and return them as values. Variables assigned to a function contain a reference to the function. You can assign variables to anonymous functions, but Lua provides syntactic sugar (`function name(param1, param2) ... end`) for convenience.
+
   ```lua
   -- Assign 'my_plus' to function
   my_plus = function(p, q)
@@ -194,6 +200,7 @@ function
 
 table
 : Tables are the only data-structuring type in Lua. They are associative array _objects_ that are used to represent lists, arrays, sequences, symbol tables, sets, records, graphs, trees, etc. Tables are always anonymous and variables you assign a table to do not contain the table itself, but a reference to it. When initializing a table as a sequence, the first index is `1`, not `0`.
+
   ```lua
   -- Initialize a table as a sequence
   weekdays = {"Sunday", "Monday", "Tuesday", "Wednesday",
@@ -242,18 +249,21 @@ thread
 
 Arithmetic operators
 : Mathematic operators `+`, `-`, `*`, `/`, the unary `-` (negation) and exponential `^`.
+
   ```lua
   a = -1
   print(a * 2 + 3 / 4^5) --> -1.9970703125
   ```
 
   Lua provides automatic conversions between numbers and strings at run time. Any numeric operation applied to a string tries to convert the string to a number:
+
   ```lua
   print("10" + 1) --> 11
   ```
 
 Relational/comparison operators
-: `` (greater than), `=` (greater or equal), `==` (equal), `~=` (not equal). There operators always return `true` or `false`. Values of different types are considered different. If the types are the same, they are compared according to their value. Lua compares tables, `userdata`, and functions by reference. Two such values are considered equal only if they refer to the same object.
+: `<` (less than), `>` (greater than), `<=` (less or equal), `>=` (greater or equal), `==` (equal), `~=` (not equal). There operators always return `true` or `false`. Values of different types are considered different. If the types are the same, they are compared according to their value. Lua compares tables, `userdata`, and functions by reference. Two such values are considered equal only if they refer to the same object.
+
   ```lua
   a = 5
   b = 6
@@ -270,6 +280,7 @@ Relational/comparison operators
 
 Logical operators
 : `and`, `or`, and `not`. `and` returns its first argument if it is `false`, otherwise it returns its second argument. `or` returns its first argument if it is not `false`, otherwise it returns its second argument.
+
   ```lua
   print(true or false) --> true
   print(true and false) --> false
@@ -282,6 +293,7 @@ Logical operators
 
 Concatenation
 : Strings can be concatenated with the `..` operator. Numbers are converted to strings when concatenated.
+
   ```lua
   print("donkey" .. "kong") --> "donkeykong"
   print(1 .. 2) --> "12"
@@ -289,6 +301,7 @@ Concatenation
 
 Length
 : The unary length operator `#`. The length of a string is its number of bytes. The length of a table is its sequence length, the number of indices that are numbered from `1` and upwards where the value is not `nil`. Note: If the sequence has `nil` value "holes" in it, the length can be any index preceding a `nil` value.
+
   ```lua
   s = "donkey"
   print(#s) --> 6
@@ -309,6 +322,7 @@ Lua provides the usual set of flow control constructs.
 
 if---then---else
 : Test a condition, execute the `then` part if the condition is true, otherwise execute the (optional) `else` part. Instead of nesting `if` statements you can use `elseif`. This replaces a switch-statement that Lua does not have.
+
   ```lua
   a = 5
   b = 4
@@ -330,6 +344,7 @@ if---then---else
 
 while
 : Test a condition and execute the block as long as it's true.
+
   ```lua
   weekdays = {"Sunday", "Monday", "Tuesday", "Wednesday",
               "Thursday", "Friday", "Saturday"}
@@ -344,6 +359,7 @@ while
 
 repeat---until
 : Repeats the block until a condition is true. The condition is tested after the body so it will execute at least once.
+
   ```lua
   weekdays = {"Sunday", "Monday", "Tuesday", "Wednesday",
               "Thursday", "Friday", "Saturday"}
@@ -358,6 +374,7 @@ repeat---until
 
 for
 : Lua has two types of `for` loop: numeric and generic. The numeric `for` takes 2 or 3 numeric values whereas the generic `for` iterates over all values returned by an _iterator_ function.
+
   ```lua
   -- Print the numbers 1 to 10
   for i = 1, 10 do
@@ -383,6 +400,7 @@ for
 
 break and return
 : Use the `break` statement to break out of an inner block of a `for`, `while` or `repeat` loop. Use `return` to return a value from a function or to finish the execution of a function and return to the caller. `break` or `return` can appear only as the last statement of a block.
+
   ```lua
   a = 1
   while true do
@@ -404,6 +422,7 @@ break and return
 All variables that you declare are by default global, meaning that they are available through all parts of the Lua runtime context. You can explicitly declare variables `local`, meaning that the variable will only exist within the current scope.
 
 Each Lua source file defines a separate scope. `local` declarations on the topmost level in a file mean the variable is local to the Lua script file. Each function creates another nested scope and each control structure block creates additional scopes. You can explicitly create a scope with the `do` and `end` keywords. Lua is lexically scoped, meaning that a scope has full access to _local_ variables from the enclosing scope. Note that the local variables must be declared before their use.
+
 ```lua
 function my_func(a, b)
     -- 'a' and 'b' are local to this function and available through its scope
@@ -424,6 +443,7 @@ print(foo) --> "value 1". 'foo' is available in the topmost scope after declarat
 ```
 
 Note that if you declare functions `local` in a script file (which is generally a good idea) you need to watch out how you order the code. You can use forward declarations if you have functions that mutually call each other.
+
 ```lua
 local func2 -- Forward declare 'func2'
 
@@ -445,6 +465,7 @@ end
 ```
 
 If you write a function enclosed in another function, it too has full access to local variables from the enclosing function. This is a very powerful construct.
+
 ```lua
 function create_counter(x)
     -- 'x' is a local variable in 'create_counter'
@@ -464,6 +485,7 @@ print(count1()) --> 12
 ## Variable shadowing
 
 Local variables declared in a block will shadow variables from a surrounding block with the same name.
+
 ```lua
 my_global = "global"
 print(my_global) -->"global"
@@ -487,6 +509,7 @@ end
 Functions execute from beginning to end and there is no way to stop them midway through. Coroutines allow you to do that, which can be very convenient in some cases. Suppose we want to create a very specific frame-by-frame animation where we move a game object from y position `0` to some very specific y positions from frame 1 to frame 5. We could solve that with a counter in the [`update()` function](https://defold.com/llms/manuals/script.md) and a list of the positions. However, with a coroutine, we get a very clean implementation that is easy to extend and work with. All state is contained within the coroutine itself.
 
 When a coroutine yields it returns control back to the caller but remembers its execution point so it can continue from there later on.
+
 ```lua
 -- This is our coroutine
 local function sequence(self)
@@ -547,6 +570,7 @@ end
 In a high-performance game that is intended to run at a smooth 60 FPS small performance mistakes can have a large impact on the experience. There are some simple general things to consider and some things that might not seem problematic.
 
 Beginning with the simple things. It is generally a good idea to write straightforward code that does not contain unnecessary loops. Sometimes you do need to iterate over lists of things, but be careful if the list of things is sufficiently large. This example runs in slightly over 1 millisecond on a pretty decent laptop, which can make all the difference if each frame is only 16 milliseconds long (at 60 FPS) and with the engine, render script, physics simulation, and so forth eating up a chunk of that.
+
 ```lua
 local t = socket.gettime()
 local table = {}
@@ -573,12 +597,14 @@ Lua's garbage collection runs automatically in the background by default and rec
 * Userdata objects
 
 There are many cases where you can avoid creating new objects and instead reuse the ones you already have. For example. The following is common at the end of each `update()`:
+
 ```lua
 -- Reset velocity
 self.velocity = vmath.vector3()
 ```
 
 It's easy to forget that each call to `vmath.vector3()` creates a new object. Let's find out how much memory one `vector3` uses:
+
 ```lua
 print(collectgarbage("count") * 1024)       -- 88634
 local v = vmath.vector3()
@@ -586,6 +612,7 @@ print(collectgarbage("count") * 1024)       -- 88704. 70 bytes in total has been
 ```
 
 70 bytes has been added between the calls to `collectgarbage()`, but this includes allocations for more than the `vector3` object. Each printing of the result from `collectgarbage()` builds a string which in itself adds 22 bytes of garbage:
+
 ```lua
 print(collectgarbage("count") * 1024)       -- 88611
 print(collectgarbage("count") * 1024)       -- 88633. 22 bytes allocated
@@ -594,6 +621,7 @@ print(collectgarbage("count") * 1024)       -- 88633. 22 bytes allocated
 So a `vector3` weighs in at 70-22=48 bytes. That is not much, but if you create _one_ each frame in a 60 FPS game it's suddenly 2.8 kB of garbage per second. With 360 script components that each create one `vector3` every frame we're looking at 1 MB of garbage generated per second. The numbers can add up very quickly. When the Lua runtime collects garbage it may eat up many precious milliseconds---especially on mobile platforms.
 
 One way to avoid allocations is to create a `vector3` and then keep working with the same object. For instance, to reset a `vector3` we can use the following construct:
+
 ```lua
 -- Instead of doing self.velocity = vmath.vector3() which creates a new object
 -- we zero an existing velocity vector object's components
@@ -603,6 +631,7 @@ self.velocity.z = 0
 ```
 
 The default garbage-collecting scheme may not be optimal for some time-critical applications. If you see a stutter in your game or app, you might want to tune how Lua collects garbage through the [`collectgarbage()`](https://defold.com/ref/base/#collectgarbage) Lua function. You can, for instance, run the collector for a short time every frame with a low `step` value. To get an idea how much memory your game or app is eating, you can print the current amount of garbage bytes with:
+
 ```lua
 print(collectgarbage("count") * 1024)
 ```

@@ -1,4 +1,4 @@
-# Native extensions {#manuals:extensions}
+# Native extensions
 
 If you need custom interaction with external software or hardware on a low level where Lua won't suffice, the Defold SDK allows you to write extensions to the engine in C, C++, C#, Objective-C, Java, or JavaScript, depending on the target platform. Typical use cases for native extensions are:
 
@@ -12,11 +12,12 @@ C# support is experimental and is intended for native extensions, not Defold scr
 
 Defold provides a zero setup entry point to native extensions with a cloud based build solution. Any native extension that is developed and added to a game project, either directly or through a [Library Project](https://defold.com/llms/manuals/libraries.md), becomes part of the ordinary project content. There is no need to build special versions of the engine and distribute them to team members, that is handled automatically---any team member that builds and runs the project will get a project specific engine executable with all native extensions baked in.
 
-Defold provides the cloud build server free of charge, without any usage restrictions. The server is hosted in Europe, and the URL to which native code is sent is configured in the [Editor Preferences window](https://defold.com/llms/manuals/editor-preferences.md) or through the `--build-server` command line option to [bob](https://defold.com/llms/manuals/bob.md). If you wish to set up your own server please [follow these instructions](https://defold.com/llms/manuals/extender-local-setup.md).
+Defold provides the cloud build server free of charge, without any usage restrictions. The server is hosted in Europe, and the URL to which native code is sent is configured in the [Editor Preferences window](https://defold.com/llms/manuals/editor-preferences.md#extensions) or through the `--build-server` command line option to [bob](https://defold.com/llms/manuals/bob.md#usage). If you wish to set up your own server please [follow these instructions](https://defold.com/llms/manuals/extender-local-setup.md).
 
 ## Project layout
 
 To create a new extension, create a folder in the project root. This folder will contain all settings, source code, libraries and resources associated with the extension. The extension builder recognizes the folder structure and collects any source files and libraries.
+
 ```
  myextension/
  │
@@ -76,6 +77,7 @@ The optional *manifests* folder of an extension contains additional files used i
 ### R8 keep rules for Android
 
 Add a `.keep` file to the extension's `manifests/android` directory, next to `build.gradle`. For example, `/myextension/manifests/android/myextension.keep` can preserve the extension's Java classes with:
+
 ```proguard
 -keep,allowoptimization class com.example.myextension.** { *; }
 ```
@@ -83,25 +85,28 @@ Add a `.keep` file to the extension's `manifests/android` directory, next to `bu
 Replace `com.example.myextension` with the package containing your extension's Java classes. This rule preserves the classes and their members while allowing R8 to optimize their code. Add rules for other classes accessed through the Java Native Interface (JNI) or reflection, since R8 may not discover those uses automatically.
 
 If the extension relies on annotations at runtime, also include:
+
 ```proguard
 -keepattributes *Annotation*
 ```
 
-These rules are combined with the project's selected keep file when [R8 is enabled](https://defold.com/llms/manuals/android.md).
+These rules are combined with the project's selected keep file when [R8 is enabled](https://defold.com/llms/manuals/android.md#enabling-r8).
 
-With a compatible Extender server, R8 also shrinks Android resources. If the extension looks up resources dynamically by name, add [XML resource keep rules](https://defold.com/llms/manuals/android.md) under `res/android/res/raw` in the extension folder.
+With a compatible Extender server, R8 also shrinks Android resources. If the extension looks up resources dynamically by name, add [XML resource keep rules](https://defold.com/llms/manuals/android.md#keeping-android-resources) under `res/android/res/raw` in the extension folder.
 
 ## Custom resources
 
 An extension can include data in the game archive by declaring custom resources in an `ext.properties` file next to its `ext.manifest`:
+
 ```ini
 [project]
 custom_resources.default = /myextension/data
 ```
 
-For example, place a JSON file at `/myextension/data/settings.json`. The path is relative to the project root, including the extension folder. When sharing the extension as a library, include `myextension` in the library's [Include Dirs](https://defold.com/llms/manuals/libraries.md) so consuming projects receive the extension and its data.
+For example, place a JSON file at `/myextension/data/settings.json`. The path is relative to the project root, including the extension folder. When sharing the extension as a library, include `myextension` in the library's [Include Dirs](https://defold.com/llms/manuals/libraries.md#setting-up-library-sharing) so consuming projects receive the extension and its data.
 
 These paths are combined with `project.custom_resources` from *game.project* and contributions from other extensions. Setting custom resources in the project does not replace the extension contributions. Both editor builds and Bob archives include the files, which can be loaded at runtime:
+
 ```lua
 local data, err = sys.load_resource("/myextension/data/settings.json")
 if data then
@@ -112,7 +117,7 @@ else
 end
 ```
 
-See [file access](https://defold.com/llms/manuals/file-access.md) for how custom resources differ from bundle resources.
+See [file access](https://defold.com/llms/manuals/file-access.md#custom-resources) for how custom resources differ from bundle resources.
 
 ## Sharing an extension
 
@@ -130,6 +135,7 @@ name: "MyExtension"
 The extension consists of a single C++ file, *`myextension.cpp`* that is created in the "`src`" folder.
 
 The extension source file contains the following code:
+
 ```cpp
 // myextension.cpp
 // Extension lib defines
@@ -204,6 +210,7 @@ The first argument to `DM_DECLARE_EXTENSION` must match the name in *ext.manifes
 Now it is just a matter of building the project (`Project ▸ Build`). This will upload the extension to the extension builder which will produce a custom engine with the new extension included. If the builder encounters any errors, a dialog with the build errors will show.
 
 To test the extension, create a game object and add a script component with some test code:
+
 ```lua
 local s = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
 local reverse_s = myextension.reverse(s)
@@ -261,4 +268,4 @@ Build server logs are available when the project is using native extensions. The
 * [iOS and Android In-app Purchase extension](https://github.com/defold/extension-iap)
 * [iOS and Android Firebase Analytics extension](https://github.com/defold/extension-firebase-analytics)
 
-The [Defold asset portal](https://www.defold.com/assets/) also contain several native extensions.
+The [Defold asset portal](https://defold.com/assets/) also contain several native extensions.

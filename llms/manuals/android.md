@@ -1,4 +1,4 @@
-# Android development {#manuals:android}
+# Android development
 
 Android devices allows you to freely run your own apps on them. It is very easy to build a version of your game and copy it onto an Android device. This manual explains the steps involved in bundling your game for Android. During development, running your game through the [development app](https://defold.com/llms/manuals/dev-app.md) is often preferred since it allows you to hot reload content and code directly to your device.
 
@@ -15,6 +15,7 @@ You should **never** upload your application to Google Play if it was signed usi
 Defold uses a keystore for the Android signing process. [More information is available in this forum post](https://forum.defold.com/t/upcoming-change-to-the-android-build-pipeline/66084).
 
 You can create a keystore [using Android Studio](https://developer.android.com/studio/publish/app-signing#generate-key) or from a terminal/command prompt:
+
 ```bash
 keytool -genkey -v -noprompt -dname "CN=John Smith, OU=Area 51, O=US Air Force, L=Unknown, ST=Nevada, C=US" -keystore mykeystore.keystore -storepass 5Up3r_53cR3t -alias myAlias -keyalg RSA -validity 9125
 ```
@@ -25,7 +26,7 @@ Make sure to store the keystore and associated password somewhere safe. If you s
 
 ## Creating an Android application bundle
 
-The editor lets you easily create a stand alone application bundle for your game. Before bundling you can specify what icon(s) to use for the app, set version code etc in the *game.project* [project settings file](https://defold.com/llms/manuals/project-settings.md).
+The editor lets you easily create a stand alone application bundle for your game. Before bundling you can specify what icon(s) to use for the app, set version code etc in the *game.project* [project settings file](https://defold.com/llms/manuals/project-settings.md#android).
 
 To bundle select `Project ▸ Bundle... ▸ Android Application...` from the menu.
 
@@ -42,11 +43,13 @@ Press `Create Bundle` when you have configured the application bundle settings. 
 Google Play doesn't deliver the *`.aab`* file to players. It generates APKs optimized for each device configuration, so the download a player gets is smaller than the *`.aab`* or the universal *`.apk`*. Check the *Estimate download size* check-box in the Bundle dialog to get the estimated download size when the bundle is created. The estimate works for both the APK and AAB bundle formats.
 
 The estimate is printed to the console:
+
 ```
 Estimated Play Store download size: 18.2 MB - 25.0 MB (arm64-v8a: 25.0 MB, armeabi-v7a: 18.2 MB - 18.9 MB)
 ```
 
 It is also saved as `download_size.json` in the bundle output folder. The file contains the minimum and maximum download size in bytes across all device configurations, and the same range for each CPU architecture:
+
 ```json
 {
   "min" : 18208826,
@@ -58,7 +61,7 @@ It is also saved as `download_size.json` in the bundle output folder. The file c
 }
 ```
 
-When bundling from the command line, pass the path of the report file to [Bob](https://defold.com/llms/manuals/bob.md) with `--download-size-report `. This is useful for tracking the download size of your game over time in continuous integration.
+When bundling from the command line, pass the path of the report file to [Bob](https://defold.com/llms/manuals/bob.md) with `--download-size-report <path>`. This is useful for tracking the download size of your game over time in continuous integration.
 
 The estimate is calculated with [bundletool](https://developer.android.com/tools/bundletool) from the APKs Google Play would generate from your bundle, signed with the same keystore. Generating them takes about as long as creating the *`.aab`* file, which is why the estimate is off by default. If the estimate fails, a warning is printed and the bundle is created as usual, but no report file is written.
 
@@ -87,7 +90,7 @@ This type of executable is typically used during development of a game as it has
 
 This variant has the debugging features disabled. This options should be chosen when the game is ready to be released to the app store or in other ways shared with players. It is not recommended to release a game with the debugging features enabled for a number of reasons:
 
-* The debugging features take up a little bit of size in the binary, and [it is a best practice to try to keep the binary size of a released game as small as possible](https://defold.com/llms/manuals/optimization.md).
+* The debugging features take up a little bit of size in the binary, and [it is a best practice to try to keep the binary size of a released game as small as possible](https://defold.com/llms/manuals/optimization-size.md).
 * The debugging features takes a little bit of CPU time as well. This can impact the performance of the game if a user has a low-end hardware. On mobile phones the increased CPU usage will also contribute to heating and battery drain.
 * The debugging features may expose information about the game that is not intended for the eyes of the players, either from a security, cheating or fraud perspective.
 
@@ -106,21 +109,25 @@ The `adb` command line tool is an easy to use and versatile program that is used
 Download the Android SDK Platform-Tools from: https://developer.android.com/studio/releases/platform-tools. You find the *adb* tool in */platform-tools/*. Alternatively, platform specific packages can be installed through respective package managers.
 
 On Ubuntu Linux:
+
 ```
 $ sudo apt-get install android-tools-adb
 ```
 
 On Fedora 18/19:
+
 ```
 $ sudo yum install android-tools
 ```
 
 On macOS (Homebrew)
+
 ```
 $ brew cask install android-platform-tools
 ```
 
 You can verify that `adb` works by connecting your Android device to your computer via USB and issue the following command:
+
 ```
 $ adb devices
 List of devices attached
@@ -140,7 +147,7 @@ Success
 
 You can install and launch an *`.apk`* file using the editor's "Install on connected device" and "Launch installed app" check-boxes in the Bundle dialog:
 
-For this feature to work, you will need *ADB* installed and *USB debugging* enabled on the connected device. If the editor can't detect the install location of the ADB command line tool, you will need to specify it in [Preferences](https://defold.com/llms/manuals/editor-preferences.md).
+For this feature to work, you will need *ADB* installed and *USB debugging* enabled on the connected device. If the editor can't detect the install location of the ADB command line tool, you will need to specify it in [Preferences](https://defold.com/llms/manuals/editor-preferences.md#tools).
 
 #### Installing an AAB
 
@@ -148,11 +155,11 @@ An *.aab* file can be uploaded to Google Play via the [Google Play developer con
 
 ## System performance traces
 
-Use an Android debug build to [record a Perfetto system trace](https://defold.com/llms/manuals/profiling.md) and inspect CPU scheduling, graphics events, and supported GPU data.
+Use an Android debug build to [record a Perfetto system trace](https://defold.com/llms/manuals/profiling.md#android-perfetto-system-traces) and inspect CPU scheduling, graphics events, and supported GPU data.
 
 ## Display cutouts
 
-`window.get_reserved_areas()` reports display cutout rectangles on Android 9 (API level 28) and later. Use `window.get_safe_area()` when you need a safe layout rectangle. See [Reserved screen areas](https://defold.com/llms/manuals/porting-guidelines.md) for coordinate units, behavior on unsupported platforms, and how to refresh your layout when the reported areas change.
+`window.get_reserved_areas()` reports display cutout rectangles on Android 9 (API level 28) and later. Use `window.get_safe_area()` when you need a safe layout rectangle. See [Reserved screen areas](https://defold.com/llms/manuals/porting-guidelines.md#reserved-screen-areas) for coordinate units, behavior on unsupported platforms, and how to refresh your layout when the reported areas change.
 
 ## Shrinking Java code and Android resources with R8 {#shrinking-java-code-with-r8}
 
@@ -161,6 +168,7 @@ R8 reduces the size of Java code through shrinking, optimization and obfuscation
 ### Enabling R8
 
 Select `/builtins/manifests/android/dmengine.keep` in **Android ▸ R8 Keep Rules** in *game.project*. This uses Defold's default rules directly:
+
 ```ini
 [android]
 r8_keep_rules = /builtins/manifests/android/dmengine.keep
@@ -174,11 +182,12 @@ Android resource shrinking is enabled by the same **R8 Keep Rules** setting; the
 
 ### Adding rules to an extension
 
-Keep rules for an extension belong in its `manifests/android` directory, next to `build.gradle`. See [R8 keep rules for Android extensions](https://defold.com/llms/manuals/extensions.md) for how to add a file and preserve the extension's Java classes.
+Keep rules for an extension belong in its `manifests/android` directory, next to `build.gradle`. See [R8 keep rules for Android extensions](https://defold.com/llms/manuals/extensions.md#r8-keep-rules-for-android) for how to add a file and preserve the extension's Java classes.
 
 ### Keeping Android resources
 
 Resources looked up dynamically by name may need explicit keep rules. Android resources use an XML file with `tools:keep`, separately from the `.keep` rules for Java classes. For example, an extension can preserve a raw resource named `dynamic_data` by adding `/myextension/res/android/res/raw/com_example_myextension_keep.xml`:
+
 ```xml
 <resources xmlns:tools="http://schemas.android.com/tools"
     tools:keep="@raw/dynamic_data" />
@@ -189,19 +198,20 @@ Use a unique filename for each extension's XML keep file to avoid conflicts. The
 ### Keeping the obfuscation mapping
 
 Enable **Generate debug symbols** in the Android bundle dialog, or pass `--with-symbols` to Bob, to retain R8's `mapping.txt` when the build produces one. For example, from the project directory:
+
 ```sh
 java -jar bob.jar --platform arm64-android --variant release \
   --with-symbols --bundle-output build/android \
   resolve build bundle
 ```
 
-The mapping is saved as `.apk.symbols/mapping.txt` beside the generated APK or AAB. For example, with the project title `My Game`, the command above produces `build/android/MyGame/MyGame.apk.symbols/mapping.txt`.
+The mapping is saved as `<binary-name>.apk.symbols/mapping.txt` beside the generated APK or AAB. For example, with the project title `My Game`, the command above produces `build/android/MyGame/MyGame.apk.symbols/mapping.txt`.
 
 Keep the mapping file with the exact release it came from. It maps obfuscated Java names back to the original names for interpreting stack traces; a mapping from a different build may give incorrect results.
 
 ## Permissions
 
-The Defold engine requires a number of different permissions for all engine features to work. The permissions are defined in the `AndroidManifest.xml`, specified in the *game.project* [project settings file](https://defold.com/llms/manuals/project-settings.md). You can read more about Android permissions in [the official docs](https://developer.android.com/guide/topics/permissions/overview). The following permissions are requested in the default manifest:
+The Defold engine requires a number of different permissions for all engine features to work. The permissions are defined in the `AndroidManifest.xml`, specified in the *game.project* [project settings file](https://defold.com/llms/manuals/project-settings.md#android). You can read more about Android permissions in [the official docs](https://developer.android.com/guide/topics/permissions/overview). The following permissions are requested in the default manifest:
 
 ### android.permission.INTERNET and android.permission.ACCESS_NETWORK_STATE (Protection level: normal)
 Allows applications to open *network sockets* and access information about networks. These permission are needed for internet access. ([Android official docs](https://developer.android.com/reference/android/Manifest.permission#INTERNET)) and ([Android official docs](https://developer.android.com/reference/android/Manifest.permission#ACCESS_NETWORK_STATE)).
@@ -218,10 +228,11 @@ A: Yes, set the *immersive_mode* setting in the *Android* section of your *game.
 
 #### Q: Why am I'm getting "Failure [INSTALL_PARSE_FAILED_INCONSISTENT_CERTIFICATES]" when installing a Defold game on device?
 A: Android detects that you try to install the app with a new certificate. When bundling debug builds, each build will be signed with a temporary certificate. Uninstall the old app before installing the new version:
+
 ```
 $ adb uninstall com.defold.examples
 Success
-$ adb install Defold\\ examples.apk
+$ adb install Defold\ examples.apk
 4826 KB/s (18774344 bytes in 3.798s)
       pkg: /data/local/tmp/Defold examples.apk
 Success
@@ -229,6 +240,7 @@ Success
 
 #### Q: Why am I getting errors about conflicting properties in AndroidManifest.xml when building with certain extensions?
 A: This can happen when two or more extensions provide an Android Manifest stub containing the same property tag but with different values. This has for instance happened with Firebase and AdMob. The build error looks similar to this:
+
 ```
 SEVERE: /tmp/job4531953598647135356/upload/AndroidManifest.xml:32:13-58
 Error: Attribute property#android.adservices.AD_SERVICES_CONFIG@resource

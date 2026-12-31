@@ -1,4 +1,4 @@
-# Defold Physics Event Handling {#manuals:physics-events}
+# Defold Physics Event Handling
 
 Defold offers centralized physics event handling through the `physics.set_event_listener()` function. This function allows you to set a custom listener to handle all physics interaction events in one place, thereby streamlining your code and improving efficiency.
 
@@ -8,9 +8,10 @@ In Defold, each collection proxy creates its own separate physics world. Therefo
 
 This setup means that the listener for physics events must be set from within the context of the collection that the proxy represents. By doing so, you associate the listener directly with the relevant physics world, enabling it to process physics events accurately.
 
-With [Use Fixed Timestep](https://defold.com/llms/manuals/project-settings.md) enabled, the listener receives that world's event batch during each fixed physics step that produces events. A rendered frame can therefore deliver multiple batches. In Box2D 3, each shape contact is processed once and can still contribute multiple contact points. Avoid relying on event order.
+With [Use Fixed Timestep](https://defold.com/llms/manuals/project-settings.md#use-fixed-timestep) enabled, the listener receives that world's event batch during each fixed physics step that produces events. A rendered frame can therefore deliver multiple batches. In Box2D 3, each shape contact is processed once and can still contribute multiple contact points. Avoid relying on event order.
 
 Here is an example of how to set a physics world listener within a collection proxy:
+
 ```lua
 function init(self)
     -- Assuming this script is attached to a game object within the collection loaded by the proxy
@@ -75,6 +76,7 @@ This event is sent when a raycast does not hit any object.
    - `request_id`: Identifier of the raycast request that missed (number).
 
 ## Example Usage
+
 ```lua
 local function physics_world_listener(self, events)
     for _,event in ipairs(events) do

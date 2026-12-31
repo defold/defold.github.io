@@ -1,4 +1,4 @@
-# Available Docker images {#manuals:extender-docker-images}
+# Available Docker images
 Below is the list of all available Docker images in public Registry. The images can be used to run Extender in environment with old SDKs that are no longer supported.
 
 |SDK               |Image tag                                                                                                |Platform name (in Extender's config) |Defold version that used image |
@@ -29,7 +29,7 @@ To use old environment you should go through following steps:
             - emsdk-2011
     ```
     Important fields are:
-    * **profiles** - list of profiles that triggers service start. Profile names passed via `--profile ` argument to `docker compose` command.
+    * **profiles** - list of profiles that triggers service start. Profile names passed via `--profile <profile_name>` argument to `docker compose` command.
     * **networks** - list of networks that should used by Docker container. For running Extender used network with name `default`. Important to set service network aliases (it will be used in later Extender's configuration).
 2. Add definition of remote builder in [`application-local-dev-app.yml`](https://github.com/defold/extender/blob/dev/server/configs/application-local-dev-app.yml) in `extender.remote-builder.platforms` section. In our example it will looks like:
     ```yml
@@ -37,5 +37,5 @@ To use old environment you should go through following steps:
             url: http://emsdk-2011:9000
             instanceId: emsdk-2011
     ```
-    Url should be in following format: `http://:9000`, where `service_network_alias` - network alias from step 1. 9000 - standard port for Extender (can be different if you are using custom Extender configuration).
-3. Run local Extender as it described in [How to run local Extender with preconfigured artifacts](https://defold.com/llms/manuals/extender-local-setup#how-to-run-local-extender-with-preconfigured-artifacts.md).
+    Url should be in following format: `http://<service_network_alias>:9000`, where `service_network_alias` - network alias from step 1. 9000 - standard port for Extender (can be different if you are using custom Extender configuration).
+3. Run local Extender as it described in [How to run local Extender with preconfigured artifacts](https://defold.com/llms/manuals/extender-local-setup.md#how-to-run-local-extender-with-preconfigured-artifacts).

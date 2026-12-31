@@ -1,6 +1,6 @@
-#  Building blocks {#manuals:building-blocks}
+#  Building blocks
 
-At the core of Defold's design are a few concepts that are very important to get a good grip on. This manual explains what the building blocks of Defold consist of. After having read this manual, move on to the [addressing manual](https://defold.com/llms/manuals/addressing.md) and the [message passing manual](https://defold.com/llms/manuals/message-passing.md). There are also a set of [tutorials](/tutorials/getting-started) available from within the editor to get you up and running quickly.
+At the core of Defold's design are a few concepts that are very important to get a good grip on. This manual explains what the building blocks of Defold consist of. After having read this manual, move on to the [addressing manual](https://defold.com/llms/manuals/addressing.md) and the [message passing manual](https://defold.com/llms/manuals/message-passing.md). There are also a set of [tutorials](https://defold.com/tutorials/getting-started) available from within the editor to get you up and running quickly.
 
 There are three basic types of building blocks that you use to construct a Defold game:
 
@@ -24,6 +24,7 @@ A collection can contain game objects and other collections (by reference to the
 Notice that the sub-collection with id "bean" is stored in its own file, called "/main/bean.collection" and is only referenced in "main.collection":
 
 You cannot address collections themselves since there are no runtime objects corresponding to the "main" and "bean" collections. However, you sometimes need to use the identity of a collection as part of the _path_ to a game object (See the [addressing manual](https://defold.com/llms/manuals/addressing.md) for details):
+
 ```lua
 -- file: can.script
 -- get position of the "bean" game object in the "bean" collection
@@ -37,6 +38,7 @@ A collection is always added to another collection as a reference to a collectio
 ## Game objects
 
 Game objects are simple objects that each have a separate lifespan during the execution of your game. Game objects have a position, rotation, and scale that each of which can be manipulated and animated at runtime.
+
 ```lua
 -- animate X position of "can" game object
 go.animate("can", "position.x", go.PLAYBACK_LOOP_PINGPONG, 100, go.EASING_LINEAR, 1.0)
@@ -53,6 +55,7 @@ Game objects are either added in-place in a collection, or added to a collection
 Components are used to give specific expression and/or functionality to game objects. Components have to be contained inside game objects and are affected by the position, rotation and scale of the game object that contains the component:
 
 Many components have type specific properties that can be manipulated and there are component type specific functions available for interacting with them in runtime:
+
 ```lua
 -- disable the can "body" sprite
 msg.post("can#body", "disable")
@@ -99,6 +102,7 @@ Object parent-child hierarchies is a dynamic relation affecting how objects reac
 Conversely, a child's translations are done in the local space of the parent. In the editor, you can choose to edit a child game object in the local space or world space by selecting `Edit ▸ World Space` (the default) or `Edit ▸ Local Space`.
 
 It is also possible to alter an object’s parent in run-time by sending a `set_parent` message to the object.
+
 ```lua
 local parent = go.get_id("bean")
 msg.post("child_bean", "set_parent", { parent_id = parent })

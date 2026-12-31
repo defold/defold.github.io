@@ -225,6 +225,8 @@ By setting the `DM_DOC_DIR` environment variable, you can load the documentation
 DM_DOC_DIR=/Users/username/work/doc python3 update.py docs
 ```
 
+The `docs`, `extensions` and `refdoc` commands rebuild `llms/manuals/`, `llms/manuals.md`, `llms-manuals.txt` and `llms-full.txt` from the published English guides in `manuals/` and `extension-*/`. Learn navigation controls the order and labels. Published guides outside that navigation are included automatically. Make changes in the source documentation or in `llms.py` and regenerate the exports.
+
 # Automatic site update using GitHub Actions
 The site uses [GitHub Actions](https://github.com/defold/defold.github.io/actions) to automatically trigger `update.py` when an external source/repository has been updated. CI then builds the Jekyll site, generates the Pagefind index, and deploys the built `_site` to GitHub Pages via `actions/deploy-pages`. Ensure the repository Pages settings use “GitHub Actions” for build & deployment.
 

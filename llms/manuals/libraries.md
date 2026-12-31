@@ -1,4 +1,4 @@
-# Libraries {#manuals:libraries}
+# Libraries
 
 The Libraries feature allows you to share assets between projects. It is a simple but very powerful mechanism that you can use in your workflow in a number of ways.
 
@@ -20,11 +20,12 @@ Libraries are referred to via a standard URL. For a project hosted on GitHub it 
 
 It is recommend to always depend on a specific release of a library project instead of on the `master` branch. This way it is up to you as a developer to decide when to incorporate changes from a library project as opposed to always getting the latest (and potentially breaking) changes from the `master` branch of a library project.
 
-It is recommended to always review third-party libraries before use. Learn more [securing your use of third-party software](https://defold.com/llms/manuals/application-security.md).
+It is recommended to always review third-party libraries before use. Learn more [securing your use of third-party software](https://defold.com/llms/manuals/application-security.md#securing-your-use-of-third-party-software).
 
 ### Basic access authentication
 
 It is possible to add a username and password/token to the library URL to perform basic access authentication when using libraries that are not publicly available:
+
 ```
 https://username:password@github.com/defold/private/archive/main.zip
 ```
@@ -34,6 +35,7 @@ The `username` and `password` fields will be extracted and added as an `Authoriz
 Make sure to not share or accidentally leak your generated personal access token or password as it can have dire consequences if they fall into the wrong hands!
 
 To avoid accidentally leaking any credentials by having them in clear text in the library URL it is also possible to use a string replacement pattern and store the credentials as environment variables:
+
 ```
 https://__PRIVATE_USERNAME__:__PRIVATE_TOKEN__@github.com/defold/private/archive/main.zip
 ```
@@ -43,6 +45,7 @@ In the above example the username and token will be read from the system environ
 #### GitHub authentication
 
 To fetch from a private repository on GitHub you need to [generate a personal access token](https://docs.github.com/en/free-pro-team@latest/github/authenticating-to-github/creating-a-personal-access-token) and use that as your password.
+
 ```
 https://github-username:personal-access-token@github.com/defold/private/archive/main.zip
 ```
@@ -50,6 +53,7 @@ https://github-username:personal-access-token@github.com/defold/private/archive/
 #### GitLab authentication
 
 To fetch from a private repository on GitLab you need to [generate a personal access token](https://docs.gitlab.com/ee/security/token_overview.html) and send as a URL parameter.
+
 ```
 https://gitlab.com/defold/private/-/archive/main/test-main.zip?private_token=personal-access-token
 ```
@@ -88,7 +92,7 @@ If you want to make changes to library files, make sure to create your own fork 
 
 `builtins` is also a library provided by the engine. If you want to edit files there, make sure to copy them into your project and use those instead of the original `builtins` files. For example, to modify `default.render_script`, copy both `/builtins/render/default.render` and `/builtins/render/default.render_script` into your project folder as `my_custom.render` and `my_custom.render_script`. Then, update your local `my_custom.render` to reference the `my_custom.render_script` instead of the built-in one, and set your custom `my_custom.render` in `game.project` under the Render setting.
 
-If you copy-paste a material and want to use it across all components of a certain type, it might be useful to use [per-project templates](https://defold.com/llms/manuals/editor.md).
+If you copy-paste a material and want to use it across all components of a certain type, it might be useful to use [per-project templates](https://defold.com/llms/manuals/editor.md#creating-new-project-files).
 
 ## Broken references
 

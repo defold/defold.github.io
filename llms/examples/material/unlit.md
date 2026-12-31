@@ -39,6 +39,7 @@ The material also declares a user fragment constant named `tint`. The fragment s
 ## How It Works
 
 The vertex shader receives each vertex position, its texture coordinates, and the model's world matrix. It passes the texture coordinates to the fragment shader, then transforms the local vertex position with:
+
 ```glsl
 mtx_proj * mtx_view * mtx_world * vec4(position.xyz, 1.0)
 ```

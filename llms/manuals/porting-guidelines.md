@@ -1,4 +1,4 @@
-# Porting and release guidelines {#manuals:porting-guidelines}
+# Porting and release guidelines
 
 This page contains a helpful guide and checklist of things to consider when releasing a game or when porting to a new platform.
 
@@ -10,7 +10,7 @@ Make sure to adapt the game to the input methods of the platform. Consider addin
 ## Localization
 Translate any text in the game. For release in Europe and Americas consider translating to at least EFIGS (English, French, Italian, German and Spanish). Make sure it is possible to easily swap between different languages in-game (via the pause menu).
 
-iOS only - Make sure you specify [Localizations](https://defold.com/llms/manuals/project-settings.md) in `game.project`, since `sys.get_info()` will never return language which isn’t in this list.
+iOS only - Make sure you specify [Localizations](https://defold.com/llms/manuals/project-settings.md#localizations) in `game.project`, since `sys.get_info()` will never return language which isn’t in this list.
 
 Translate the text on the store page as this will have a positive impact on sales! Some platforms require the text on the store page to be translated to the language of each country where the game is available.
 
@@ -35,6 +35,7 @@ The gamepad input events will contain a user id which can be used to associate t
 The console platforms and their native extensions will expose platform specific API functions to save and load data associated with a specific user. Use these APIs when saving and loading on console.
 
 Console platform APIs for file operations are typically asynchronous. When developing a cross platform game targeted for console it is recommended to design your game such that all file operations are asynchronous, regardless of platform. Example:
+
 ```lua
 local function save_game(data, user_id, cb)
 	if console then
@@ -50,7 +51,7 @@ end
 
 ## Build artifacts
 
-Make sure to [generate debug symbols](https://defold.com/llms/manuals/debugging-native-code.md) for each released version so that you can debug crashes. Store these together with the application bundle.
+Make sure to [generate debug symbols](https://defold.com/llms/manuals/debugging-native-code.md#symbolicate-a-callstack) for each released version so that you can debug crashes. Store these together with the application bundle.
 
 ## Application optimizations
 
@@ -60,7 +61,7 @@ Read the [Optimization manual](https://defold.com/llms/manuals/optimization.md) 
 Always test on target hardware! Check game performance and optimize if needed. Use the [profiler](https://defold.com/llms/manuals/profiling.md) to find bottlenecks in the code.
 
 ## Screen resolution and refresh rate
-For platforms with a fixed orientation and screen resolution: Check that the game works on the target platform screen resolution and aspect ratio. For platforms with variable screen resolution and aspect ratio: Check that the game works on a variety of screen resolutions and aspect ratios. Take into consideration what kind of [view projection](https://defold.com/llms/manuals/render.md) that is used in the render script and camera.
+For platforms with a fixed orientation and screen resolution: Check that the game works on the target platform screen resolution and aspect ratio. For platforms with variable screen resolution and aspect ratio: Check that the game works on a variety of screen resolutions and aspect ratios. Take into consideration what kind of [view projection](https://defold.com/llms/manuals/render.md#default-view-projection) that is used in the render script and camera.
 
 For mobile platforms either lock the screen orientation in *game.project* or make sure the game works in both landscape and portrait mode.
 
@@ -76,7 +77,7 @@ It has become increasingly popular to use a small lens cut-out on the display sc
 
 Defold has built-in safe-area support on Android and iOS. Set `gui.safe_area_mode` in *game.project* to control which opposing safe-area insets affect GUI adjustment. `none` is the default and ignores the insets; `long` applies left/right in landscape and top/bottom in portrait; `short` applies the opposite pair; and `both` applies all four edges. A GUI script can override the project-wide mode for its scene with [`gui.set_safe_area_mode()`](https://defold.com/ref/gui/#gui.set_safe_area_mode). For custom GUI or rendering logic, [`window.get_safe_area()`](https://defold.com/ref/window/#window.get_safe_area) returns the safe rectangle and the individual edge insets. Platforms without built-in safe-area insets return the full window and zero insets.
 
-The [Safe Area extension](/extension-safearea) remains an alternative for legacy projects or workflows that need behavior beyond the built-in APIs; it is not required for standard Android and iOS safe-area handling.
+The [Safe Area extension](https://defold.com/llms/manuals/extension-safearea.md) remains an alternative for legacy projects or workflows that need behavior beyond the built-in APIs; it is not required for standard Android and iOS safe-area handling.
 
 ### Reserved screen areas
 
@@ -98,6 +99,7 @@ Query reserved areas during initialization and again on every [`window.WINDOW_EV
 On iOS, this event is also sent after orientation transitions and safe-area inset changes. A 180° landscape rotation can move a camera cutout or the Dynamic Island to the other side while both the window dimensions and safe-area insets stay the same. Refresh your geometry on the event even if `data.width` and `data.height` equal their previous values.
 
 The following script keeps both sets of geometry current:
+
 ```lua
 local function refresh_screen_areas(self)
     self.safe_area = window.get_safe_area()
@@ -127,7 +129,7 @@ Only one window event listener can be registered at a time. If your game already
 ## Platform specific guidelines
 
 ### Android
-Make sure to store your [keystore](https://defold.com/llms/manuals/android.md) somewhere safe so that you can update your game.
+Make sure to store your [keystore](https://defold.com/llms/manuals/android.md#creating-a-keystore) somewhere safe so that you can update your game.
 
 ### Consoles
 Store the complete bundle for each version. You will need these files if you want to patch the game.

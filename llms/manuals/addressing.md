@@ -1,10 +1,11 @@
-# Addressing {#manuals:addressing}
+# Addressing
 
 Code that controls a running game must be able to reach every object and component in order to move, scale, animate, delete and manipulate what the player sees and hears. Defold's addressing mechanism makes this possible.
 
 ## Identifiers
 
 Defold uses addresses (or URLs, but let's ignore that for now) to refer to game objects and components. These addresses consist of identifiers. The following are all examples of how Defold uses addresses. Through this manual we are going to examine in detail how they work:
+
 ```lua
 local id = factory.create("#enemy_factory")
 go.set("my_gameobject#my_label", "text", "Hello World!")
@@ -19,6 +20,7 @@ local id = go.get_id(".")
 Let's start with a very simple example. Suppose that you have a game object with a single sprite component. You also have a script component to control the game object. The setup in the editor would look something like this:
 
 Now you want to disable the sprite when the game starts, so you can make it appear later. That is easily done by putting the following code in "controller.script":
+
 ```lua
 function init(self)
     msg.post("#body", "disable") -- <1>
@@ -87,10 +89,12 @@ Defold provides two handy shorthands that you can use to send messages without s
   : Shorthand resolving to the current component.
 
   For example:
+
   ```lua
    -- Let this game object acquire input focus
    msg.post(".", "acquire_input_focus")
   ```
+
   ```lua
    -- Post "reset" to the current script
    msg.post("#", "reset")
@@ -131,6 +135,7 @@ The absolute address of the manager script is `"/manager#controller"` and this a
 The engine stores all identifiers as hashed values. All functions that take as argument a component or a game object accepts a string, hash or a URL object. We have seen how to use strings for addressing above.
 
 When you get the identifier of a game object, the engine will always return an absolute path identifier that is hashed:
+
 ```lua
 local my_id = go.get_id()
 print(my_id) --> hash: [/path/to/the/object]
@@ -182,6 +187,7 @@ and the buddy controller in team_2 is:
 `"main:/team_2/buddy#controller"`
 
 We can send messages to them:
+
 ```lua
 -- Send "hello" to the manager script and team buddy bean
 msg.post("main:/manager#controller", "hello_manager")
@@ -191,6 +197,7 @@ msg.post("main:/team_2/buddy#controller", "hello_buddy")
 ## Constructing URL objects
 
 URL objects can also be constructed programmatically in Lua code:
+
 ```lua
 -- Construct URL object from a string:
 local my_url = msg.url("main:/manager#controller")

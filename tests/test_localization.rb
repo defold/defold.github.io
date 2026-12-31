@@ -7,6 +7,7 @@ require "tmpdir"
 require_relative "../_plugins/external_embeds"
 require_relative "../_plugins/localization"
 require_relative "../_plugins/navigation"
+require_relative "../_plugins/documentation_urls"
 
 class LocalizationTest < Minitest::Test
   ROOT = File.expand_path("..", __dir__)
@@ -51,6 +52,24 @@ class LocalizationTest < Minitest::Test
         prefix = locale == "en" ? "" : "#{locale}/"
         title = { "ru" => "Начало работы", "gr" => "Εισαγωγή" }.fetch(locale, "Intro")
         write(source, "#{prefix}manuals/intro.md", "manual", locale, title)
+      end
+      File.write(File.join(data, "manual_redirects.yml"), <<~YAML)
+        /manuals/moved: /manuals/intro/
+        /manuals/tools: /manuals/intro/
+      YAML
+      %w[en ru].each do |locale|
+        prefix = locale == "en" ? "" : "#{locale}/"
+        File.write(File.join(source, "#{prefix}manuals/moved.md"), <<~PAGE)
+          ---
+          layout: manual
+          locale: #{locale}
+          title: Moved
+          ---
+          [Moved](/#{prefix}manuals/intro)
+        PAGE
+        File.open(File.join(source, "#{prefix}manuals/intro.md"), "a") do |file|
+          file.puts "\n[Read more](/manuals/moved/?item=1#setup)"
+        end
       end
       write(source, "manuals/tools.md", "manual", "en", "Tools")
       write(source, "ru/manuals/tools.md", "manual", "ru", "Инструменты", "noindex: true")
@@ -159,6 +178,19 @@ class LocalizationTest < Minitest::Test
     assert_includes html("/ru/download/"), 'property="og:locale:alternate" content="en_US"'
     assert_includes html("/ru/manuals/"), '"@type": "CollectionPage"'
     refute self.class.output.key?("/gr/index.html")
+  end
+
+  def test_only_retired_notices_redirect_before_language_groups_are_built
+    ["/", "/ru/"].each do |prefix|
+      old = "#{prefix}manuals/moved/"
+      current = "#{prefix}manuals/intro/"
+      assert_includes html(old), %(content="0; url=#{current}")
+      assert_includes html(old), 'data-pagefind-ignore="all"'
+      assert_empty alternates(old)
+      refute_includes self.class.output.fetch("/sitemap.xml"), "#{ORIGIN}#{old}"
+      assert_includes html(current), %(href="#{current}?item=1#setup")
+    end
+    refute_includes html("/manuals/tools/"), 'http-equiv="refresh"'
   end
 
   def test_search_pages_keep_language_links_but_stay_out_of_web_indexes

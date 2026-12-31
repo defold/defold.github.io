@@ -1,4 +1,4 @@
-# Editor overview {#manuals:editor}
+# Editor overview
 
 The editor allows you to browse and manipulate all files and folders in your game project in an efficient manner. Editing files brings up a suitable editor and shows all relevant information about the file in separate views.
 
@@ -50,11 +50,11 @@ Double-clicking a collection, game object, or visual component file opens the *S
 
 Some of the core features offered by the Scene Editor:
 
-- [2D and 3D scene navigation](https://defold.com/llms/manuals/scene-editing.md) with orthographic and perspective camera modes
-- [Transform tools](https://defold.com/llms/manuals/scene-editing.md) for moving, rotating and scaling objects
-- [Free Camera Mode](https://defold.com/llms/manuals/scene-editing.md) for first-person 3D navigation
-- [Grid settings](https://defold.com/llms/manuals/scene-editing.md) with configurable size, plane and appearance
-- [Visibility filters](https://defold.com/llms/manuals/scene-editing.md) to toggle component types and guides
+- [2D and 3D scene navigation](https://defold.com/llms/manuals/scene-editing.md#2d-and-3d-scene-orientation) with orthographic and perspective camera modes
+- [Transform tools](https://defold.com/llms/manuals/scene-editing.md#manipulating-objects) for moving, rotating and scaling objects
+- [Free Camera Mode](https://defold.com/llms/manuals/scene-editing.md#free-camera-mode) for first-person 3D navigation
+- [Grid settings](https://defold.com/llms/manuals/scene-editing.md#grid-settings) with configurable size, plane and appearance
+- [Visibility filters](https://defold.com/llms/manuals/scene-editing.md#visibility-filters) to toggle component types and guides
 
 Read more in the [Scene Editor manual](https://defold.com/llms/manuals/scene-editing.md).
 
@@ -120,7 +120,7 @@ Choose `Debug ▸ Reset Simulated Resolution` to return to the configured size. 
 - Clears the selected simulated resolution and turns off **Rotated Device**.
 - Keeps saved window positions.
 
-Windows for the selected running engine instances are resized to the project's [Display Width and Height](https://defold.com/llms/manuals/project-settings.md). You can also reset with no engine running; the next launch uses the configured size. Moving or resizing the window afterward saves its new placement again.
+Windows for the selected running engine instances are resized to the project's [Display Width and Height](https://defold.com/llms/manuals/project-settings.md#display). You can also reset with no engine running; the next launch uses the configured size. Moving or resizing the window afterward saves its new placement again.
 
 ## 2D and 3D scene orientation
 
@@ -172,7 +172,7 @@ Type a suitable *Name* for the new file and eventually change *Location*. The fu
 
 ## Templates
 
-It is possible to specify custom templates for each project. To do so, create a new folder named `templates` in the project’s root directory, and add new files named `default.*` with the desired extensions, such as `/templates/default.gui` or `/templates/default.script`. Additionally, if the `{% raw %}{{NAME}}{% endraw %}` token is used in these files, it will be replaced with the filename specified in the file creation window.
+It is possible to specify custom templates for each project. To do so, create a new folder named `templates` in the project’s root directory, and add new files named `default.*` with the desired extensions, such as `/templates/default.gui` or `/templates/default.script`. Additionally, if the `{{NAME}}` token is used in these files, it will be replaced with the filename specified in the file creation window.
 
 If a template is available for a given file type, whenever a new file of this type is created, it will be initialized with the content of the file from `templates`.
 
@@ -201,7 +201,7 @@ Read more details in the [Preferences manual](https://defold.com/llms/manuals/ed
 ## Editor Logs
 If you run into a problem with the Editor and need to report issue (`Help  ▸ Report Issue`)  it is a good idea to provide log files from the editor itself. To open location of the logs in your system browser click on `Help ▸ Show Logs`.
 
-Read more in [Getting Help manual](https://defold.com/llms/manuals/getting-help.md).
+Read more in [Getting Help manual](https://defold.com/llms/manuals/getting-help.md#getting-help).
 
 The editor logs files can be found here:
 
@@ -210,6 +210,7 @@ The editor logs files can be found here:
   * Linux: `$XDG_STATE_HOME/Defold` or `~/.local/state/Defold`
 
 You can also get access to editor logs while the Editor is running if it is started from a terminal/command prompt. To launch the Editor use command:
+
 ```shell
 # Linux:
 $ ./path/to/Defold/Defold
@@ -247,6 +248,7 @@ When the Editor starts, it writes information about the launcher and installatio
 | Windows | `%LOCALAPPDATA%\Defold\installations.json` |
 
 The file contains a JSON array with one object per known installation:
+
 ```json
 [
   {
@@ -280,6 +282,7 @@ See [this link](https://github.com/defold/defold/blob/master/editor/README_TROUB
 
 #### Q: Why am I am getting a `java.lang.OutOfMemoryError: Java heap space` when performing certain operations?
 A: The Defold editor is built using Java and in some cases the default memory configuration of Java might not be sufficient. If this happens you can manually configure the editor to allocate more memory by editing the editor configuration file. The configuration file, named `config`, is located in the `Defold.app/Contents/Resources/` folder on macOS. On Windows it is located next to `Defold.exe` executable and on Linux next to the `Defold` executable. Open the `config` file and add `-Xmx6gb` to the line starting with `vmargs`. Adding `-Xmx6gb` will set the max heap size to 6 gigabytes (the default is usually 4Gb). It should look something like this:
+
 ```
 vmargs = -Xmx6gb,-Dfile.encoding=UTF-8,-Djna.nosys=true,-Ddefold.launcherpath=${bootstrap.launcherpath},-Ddefold.resourcespath=${bootstrap.resourcespath},-Ddefold.version=${build.version},-Ddefold.editor.sha1=${build.editor_sha1},-Ddefold.engine.sha1=${build.engine_sha1},-Ddefold.buildtime=${build.time},-Ddefold.channel=${build.channel},-Ddefold.archive.domain=${build.archive_domain},-Djava.net.preferIPv4Stack=true,-Dsun.net.client.defaultConnectTimeout=30000,-Dsun.net.client.defaultReadTimeout=30000,-Djogl.texture.notexrect=true,-Dglass.accessible.force=false,--illegal-access=warn,--add-opens=java.base/java.lang=ALL-UNNAMED,--add-opens=java.desktop/sun.awt=ALL-UNNAMED,--add-opens=java.desktop/sun.java2d.opengl=ALL-UNNAMED,--add-opens=java.xml/com.sun.org.apache.xerces.internal.jaxp=ALL-UNNAMED
 ```

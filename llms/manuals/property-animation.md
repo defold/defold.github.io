@@ -1,10 +1,11 @@
-# Property animation {#manuals:property-animation}
+# Property animation
 
 All numeric properties (`numbers`, `vector3`, `vector4` and quaternions) and shader constants can be animated with the built-in animation system, using the function `go.animate()`. The engine will automatically "tween" properties for you according to given playback modes and easing functions. You can also specify custom easing functions.
 
 ## Property animation
 
 To animate a game object or component property, use the function `go.animate()`. For GUI node properties, the corresponding function is `gui.animate()`.
+
 ```lua
 -- Set the position property y component to 200
 go.set(".", "position.y", 200)
@@ -13,6 +14,7 @@ go.animate(".", "position.y", go.PLAYBACK_LOOP_PINGPONG, 100, go.EASING_OUTBOUNC
 ```
 
 To stop all animations of a given property, call `go.cancel_animations()`, or for GUI nodes, `gui.cancel_animations()`:
+
 ```lua
 -- Stop euler z rotation animation on the current game object
 go.cancel_animations(".", "euler.z")
@@ -25,6 +27,7 @@ The [Properties Manual](https://defold.com/llms/manuals/properties.md) contains 
 ## GUI node property animation
 
 Almost all GUI node properties are possible to animate. You can, for instance, make a node invisible by setting its `color` property to full transparency and then fade it into view by animating the color to white (i.e. no tint color).
+
 ```lua
 local node = gui.get_node("button")
 local color = gui.get_color(node)
@@ -99,6 +102,7 @@ The following are valid easing values for `gui.animate()`:
 You can create custom easing curves by defining a `vector` with a set of values and then provide the vector instead of one of the predefined easing constants above. The vector values express a curve from the start value (`0`) to the target value (`1`). The runtime samples values from the vector and linearly interpolates when calculating values in between the points expressed in the vector.
 
 For example, the vector:
+
 ```lua
 local values = { 0, 0.4, 0.2, 0.2, 0.5, 1 }
 local my_easing = vmath.vector(values)
@@ -107,6 +111,7 @@ local my_easing = vmath.vector(values)
 yields the following curve:
 
 The following example causes the y position of a game object to jump between the current position and 200 according to a square curve:
+
 ```lua
 local values = { 0, 0, 0, 0, 0, 0, 0, 0,
                  1, 1, 1, 1, 1, 1, 1, 1,

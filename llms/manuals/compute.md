@@ -1,4 +1,4 @@
-# Compute programs {#manuals:compute}
+# Compute programs
 
 Compute shader support in Defold currently in *technical preview*.
 This means that there are some features lacking, and that the API could potentially change in the future.
@@ -63,6 +63,7 @@ Samplers
 In contrast to materials, compute programs are not assigned to any components, and are not part of the normal render flow. A compute program must be `dispatched` in a render script to do any work. Before dispatching however, you need to make sure the render script has a reference to the compute program. Currently, the only way for a render script to know about the compute program is to add it into the .render file that holds the reference to your render script:
 
 To use the compute program, it first needs to be bound to the render context. This is done in the same way as materials:
+
 ```lua
 render.set_compute("my_compute")
 -- Do compute work here, call render.set_compute() to unbind
@@ -70,12 +71,14 @@ render.set_compute()
 ```
 
 While the compute constants will be automatically applied when the program is dispatched, there is no way to bind any inputs or output resources (textures, buffers and so on) to a compute program from the editor. Instead this must be done via render scripts:
+
 ```lua
 render.enable_texture("blur_render_target", "tex_blur")
 render.enable_texture(self.storage_texture, "tex_storage")
 ```
 
 To run the program in the working space you have decided, you need to dispatch the program:
+
 ```lua
 render.dispatch_compute(128, 128, 1)
 -- dispatch_compute also accepts an options table as the last argument
@@ -90,6 +93,7 @@ render.dispatch_compute(32, 32, 32, {constants = constants})
 Currently, generating any type of output from a compute program can only be done via `storage textures`. A storage texture is similar to a "regular texture" except that they support more functionality and configurability. Storage textures, as the name implies, can be used as a generic buffer that you can read and write data to from a compute program. You can then bind the same buffer to a different shader program for reading.
 
 To create a storage texture in Defold, you need to do this from a regular `.script` file. Render scripts does not have this functionality as dynamic textures need to be created via the `resource` API which is only available in regular `.script` files.
+
 ```lua
 -- In a .script file:
 function init(self)
@@ -114,6 +118,7 @@ end
 ## Putting it all together
 
 ### Shader program
+
 ```glsl
 // compute.cp
 #version 450
@@ -210,6 +215,7 @@ Defold currently supports compute shaders in the following graphics adapters:
 - OpenGL ES 3.1+
 
 Use `graphics.get_adapter_info()` to check if the active graphics adapter supports compute shaders. The `features` field contains an array of the context feature constants supported by the adapter:
+
 ```lua
 local function has_context_feature(feature)
     local adapter_info = graphics.get_adapter_info()
@@ -227,6 +233,7 @@ local compute_shaders_supported = has_context_feature(
 ```
 
 If a shader also uses storage buffers, check `graphics.CONTEXT_FEATURE_STORAGE_BUFFER` separately with the same helper. Compute-shader support alone does not establish storage-buffer support:
+
 ```lua
 local storage_buffers_supported = has_context_feature(
     graphics.CONTEXT_FEATURE_STORAGE_BUFFER

@@ -1,11 +1,13 @@
-# Rich text markup {#manuals:font-richtext}
+# Rich text markup
 
 Use markup in Label components and GUI text nodes to apply nested visual styles and effects, and inspect links and sprites from Lua.
+
 ```lua
 go.set("#label", "text", "Score: <color=#69D2E7>1200</color>")
 ```
 
 Alternatively, define a reusable named object style on the font and select it from a link:
+
 ```lua
 local fontpath = "/fonts/ui.fontc"
 font.set_style(fontpath, "menu_link", "<color=#69D2E7>")
@@ -31,6 +33,7 @@ go.set("#label", "text", "Open <link style=menu_link src=inventory>inventory</li
 ## Syntax
 
 Tags and attribute names are case-sensitive. A paired tag applies to the visible UTF-32 text inside it. Sprite objects use self-closing tags.
+
 ```text
 <color=#69D2E7>colored text</color>
 <ul pattern=dashed>underlined text</ul>
@@ -42,6 +45,7 @@ Tags and attribute names are case-sensitive. A paired tag applies to the visible
 ### Attributes
 
 Attributes may be unquoted when they contain no whitespace, or quoted with single or double quotes. `color` and `size` support a shorthand first value as well as the named `value` form.
+
 ```text
 <color=#FF8800>Orange</color>
 <color value="#FF8800">Orange</color>
@@ -51,6 +55,7 @@ Attributes may be unquoted when they contain no whitespace, or quoted with singl
 ### Nesting
 
 Tags must close in last-in, first-out order. Inner style values override the same property from an outer style. Different properties combine. Span effects remain independently active, so nested gradients multiply colors and nested position effects add their offsets.
+
 ```text
 <color=#FFCC00>
     Gold <outline size=2 color=#000000>with a black outline</outline>
@@ -72,6 +77,7 @@ Sets the glyph face color. Colors use `#RRGGBB` or `#RRGGBBAA`. The hash prefix 
 | Attribute | Required | Default | Meaning |
 | --- | --- | --- | --- |
 | `=color` or `value=color` | Yes | No default | Face color in RGB or RGBA hexadecimal form. |
+
 ```text
 <color=#00FF00>Opaque green</color>
 <color=#00FF0080>Half-alpha green</color>
@@ -95,6 +101,7 @@ Changes glyph shaping and layout size, not only vertex scale. Relative values al
 | Percentage of base size | `120%` | 38.4 px |
 | Multiple of base size | `2em` | 64 px |
 | Signed offset from base size | `+4`, `-4` | 36 px, 28 px |
+
 ```text
 <size=24px>Exactly 24 pixels</size>
 <size=120%>120% of the layout base size</size>
@@ -127,6 +134,7 @@ A gradient accepts exactly one complete attribute set. Mixing sets or omitting a
 | `direction` | No | `forward` | `forward` or `reverse`. Controls the flow direction when `hz` is non-zero. |
 
 When `fit` is omitted, `fit=span` distributes the gradient across the complete tagged text. `fit=glyph` samples each shaped text position independently. Optional `hz` specifies complete flowing animation cycles per second; its default of zero keeps the gradient static. The repeating mirrored color ramp flows continuously and wraps without a color jump. `direction=forward` is the default; use `direction=reverse` to reverse the flow.
+
 ```text
 <gradient left=#FF00FF right=#FFFFFF>Horizontal Gradient</gradient>
 
@@ -166,6 +174,7 @@ Draws an underline using the font's underline metrics when they are available. T
 | Attribute | Required | Default | Meaning |
 | --- | --- | --- | --- |
 | `pattern` | No | `solid` | `solid` or `dashed`. |
+
 ```text
 <ul>Solid underline</ul>
 <ul pattern=dashed>Dashed underline</ul>
@@ -185,6 +194,7 @@ Draws a line through the enclosed text. It accepts the same `pattern` values as 
 | Attribute | Required | Default | Meaning |
 | --- | --- | --- | --- |
 | `pattern` | No | `solid` | `solid` or `dashed`. |
+
 ```text
 <strike>No longer available</strike>
 <strike pattern=dashed>Dashed strikethrough</strike>
@@ -202,6 +212,7 @@ Sets outline width, outline color, or both. At least one attribute is required. 
 | --- | --- | --- | --- |
 | `size` | One of size/color | Inherited; `0` on a default font | Width in layout units, range `[0,)`. Unit suffixes are not accepted. |
 | `color` | One of size/color | Inherited; `#000000` on a default label | Single outline color in hexadecimal RGB (`#RRGGBB`) or RGBA (`#RRGGBBAA`) form; the alpha component controls opacity. |
+
 ```text
 <outline size=3 color=#000000>Black outline</outline>
 <outline color=#FF0000>Keep inherited width, change color</outline>
@@ -220,6 +231,7 @@ Adds a hard shadow to the enclosed text. At least one attribute is required. Att
 | `x` | No | Inherited; `0` on a default font | Horizontal shadow offset in layout units. Positive values move it right. |
 | `y` | No | Inherited; `0` on a default font | Vertical shadow offset in layout units. Positive values move it up. |
 | `blur` | No | Inherited; `0` on a default font | Blur radius in layout units, range `[0,)`. |
+
 ```text
 <shadow x=6 y=-6 blur=4 color=#000000A0>Shadow</shadow>
 <shadow x=-2>Override only the horizontal offset</shadow>
@@ -238,6 +250,7 @@ Applies a deterministic animated random offset without changing line breaking or
 | `hz` | No | 20 | `[0,)` | Random target transitions per second. Zero pauses the effect. |
 | `amplitude` | No | 0.5 | `[0,)` | Maximum displacement in layout units. |
 | `fit` | No | `glyph` | `glyph` or `span` | `glyph` samples a cluster-safe offset for each shaped glyph unit. `span` moves the complete tagged text span as one rigid unit. |
+
 ```text
 <shake>Default shake</shake>
 <shake hz=12 amplitude=0.8 fit=glyph>Glyph shake</shake>
@@ -259,6 +272,7 @@ Moves characters up and down in an animated sine wave without changing line brea
 | `wavelength` | No | 6 | Visible UTF-32 text positions per complete spatial cycle, range `[1,)`. Characters that the font shapes together, such as a base character and its combining accent, move as a unit. |
 | `fit` | No | `glyph` | `glyph` applies the spatial wave across the text. `span` gives the complete tagged text span one shared vertical sine offset. |
 | `direction` | No | `forward` | `forward` advances normally. `reverse` reverses the wave's travel direction. |
+
 ```text
 <wave>Animated character wave</wave>
 <wave amplitude=4 hz=3 wavelength=8 fit=glyph>Travelling wave</wave>
@@ -282,6 +296,7 @@ Adds a self-closing sprite object at the current position in the visible text. I
 | `width` | No | `1em` | Resolved sprite width. |
 | `height` | No | `1em` | Resolved sprite height. |
 | Any other attribute | No | Absent | Application-defined metadata preserved for the object resolver and the layout-object APIs. |
+
 ```text
 A <sprite src=engine/engine/content/builtins/assets/images/logo/logo_256.png/> logo
 <sprite src=images/banner.png width=4em height=2em/>
@@ -306,6 +321,7 @@ Describes a range of visible text as a link object. The enclosed text is laid ou
 | `id` | No | Generated | Stable identifier hashed into the returned layout object's `id`. |
 | `style` | No | `link` | Named default style for the link text. |
 | Any other attribute | No | Absent | Application-defined metadata, such as an identifier, action, tooltip, or analytics value. |
+
 ```text
 <ul><link id=website src=https://www.defold.com>www.defold.com</link></ul>
 <link id=inventory style=menu_link action=open_inventory item=sword>Iron sword</link>
@@ -318,13 +334,14 @@ The component tracks each link's pointer state. It applies `link:hover` while th
 ### Interaction messages
 
 Link interaction uses Defold's normal input system. Add a Mouse Trigger binding for `MOUSE_BUTTON_LEFT`, which also enables single-touch input, and acquire input focus in the game object's script or GUI script:
+
 ```lua
 function init(self)
     msg.post(".", "acquire_input_focus")
 end
 ```
 
-See [Input focus](https://defold.com/llms/manuals/input.md) and [Mouse and touch input](https://defold.com/llms/manuals/input-mouse-and-touch.md) for setup details.
+See [Input focus](https://defold.com/llms/manuals/input.md#input-focus) and [Mouse and touch input](https://defold.com/llms/manuals/input-mouse-and-touch.md) for setup details.
 
 When a label or GUI component receives pointer input, links produce the following messages. Label messages are sent to the owning game object; GUI messages are sent to the GUI script.
 
@@ -341,6 +358,7 @@ Each message contains these fields:
 | `id` | `hash` | The object's `id` attribute, or its generated layout-object id. |
 | `type` | `hash` | The layout-object type, currently `hash("link")`. |
 | `src` | `string` | The application-defined value of the object's `src` attribute, or an empty string when absent. |
+
 ```lua
 function on_message(self, message_id, message)
     if message_id == hash("text_object_clicked") then
@@ -352,7 +370,7 @@ end
 
 ## Named styles
 
-Each font collection contains render-only named object styles. A link uses the style named by its `style` attribute, or `link` when the attribute is absent. There is no general `` span tag.
+Each font collection contains render-only named object styles. A link uses the style named by its `style` attribute, or `link` when the attribute is absent. There is no general `<style>` span tag.
 
 Defold provides the following defaults:
 
@@ -363,6 +381,7 @@ Defold provides the following defaults:
 | `link:active` | `(0.05, 0.30, 0.70, 1.0)` | None |
 
 Define a style with a text string containing opening tags. The tags are implicitly closed in reverse order, so closing tags and visible text are not allowed.
+
 ```lua
 font.set_style("/fonts/ui.fontc", "link",
     "<color=#2673ff><outline color=#000000 size=1>")
@@ -380,6 +399,7 @@ Calling `font.set_style()` replaces that named style's render properties and eff
 Use `label.get_layout_objects()` or `gui.get_layout_objects()` to retrieve the `sprite` and `link` objects from laid-out text.
 
 ### `label.get_layout_objects()`
+
 ```lua
 objects = label.get_layout_objects(url)
 ```
@@ -389,6 +409,7 @@ objects = label.get_layout_objects(url)
 | `url` | `string`, `hash`, or `url` | The label component to inspect, for example `"#label"`. |
 
 ### `gui.get_layout_objects()`
+
 ```lua
 objects = gui.get_layout_objects(node)
 ```
@@ -416,6 +437,7 @@ Both functions return a newly created array containing the current layout object
 `text_offset` and `text_length` are not UTF-8 byte offsets. A non-ASCII character such as `å` or `猫` counts as one position.
 
 ### Lua example
+
 ```lua
 local text = [[
 Read the <link src=https://defold.com/manuals/ id=manual>manual</link>
@@ -442,6 +464,7 @@ local gui_objects = gui.get_layout_objects(gui.get_node("rich_text"))
 ## Useful combinations
 
 ### Colored outline with a horizontal gradient
+
 ```text
 <outline size=2 color=#101820>
     <gradient left=#FEE715 right=#FF6F61>Gradient title</gradient>
@@ -451,6 +474,7 @@ local gui_objects = gui.get_layout_objects(gui.get_node("rich_text"))
 The gradient multiplies the face color only; the outline keeps its own color.
 
 ### Shake a sentence, gradient one word
+
 ```text
 <shake hz=20 amplitude=0.5>
     This <gradient left=#FF00FF right=#FFFFFF>whole</gradient> text shakes!
@@ -460,6 +484,7 @@ The gradient multiplies the face color only; the outline keeps its own color.
 The outer position effect applies to every glyph. The nested color effect applies only to “whole”.
 
 ### Override one property without losing the others
+
 ```text
 <color=#FFFFFF><outline size=2 color=#000000>
     Normal <color=#FF4040>warning</color> normal

@@ -1,4 +1,4 @@
-# The engine service and runtime HTTP APIs {#manuals:engine-service}
+# The engine service and runtime HTTP APIs
 
 Running a project in Debug mode creates a process for a given runtime instance of the engine with your game and a special engine service that can be accessed for development and profiling infrastructure, runtime logic and messages, engine state and extensions.
 
@@ -19,6 +19,7 @@ INFO:ENGINE: Engine service started on port <port>
 ```
 
 The engine also logs the full OpenAPI discovery URL using its actual address and assigned port:
+
 ```text
 INFO:ENGINE: OpenAPI: http://<address>:<port>/openapi.json
 ```
@@ -31,7 +32,8 @@ Server is accessible on localhost (`127.0.0.1`) at a given port:
 
 ## Discovering operations through OpenAPI
 
-`GET /openapi.json` returns an OpenAPI 3.0.3 document describing the runtime HTTP API. Use the engine service port from the log. For a local engine, replace `` below with that port:
+`GET /openapi.json` returns an OpenAPI 3.0.3 document describing the runtime HTTP API. Use the engine service port from the log. For a local engine, replace `<port>` below with that port:
+
 ```sh
 ENGINE_URL="http://127.0.0.1:<port>"
 curl -fsS "$ENGINE_URL/openapi.json" | jq
@@ -41,7 +43,7 @@ The document describes paths, methods, parameters, request bodies, and responses
 
 Handlers registered without OpenAPI metadata remain callable but do not appear in the document. A documented route can also report an unavailable capability; inspect its response descriptions and any capability endpoint before using platform-dependent operations.
 
-The editor has its own [OpenAPI document](https://defold.com/llms/manuals/editor-http-api.md) on the editor port. Use the engine's document for runtime operations.
+The editor has its own [OpenAPI document](https://defold.com/llms/manuals/editor-http-api.md#discovering-operations-through-openapi) on the editor port. Use the engine's document for runtime operations.
 
 ## Built-in endpoints
 
@@ -53,9 +55,10 @@ The current debug engine registers a small set of core routes.
 | `GET /ping` | Check that the engine service responds |
 | `GET /info` | Read engine version, platform, build identifier, and log-service information |
 | `GET /state` | Read development connection state used by Defold tooling |
-| `POST /post//` | Post a Protobuf-encoded Defold message to a named engine socket |
+| `POST /post/<socket>/<message-type>` | Post a Protobuf-encoded Defold message to a named engine socket |
 
 For example:
+
 ```sh
 curl -sS "$ENGINE_URL/ping"
 curl -sS "$ENGINE_URL/info" | jq
@@ -69,6 +72,7 @@ These routes are development infrastructure, and additional profiler and resourc
 ## Window metrics and resizing
 
 On debug engines with the window service, `GET /window` returns the client size, drawable size in pixels, and display scale. Check `/openapi.json` for availability. For a running application with a window, submit a size in client units with `POST /window/resize`:
+
 ```sh
 curl -i "$ENGINE_URL/window/resize" \
   -H 'Content-Type: application/json' \
@@ -86,7 +90,7 @@ Once the receipt shows `state: "complete"`, the client dimensions match your req
 
 ## Recording endpoints
 
-Desktop debug engines also expose native MP4 recording through the following routes. They are omitted from release, headless, mobile and web builds, and when **Exclude Record** is enabled in the [App Manifest](https://defold.com/llms/manuals/app-manifest.md).
+Desktop debug engines also expose native MP4 recording through the following routes. They are omitted from release, headless, mobile and web builds, and when **Exclude Record** is enabled in the [App Manifest](https://defold.com/llms/manuals/app-manifest.md#exclude-record).
 
 | Endpoint | Purpose |
 | --- | --- |
@@ -97,9 +101,9 @@ Desktop debug engines also expose native MP4 recording through the following rou
 | `GET /recording/files/{id}` | Download a finalized MP4 |
 | `DELETE /recording/files/{id}` | Delete a completed file retained by the service |
 
-Discover these routes through `/openapi.json`, then check `/recording/capabilities` for the current platform's support. Recording mutations require the `X-Recording-Instance` header, and stopping also requires the accepted `operation_id`. Start and stop are asynchronous; wait for finalization before downloading the file. See the [recording manual](https://defold.com/llms/manuals/recording.md) for the complete workflow.
+Discover these routes through `/openapi.json`, then check `/recording/capabilities` for the current platform's support. Recording mutations require the `X-Recording-Instance` header, and stopping also requires the accepted `operation_id`. Start and stop are asynchronous; wait for finalization before downloading the file. See the [recording manual](https://defold.com/llms/manuals/recording.md#recording-through-http) for the complete workflow.
 
-The HTTP service shares the recorder with Lua. HTTP starts enable application audio by default when supported; Lua starts default to video only. Only recordings started through HTTP have a downloadable `file` receipt. Before downloading, wait for `pending: false`, `finalized: true` and `file.state: "complete"`, then [verify the file's size and SHA-256](https://defold.com/llms/manuals/recording.md). See [sharing the recorder](https://defold.com/llms/manuals/recording.md) when combining Lua and HTTP clients.
+The HTTP service shares the recorder with Lua. HTTP starts enable application audio by default when supported; Lua starts default to video only. Only recordings started through HTTP have a downloadable `file` receipt. Before downloading, wait for `pending: false`, `finalized: true` and `file.state: "complete"`, then [verify the file's size and SHA-256](https://defold.com/llms/manuals/recording.md#download-and-release-the-file). See [sharing the recorder](https://defold.com/llms/manuals/recording.md#sharing-the-recorder-with-http-clients) when combining Lua and HTTP clients.
 
 ## Metal GPU trace endpoint
 
@@ -111,11 +115,11 @@ On macOS, debug engines expose `/profiler/gputrace` for capturing Metal GPU trac
 | `GET /profiler/gputrace` | Read the current or most recent capture's state, path and frame counts. |
 | `DELETE /profiler/gputrace` | Cancel a pending capture or finish an active capture after the current rendered frame; retain the trace on disk. |
 
-Accepted requests return HTTP 200 with `ok: true` and a `data` object. Capture progresses asynchronously: poll `GET` until `data.state` is `complete`, `canceled` or `failed`. Native startup failures are reported in `data.error`. The trace is written on the engine host. See the [Metal GPU trace capture guide](https://defold.com/llms/manuals/profiling.md) for launch commands, support discovery, capture examples and opening the result in Xcode.
+Accepted requests return HTTP 200 with `ok: true` and a `data` object. Capture progresses asynchronously: poll `GET` until `data.state` is `complete`, `canceled` or `failed`. Native startup failures are reported in `data.error`. The trace is written on the engine host. See the [Metal GPU trace capture guide](https://defold.com/llms/manuals/profiling.md#metal-gpu-trace-capture) for launch commands, support discovery, capture examples and opening the result in Xcode.
 
 ## Android Perfetto endpoints
 
-On Android debug builds, you can send a `POST /profiler/perfetto` request to prepare a system trace or trigger a prepared capture. The preparation response provides a configuration URL and the host ADB command you'll need. You can also send `GET /profiler/perfetto` to inspect the current plan and trigger status. For full steps on recording and opening a trace, see the  [Perfetto capture workflow](https://defold.com/llms/manuals/profiling.md).
+On Android debug builds, you can send a `POST /profiler/perfetto` request to prepare a system trace or trigger a prepared capture. The preparation response provides a configuration URL and the host ADB command you'll need. You can also send `GET /profiler/perfetto` to inspect the current plan and trigger status. For full steps on recording and opening a trace, see the  [Perfetto capture workflow](https://defold.com/llms/manuals/profiling.md#android-perfetto-system-traces).
 
 ## Extension-defined runtime routes
 
@@ -134,11 +138,12 @@ An extension-defined runtime automation API should:
 
 ### Publishing extension operations in OpenAPI
 
-In a native extension's application initialization callback, obtain the server with `dmEngine::GetWebServer(app_params)` and register handlers only when the returned handle is non-null. See the [extension lifecycle](https://defold.com/llms/manuals/extensions.md) for the callback setup.
+In a native extension's application initialization callback, obtain the server with `dmEngine::GetWebServer(app_params)` and register handlers only when the returned handle is non-null. See the [extension lifecycle](https://defold.com/llms/manuals/extensions.md#extension-lifecycle) for the callback setup.
 
 The four-argument `dmWebServer::AddHandler()` overload accepts an OpenAPI 3.0.3 Paths Object as a JSON string. The object has route paths as its top-level keys. Each path must start with the registered prefix and must not already be documented by another handler. Use inline schemas, or references to paths in the resulting document.
 
 For example, this helper registers a callback and its status endpoint description:
+
 ```cpp
 #include <dmsdk/dlib/webserver.h>
 
@@ -183,6 +188,7 @@ The three-argument `dmWebServer::AddHandler(server, prefix, &params)` overload r
 ## Automation Bridge extension
 
 The official Defold [Automation Bridge](https://github.com/defold/extension-automation-bridge) is a debug-only native extension built on the engine service. It registers a versioned runtime automation API under:
+
 ```text
 http://127.0.0.1:<engine-service-port>/automation-bridge/v1
 ```
@@ -209,6 +215,7 @@ The Automation Bridge Python helpers illustrate the two-client architecture. Fun
 | Game - engine service | Scene, input, screenshots, runtime state, and synchronization |
 
 The division between `project` and `game` makes the process boundary explicit. Editor operations remain on the editor server, while observations and actions against the live game remain on the engine service.
+
 ```python
 from automation_bridge import editor
 

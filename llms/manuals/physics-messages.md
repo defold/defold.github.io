@@ -1,4 +1,4 @@
-# Collision messages {#manuals:physics-messages}
+# Collision messages
 
 When two objects collide, the engine will send an event to the event callback or broadcast messages to both objects.
 
@@ -50,6 +50,7 @@ The `"collision_response"` message is sent when one of the colliding objects is 
 : the collision group of the collision object (`hash`)
 
 The `collision_response` message is only adequate to resolve collisions where you don't need any details on the actual intersection of the objects, for example if you want to detect if a bullet hits an enemy. There is only one of these messages sent for any colliding pair of objects each frame.
+
 ```Lua
 function on_message(self, message_id, message, sender)
     -- check for the message
@@ -101,6 +102,7 @@ The `"contact_point_response"` message is sent when one of the colliding objects
 : the collision group of the collision object (`hash`).
 
 For a game or application where you need to separate objects perfectly, the `"contact_point_response"` message gives you all information you need. However, note that for any given collision pair, several `"contact_point_response"` messages can be received each frame, depending on the nature of the collision. See [Resolving collisions for more information](https://defold.com/llms/manuals/physics-resolving-collisions.md).
+
 ```Lua
 function on_message(self, message_id, message, sender)
     -- check for the message
@@ -128,6 +130,7 @@ The `"trigger_response"`  message is sent when one of the colliding objects is o
 
 `own_group`
 : the collision group of the collision object (`hash`).
+
 ```Lua
 function on_message(self, message_id, message, sender)
     -- check for the message

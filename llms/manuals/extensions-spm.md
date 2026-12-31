@@ -1,4 +1,4 @@
-# Swift Package Manager {#manuals:extensions-spm}
+# Swift Package Manager
 
 [Swift Package Manager](https://www.swift.org/documentation/package-manager/) is the dependency manager built into Swift and Xcode. Many iOS and macOS SDKs are distributed as Swift packages, and some of them are no longer published as CocoaPods. Defold does not use Xcode when building the engine, but the build server uses Xcode to download and build the Swift packages an extension depends on. The result is then linked into the engine the same way as [CocoaPods dependencies](https://defold.com/llms/manuals/extensions-cocoapods.md).
 
@@ -7,6 +7,7 @@ CocoaPods and Swift packages can be used in the same project, and even in the sa
 ## Declaring dependencies
 
 Native extensions can include a `SwiftPackages.json` file in the `manifests/ios` and `manifests/osx` folders to specify the Swift packages the extension depends on. Example:
+
 ```json
 {
   "platform": "ios",
@@ -44,6 +45,7 @@ The build server collects the `SwiftPackages.json` files from all the extensions
 The headers of the products are available to the source code of the extension. Use them from Objective-C++ (`.mm`) source files. This example starts the [Sentry](https://github.com/getsentry/sentry-cocoa) SDK when the application starts:
 
 `manifests/ios/SwiftPackages.json`:
+
 ```json
 {
   "platform": "ios",
@@ -59,6 +61,7 @@ The headers of the products are available to the source code of the extension. U
 ```
 
 `src/myextension.mm`:
+
 ```cpp
 #include <dmsdk/sdk.h>
 
@@ -79,8 +82,8 @@ static dmExtension::Result AppInitializeMyExtension(dmExtension::AppParams* para
 }
 ```
 
-* Objective-C headers are imported as `#import `, where `Module` is the name of the module that provides them.
-* Classes implemented in Swift are declared in the generated `` header. It only contains the classes and methods that the module exposes to Objective-C (marked with `@objc` in Swift). Import `UIKit` (or `AppKit` on macOS) before it, since the generated header uses their types.
+* Objective-C headers are imported as `#import <Module/Header.h>`, where `Module` is the name of the module that provides them.
+* Classes implemented in Swift are declared in the generated `<Module/Module-Swift.h>` header. It only contains the classes and methods that the module exposes to Objective-C (marked with `@objc` in Swift). Import `UIKit` (or `AppKit` on macOS) before it, since the generated header uses their types.
 
 ## Dependencies of several extensions
 
@@ -121,6 +124,7 @@ Many SDKs are published both as a pod and as a Swift package. To move an extensi
 4. Make sure the `#import` lines of the extension still match the module names of the products.
 
 For example, this `Podfile`:
+
 ```
 platform :ios, '12.0'
 pod 'FBSDKCoreKit', '17.0.0'
@@ -130,6 +134,7 @@ pod 'FBSDKGamingServicesKit', '17.0.0'
 ```
 
 becomes this `SwiftPackages.json`:
+
 ```json
 {
   "platform": "ios",
@@ -144,7 +149,7 @@ becomes this `SwiftPackages.json`:
 }
 ```
 
-In this case the modules keep their names, so `#import ` works with both.
+In this case the modules keep their names, so `#import <FBSDKCoreKit/FBSDKCoreKit.h>` works with both.
 
 ## Limitations
 
@@ -159,7 +164,7 @@ In this case the modules keep their names, so `#import ` works with both.
 : Check that the `products` in `SwiftPackages.json` are product names from `Package.swift` and that the header belongs to one of them. A build server that does not support Swift Package Manager ignores `SwiftPackages.json`, and the extension then fails to compile or link in the same way.
 
 `The Swift package graph did not resolve within the ... time budget`
-: The packages have too many dependencies to be discovered without a lock file. Add a `Package.resolved` file next to `SwiftPackages.json` as described in [Locking package versions](#locking-package-versions). Since the build did not complete, create the file locally, for example by adding the same packages to an Xcode project. Xcode stores the file in `.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved`.
+: The packages have too many dependencies to be discovered without a lock file. Add a `Package.resolved` file next to `SwiftPackages.json` as described in [Locking package versions](#locking-package-versions). Since the build did not complete, create the file locally, for example by adding the same packages to an Xcode project. Xcode stores the file in `<project>.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved`.
 
 ## Local build server
 

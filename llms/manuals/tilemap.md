@@ -1,4 +1,4 @@
-# Tile map {#manuals:tilemap}
+# Tile map
 
 A *Tile Map* is a component that allows you to assemble, or paint, tiles from a *Tile Source* onto a large grid area. Tile maps are commonly used to build game level environments. You can also use the *Collision Shapes* from the tile source in your maps for collision detection and physics simulation ([example](https://defold.com/examples/tilemap/collisions/)).
 
@@ -40,6 +40,7 @@ You can manipulate tilemaps in runtime through a number of different functions a
 ### Changing tiles from script
 
 You can read and write the content of a tile map dynamically while your game is running. To do so, use the [`tilemap.get_tile()`](https://defold.com/ref/tilemap/#tilemap.get_tile) and [`tilemap.set_tile()`](https://defold.com/ref/tilemap/#tilemap.set_tile) functions:
+
 ```lua
 local tile = tilemap.get_tile("/level#map", "ground", x, y)
 
@@ -89,7 +90,7 @@ A tilemap has a number of different properties that can be manipulated using `go
 
 ### Material constants
 
-The default tilemap material has the following constants that can be changed using [go.set()](https://defold.com/ref/go/#go.set) or [go.animate()](https://defold.com/ref/go/#go.animate) (refer to the [Material manual for more details](https://defold.com/llms/manuals/material.md)). Examples:
+The default tilemap material has the following constants that can be changed using [go.set()](https://defold.com/ref/go/#go.set) or [go.animate()](https://defold.com/ref/go/#go.animate) (refer to the [Material manual for more details](https://defold.com/llms/manuals/material.md#vertex-and-fragment-constants)). Examples:
 ```lua
 go.set("#tilemap", "tint", vmath.vector4(1,0,0,1))
 go.animate("#tilemap", "tint", go.PLAYBACK_LOOP_PINGPONG, vmath.vector4(1,0,0,1), go.EASING_LINEAR, 2)
@@ -100,7 +101,7 @@ go.animate("#tilemap", "tint", go.PLAYBACK_LOOP_PINGPONG, vmath.vector4(1,0,0,1)
 
 ## Project configuration
 
-The *game.project* file has a few [project settings](https://defold.com/llms/manuals/project-settings#tilemap.md) related to tilemaps.
+The *game.project* file has a few [project settings](https://defold.com/llms/manuals/project-settings.md#tilemap) related to tilemaps.
 
 ## External tools
 

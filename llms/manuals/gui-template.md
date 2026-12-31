@@ -1,4 +1,4 @@
-# GUI template nodes {#manuals:gui-template}
+# GUI template nodes
 
 GUI template nodes provide a powerful mechanism to create reusable GUI components based on shared templates or "prefabs". This manual explains the feature and how to use it.
 
@@ -29,6 +29,7 @@ Nodes that are part of a template instance are automatically named with a prefix
 ## Modifying templates in runtime
 
 Scripts that manipulate or query nodes added through the templating mechanism only need to consider the naming of instance nodes and include the template instance *Id* as a node name prefix:
+
 ```lua
 if gui.pick_node(gui.get_node("button_1/button"), x, y) then
     -- Do something...

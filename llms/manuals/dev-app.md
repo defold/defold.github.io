@@ -1,4 +1,4 @@
-# The mobile development app {#manuals:dev-app}
+# The mobile development app
 
 The development app allows you to push content to it over wifi. This will greatly reduce iteration time as you don't have to bundle and install every time you wish to test your changes. You install the development app on your device(s), start the app and then select the device as a build target from the editor.
 
@@ -10,11 +10,11 @@ It is possible to bundle a Debug variant of your project without any content. Us
 
 ### Installing on iOS
 
-Follow the [instructions in the iOS manual](https://defold.com/llms/manuals/ios.md) to bundle for iOS. Make sure to select Debug as variant!
+Follow the [instructions in the iOS manual](https://defold.com/llms/manuals/ios.md#creating-an-ios-application-bundle) to bundle for iOS. Make sure to select Debug as variant!
 
 ### Installing on Android
 
-Follow the [instructions in the Android manual](https://defold.com/llms/manuals/android.md) to bundle for Android.
+Follow the [instructions in the Android manual](https://defold.com/llms/manuals/android.md#creating-an-android-application-bundle) to bundle for Android.
 
 ## Launching your game
 

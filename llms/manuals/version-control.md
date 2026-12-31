@@ -1,4 +1,4 @@
-# Version control {#manuals:version-control}
+# Version control
 
 Defold projects work well with [Git](https://git-scm.com), but synchronization is handled outside the editor. Use your preferred Git client or the command line to clone, fetch, pull, commit, push, create branches, and resolve conflicts.
 

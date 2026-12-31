@@ -1,4 +1,4 @@
-# Flip-book animation {#manuals:flipbook-animation}
+# Flip-book animation
 
 A flipbook animation consists of a series of still images that are shown in succession. The technique is very similar to traditional cell animation (see http://en.wikipedia.org/wiki/Traditional_animation). The technique offers limitless opportunities since each frame can be manipulated individually. However, storing many distinct images can require a lot of texture memory. The smoothness of animation is also dependent on the number of images shown each second but increasing the number of images usually also increase the amount of work. Defold flipbook animations are either stored as individual images added to an [Atlas](https://defold.com/llms/manuals/atlas.md), or as tiles in a [Tile Source](https://defold.com/llms/manuals/tilesource.md). Tile source animations use a *Frames* list to select tiles from the image grid in any order, including repetitions.
 
@@ -31,6 +31,7 @@ Suppose that your game has a "dodge" feature that allows the player to press a s
 : A play-once transition animation taking the player character from dodging back to standing.
 
 The following script provides the logic:
+
 ```lua
 
 local function play_idle_animation(self)
@@ -60,6 +61,7 @@ end
 ### GUI box node example
 
 When selecting an animation or image for a node, you are in fact assigning the image source (atlas or tile source) and default animation in one go. The image source is statically set in the node, but the current animation to play can be changed in runtime. Still images are treated as one frame animations so changing an image means in run time is equivalent to playing a different flipbook animation for the node:
+
 ```lua
 function init(self)
     local character_node = gui.get_node("character")
@@ -72,6 +74,7 @@ end
 ## Completion callbacks
 
 The `sprite.play_flipbook()` and `gui.play_flipbook()` functions support an optional Lua callback function as the last argument. This function will be called when the animation has played to the end. The function is never called for looping animations. The callback can be used to trigger events on animation completion or to chain multiple animations together. Examples:
+
 ```lua
 local function flipbook_done(self)
     msg.post("#", "jump_completed")
@@ -81,6 +84,7 @@ function init(self)
     sprite.play_flipbook("#character", "jump_left", flipbook_done)
 end
 ```
+
 ```lua
 local function flipbook_done(self)
     msg.post("#", "jump_completed")

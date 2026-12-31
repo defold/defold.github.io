@@ -1,10 +1,11 @@
-# Auto-complete for native extensions {#manuals:extensions-script-api}
+# Auto-complete for native extensions
 
 The Defold editor will provide auto-complete suggestions for all Defold API functions and it will generate suggestions for Lua modules required by your scripts. The editor is however unable to automatically provide auto-complete suggestions for the functionality exposed by native extensions. A native extension can provide an API definition in a separate file to enable auto-complete suggestions also for the API of the extension.
 
 ## Creating a script API definition
 
 A script API definition file has the extension `.script_api`. It must be in [YAML format](https://yaml.org/) and located together with the extension files. The expected format for a script API definition is:
+
 ```yml
 - name: The name of the extension
   type: table

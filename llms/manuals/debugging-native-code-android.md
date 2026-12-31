@@ -1,4 +1,4 @@
-# Debugging on Android {#manuals:debugging-native-code-android}
+# Debugging on Android
 
 Here we describe how to debug a build using [Android Studio](https://developer.android.com/studio/), the official IDE for Google's Android operating system.
 
@@ -50,6 +50,7 @@ However, it works fine for a debugging session.
 The path mappings are stored in the project `.iml` file in the Android Studio project.
 
 It's possible to get the job folder from the executable
+
 ```sh
 $ arm-linux-androideabi-readelf --string-dump=.debug_str build/armv7-android/libdmengine.so | grep /job
 ```

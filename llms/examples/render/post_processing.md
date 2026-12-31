@@ -11,6 +11,7 @@ The setup in this example consists of a custom render script and a game object c
 The model uses a material with a render predicate/tag named `postprocess`. The material uses a basic shader program in `invert.fp` to invert the color of anything drawn with the material.
 
 The render script is a copy of the default render script with added code to create a fullscreen render target. The render target has a color and depth buffer, and it will be resized if the screen resolution changes:
+
 ```lua
 local function create_postprocess_rt(self, width, height)
     local color_params = {

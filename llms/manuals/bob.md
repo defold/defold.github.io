@@ -1,4 +1,4 @@
-# Bob the builder {#manuals:bob}
+# Bob the builder
 
 Bob is a command line tool for building Defold projects outside of the normal editor workflow.
 
@@ -15,6 +15,7 @@ If you are on Windows you want the `.msi` file installer for OpenJDK.
 ## Usage
 
 Bob is run from a shell or from the command line by invoking `java` (or `java.exe` on Windows) and providing the bob java archive as argument:
+
 ```text
 $ java -jar bob.jar --help
 usage: bob [options] [commands]
@@ -209,7 +210,8 @@ Available platforms and architectures:
 `wasm-web`
 : HTML5 with available `wasm-web` and `wasm_pthread-web` architectures. By default, `--architectures` argument value is `wasm-web`.
 
-By default, Bob looks in the current directory for a project and builds resources reachable from `game.project` into *build/default*. Unreferenced resources are not compiled. If code loads raw files by path at runtime, include them through the [Custom Resources project setting](https://defold.com/llms/manuals/project-settings.md); other Defold resources need a reference reachable from a build root.
+By default, Bob looks in the current directory for a project and builds resources reachable from `game.project` into *build/default*. Unreferenced resources are not compiled. If code loads raw files by path at runtime, include them through the [Custom Resources project setting](https://defold.com/llms/manuals/project-settings.md#custom-resources); other Defold resources need a reference reachable from a build root.
+
 ```sh
 $ cd /Applications/Defold-beta/branches/14/4/main
 $ java -jar bob.jar
@@ -218,6 +220,7 @@ $
 ```
 
 You can run several commands together. This example resolves libraries, clears the build output, compiles resources, and bundles the macOS application:
+
 ```sh
 java -jar bob.jar --platform x86_64-macos resolve distclean build bundle
 ```
@@ -225,6 +228,7 @@ java -jar bob.jar --platform x86_64-macos resolve distclean build bundle
 ### Separate build and bundle stages
 
 Keep the build output directory, including `game.graph.json`, when running the commands in separate processes or CI stages. Use the same project, build output directory, platform, architectures, variant, and compiler settings for both commands. During bundling, Bob reads the current archive manifest and uses the saved graph.Run build again if your source assets change, or if your manifest rules pull in resources that aren't in the graph yet.
+
 ```sh
 java -jar bob.jar --platform x86_64-linux build
 java -jar bob.jar --platform x86_64-linux --bundle-output dist bundle
@@ -243,11 +247,11 @@ Use the same selection for `build` and `bundle` when running them separately. Se
 | `--package base` | An application with the split Base only. Startup-required resources stay in Base. |
 | `--package common --package halloween` | Only the named external packages. Add `--package base` if you also need the application. |
 
-`--all-packages` takes no value. Use it by itself or repeat `--package ` to select packages. `--package` is incompatible with `--all-packages`, `--build-input`, and `--build-input-file`. Selective builds keep other compiled results. Bundling recreates the selected packages and preserves the output of other packages.
+`--all-packages` takes no value. Use it by itself or repeat `--package <name>` to select packages. `--package` is incompatible with `--all-packages`, `--build-input`, and `--build-input-file`. Selective builds keep other compiled results. Bundling recreates the selected packages and preserves the output of other packages.
 
 `--archive` (`-a`) is deprecated and ignored. `--liveupdate yes` selects all packages and `--liveupdate no` keeps the default selection. Both values emit a deprecation warning. Explicit package selection takes precedence. Projects using legacy Live Update settings can select their external content with `--package liveupdate`.
 
-Use `--bundle-report-html ` with `bundle` for the package contents and output sizes. `--build-report-html` and `--build-report-json` report on compiled resources during `build`. See [build and bundle reports](https://defold.com/llms/manuals/profiling.md).
+Use `--bundle-report-html <file>` with `bundle` for the package contents and output sizes. `--build-report-html` and `--build-report-json` report on compiled resources during `build`. See [build and bundle reports](https://defold.com/llms/manuals/profiling.md#build-reports).
 
 ## Build server
 
@@ -260,13 +264,14 @@ Bob selects the default native extension build server from the release channel o
 
 Run `java -jar bob.jar --version` to display the release channel together with Bob's version and build information. The `--variant` option controls the engine build variant and does not change this release channel.
 
-Pass `--build-server ` to select a server explicitly, including a [self-hosted Extender server](https://defold.com/llms/manuals/extender-local-setup.md). This option overrides the default for every release channel.
+Pass `--build-server <url>` to select a server explicitly, including a [self-hosted Extender server](https://defold.com/llms/manuals/extender-local-setup.md). This option overrides the default for every release channel.
 
 ## HLSL output in custom shader compiler integrations
 
 Integrations that call Bob's shader compiler pipeline can select plaintext HLSL when a downstream compiler is responsible for producing the final shader binary. This is a compiler API option, not a Bob command-line option. The existing `--debug-output-hlsl` flag selects HLSL output for the build; it does not select plaintext source instead of binary output.
 
 Pass `ShaderCompilePipeline.Options` to the common compiler factory and set `hLSLOutputMode`:
+
 ```java
 import com.dynamo.bob.Platform;
 import com.dynamo.bob.pipeline.Shaderc;

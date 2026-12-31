@@ -1,4 +1,4 @@
-# Live update {#manuals:live-update}
+# Live update
 
 **Deprecated.** The legacy `liveupdate.settings` packaging workflow described below is deprecated. Use [Archive manifests](https://defold.com/llms/manuals/archive-manifest.md) for new projects. The runtime Live Update API remains supported and mounts content from either workflow.
 
@@ -26,7 +26,7 @@ Bundle and launch the application to test package delivery. `Project ▸ Build` 
 
 ## Live Update on Android
 
-It is possible to use Play Asset Delivery to download and mount Live Update content. Learn more [in the official manual](https://defold.com/extension-pad/).
+It is possible to use Play Asset Delivery to download and mount Live Update content. Learn more [in the official manual](https://defold.com/llms/manuals/extension-pad.md).
 
 ## Content verification
 

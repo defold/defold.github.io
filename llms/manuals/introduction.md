@@ -1,4 +1,4 @@
-## Welcome to Defold {#manuals:introduction}
+## Welcome to Defold
 
 Defold is a free, lightweight, and high-performance turnkey solution for the development of 2D and 3D games - a game engine, editor, and building ecosystem in one box, providing everything you need to design, build, and ship. The full list of supported features can be seen in our [Product Overview](https://defold.com/product).
 
@@ -6,17 +6,17 @@ We have spent a lot of time and effort making sure that certain key elements of 
 
 ## Where to start?
 
-Our [**Learning Hub**](/learn) is a starting point for all learning resources for Defold. You'll find there:
+Our [**Learning Hub**](https://defold.com/learn) is a starting point for all learning resources for Defold. You'll find there:
 
-- [**Manuals**](/manuals) (like this one) - to deeply understand a given topic and broaden your knowledge
-- [**Tutorials**](/tutorials) - to create something by following guided step-by-step instructions
+- [**Manuals**](https://defold.com/manuals) (like this one) - to deeply understand a given topic and broaden your knowledge
+- [**Tutorials**](https://defold.com/tutorials) - to create something by following guided step-by-step instructions
 - [**Examples**](https://defold.com/examples) - short snippets of code and simple, small, contained functionalities and samples
-- [**Courses**](/courses) - longer-form, comprehensive, structured lessons on Zenva, Udemy, and created by the community
-- [**Videos**](/videos) - if you prefer watching, there are a lot of video tutorials and overviews to choose from
+- [**Courses**](https://defold.com/courses) - longer-form, comprehensive, structured lessons on Zenva, Udemy, and created by the community
+- [**Videos**](https://defold.com/videos) - if you prefer watching, there are a lot of video tutorials and overviews to choose from
 - [**API**](https://defold.com/ref/overview_defoldlua) - understand all the provided functions and constants with our up-to-date full documentation
 - [**FAQ**](https://defold.com/faq/faq) - with answers to the most frequently asked questions - search to see if maybe your issue was already solved
 
-We encourage you to experiment, follow tutorials, read our manuals and API documentation, and join our [community channels](/community) - to ask questions, learn from other users, and follow the development of Defold.
+We encourage you to experiment, follow tutorials, read our manuals and API documentation, and join our [community channels](https://defold.com/community) - to ask questions, learn from other users, and follow the development of Defold.
 
 Here are some good-to-know pointers when starting your game development journey or learning Defold:
 
@@ -40,9 +40,9 @@ Here are some good-to-know pointers when starting your game development journey 
 
 ### Tutorials
 
-[](/tutorials)
+[](https://defold.com/tutorials)
 
-[Tutorials](/tutorials) are great for starting your game development journey. We believe that you learn best by doing. That is why we have a selection of tutorials at various skill and complexity levels available directly from [the editor](https://defold.com/llms/manuals/editor.md) and in our learning hub. Fire it up and follow step-by-step instructions to learn how to build things and how Defold works.
+[Tutorials](https://defold.com/tutorials) are great for starting your game development journey. We believe that you learn best by doing. That is why we have a selection of tutorials at various skill and complexity levels available directly from [the editor](https://defold.com/llms/manuals/editor.md) and in our learning hub. Fire it up and follow step-by-step instructions to learn how to build things and how Defold works.
 
 ### The Lua language
 
@@ -58,6 +58,6 @@ Here are some good-to-know pointers when starting your game development journey 
 
 ### Learning Hub
 
-Remember that no matter what path you take to learning Defold, you can always come back to our [**Learning Hub**](/learn) to find any other learning resources and read manuals for in-depth explanations of the various features and concepts Defold provides. And don't hesitate to point out things that you do not understand or think are wrong. These pages are for you, and we want to make them as good as possible, so we take users' feedback into account and try to improve the resources to make the learning curve as smooth as possible!
+Remember that no matter what path you take to learning Defold, you can always come back to our [**Learning Hub**](https://defold.com/learn) to find any other learning resources and read manuals for in-depth explanations of the various features and concepts Defold provides. And don't hesitate to point out things that you do not understand or think are wrong. These pages are for you, and we want to make them as good as possible, so we take users' feedback into account and try to improve the resources to make the learning curve as smooth as possible!
 
 We hope that you will enjoy creating your next awesome game in Defold!

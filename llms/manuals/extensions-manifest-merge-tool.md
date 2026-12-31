@@ -1,10 +1,10 @@
-# Application manifests {#manuals:extensions-manifest-merge-tool}
+# Application manifests
 
 For some platforms we support extensions supplying snippets (or stubs) of application manifests.
 It can be part of an `AndroidManifest.xml`, `Info.plist` or `engine_template.html`
 
 Each extension manifest stub will be applied one after another, starting with the application base manifest.
-The base manifest is either the default one (in `builtins\manifests\\...`), or a custom one supplied by the user.
+The base manifest is either the default one (in `builtins\manifests\<platforms>\...`), or a custom one supplied by the user.
 
 ## Naming and Structure
 
@@ -28,11 +28,12 @@ The Android platform already has a manifest merging tool (based on `ManifestMerg
 For a complete set of instructions on how to modify your Android manifests, please refer to [their documentation](https://developer.android.com/studio/build/manifest-merge)
 
 If you don't set your app's `android:targetSdkVersion` in your extension manifest, the following permissions will be added automatically:  `WRITE_EXTERNAL_STORAGE`, `READ_PHONE_STATE`, `READ_EXTERNAL_STORAGE`. You can read more about it in the official documentation [here](https://developer.android.com/studio/build/manifest-merge#implicit_system_permissions).
-We recommend using: ``
+We recommend using: `<uses-sdk android:targetSdkVersion="{{android.target_sdk_version}}" />`
 
 ### Example
 
 Base manifest
+
 ```xml
     <?xml version='1.0' encoding='utf-8'?>
     <manifest xmlns:android='http://schemas.android.com/apk/res/android'
@@ -49,10 +50,11 @@ Base manifest
 ```
 
 Extension manifest:
+
 ```xml
     <?xml version='1.0' encoding='utf-8'?>
     <manifest xmlns:android='http://schemas.android.com/apk/res/android' package='com.defold.testmerge'>
-         <uses-sdk android:targetSdkVersion="{% raw %}{{android.target_sdk_version}}{% endraw %}" />
+         <uses-sdk android:targetSdkVersion="{{android.target_sdk_version}}" />
         <uses-feature android:required='true' android:glEsVersion='0x00030000' />
         <application>
             <meta-data android:name='com.facebook.sdk.ApplicationName'
@@ -66,6 +68,7 @@ Extension manifest:
 ```
 
 Result
+
 ```xml
     <?xml version='1.0' encoding='utf-8'?>
     <manifest xmlns:android='http://schemas.android.com/apk/res/android'
@@ -102,6 +105,7 @@ For the `Info.plist` we use our own implementation to merge lists and dictionari
 ### Example
 
 Base Manifest
+
 ```xml
     <?xml version='1.0' encoding='UTF-8'?>
     <!DOCTYPE plist PUBLIC '-//Apple//DTD PLIST 1.0//EN' 'http://www.apple.com/DTDs/PropertyList-1.0.dtd'>
@@ -154,6 +158,7 @@ Base Manifest
 ```
 
 Extension manifest:
+
 ```xml
     <?xml version='1.0' encoding='UTF-8'?>
     <!DOCTYPE plist PUBLIC '-//Apple//DTD PLIST 1.0//EN' 'http://www.apple.com/DTDs/PropertyList-1.0.dtd'>
@@ -206,6 +211,7 @@ Extension manifest:
 ```
 
 Result:
+
 ```xml
     <?xml version='1.0'?>
     <!DOCTYPE plist SYSTEM 'file://localhost/System/Library/DTDs/PropertyList.dtd'>
@@ -287,6 +293,7 @@ You can then specify the attributes `merge` or `keep`. `merge` is the default.
 ### Example
 
 Base manifest
+
 ```html
     <!DOCTYPE html>
     <html>
@@ -296,7 +303,7 @@ Base manifest
      function load_engine() {
          var engineJS = document.createElement('script');
          engineJS.type = 'text/javascript';
-         engineJS.src = '{% raw %}{{exe-name}}{% endraw %}_wasm.js';
+         engineJS.src = '{{exe-name}}_wasm.js';
          document.head.appendChild(engineJS);
      }
      </script>
@@ -308,6 +315,7 @@ Base manifest
 ```
 
 Extension manifest
+
 ```html
     <html>
     <body>
@@ -320,6 +328,7 @@ Extension manifest
 ```
 
 Result
+
 ```html
     <!doctype html>
     <html>
@@ -330,7 +339,7 @@ Result
             function load_engine() {
                 var engineJSdocument.createElement('script');
                 engineJS.type = 'text/javascript';
-                engineJS.src = '{% raw %}{{exe-name}}{% endraw %}_wasm.js';
+                engineJS.src = '{{exe-name}}_wasm.js';
                 document.head.appendChild(engineJS);
             }
         </script>

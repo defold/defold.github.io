@@ -1,4 +1,4 @@
-# GUI {#manuals:gui}
+# GUI
 
 Defold provides you with a custom GUI editor and powerful scripting possibilities that are tailor made for the construction and implementation of user interfaces.
 
@@ -298,6 +298,7 @@ All nodes are rendered in the order they are listed under the "Nodes" folder. Th
 Select a node and press `Alt + Up/Down` to move a node up or down and change its index order.
 
 The draw order can be changed in script:
+
 ```lua
 local bean_node = gui.get_node("bean")
 local shield_node = gui.get_node("shield")

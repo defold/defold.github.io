@@ -1,4 +1,4 @@
-# 3D model animation {#manuals:model-animation}
+# 3D model animation
 
 Model components can play skeletal animations and morph target animations imported from glTF files. Skeletal animation uses the bones of the model to apply deformation to vertices in the model. Morph target animation, also known as blend shape animation, changes the shape of the model by animating weights for alternate vertex positions.
 
@@ -7,6 +7,7 @@ For details on how to import 3D data into a Model for animation, see the [Model 
 ## Playing animations
 
 Models are animated with the [`model.play_anim()`](https://defold.com/ref/model#model.play_anim) function. Without a layer option, the animation plays on the base layer:
+
 ```lua
 function init(self)
     -- Start the "wiggle" animation back and forth on #model
@@ -23,6 +24,7 @@ Animations are also linearly interpolated. If you do more advanced curve interpo
 Morph targets are alternative shapes for the same mesh. Each target stores position, normal and tangent deltas, and each target has a blend weight that controls how much of that shape is applied. A weight of `0` means that the target has no effect, while a weight of `1` applies the full target shape. Values outside that range can also be useful for exaggerated effects if the shader and asset are authored for it.
 
 Defold imports morph targets and initial morph weights from glTF model data. glTF animations that animate morph weights are imported into the model animation set and can be played with [`model.play_anim()`](https://defold.com/ref/model#model.play_anim), just like skeletal animations:
+
 ```lua
 function init(self)
     model.play_anim("#model", "smile", go.PLAYBACK_LOOP_FORWARD)
@@ -34,6 +36,7 @@ Morph target data can be used on its own or together with skeletal animation. Mo
 You can still combine skeletal animation playback with morph target changes that come from other sources, for example by setting morph target weights from script with `model.set_blend_weights()`.
 
 You can also read and override morph target weights from script. [`model.get_blend_weights()`](https://defold.com/ref/model#model.get_blend_weights) returns the current weights for the first mesh in the model that has morph targets. [`model.set_blend_weights()`](https://defold.com/ref/model#model.set_blend_weights) applies a script override to every morphed mesh in the model:
+
 ```lua
 function init(self)
     local weights = model.get_blend_weights("#model")
@@ -44,6 +47,7 @@ end
 ```
 
 The weight table uses one-based Lua indices in the same order as the morph targets in the mesh. Extra values are ignored, and missing values are treated as zero for meshes with more morph targets than the table contains. The script override is applied after animation every frame until it is cleared:
+
 ```lua
 model.set_blend_weights("#model")     -- clear the override
 model.set_blend_weights("#model", nil) -- also clears the override
@@ -56,6 +60,7 @@ To render morph targets, the model material vertex shader needs to sample the ge
 The engine provides the current morph weights to a vertex shader uniform named `morph_targets_weights`. Each `vec4` stores four weights, so `morph_targets_weights[2]` has room for eight morph targets.
 
 The following example shows the relevant vertex shader parts for a non-instanced model material:
+
 ```glsl
 #version 140
 
@@ -156,6 +161,7 @@ The shader example above uses `textureSize()` and does not work on OpenGL ES 2.0
 The bones in the Model skeleton are represented internally as game objects.
 
 You can retrieve the instance id of the bone game object in runtime. The function [`model.get_go()`](https://defold.com/ref/model#model.get_go) returns the id of the game object for the specified bone.
+
 ```lua
 -- Get the middle bone go of our wiggler model
 local bone_go = model.get_go("#wiggler", "Bone_002")
@@ -166,6 +172,7 @@ local bone_go = model.get_go("#wiggler", "Bone_002")
 ### Cursor animation
 
 In addition to using the `model.play_anim()` to advance a model animation, *Model* components expose a `cursor` property that can be manipulated with `go.animate()` (more about [property animations](https://defold.com/llms/manuals/property-animation.md)):
+
 ```lua
 -- Set the animation on #model but don't start it
 model.play_anim("#model", "wiggle", go.PLAYBACK_NONE)
@@ -182,6 +189,7 @@ Animation layers let a model play several skeletal animations at the same time. 
 Create a layer definition with [`model.animation_layer()`](https://defold.com/ref/model#model.animation_layer), then pass its numeric handle in the `layer` option to `model.play_anim()`. Creating the definition does not start playback or attach it to a model.
 
 The following example assumes the model's animation set contains `run` and `wave`, and its skeleton has a bone named `spine`. Replace these names with the names from your assets:
+
 ```lua
 local function wave_done(self, message_id, message, sender)
     if message.layer == hash("upper_body") then
@@ -241,6 +249,7 @@ A layer that finishes a once-mode animation holds its final pose until you play 
 ### Reading and changing layer playback
 
 Use the layer's **name hash** in the options to `go.get()` and `go.set()`:
+
 ```lua
 local options = { key = hash("upper_body") }
 local animation = go.get("#model", "animation", options)
@@ -258,6 +267,7 @@ Omit the options to access the base animation. Property access uses the layer na
 ### Cancelling and destroying layers
 
 Cancel one layer using its handle:
+
 ```lua
 model.cancel("#model", { layer = self.upper_body })
 ```
@@ -267,6 +277,7 @@ The layer's contribution disappears on the next pose update, revealing the base 
 Call `model.cancel("#model")` without a layer to cancel all animations on that model, freeze the base pose and remove all additional layers.
 
 When you no longer need a definition, release it with [`model.destroy_animation_layer()`](https://defold.com/ref/model#model.destroy_animation_layer). To remove its contribution on the next pose update, cancel it before destroying the handle:
+
 ```lua
 model.cancel("#model", { layer = self.upper_body })
 model.destroy_animation_layer(self.upper_body)
@@ -280,6 +291,7 @@ Discarding the numeric handle or running Lua garbage collection does not release
 ## Completion callbacks
 
 The `model.play_anim()` function supports an optional Lua callback as its last argument. It is called when a once-mode animation finishes. Looping animations do not invoke it, and cancelling an animation with `model.cancel()` or replacing it with another animation on the same layer does not invoke the old callback. The callback can be used to trigger events on animation completion or to chain animations together.
+
 ```lua
 local function wiggle_done(self, message_id, message, sender)
     -- Done animating
@@ -293,6 +305,7 @@ end
 The callback receives a [`model_animation_done`](https://defold.com/ref/model#model_animation_done) message with `animation_id` and `playback`. For an additional layer, `message.layer` contains the layer's name hash, so you can distinguish the same clip playing on different layers. For the base animation, `message.layer` is absent (`nil`).
 
 If you omit the callback, the message is sent to the script that started the animation and can be handled in `on_message()`:
+
 ```lua
 function on_message(self, message_id, message, sender)
     if message_id == hash("model_animation_done") then

@@ -1,4 +1,4 @@
-# Shaders {#manuals:shader}
+# Shaders
 
 Shader programs are at the core of graphics rendering. They are programs written in a C-like language called GLSL (GL Shading Language) that the graphics hardware run to perform operations on either the underlying 3D data (the vertices) or the pixels that end up on the screen (the "fragments"). Shaders are used for drawing sprites, lighting 3D models, creating full screen post effects and much, much more.
 
@@ -100,6 +100,7 @@ Write shaders for the modern pipeline using at least GLSL version 140 (OpenGL 3.
 
 ### Version declaration
 Put at least #version 140 at the top of the shader:
+
 ```glsl
 #version 140
 ```
@@ -108,6 +109,7 @@ This is how the shader pipeline is picked in the build process, which is why you
 
 ### Attributes
 In vertex shaders, replace the `attribute` keyword with `in`:
+
 ```glsl
 // instead of:
 // attribute vec4 position;
@@ -119,6 +121,7 @@ Note: Fragment shaders (and compute shaders) does not take any vertex inputs.
 
 ### Varyings
 In vertex shaders, varyings should be prefixed with `out`. In fragment shaders, varyings becomes `in`:
+
 ```glsl
 // In a vertex shader, instead of:
 // varying vec4 var_color;
@@ -134,12 +137,14 @@ in vec4 var_color;
 ### Uniforms (called constants in Defold)
 
 Opaque uniform types (samplers, images, atomics, SSBOs) does not need any migration, you can use them as you do today:
+
 ```glsl
 uniform sampler2D my_texture;
 uniform image2D my_image;
 ```
 
 For non-opaque uniform types, you need to put them in a `uniform block`. A uniform block is simply a collection of uniform variables, and is declared with the `uniform` keyword:
+
 ```glsl
 uniform vertex_inputs
 {
@@ -162,6 +167,7 @@ All members in the uniform block is exposed to materials and components as indiv
 ### Built-in Variables
 
 In fragment shaders, `gl_FragColor` is deprecated starting with version 140. Use `out` instead:
+
 ```glsl
 // instead of:
 // gl_FragColor = vec4(1.0, 0.0, 0.0, 1.0);
@@ -177,6 +183,7 @@ void main()
 ### Texture functions
 
 Specific texture sampling functions such as `texture2D` and `texture2DArray` doesn't exist anymore. Instead, just use the `texture` function:
+
 ```glsl
 uniform sampler2D my_texture;
 uniform sampler2DArray my_texture_array;
@@ -191,13 +198,14 @@ vec4 sampler_2d_array = texture(my_texture_array, vec3(uv, slice));
 
 ### Precision
 
-Defold generates global default precision qualifiers when cross-compiling shaders for GLSL ES. The defaults are `mediump` for floating-point values and `highp` for integers. They can be changed with the **GLSL ES Default Precision Float** (`shader.glsl_es_default_precision_float`) and **GLSL ES Default Precision Int** (`shader.glsl_es_default_precision_int`) [project settings](https://defold.com/llms/manuals/project-settings.md); both accept `mediump` or `highp`.
+Defold generates global default precision qualifiers when cross-compiling shaders for GLSL ES. The defaults are `mediump` for floating-point values and `highp` for integers. They can be changed with the **GLSL ES Default Precision Float** (`shader.glsl_es_default_precision_float`) and **GLSL ES Default Precision Int** (`shader.glsl_es_default_precision_int`) [project settings](https://defold.com/llms/manuals/project-settings.md#shader); both accept `mediump` or `highp`.
 
 An explicit qualifier on a variable, input or output takes precedence over the generated global default. On OpenGL ES 2.0 and WebGL 1.0 fragment shaders, `highp` is not supported by every device. When `highp` is selected as a global default, Defold guards it with `GL_FRAGMENT_PRECISION_HIGH` and falls back to `mediump` on devices that do not support it.
 
 ### Putting it together
 
 As a final example where all of these rules are applied, here is the builtin sprite shaders converted into the new format:
+
 ```glsl
 #version 140
 
@@ -218,6 +226,7 @@ void main()
     var_texcoord0 = texcoord0;
 }
 ```
+
 ```glsl
 #version 140
 
@@ -244,6 +253,7 @@ void main()
 ## Including snippets into shaders
 
 Shaders in Defold support including source code from files within the project that have have the `.glsl` extension. To include a glsl file from a shader, use the `#include` pragma either with double quotations or brackets. Includes must have either project relative paths or a path that is relative from the file that is including it:
+
 ```glsl
 // In file /main/my-shader.fp
 
@@ -267,6 +277,7 @@ There are some caveats to how includes are picked up:
 ### Header guards
 
 Snippets can themselves include other `.glsl` files, which means that the final produced shader can potentially include the same code several times, and depending on the contents of the files you can end up with compile issues due to having the same symbols stated more than once. To avoid this, you can use *header guards*, which is a common concept in several programming languages. Example:
+
 ```glsl
 // In my-shader.vs
 #include "math-functions.glsl"
@@ -280,6 +291,7 @@ const float PI = 3.14159265359;
 ```
 
 In this example, the `PI` constant will be defined twice, which will cause compiler errors when running the project. You should instead protect the contents with header guards:
+
 ```glsl
 // In pi.glsl
 #ifndef PI_GLSL_H
@@ -293,6 +305,7 @@ const float PI = 3.14159265359;
 The code from `pi.glsl` will be expanded twice in `my-shader.vs`, but since you have wrapped it in header guards the PI symbol will only be defined once and the shader will compile successfully.
 
 However, this is not always strict necessary depending of use-case. If instead you want to reuse code locally in a function or elsewhere where you don't need the values to be globally available in the shader code, you should probably not use header guards. Example:
+
 ```glsl
 // In red-color.glsl
 vec3 my_red_color = vec3(1.0, 0.0, 0.0);
@@ -321,6 +334,7 @@ This is particularly useful for:
   - Providing fallback rendering for materials that might not work properly in the editor viewport.
 
 Use the `#ifdef EDITOR` preprocessor directive to conditionally compile code that should only run in the editor:
+
 ```glsl
 #ifdef EDITOR
     // This code will only execute when the shader is rendered in the Defold Editor
@@ -342,6 +356,7 @@ All visual components (sprites, GUI nodes, particle effects or models) consists 
 The input of the program is the vertex position (and other attribute data associated with the vertex) and the output is a new vertex position (`gl_Position`) as well as any `varying` variables that should be interpolated for each fragment.
 
 The most simple vertex shader program just sets the position of the output to a zero vertex (which is not very useful):
+
 ```glsl
 void main()
 {
@@ -350,6 +365,7 @@ void main()
 ```
 
 A more complete example is the built-in sprite vertex shader:
+
 ```glsl
 -- sprite.vp
 uniform mediump mat4 view_proj;             // [1]
@@ -376,6 +392,7 @@ After vertex shading, the on screen shape of the component is decided: primitive
 The input of the program is whatever the rendering pipeline and the vertex shader sends, usually the *uv-coordinates* of the fragment, tint colors etc. The output is the final color of the pixel (`gl_FragColor`).
 
 The most simple fragment shader program just sets the color of each pixel to black (again, not a very useful program):
+
 ```glsl
 void main()
 {
@@ -384,6 +401,7 @@ void main()
 ```
 
 Again, a more complete example is the built-in sprite fragment shader:
+
 ```glsl
 // sprite.fp
 varying mediump vec2 var_texcoord0;             // [1]
@@ -411,8 +429,8 @@ If the test concluded that the fragment is to be written to the frame buffer, it
 
 ## Further study
 
-- [Shadertoy](https://www.shadertoy.com) contains a massive number of user contributed shaders. It is a great source of inspiration where you can learn about various shading techniques. Many of the shaders showcased on the site can be ported to Defold with very little work. The [Shadertoy tutorial](https://www.defold.com/tutorials/shadertoy/) goes through the steps of converting an existing shader to Defold.
+- [Shadertoy](https://www.shadertoy.com) contains a massive number of user contributed shaders. It is a great source of inspiration where you can learn about various shading techniques. Many of the shaders showcased on the site can be ported to Defold with very little work. The [Shadertoy tutorial](https://defold.com/tutorials/shadertoy/) goes through the steps of converting an existing shader to Defold.
 
-- The [Grading tutorial](https://www.defold.com/tutorials/grading/) shows how to create a full screen color grading effect using color lookup table textures for the grading.
+- The [Grading tutorial](https://defold.com/tutorials/grading/) shows how to create a full screen color grading effect using color lookup table textures for the grading.
 
 - [The Book of Shaders](https://thebookofshaders.com/00/) will teach you how to use and integrate shaders into your projects, improving their performance and graphical quality.

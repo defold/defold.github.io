@@ -1,4 +1,4 @@
-# Clipping {#manuals:gui-clipping}
+# Clipping
 
 GUI nodes can be used as *clipping* nodes---masks that control how other nodes are rendered. This manual explains how this feature works.
 

@@ -29,7 +29,7 @@ It's also important to enable full text layout system and Rich Text in the custo
 2. When prewarming completes, `on_prewarmed()` sets the Rich Text string on the `text` node and starts a looping zoom animation with `gui.animate()` and `gui.EASING_INOUTSINE`.
 3. In `update()` we change the emoji every second, cycling through rocket, smile, wink and thumbs up.
 
-The Rich Text markup uses ``, ``, ``, `` and `` to style and animate portions of the text without creating extra nodes.
+The Rich Text markup uses `<color>`, `<wave>`, `<shake>`, `<size>` and `<gradient>` to style and animate portions of the text without creating extra nodes.
 Read more about Rich Text tags in [the Rich Text markup manual](https://defold.com/manuals/font-richtext/).
 
 Credits

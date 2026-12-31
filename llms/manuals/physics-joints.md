@@ -1,10 +1,10 @@
-# Joints {#manuals:physics-joints}
+# Joints
 
 A joint connects two collision objects using a constraint. This manual describes the 2D joints exposed by the `physics` module.
 
 Box3D supports joints such as hinges and sliders in its native C API. Defold's `b3d` Lua module provides access to Box3D worlds and bodies.
 
-Defold exposes Bullet's 3D constraints to Lua through [`bullet3d.constraint`](https://defold.com/ref/beta/bullet3d.constraint/). Select **Bullet** in the [App Manifest](https://defold.com/llms/manuals/app-manifest.md) to use this module. It lets you create and control hinges, sliders and springs between rigid bodies obtained through [`bullet3d.get_rigid_body()`](https://defold.com/ref/beta/bullet3d/#bullet3d.get_rigid_body).
+Defold exposes Bullet's 3D constraints to Lua through [`bullet3d.constraint`](https://defold.com/ref/beta/bullet3d.constraint/). Select **Bullet** in the [App Manifest](https://defold.com/llms/manuals/app-manifest.md#physics-3d) to use this module. It lets you create and control hinges, sliders and springs between rigid bodies obtained through [`bullet3d.get_rigid_body()`](https://defold.com/ref/beta/bullet3d/#bullet3d.get_rigid_body).
 
 The supported joint types in the 2D `physics` API are:
 
@@ -31,6 +31,7 @@ The above will create a fixed joint with id `my_test_joint` connected between th
 ## Destroying joints
 
 A joint can be destroyed using [`physics.destroy_joint()`](https://defold.com/ref/physics/#physics.destroy_joint:collisionobject-joint_id):
+
 ```lua
 -- destroy a joint previously connected to the first collision object
 physics.destroy_joint("obj_a#collisionobject", "my_test_joint")
@@ -39,6 +40,7 @@ physics.destroy_joint("obj_a#collisionobject", "my_test_joint")
 ## Reading from and updating joints
 
 The properties of a joint can be read using [`physics.get_joint_properties()`](https://defold.com/ref/physics/#physics.get_joint_properties:collisionobject-joint_id) and set using [`physics.set_joint_properties()`](https://defold.com/ref/physics/#physics.set_joint_properties:collisionobject-joint_id-properties):
+
 ```lua
 function update(self, dt)
     if self.accelerating then

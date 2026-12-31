@@ -1,4 +1,4 @@
-# Writing code {#manuals:writing-code}
+# Writing code
 
 While Defold allows you to create a lot of your game content using visual tools such as the tilemap and particle effect editors you still create your game logic using a code editor. Game logic is written using the [Lua programming language](https://www.lua.org/) while extensions to the engine itself are written using the native language(s) for the target platform.
 
@@ -32,7 +32,7 @@ Third-party extension APIs may need their own annotations.
 
 Select `Edit ▸ Format Document/Selection` or press `Alt` + `Shift` + `F` to run the language server's formatter. With a selection, the editor formats the selected lines; without one, it formats the document. Formatting requires a language server that supports the corresponding formatting operation.
 
-To format modified open files when saving, enable **Format on save** in `Preferences ▸ Code`. This preference is disabled by default and requires a language server that supports document formatting. See [Code preferences](https://defold.com/llms/manuals/editor-preferences.md).
+To format modified open files when saving, enable **Format on save** in `Preferences ▸ Code`. This preference is disabled by default and requires a language server that supports document formatting. See [Code preferences](https://defold.com/llms/manuals/editor-preferences.md#code).
 
 ### Jump to symbol
 
@@ -43,6 +43,7 @@ Start typing to fuzzy search the symbols, use the arrow keys to move through the
 ### Linting configuration
 
 The built-in code editor performs code linting using [Luacheck](https://luacheck.readthedocs.io/en/stable/index.html) and [Lua language server](https://luals.github.io/wiki/diagnostics/). To configure the Luacheck, create a `.luacheckrc` file in the project root. You can read the [Luacheck configuration page](https://luacheck.readthedocs.io/en/stable/config.html) for the list of the available options. Defold uses the following defaults for the Luacheck configuration:
+
 ```lua
 unused_args = false      -- don't warn on unused arguments (common for .script files)
 max_line_length = false  -- don't warn on long lines
@@ -55,7 +56,7 @@ ignore = {
 
 ## Using an external code editor
 
-The code editor in Defold provides the basic functionality you need to write code, but for more advanced use cases or for power users with a favorite code editor it is possible to let Defold open files using an external editor. In the [Preferences window under the Code tab](https://defold.com/llms/manuals/editor-preferences.md) it is possible to define an external editor that should be used when editing code.
+The code editor in Defold provides the basic functionality you need to write code, but for more advanced use cases or for power users with a favorite code editor it is possible to let Defold open files using an external editor. In the [Preferences window under the Code tab](https://defold.com/llms/manuals/editor-preferences.md#code) it is possible to define an external editor that should be used when editing code.
 
 ### Visual Studio Code - Defold Kit
 

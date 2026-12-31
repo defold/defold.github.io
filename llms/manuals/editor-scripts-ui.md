@@ -1,6 +1,6 @@
-# Editor scripts and UI {#manuals:editor-scripts-ui}
+# Editor scripts and UI
 
-This manual explains how to build UI components, create interactive dialogs, and open resources in the editor using Lua. You can also use UI components in [editor panes](https://defold.com/llms/manuals/editor-scripts#panes.md). To get started with editor scripts, see [Editor Scripts manual](https://defold.com/llms/manuals/editor-scripts.md). You can find the full editor API reference [here](https://defold.com/ref/editor-lua/).
+This manual explains how to build UI components, create interactive dialogs, and open resources in the editor using Lua. You can also use UI components in [editor panes](https://defold.com/llms/manuals/editor-scripts.md#panes). To get started with editor scripts, see [Editor Scripts manual](https://defold.com/llms/manuals/editor-scripts.md). You can find the full editor API reference [here](https://defold.com/ref/editor-lua/).
 
 ## Hello world
 
@@ -49,17 +49,20 @@ Perform action:	true
 ## Opening resources
 
 Call `editor.ui.open_resource()` from a command's `run` function to open a project resource. The path starts with `/`. Omitting the view selects the resource's primary view:
+
 ```lua
 editor.ui.open_resource("/main/main.script")
 ```
 
 The `code` and `text` views accept a cursor position or a selection as a third argument. Line and column numbers start at `1`; a missing column defaults to `1`. Specify the view when passing these arguments:
+
 ```lua
 editor.ui.open_resource("/main/main.script", "code", { line = 10 })
 editor.ui.open_resource("/main/main.script", "code", { line = 10, column = 5 })
 ```
 
 To select a range, provide `from` and `to` cursor positions instead:
+
 ```lua
 editor.ui.open_resource("/main/main.script", "code", {
     from = { line = 10, column = 1 },
@@ -110,7 +113,7 @@ Finally, **`grid`** is a container component that lays out its children in a 2D 
 ```lua
 editor.ui.grid({
     padding = editor.ui.PADDING.LARGE, -- add padding around dialog edges
-    columns = {% raw %}{{}, {grow = true}}{% endraw %}, -- make 2nd column grow
+    columns = {{}, {grow = true}}, -- make 2nd column grow
     children = {
         {
             editor.ui.label({
@@ -142,6 +145,7 @@ The editor defines the following data presentation components:
 - **`paragraph`** — text element intended for presenting a paragraph of text. The main difference with `label` is that paragraph supports word wrapping: if the assigned bounds are too small horizontally, the text will wrap, and possibly will be shortened with `"..."` if it can't fit in the view.
 
 For example, a UI can display both a project image and an image from the web:
+
 ```lua
 editor.ui.vertical({
     children = {
@@ -235,6 +239,7 @@ In the most simple terms, a reactive component is a component with a Lua functio
 To create a reactive component, use `editor.ui.component()` function.
 
 Let's have a look at this example — a New File dialog that only allows creating a file if the entered file name is not empty:
+
 ```lua
 -- 1. dialog is a reactive component
 local dialog = editor.ui.component(function(props)

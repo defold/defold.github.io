@@ -162,6 +162,7 @@ The caster-side polygon offset and receiver-side bias solve related problems at 
 The script sends the camera URL and all shadow properties to the `@render:` socket from `init()` using a `set_directional_shadow` message. To change them at runtime, send the same message again with the new values. Changing `resolution` recreates the shadow render target.
 
 `shadow_mapping.on_message()` stores the configuration and updates the material constants. Four scalar receiver settings are packed into one `shadow_params` vector:
+
 ```text
 shadow_params.x = PCF kernel size: 1, 3, or 5
 shadow_params.y = PCF sample spacing in texels
@@ -205,6 +206,7 @@ The depth texture uses nearest filtering because the shader performs explicit de
 ### Comparing Depth and Applying Shadows
 
 The receiver vertex shader transforms each model vertex into world space and then into homogeneous shadow-texture space with:
+
 ```text
 mtx_shadow = clip_to_texture_matrix * shadow_projection * shadow_view
 ```

@@ -1,4 +1,4 @@
-# GUI ParticleFX nodes {#manuals:gui-particlefx}
+# GUI ParticleFX nodes
 
 A particle effect node is used to play particle effect systems in the GUI screen space.
 
@@ -11,11 +11,13 @@ You can use particle effects that you have added to the GUI as source for the ef
 ## Controlling the effect
 
 You can start and stop the effect by controlling the node from a script:
+
 ```lua
 -- start the particle effect
 local particles_node = gui.get_node("particlefx")
 gui.play_particlefx(particles_node)
 ```
+
 ```lua
 -- stop the particle effect
 local particles_node = gui.get_node("particlefx")

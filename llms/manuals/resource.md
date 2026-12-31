@@ -1,4 +1,4 @@
-# Resource management {#manuals:resource}
+# Resource management
 
 If you make a very small game, the limitations of the target platform (memory footprint, bundle size, computing power and battery consumption) may not ever pose any problems. However, when making larger games, and especially on handheld devices, memory consumption will likely be one of the biggest constraints. An experienced team will carefully make resource budgets against platform constraints. Defold provides a range of features to help manage memory and bundle size. This manual gives an overview to these features.
 
@@ -9,9 +9,9 @@ When you build a game in Defold, you statically declare the resource tree. Every
 - Game object and component data (atlases, sounds etc).
 - Factory component prototypes (game objects and collections).
 - Collection proxy component references (collections).
-- [Custom resources](https://defold.com/llms/manuals/project-settings.md) declared in *game.project*.
+- [Custom resources](https://defold.com/llms/manuals/project-settings.md#custom-resources) declared in *game.project*.
 
-Defold also has a concept of [bundle resources](https://defold.com/llms/manuals/project-settings.md). Bundle resources are included with the application bundle, but are not part of the resource tree. The bundle resources can be anything from platform specific support files to external files [loaded from the file system](https://defold.com/llms/manuals/file-access.md) and used by your game (for instance FMOD sound banks).
+Defold also has a concept of [bundle resources](https://defold.com/llms/manuals/project-settings.md#bundle-resources). Bundle resources are included with the application bundle, but are not part of the resource tree. The bundle resources can be anything from platform specific support files to external files [loaded from the file system](https://defold.com/llms/manuals/file-access.md#how-to-access-files-bundled-with-the-application) and used by your game (for instance FMOD sound banks).
 
 When the game is *bundled*, only what is in the resource tree will be included. Anything that is not referenced in the tree is left out. There is no need to manually select what to include or exclude from the bundle.
 
@@ -47,4 +47,4 @@ For factories that are marked *Load Dynamically* you can call the [`factory.unlo
 
 ## Excluding resources from bundle
 
-Use [Live Update packages](https://defold.com/llms/manuals/archive-manifest.md) to distribute resources separately from the application. For example, place optional levels in named packages to reduce the initial HTML5 download, then mount the relevant package before loading its collection proxy. The [legacy workflow](https://defold.com/llms/manuals/live-update.md) selects content through the proxy's *Exclude* property.
+Use [Live Update packages](https://defold.com/llms/manuals/archive-manifest.md) to distribute resources separately from the application. For example, place optional levels in named packages to reduce the initial HTML5 download, then mount the relevant package before loading its collection proxy. The [legacy workflow](https://defold.com/llms/manuals/live-update.md#legacy-live-update-settings) selects content through the proxy's *Exclude* property.

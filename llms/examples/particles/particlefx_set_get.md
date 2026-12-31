@@ -58,6 +58,7 @@ On startup the script stores the current atlas name, reads back the authored emi
 7. plays the ParticleFX again
 
 The helper function `set_emitter_properties()` applies properties per emitter by passing the emitter id in `keys`:
+
 ```lua
 go.set("#particles", "image", image, { keys = { "emitter_top" } })
 go.set("#particles", "animation", animation, { keys = { "emitter_top" } })

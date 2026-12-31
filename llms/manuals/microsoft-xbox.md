@@ -1,4 +1,4 @@
-# Game development for Microsoft Xbox consoles {#manuals:microsoft-xbox}
+# Game development for Microsoft Xbox consoles
 
 To develop Xbox console games with Defold, you need to be an approved Xbox developer and have access to Defold's Xbox support and Microsoft's console development tools.
 

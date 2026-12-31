@@ -1,4 +1,4 @@
-# Project setup {#manuals:project-setup}
+# Project setup
 
 You can easily create a new project from within the Defold editor. You also have the option to open an existing project already located on your computer.
 

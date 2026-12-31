@@ -1,4 +1,4 @@
-# Getting help {#manuals:getting-help}
+# Getting help
 
 If you run into a problem while using Defold we'd like to hear from you so that we can fix the issue and/or help you work around the problem! There are several ways to discuss and also report issues. Chose the option that works best for you:
 
@@ -60,6 +60,7 @@ print("Hello code!")
 \`\`\`
 
 Result:
+
 ```
 print("Hello code!")
 ```
@@ -74,12 +75,12 @@ You need a GitHub account to submit a bug report this way.
 
 ## Discuss a problem on Discord
 
-If you run into a problem while using Defold you can try to ask the question on [Discord](https://www.defold.com/discord/). We do however recommend that complex questions and in-depth discussions are posted on the forum. Also note that we do not accept bug reports submitted through Discord.
+If you run into a problem while using Defold you can try to ask the question on [Discord](https://defold.com/discord/). We do however recommend that complex questions and in-depth discussions are posted on the forum. Also note that we do not accept bug reports submitted through Discord.
 
 # Log files
 
 The engine, editor and build server generates logging information that can be very valuable when asking for help and debugging an issue. Always provide log files when reporting a problem:
 
 * [Engine logs](https://defold.com/llms/manuals/debugging-game-and-system-logs.md)
-* [Editor logs](https://defold.com/llms/manuals/editor#editor-logs.md)
-* [Build server logs](https://defold.com/llms/manuals/extensions#build-server-logs.md)
+* [Editor logs](https://defold.com/llms/manuals/editor.md#editor-logs)
+* [Build server logs](https://defold.com/llms/manuals/extensions.md#build-server-logs)

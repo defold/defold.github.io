@@ -10,6 +10,7 @@ The examples below use the actions shown in the image above. As with all input y
 
 ## Mouse buttons
 Mouse buttons generate `pressed`, `released` and `repeated` events. Example showing how to detect input for the left mouse button (either pressed or released):
+
 ```lua
 function on_input(self, action_id, action)
     if action_id == hash("mouse_button_left") then
@@ -27,6 +28,7 @@ end
 ### Distinguishing mouse clicks from touch
 
 `action.source` distinguishes a physical mouse press from a click simulated by touch, including the initial press. Bind `MOUSE_BUTTON_LEFT` to `mouse_button_left` and use this code in a script or GUI script:
+
 ```lua
 function init(self)
     msg.post(".", "acquire_input_focus")
@@ -43,12 +45,13 @@ function on_input(self, action_id, action)
 end
 ```
 
-A touch simulated as a mouse click reports `hash("touch")` even without a separate Touch Trigger. You do not need an `action.touch` table or a previous movement event to identify the tap. See [Input device source](https://defold.com/llms/manuals/input.md) for all source values and how sources work when several bindings share an action name.
+A touch simulated as a mouse click reports `hash("touch")` even without a separate Touch Trigger. You do not need an `action.touch` table or a previous movement event to identify the tap. See [Input device source](https://defold.com/llms/manuals/input.md#input-device-source) for all source values and how sources work when several bindings share an action name.
 
 On iOS, a custom `Info.plist` must enable `UIApplicationSupportsIndirectInputEvents` for this distinction to work. The built-in manifest already enables it.
 
 ## Mouse wheel
 Mouse wheel inputs detect scroll actions. The field `action.value` is `1` if the wheel is scrolled and `0` otherwise. (Scroll actions are dealt with as they were button presses. Defold does not currently support fine grained scroll input on touch pads.)
+
 ```lua
 function on_input(self, action_id, action)
     if action_id == hash("mouse_wheel_up") then
@@ -62,7 +65,8 @@ end
 ## Mouse movement
 Mouse movement is handled separately. Mouse movement events are not received unless at least one mouse trigger is set up in your input bindings.
 
-Pointer movement is not bound to an action name: `action_id` is `nil` and the `action` table contains the pointer's position and movement delta. Its source is `hash("mouse")` for a physical mouse or `hash("touch")` for movement simulated from touch. Accelerometer samples also use `action_id == nil`, so check the source to distinguish them, as shown in [Input device source](https://defold.com/llms/manuals/input.md).
+Pointer movement is not bound to an action name: `action_id` is `nil` and the `action` table contains the pointer's position and movement delta. Its source is `hash("mouse")` for a physical mouse or `hash("touch")` for movement simulated from touch. Accelerometer samples also use `action_id == nil`, so check the source to distinguish them, as shown in [Input device source](https://defold.com/llms/manuals/input.md#input-device-source).
+
 ```lua
 function on_input(self, action_id, action)
     if action_id == nil and
@@ -82,6 +86,7 @@ Single-touch type triggers are not set up from the Touch Triggers section of the
 
 ## Multi-touch
 Multi-touch type triggers populate a table in the action table called `touch`. The elements in the table are integer-indexed with numbers `1`--`N`where `N` is the number of touch points. Each element of the table contains fields with input data:
+
 ```lua
 function on_input(self, action_id, action)
     if action_id == hash("touch_multi") then
@@ -114,5 +119,5 @@ A ready to use solution for using collision objects to detect user input with dr
 
 In both cases there is a need to convert from the screen space coordinates of the mouse or touch event and the world space coordinates of the game objects. This can be done in a couple of different ways:
 
-  * Manually keep track of which view and projection that is used by the render script and use this to convert to and from world space. See the [camera manual for an example of this](https://defold.com/llms/manuals/camera.md).
-  * Use a [third-party camera solution](https://defold.com/llms/manuals/camera.md) and make use of the provided screen-to-world conversion functions.
+  * Manually keep track of which view and projection that is used by the render script and use this to convert to and from world space. See the [camera manual for an example of this](https://defold.com/llms/manuals/camera.md#converting-mouse-to-world-coordinates).
+  * Use a [third-party camera solution](https://defold.com/llms/manuals/camera.md#third-party-camera-solutions) and make use of the provided screen-to-world conversion functions.

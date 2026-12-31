@@ -1,4 +1,4 @@
-# Collision shapes {#manuals:physics-shapes}
+# Collision shapes
 
 A collision object can contain several embedded shapes. In 3D physics these can include hulls and triangle meshes from glTF or GLB files. You can also use a tilemap or a convex shape resource through the collision object's *Collision Shape* property.
 
@@ -45,7 +45,7 @@ The collision shape uses the mesh's local vertex positions. Bake any glTF node t
 Triangle mesh geometry is read-only through the runtime shape APIs. Edit the source mesh and rebuild to change its triangles. See [scaling collision shapes](#scaling-collision-shapes) for the game object's scale.
 
 ## Tilemap collision shape
-Defold includes a feature allowing you to easily generate physics shapes for the tile source used by a tile map. The [Tilesource manual](https://defold.com/llms/manuals/tilesource.md) explains how to add collision groups to a tile source and assign tiles to collision groups ([example](https://defold.com/examples/tilemap/collisions/)).
+Defold includes a feature allowing you to easily generate physics shapes for the tile source used by a tile map. The [Tilesource manual](https://defold.com/llms/manuals/tilesource.md#tile-source-collision-shapes) explains how to add collision groups to a tile source and assign tiles to collision groups ([example](https://defold.com/examples/tilemap/collisions/)).
 
 To add collision to a tile map:
 
@@ -65,6 +65,7 @@ In 3D physics you can create a hull directly from a mesh using the [editor workf
 
 ### File Format
 The convex hull file format uses the same data format as all other Defold files, ie the protobuf text format. A convex hull shape defines the points of the hull. In 2D physics, the points should be provided in a counter clockwise order. An abstract point cloud is used in 3D physics mode. 2D example:
+
 ```
 shape_type: TYPE_HULL
 data: 200.000
@@ -82,6 +83,7 @@ data: 0.0
 ```
 
 The above example defines the four corners of a rectangle:
+
 ```
  200x300   400x300
     4---------3
@@ -103,12 +105,13 @@ There are a number of different external tools that can be used to create collis
 
 # Scaling collision shapes
 
-The collision object and its shapes inherit the scale of the game object. The [Allow Dynamic Transforms](https://defold.com/llms/manuals/project-settings.md) checkbox in the Physics section of *game.project* controls whether scale changes are applied at runtime.
+The collision object and its shapes inherit the scale of the game object. The [Allow Dynamic Transforms](https://defold.com/llms/manuals/project-settings.md#allow-dynamic-transforms) checkbox in the Physics section of *game.project* controls whether scale changes are applied at runtime.
 
 Box3D supports nonuniform scale for boxes and hulls. Box3D spheres and capsules use the smallest axis of the game object's world scale for uniform scaling. The Box2D and Bullet backends use uniform scaling, with the smallest scale value used for nonuniform game object scales.
 
 # Resizing collision shapes
 Primitive shapes can be resized at runtime using `physics.set_shape()`. This function does not replace hull vertices or triangle mesh geometry. Example:
+
 ```lua
 -- set capsule shape data
 local capsule_data = {
@@ -141,7 +144,7 @@ A shape of the correct type with the specified id must already exist on the coll
 Collision shapes in 3D physics can be rotated around all axis.
 
 ## Rotating collision shapes in 2D physics
-Collision shapes in 2D physics can only be rotated around the z-axis. Rotation around the x or y axis will yield incorrect results and should be avoided, even when rotating 180 degrees to essentially flip the shape along the x or y axis. To flip a physics shape it is recommended to use [`physics.set_hlip(url, flip)`](https://defold.com/ref/physics/?#physics.set_hflip:url-flip) and [`physics.set_vlip(url, flip)`](https://defold.com/ref/physics/?#physics.set_vflip:url-flip).
+Collision shapes in 2D physics can only be rotated around the z-axis. Rotation around the x or y axis will yield incorrect results and should be avoided, even when rotating 180 degrees to essentially flip the shape along the x or y axis. To flip a physics shape it is recommended to use [`physics.set_hlip(url, flip)`](https://defold.com/ref/physics/#physics.set_hflip:url-flip) and [`physics.set_vlip(url, flip)`](https://defold.com/ref/physics/#physics.set_vflip:url-flip).
 
 # Debugging
-You can [enable Physics debugging](https://defold.com/llms/manuals/debugging-game-logic.md) to see the collision shapes at runtime.
+You can [enable Physics debugging](https://defold.com/llms/manuals/debugging-game-logic.md#debugging-problems-with-physics) to see the collision shapes at runtime.

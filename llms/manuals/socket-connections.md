@@ -1,6 +1,7 @@
-## Socket connections {#manuals:socket-connections}
+## Socket connections
 
 Defold includes the [LuaSocket library](https://lunarmodules.github.io/luasocket/) for creating TCP and UDP socket connections. Example of how to create a socket connection, sending some data and reading a response:
+
 ```Lua
 local client = socket.tcp()
 client:connect("127.0.0.1", 8123)

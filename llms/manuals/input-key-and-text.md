@@ -21,6 +21,7 @@ Text triggers are used to read arbitrary text input. There are two types of text
 
 ## Text
 The `text` captures normal text input. It sets the `text` field of the action table to a string containing the typed character. The action is only fired at the press of the button, no `release` or `repeated` action is sent.
+
 ```lua
 function on_input(self, action_id, action)
     if action_id == hash("text") then

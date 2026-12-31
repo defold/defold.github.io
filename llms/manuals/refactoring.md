@@ -1,4 +1,4 @@
-# Refactoring {#manuals:refactoring}
+# Refactoring
 
 Refactoring refers to the process of restructuring existing code and assets. During the development of a project, the need to change or move things around often surfaces: names need to change to adhere to naming conventions or to improve clarity and code or asset files need to move to a more logical place in the project hierarchy.
 

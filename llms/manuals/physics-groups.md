@@ -1,4 +1,4 @@
-# Group and mask {#manuals:physics-groups}
+# Group and mask
 
 The physics engine allows you to group your physics objects and filter how they should collide. This is handled by named _collision groups_. For each collision object you create two properties control how the object collides with other objects, *Group* and *Mask*.
 

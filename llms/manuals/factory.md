@@ -1,10 +1,11 @@
-# Factory components {#manuals:factory}
+# Factory components
 
 Factory components are used to dynamically spawn game objects from a pool of objects into a running game.
 
 When you add a factory component to a game object you specify in the *Prototype* property what game object file the factory should use as a prototype (also known as "prefabs" or "blueprints" in other engines) for all new game objects it creates.
 
 To trigger the creation of a game object, call `factory.create()`:
+
 ```lua
 -- factory.script
 local p = go.get_position()
@@ -31,6 +32,7 @@ factory.create(component, p)
 : (optional) The scale of the spawned game object. The scale can be expressed as a `number` (greater than 0) which specifies uniform scaling along all axes. You can also provide a `vector3` where each component specifies scaling along the corresponding axis.
 
 For example:
+
 ```lua
 -- factory.script
 local p = go.get_position()
@@ -41,6 +43,7 @@ local component = "#star_factory"
 factory.create(component, p, nil, { score = 10 }, 2.0) -- <1>
 ```
 1. Sets the "score" property of the star game object.
+
 ```lua
 -- star.script
 go.property("score", 1) -- <1>
@@ -71,6 +74,7 @@ Defold does not currently support non uniform scaling of collision shapes. If yo
 ## Addressing of factory created objects
 
 Defold's addressing mechanism makes it possible to access every object and component in a running game. The [Addressing manual](https://defold.com/llms/manuals/addressing.md) goes into quite a bit of detail how the system works. It is possible to use the same addressing mechanism for spawned game objects and their components. It is quite often enough to use the id of the spawned object, for instance when sending a message:
+
 ```lua
 local function create_hunter(target_id)
     local id = factory.create("#hunterfactory")
@@ -82,6 +86,7 @@ end
 Message passing to the game object itself instead of a specific component will in fact send the message to all components. This is usually not a problem but it's good to keep in mind if the object has a lot of components.
 
 But what if you need to access a specific component on a spawned game object, for instance to disable a collision object or change a sprite image? The solution is to construct a URL from the game object id and the id of the component.
+
 ```lua
 local function create_guard(unarmed)
     local id = factory.create("#guardfactory")
@@ -98,6 +103,7 @@ end
 ## Tracking spawned and parent objects
 
 When you call `factory.create()` you get back the id of the new game object, allowing you to store the id for future reference. One common use is to spawn objects and add their id's to a table so you can delete them all at a later point, for instance when resetting a level layout:
+
 ```lua
 -- spawner.script
 self.spawned_coins = {}
@@ -110,6 +116,7 @@ table.insert(self.spawned_coins, id)
 ```
 
 And then later:
+
 ```lua
 -- spawner.script
 -- Delete all spawned coins.
@@ -122,6 +129,7 @@ go.delete(self.spawned_coins)
 ```
 
 It is also common that you want the spawned object to be aware of the game object that spawned it. One case would be some type of autonomous object that can be spawned only one at a time. The spawned object then needs to inform the spawner when it is deleted or inactivated so another one can be spawned:
+
 ```lua
 -- spawner.script
 -- Spawn a drone and set its parent to the url of this script component
@@ -137,6 +145,7 @@ end
 ```
 
 And the spawned object's logic:
+
 ```lua
 -- drone.script
 go.property("parent", msg.url())
@@ -159,6 +168,7 @@ With the box checked, you have two options for usage:
 
 Synchronous loading
 : Call [`factory.create()`](https://defold.com/ref/factory/#factory.create) when you want to spawn objects. This  will load the resources synchronously, which may cause a hitch, then spawn new instances.
+
   ```lua
   function init(self)
       -- No factory resources are loaded when the factory’s parent
@@ -180,6 +190,7 @@ Synchronous loading
 
 Asynchronous loading
 : Call [`factory.load()`](https://defold.com/ref/factory/#factory.load) to explicitly load the resources asynchronously. When the resources are ready for spawning, a callback is received.
+
   ```lua
   function load_complete(self, url, result)
       -- Loading is complete, resources are ready to spawn
@@ -209,6 +220,7 @@ Asynchronous loading
 It is possible to change which *Prototype* a factory can create by checking the *Dynamic Prototype* checkbox in the factory properties.
 
 When the *Dynamic Prototype* option is checked the factory component can change prototype using the `factory.set_prototype()` function. Example:
+
 ```lua
 factory.unload("#factory") -- unload the previous resources
 factory.set_prototype("#factory", "/main/levels/enemyA.goc")
@@ -227,7 +239,7 @@ The actual allocation depends on build-time analysis:
 * A collection containing a factory or collection factory uses *Max Instances* for game-object capacity. For a statically referenced prototype, the build identifies the component types that the factory can spawn. Those types use their respective project maximum counts, while unaffected component types can still use exact counts.
 * Enabling *Dynamic Prototype* disables component-count analysis for the owning collection, so it uses *Max Instances* and the configured per-component maximum counts.
 
-Plan *Max Instances* around the greatest number of game objects that may be alive at once in a dynamic world. See [Component max count optimizations](https://defold.com/llms/manuals/project-settings.md) for how the other component limits are calculated.
+Plan *Max Instances* around the greatest number of game objects that may be alive at once in a dynamic world. See [Component max count optimizations](https://defold.com/llms/manuals/project-settings.md#component-max-count-optimizations) for how the other component limits are calculated.
 
 ## Pooling of game objects
 

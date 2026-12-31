@@ -33,6 +33,7 @@ The Model component uses `/assets/materials/morph_target.material`. This materia
 `morph_target_set_weight.script` acquires input focus, cancels the model's default animation, and initializes the morph weight to `0.0`. A weight of `0.0` shows the base cube, while a weight of `1.0` applies the sphere morph target fully.
 
 When the pointer moves, the script divides `action.screen_x` by the window width to get a normalized value from left to right. It stores that value in the first entry of a weights table and calls:
+
 ```lua
 model.set_blend_weights("#model", { weight })
 ```

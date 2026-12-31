@@ -1,10 +1,11 @@
-# CocoaPods {#manuals:extensions-cocoapods}
+# CocoaPods
 
 [CocoaPods](https://cocoapods.org/) is a dependency manager for Swift and Objective-C Cocoa projects. CocoaPods is typically used to manage and integrate dependencies in Xcode projects. Defold does not use Xcode when building for iOS and macOS, but it still uses Cocoapods to resolve dependencies on the build server.
 
 ## Resolving dependencies
 
 Native extensions can include a `Podfile` file in the `manifests/ios` and `manifests/osx` folders to specify the extension dependencies. Example:
+
 ```
 platform :ios '11.0'
 

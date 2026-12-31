@@ -1,10 +1,10 @@
-# macOS development {#manuals:macos}
+# macOS development
 
 Developing Defold applications for the macOS platform is a straight forward process with very few considerations to make.
 
 ## Project settings
 
-macOS specific application configuration is done from the [macOS section](https://defold.com/llms/manuals/project-settings.md) of the *game.project* settings file.
+macOS specific application configuration is done from the [macOS section](https://defold.com/llms/manuals/project-settings.md#macos) of the *game.project* settings file.
 
 ## Application icon
 
@@ -25,6 +25,7 @@ The application icon used for a macOS game must be in the .`icns` format. You ca
     * `icon_512x512@2x.png`
 
 * Convert the `.iconset` folder to a `.icns` file using the `iconutil` command line tool:
+
 ```
 iconutil -c icns -o game.icns game.iconset
 ```
@@ -33,11 +34,13 @@ iconutil -c icns -o game.icns game.iconset
 You can publish your application to the Mac App Store, using a 3rd party store or portal such as Steam or itch.io or on your own through a website. Before publishing your application you need to prepare it for submission. The following steps are required regardless of how you intend to distribute the application:
 
 1. Make sure that anyone is able to run your game by adding the execute permissions (the default is that only the file owner has execute permissions):
+
 ```
 $ chmod +x Game.app/Contents/MacOS/Game
 ```
 
 2. Create an entitlements file specifying the permissions required by your game. For most games the following permissions are enough:
+
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -58,6 +61,7 @@ $ chmod +x Game.app/Contents/MacOS/Game
   * `com.apple.security.cs.allow-dyld-environment-variables` - Indicates whether the app may be affected by dynamic linker environment variables, which you can use to inject code into your app’s process
 
 Some applications may also need additional entitlements. The Steamworks extension needs this extra entitlement:
+
 ```
 <key>com.apple.security.cs.disable-library-validation</key>
 <true/>
@@ -68,6 +72,7 @@ Some applications may also need additional entitlements. The Steamworks extensio
 All of the entitlements that can be granted to an application are listed in the official [Apple developer documentation](https://developer.apple.com/documentation/bundleresources/entitlements).
 
 3. Sign your game using `codesign`:
+
 ```
 $ codesign --force --sign "Developer ID Application: Company Name" --options runtime --deep --timestamp --entitlements entitlement.plist Game.app
 ```
@@ -78,6 +83,7 @@ Apple requires all software distributed outside the Mac App Store to be notarize
 1. Follow the above steps of adding permissions and signing the application.
 
 2. Zip and upload your game for notarization using `altool`.
+
 ```
 $ xcrun altool --notarize-app
                --primary-bundle-id "com.acme.foobar"
@@ -91,12 +97,14 @@ RequestUUID = 2EFE2717-52EF-43A5-96DC-0797E4CA1041
 ```
 
 3. Check the status of your submission using the returned request UUID from the call to `altool --notarize-app`:
+
 ```
 $ xcrun altool --notarization-info 2EFE2717-52EF-43A5-96DC-0797E4CA1041
                -u "AC_USERNAME"
 ```
 
 4. Wait until the status becomes `success` and staple the notarization ticket to the game:
+
 ```
 $ xcrun stapler staple "Game.app"
 ```

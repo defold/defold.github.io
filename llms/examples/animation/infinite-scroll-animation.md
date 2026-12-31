@@ -10,6 +10,7 @@ The project uses assets from the [Shape Characters](https://kenney.nl/assets/sha
 
 ## Project Structure
 The scene is built from several independent scrolling layers.
+
 ```
 main.collection
 ├── floor.collection

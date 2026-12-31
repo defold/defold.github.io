@@ -13,6 +13,7 @@ This example shows how to convert world positions to screen coordinates for UI p
 * Demonstrates practical use of world-to-screen conversion for positioning UI elements relative to 3D objects.
 
 Note: The reference Lua version does not preserve depth information and always returns `z = 0` to keep the code simpler.
+
 ```lua
 --- Converts a world position to screen coordinates.
 -- This function transforms a 3D world position to 2D screen coordinates using the camera's

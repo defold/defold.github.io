@@ -1,4 +1,4 @@
-# Debugging native code {#manuals:debugging-native-code}
+# Debugging native code
 
 Defold is well tested and should very rarely crash under normal circumstances. It is however impossible to guarantee that it will never crash, especially if your game uses native extensions. If you run into problems with crashes or native code that doesn't behave as expected there are a number of different ways forward:
 
@@ -39,7 +39,7 @@ The simplest way to debug your native code is to use [print debugging](http://en
 
 The Defold engine saves a `_crash` file if it does a hard crash. The crash file will contain information about the system as well as the crash. The [game log output](https://defold.com/llms/manuals/debugging-game-and-system-logs.md) will write where the crash file is located (it varies depending on operating system, device and application).
 
-You can use the [crash module](https://www.defold.com/ref/crash/) to read this file in the subsequent session. It is recommended that you read the file, gather the information, print it to the console and send it to an [analytics services](https://defold.com/tags/stars/analytics/) that supports collection of crash logs.
+You can use the [crash module](https://defold.com/ref/crash/) to read this file in the subsequent session. It is recommended that you read the file, gather the information, print it to the console and send it to an [analytics services](https://defold.com/tags/stars/analytics/) that supports collection of crash logs.
 
 On Windows a `_crash.dmp` file is also generated. This file is useful when debugging a crash.
 
@@ -49,7 +49,8 @@ If a crash happens on a mobile device you can chose to download the crash file t
 
 #### Android
 
-If the app is [debuggable](https://defold.com/llms/manuals/project-settings.md), you can get the crash log using the [Android Debug Bridge (ADB) tool](https://developer.android.com/studio/command-line/adb.html) and the `adb shell` command:
+If the app is [debuggable](https://defold.com/llms/manuals/project-settings.md#android), you can get the crash log using the [Android Debug Bridge (ADB) tool](https://developer.android.com/studio/command-line/adb.html) and the `adb shell` command:
+
 ```
 $ adb shell "run-as com.defold.example sh -c 'cat /data/data/com.defold.example/files/_crash'" > ./_crash
 ```
@@ -69,9 +70,9 @@ It is important that you match the correct engine with the callstack, otherwise 
 * iOS - the `dmengine.dSYM.zip` folder in `build/arm64-ios` contains the debug symbols for iOS builds.
 * macOS - the `dmengine.dSYM.zip` folder in `build/x86_64-macos` contains the debug symbols for macOS builds.
 * Android - the `projecttitle.apk.symbols/lib/` bundle output folder contains the debug symbols for the target architectures.
-* Linux - the unstripped executable with symbols is saved alongside the application directory as `.x86_64.debug` or `.arm64.debug`. Keep this file for symbolication. The executable inside the application directory is stripped.
+* Linux - the unstripped executable with symbols is saved alongside the application directory as `<title>.x86_64.debug` or `<title>.arm64.debug`. Keep this file for symbolication. The executable inside the application directory is stripped.
 * Windows - the `dmengine.pdb` file in `build/x86_64-win32` contains the debug symbols for Windows builds.
-* HTML5 - the `_symbols` directory alongside the HTML5 bundle contains `_wasm.js.symbols` and, when the `wasm_pthread-web` architecture is selected, `_pthread_wasm.js.symbols`.
+* HTML5 - the `<project_name>_symbols` directory alongside the HTML5 bundle contains `<project_name>_wasm.js.symbols` and, when the `wasm_pthread-web` architecture is selected, `<project_name>_pthread_wasm.js.symbols`.
 
 It is very important that your save the debug symbols somewhere for each public release you make of your game and that you know which release the debug symbols belong to. You will not be able to debug any native crashes if you do not have the debug symbols! Also, you should keep an `unstripped` version of the engine. This allows for the best symbolication of the callstack.
 
@@ -81,11 +82,13 @@ You can [upload the debug symbols to Google Play](https://developer.android.com/
 ### Symbolicate an Android callstack
 
 1. Get the engine from your build folder
+
 ```sh
 	$ ls <project>/build/<platform>/[lib]dmengine[.exe|.so]
 ```
 
 2. Unzip to a folder:
+
 ```sh
 	$ unzip dmengine.apk -d dmengine_1_2_105
 ```
@@ -99,6 +102,7 @@ You can [upload the debug symbols to Google Play](https://developer.android.com/
 	Where *`00257224`* is the address
 
 4. Resolve the address
+
 ```sh
     $ arm-linux-androideabi-addr2line -C -f -e dmengine_1_2_105/lib/armeabi-v7a/libdmengine.so _address_
 ```
@@ -108,12 +112,14 @@ Note: If you get hold of a stack trace from the [Android logs](https://defold.co
 ### Symbolicate an iOS callstack
 
 1. If you are using Native Extensions, the server can provide the symbols (.dSYM) for you (pass `--with-symbols` to bob.jar)
+
 ```sh
 	$ unzip <project>/build/arm64-darwin/build.zip
 	# it will produce a Contents/Resources/DWARF/dmengine
 ```
 
 2. If you're not using Native Extensions, download the vanilla symbols:
+
 ```sh
 	$ wget http://d.defold.com/archive/<sha1>/engine/arm64-darwin/dmengine.dSYM
 ```
@@ -121,16 +127,19 @@ Note: If you get hold of a stack trace from the [Android logs](https://defold.co
 3. Symbolicate using load address
 
 	For some reason, simply putting the address from the callstack doesn't work (i.e. load address 0x0)
+
 ```sh
 		$ atos -arch arm64 -o Contents/Resources/DWARF/dmengine 0x1492c4
 ```
 
 	# Neither does specifying the load address directly
+
 ```sh
 		$ atos -arch arm64 -o MyApp.dSYM/Contents/Resources/DWARF/MyApp -l0x100000000 0x1492c4
 ```
 
 	Adding the load address to the address works:
+
 ```sh
 		$ atos -arch arm64 -o MyApp.dSYM/Contents/Resources/DWARF/MyApp 0x1001492c4
 		dmCrash::OnCrash(int) (in MyApp) (backtrace_execinfo.cpp:27)

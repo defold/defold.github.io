@@ -1,4 +1,4 @@
-# Editor templates {#manuals:editor-templates}
+# Editor templates
 
 You can add your own custom project templates to the New Project window:
 
@@ -11,6 +11,7 @@ In order to add one or more new tabs with custom project templates you need to a
 * Create a `welcome.edn` file in the `.defold` folder
 
 The `welcome.edn` file uses the Extensible Data Notation format. Example:
+
 ```
 {:new-project
   {:categories [

@@ -1,4 +1,4 @@
-# Physics {#manuals:physics}
+# Physics
 
 Defold’s physics engines detect overlaps between collision objects and simulate how dynamic objects respond to gravity, forces, and collisions. Use 2D physics for interactions in the XY plane and 3D physics for interactions that also depend on depth.
 
@@ -13,7 +13,7 @@ We currently support these engines:
 
 Open `game.project` in the Defold editor and find the **Physics** section. Set **Type** to **2D** or **3D**.
 
-In the app manifest, use [Physics 2D](https://defold.com/llms/manuals/app-manifest.md) and [Physics 3D](https://defold.com/llms/manuals/app-manifest.md) to select the engines to include. Select **None** to exclude either type.
+In the app manifest, use [Physics 2D](https://defold.com/llms/manuals/app-manifest.md#physics-2d) and [Physics 3D](https://defold.com/llms/manuals/app-manifest.md#physics-3d) to select the engines to include. Select **None** to exclude either type.
 
 The `physics` module provides common operations such as listening for collision events and casting rays. For direct access to physics worlds and bodies, use `b2d` with Box2D, `bullet3d` with Bullet 3D, or `b3d` with Box3D.
 
@@ -38,11 +38,11 @@ You can also probe and read the physics world along a linear ray known as a **ra
 2. In `game.project`, assign the manifest under **Native Extension → App Manifest** and set **Physics → Type** to **3D**.
 3. Build or bundle the project to run it with the Box3D engine.
 
-To tune the solver or enable background workers, see the [Box3D project settings](https://defold.com/llms/manuals/project-settings.md).
+To tune the solver or enable background workers, see the [Box3D project settings](https://defold.com/llms/manuals/project-settings.md#box3d).
 
 ### Switching from Bullet
 
-Box3D supports boxes, spheres, capsules, convex hulls and static triangle meshes. For moving objects that use a triangle mesh in Bullet, use a convex hull or a combination of primitive shapes. Keep a static mesh shape's local position and rotation at their defaults and place it using the game object's transform. [Read more about 3D collision shapes](https://defold.com/llms/manuals/physics-shapes.md).
+Box3D supports boxes, spheres, capsules, convex hulls and static triangle meshes. For moving objects that use a triangle mesh in Bullet, use a convex hull or a combination of primitive shapes. Keep a static mesh shape's local position and rotation at their defaults and place it using the game object's transform. [Read more about 3D collision shapes](https://defold.com/llms/manuals/physics-shapes.md#hull-and-mesh-shapes-in-3d).
 
 Recheck gameplay that depends on contact timing, bouncing or resting bodies after switching. You may need to retune collision object properties or solver settings. Box3D uses its own substep count. The [`bullet3d.constraint` API](https://defold.com/llms/manuals/physics-joints.md) is specific to Bullet.
 
@@ -50,15 +50,16 @@ Recheck gameplay that depends on contact timing, bouncing or resting bodies afte
 
 The physics engine simulates Newtonian physics and it is designed to work well with meters, kilograms and seconds (MKS) units. Furthermore, the physics engine is tuned to work well with moving objects of a size in the 0.1 to 10 meters range (static objects can be larger) and by default the engine treats 1 unit (pixel) as 1 meter. This conversion between pixels and meters is convenient on a simulation level, but from a game creation perspective it isn't very useful. With default settings a collision shape with a size of 200 pixels would be treated as having a size of 200 meters which is well outside of the recommended range, at least for a moving object.
 
-In general it is required that the physics simulation is scaled for it to work well with the typical size of objects in a game. The scale of the physics simulation can be changed in *game.project* via the [physics scale setting](https://defold.com/llms/manuals/project-settings.md). Setting this value to for instance 0.02 would mean that 200 pixels would be treated as a 4 meters. Do note that the gravity (also changed in *game.project*) has to be increased to accommodate for the change in scale.
+In general it is required that the physics simulation is scaled for it to work well with the typical size of objects in a game. The scale of the physics simulation can be changed in *game.project* via the [physics scale setting](https://defold.com/llms/manuals/project-settings.md#physics). Setting this value to for instance 0.02 would mean that 200 pixels would be treated as a 4 meters. Do note that the gravity (also changed in *game.project*) has to be increased to accommodate for the change in scale.
 
 ## Physics updates
 
-It is recommended to update the physics engine at regular intervals to ensure a stable simulation (as opposed to updating at possibly irregular frame-rate dependent intervals). You can use a fixed update for physics by checking the [Use Fixed Timestep setting](https://defold.com/llms/manuals/project-settings.md) of the Physics section in the *game.project* file. The update frequency is controlled by the [Fixed Update Frequency setting](https://defold.com/llms/manuals/project-settings.md) of the Engine section in the *game.project* file. When using a fixed timestep for physics it is also recommended to use the `fixed_update(self, dt)` lifecycle function to interact with the collision objects of your game, for instance when applying forces to them.
+It is recommended to update the physics engine at regular intervals to ensure a stable simulation (as opposed to updating at possibly irregular frame-rate dependent intervals). You can use a fixed update for physics by checking the [Use Fixed Timestep setting](https://defold.com/llms/manuals/project-settings.md#physics) of the Physics section in the *game.project* file. The update frequency is controlled by the [Fixed Update Frequency setting](https://defold.com/llms/manuals/project-settings.md#engine) of the Engine section in the *game.project* file. When using a fixed timestep for physics it is also recommended to use the `fixed_update(self, dt)` lifecycle function to interact with the collision objects of your game, for instance when applying forces to them.
 
 ### Box2D worker threads
 
 With **Box2D Version 3** selected in the App Manifest, you can distribute physics work across CPU cores using **Box2D → Worker Count** in *game.project*:
+
 ```ini
 [box2d]
 worker_count = 3
@@ -77,4 +78,4 @@ Collection proxies
 : Through collection proxies it is possible to load more than one top level collection, or *game world* into the engine. When doing so it is important to know that each top level collection is a separate physical world. Physics interactions ([collisions, triggers](https://defold.com/llms/manuals/physics-messages.md) and [ray-casts](https://defold.com/llms/manuals/physics-ray-casts.md)) only happen between objects belonging to the same world. So even if the collision objects from two worlds visually sits right on top of each other, there cannot be any physics interaction between them.
 
 Collisions not detected
-: If you have problems with collisions not being handled or detected properly then make sure to read up on [physics debugging in the Debugging manual](https://defold.com/llms/manuals/debugging-game-logic.md).
+: If you have problems with collisions not being handled or detected properly then make sure to read up on [physics debugging in the Debugging manual](https://defold.com/llms/manuals/debugging-game-logic.md#debugging-problems-with-physics).

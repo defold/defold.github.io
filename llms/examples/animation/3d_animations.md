@@ -42,6 +42,7 @@ The standard free file version contains 45 animation clips, including idle, walk
 The GUI lists them as buttons. Clicking a button sends a message from the GUI script to the model script, which then plays the selected animation on the model component.
 
 The model script owns animation playback. It defines a message id called `play_model_animation` and starts a default animation in `init()`:
+
 ```lua
 local MSG_PLAY_MODEL_ANIMATION = hash("play_model_animation")
 local DEFAULT_ANIMATION = hash("Sword_Idle")
@@ -56,6 +57,7 @@ end
 ```
 
 When the script receives a `play_model_animation` message, it reads the animation id from the message and plays that animation on the local model component:
+
 ```lua
 function on_message(self, message_id, message, sender)
 	if message_id == MSG_PLAY_MODEL_ANIMATION then
@@ -67,11 +69,13 @@ end
 The GUI script owns the button list and input handling. It stores all animation names in an `ANIMATIONS` table. During `init()`, it finds the matching GUI nodes, sets the button text, and stores each button node together with its animation name.
 
 The GUI script also acquires input focus:
+
 ```lua
 msg.post(".", "acquire_input_focus")
 ```
 
 When the user clicks or taps, `on_input()` checks every button with `gui.pick_node()`. If the pointer is inside a button, the GUI script sends a message to the model script:
+
 ```lua
 msg.post(MODEL_SCRIPT, MSG_PLAY_MODEL_ANIMATION, {
 	animation_id = hash(button.animation_id),
@@ -84,6 +88,7 @@ The GUI script does not call `model.play_anim()` directly. This keeps the GUI re
 ## Messages from GUI to Game objects
 
 The GUI component and the model component live on different game objects. Instead of making the GUI script directly control the model component, the GUI sends a small command message:
+
 ```lua
 play_model_animation
 ```
