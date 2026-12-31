@@ -1082,14 +1082,25 @@ input[type="checkbox"].toggle:checked + .togglelabel::after {
 	opacity: 0.8;
 }
 
-/* Keep focus and the language suggestion clear of the consent banner. */
-html:has(:where(#cookie-consent):not([hidden])) {
-	--consent-space: calc(var(--cookie-banner-height, 0px) + 1.6rem);
-	scroll-padding-bottom: calc(env(safe-area-inset-bottom, 0px) + var(--consent-space) + 1rem);
+/* Only the scroll container and the language prompt need the measured height.
+   Inheriting it from html invalidates styles throughout the page on every toggle. */
+@property --cookie-banner-height {
+	syntax: "<length>";
+	inherits: false;
+	initial-value: 0px;
 }
 
-html:has(.language-suggestion:not([hidden])) {
-	scroll-padding-bottom: calc(env(safe-area-inset-bottom, 0px) + var(--consent-space, 0px) + 7rem);
+html:has(:where(.language-suggestion):not([hidden])) {
+	--language-clearance: 7rem;
+	scroll-padding-bottom: calc(env(safe-area-inset-bottom, 0px) + var(--language-clearance));
+}
+
+html:has(:where(#cookie-consent):not([hidden])) {
+	scroll-padding-bottom: calc(env(safe-area-inset-bottom, 0px) + var(--cookie-banner-height, 0px) + 1.6rem + var(--language-clearance, 1rem));
+
+	.language-suggestion {
+		--consent-space: calc(var(--cookie-banner-height, 0px) + 1.6rem);
+	}
 }
 
 .language-suggestion:not([hidden]) {
