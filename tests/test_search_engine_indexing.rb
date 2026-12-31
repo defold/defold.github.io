@@ -2,6 +2,7 @@
 
 require "fileutils"
 require "jekyll"
+require "json"
 require "minitest/autorun"
 require "rexml/document"
 require "time"
@@ -22,10 +23,10 @@ class SearchEngineIndexingTest < Minitest::Test
       File.write(File.join(source, "_data", "engine_versions.yml"),
                  { "stable" => "1.13.1", "beta" => "1.13.2", "alpha" => "1.14.0" }.to_yaml)
 
-      %w[head.html search_engine_metadata.html].each do |name|
+      %w[head.html search_engine_metadata.html anchor_headings.html].each do |name|
         FileUtils.cp(File.join(ROOT, "_includes", name), File.join(source, "_includes", name))
       end
-      %w[api page post].each do |layout|
+      %w[api page post text].each do |layout|
         File.write(File.join(source, "_layouts", "#{layout}.html"),
                    '<html><head>{% include head.html %}</head><body>{{ content }}</body></html>')
       end
@@ -35,6 +36,7 @@ class SearchEngineIndexingTest < Minitest::Test
       end
       FileUtils.cp(File.join(ROOT, "sitemap.xml"), source)
       FileUtils.cp(File.join(ROOT, "robots.txt"), source)
+      %w[404.html test.html games.html].each { |name| FileUtils.cp(File.join(ROOT, name), source) }
 
       api = { "layout" => "api", "ref" => "b2d-lua", "type" => "Defold Lua" }
       %w[stable beta alpha].each do |branch|
@@ -90,7 +92,7 @@ class SearchEngineIndexingTest < Minitest::Test
   end
 
   def html(path)
-    self.class.output.fetch("#{path}index.html")
+    self.class.output.fetch(path.end_with?("/") ? "#{path}index.html" : path)
   end
 
   def sitemap
@@ -145,6 +147,15 @@ class SearchEngineIndexingTest < Minitest::Test
     end
     assert_indexing "/ref/stable/b2d-lua/", indexable: false, canonical: "/ref/b2d-lua/"
     assert_indexing "/assets_stars/", indexable: false, canonical: "/assets/"
+  end
+
+  def test_utility_pages_and_old_showcases_are_excluded
+    assert_indexing "/test/", indexable: false
+    assert_indexing "/404.html", indexable: false
+    assert_indexing "/games/", indexable: false, canonical: "/showcase/"
+    assert_includes html("/games/"), 'content="0; url=/showcase/"'
+    redirects = JSON.parse(File.read(File.join(ROOT, "_data/legacy_redirects.json")))
+    assert_includes redirects, { "from" => "/community/games/", "to" => "/showcase/" }
   end
 
   def test_google_and_pagefind_exclusions_are_independent
