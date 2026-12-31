@@ -19,6 +19,7 @@ test('HTML copies use the reader URL and raw Markdown stays available', () => {
 		['/llms/manuals/extension-crazygames/data', '/extension-crazygames/data/'],
 		['/llms/examples/movement/3d_fps', '/examples/movement/3d_fps/'],
 		['/llms/apis/go-lua', '/ref/go-lua/'],
+		['/llms/apis/extension-iac_iac', '/extension-iac/iac_api/'],
 		['/llms/apis/extension-iap_iap', '/extension-iap/iap_api/']
 	]) {
 		const canonical = '<link rel="canonical" href="' + origin + target + '">';
@@ -27,7 +28,7 @@ test('HTML copies use the reader URL and raw Markdown stays available', () => {
 		assert.ok(sitemap.includes('<loc>' + origin + target + '</loc>'), target);
 		assert.deepEqual(fs.readFileSync('_site' + source + '.md'), fs.readFileSync('.' + source + '.md'));
 	}
-	for (const path of ['manuals', 'examples', 'apis', 'apis/extension-iac_iac']) {
+	for (const path of ['manuals', 'examples', 'apis']) {
 		assert.ok(html('/llms/' + path + '/').includes('name="robots" content="noindex'), path);
 	}
 });

@@ -69,8 +69,7 @@ module Defold
                         apis[page.url]
                       end
         target = published[destination]
-        # The project Pages site currently shadows the generated IAC API.
-        if destination != "/extension-iac/iac_api/" && canonical?(target, destination)
+        if canonical?(target, destination)
           page.data["canonical"] = destination
         else
           page.data["noindex"] = true
