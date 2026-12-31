@@ -144,7 +144,7 @@ function init(self)
 end
 ```
 
-It is possible to override the values within GoogleService-Info.plist/google-services.xml by passing an optional table of options to `firebase.initialize(options)`. See the [Defold manual](https://defold.com/extension-firebase/api/) for the supported option keys, but be aware of implications for analytics as described in Google's [Firebase documentation](https://firebase.google.com/docs/projects/multiprojects#reliable-analytics)
+It is possible to override the values within GoogleService-Info.plist/google-services.xml by passing an optional table of options to `firebase.initialize(options)`. See the [Defold manual](https://defold.com/extension-firebase/firebase_api/) for the supported option keys, but be aware of implications for analytics as described in Google's [Firebase documentation](https://firebase.google.com/docs/projects/multiprojects#reliable-analytics)
 
 Firebase Installations token and ID APIs are intended for Android and iOS in this extension. On macOS editor runs, Firebase itself can initialize, but Installations may fail when it tries to write to Keychain because the editor launches a raw debug executable without app signing entitlements.
 
