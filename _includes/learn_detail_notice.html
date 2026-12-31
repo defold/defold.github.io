@@ -1,0 +1,6 @@
+{%- if page.locale != "en" -%}
+	{%- assign english_page = page.alternates | where: "locale", "en" | first -%}
+	<div class="sidenote">
+		<p>{{ page.t.docs.translation_notice }}{% if english_page %} <a href="{{ english_page.url | escape }}" hreflang="en">{{ page.t.docs.read_english[page.layout] }}</a>{% endif %}</p>
+	</div>
+{%- endif -%}

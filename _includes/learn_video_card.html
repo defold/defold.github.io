@@ -9,7 +9,7 @@
 <article class="asset{% if include.class %} {{ include.class }}{% endif %}" data-learn-tag-item="true" data-learn-title="{{ include.title | escape }}" data-learn-description="{{ include.description | default: '' | escape }}" data-learn-author="{{ include.author | default: '' | escape }}" data-learn-tags="{{ learn_tags | escape }}">
 	<a class="page-feature-card page-feature-card-youtube page-feature-card-with-media page-feature-card-media-badge-overlay asset-card-link" href="{{ include.link }}"{% if card_target %} target="{{ card_target }}"{% endif %}{% if card_rel %} rel="{{ card_rel }}"{% endif %}>
 		<span class="page-feature-card-media asset-card-media" aria-hidden="true">
-			<img src="{{ video_thumbnail }}" alt="{{ include.title }} preview image" width="480" height="360" loading="lazy" decoding="async">
+			<img src="{{ video_thumbnail }}" alt="{{ page.t.hubs.preview | replace: '%title%', include.title | escape_once }}" width="480" height="360" loading="lazy" decoding="async">
 			<span class="page-feature-card-badge" aria-hidden="true">
 				<img src="/images/icons/icon-youtube.svg" alt="" width="32" height="32" loading="lazy" decoding="async">
 			</span>
@@ -19,7 +19,7 @@
 				<span class="asset-card-title-group">
 					<h3 class="asset-card-title">{{ include.title }}</h3>
 					{%- if include.author -%}
-					<span class="asset-card-tags">By {{ include.author }}</span>
+					<span class="asset-card-tags">{{ page.t.hubs.by | replace: '%name%', include.author }}</span>
 					{%- endif -%}
 				</span>
 			</span>

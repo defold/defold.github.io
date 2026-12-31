@@ -1,0 +1,267 @@
+title: Defold 2D 和 3D 游戏开发功能概览
+description: 了解 Defold 的可视化场景编辑器、Lua 脚本、动画、物理模拟和调试工具，学习如何为电脑、移动设备、浏览器和游戏主机构建游戏。
+
+hero:
+  heading: Defold 功能概览
+  intro: Defold 集成了编辑器、运行时、脚本系统、构建工具和发布流程。从制作到发行游戏，您需要的工具开箱即用。
+  image_alt: Defold 编辑器截图
+  backdrop_alt: Defold 页首的半透明背景
+
+graphics:
+  heading: 制作 2D 和 3D 游戏
+  intro: Defold 尤其擅长 2D 游戏开发。它从一开始就采用 3D 引擎设计，因此您可以在同一场景中自由组合 2D 和 3D 元素。借助基于组件的架构，您可以按模块构建游戏，简化开发流程，让游戏在各个平台上都保持小巧、高效。
+
+components_3d:
+  heading: 3D 组件
+  intro: Defold 的所有可视化组件都位于三维空间中。用模型和网格搭建场景，在运行时生成几何体，再配合光照、着色器和粒子特效，就能打造身临其境的 3D 体验。整个过程沿用您熟悉的 Defold 工作流程。
+  image_alt: Defold 编辑器中运行的 3D 场景
+  points:
+    - 模型与动画
+    - 用于在运行时生成几何体的网格
+    - glTF 格式支持
+    - 自定义渲染管线
+    - 自定义材质
+    - GLSL 着色器
+
+components_2d:
+  heading: 2D 组件
+  intro: Defold 编辑器内置了对常见 2D 资源类型和动画制作流程的支持，方便您快速准备资源、布置场景并查看效果。
+  image_alt: 在 Defold 中编辑的 2D 游戏场景
+  points:
+    - 支持逐帧动画的精灵
+    - 图集
+    - 瓦片地图
+    - 瓦片图源
+    - 粒子特效
+    - 文本标签
+    - 图形用户界面（GUI）
+    - Spine 和 Rive 扩展
+
+gui:
+  heading: 图形用户界面
+  intro: Defold 内置的可视化编辑器便于美术人员直接操作。您可以用丰富的组件设计游戏界面、弹窗和菜单，再用脚本控制它们的行为。
+  image_alt: Defold GUI 编辑器中的界面节点和布局控件
+  points:
+    - 方块节点
+    - 文本节点
+    - 饼状图节点
+    - 图层
+    - GUI 脚本
+    - 九宫格纹理缩放
+    - 裁剪与模板遮罩
+    - 可复用的界面模板
+    - 位图字体和距离场字体
+    - 粒子特效和 Spine 动画
+    - 屏幕方向改变时自动调整布局
+
+particles:
+  heading: 粒子特效
+  intro: 用粒子特效让游戏画面更生动。在内置编辑器中调整发射器和修改器，即可实时预览效果。
+  image_alt: 可实时预览的 Defold 粒子特效编辑器
+  points:
+    - 2D 和 3D 粒子特效
+    - 超过 40 个可自定义的属性
+    - 通过曲线编辑器控制属性在粒子生命周期内的变化
+    - 支持让粒子始终朝向摄像机的<a href="/examples/material/billboarding/">公告板技术</a>
+    - 一个特效可包含多个发射器和修改器
+    - 可在运行时调整粒子属性
+
+design:
+  heading: 让游戏世界动起来
+  intro: 美术人员可以直接在场景编辑器中搭建关卡、制作角色和首领、设计游戏画面和界面组件。精灵、模型、界面乃至脚本中的数值都可以轻松添加动画。
+
+editor:
+  heading: 直观的可视化编辑器
+  intro: 针对不同的资源类型，Defold 提供了专用编辑器，便于您调整关卡、角色、道具、首领、游戏画面和其他游戏对象。
+  image_alt: 在 Defold 可视化场景编辑器中摆放游戏对象和资源
+  points:
+    - 可视化 3D 场景编辑器
+    - 瓦片地图编辑器
+    - 粒子特效编辑器
+    - GUI 编辑器
+    - 用于编写脚本、模块和着色器的代码编辑器
+    - 模型和精灵预览
+    - 图集和瓦片图源编辑器
+
+animation:
+  heading: 为各种属性添加动画
+  intro: Defold 内置的动画系统同时支持可视化组件和脚本。您可以直接在引擎中为精灵、模型、界面和脚本属性制作动画，无需额外开发工具。
+  image_alt: 使用 Defold 制作的带动画特效的游戏场景
+  points:
+    - 精灵、粒子特效和 GUI 的逐帧动画
+    - 模型的 3D 动画
+    - 在运行时控制动画播放进度
+    - 在运行时切换纹理
+    - 为精灵和 GUI 的所有属性添加动画
+    - 为自定义脚本属性添加动画
+    - 所有属性动画都可使用内置或自定义缓动函数
+
+skeletal:
+  heading: 骨骼动画与属性动画
+  intro: 用骨骼动画控制模型动作，用属性动画实现平移、旋转和其他数值的平滑过渡。
+  image_alt: 在 Defold 编辑器中处理骨骼动画
+  points:
+    - <a href="/extension-spine">Spine 扩展</a>提供骨骼和模型动画，全面支持动画混合、关键帧和反向运动学
+    - <a href="/extension-rive">Rive 扩展</a>支持状态机、交互式输入、事件、文本和运行时控制
+
+physics:
+  heading: 高级物理模拟
+  intro: 为对象设置碰撞形状和物理属性，让它们实时互动。您还可以编写代码响应碰撞，实现更复杂的交互。
+  image_alt: Defold 编辑器中运行的 3D 物理模拟场景
+  points:
+    - 集成基于 Box2D 和 Bullet 的 2D 和 3D 物理系统
+    - 静态、动态以及可用脚本控制的运动学对象
+    - 支持关节和马达
+    - 可靠的触发器
+    - 自动精确检测瓦片地图中的碰撞
+    - 基于形状和射线投射的碰撞检测
+
+platforms:
+  heading: 编写一次，发布到所有平台
+  intro: 在 Defold 中编写脚本后就能快速测试。从开发到发布，各个平台都可以使用同一套流程。
+
+lua:
+  heading: 用 Lua 编程
+  intro: 您可以用 Lua 编写全部游戏逻辑。它的语法简单易学，运行效率高，是游戏开发中常用的脚本语言。
+  image_alt: Defold 脚本编辑器和项目工作区
+  points:
+    - 使用 Lua 编写脚本
+    - 内置代码编辑器
+    - 内置调试器
+    - 语法高亮
+    - 代码补全与静态检查
+    - 侧边栏显示脚本结构，列出函数和数据
+    - 支持响应式编程
+    - 内置游戏对象间的消息传递系统
+    - 通过脚本完全控制渲染管线，并可访问底层功能
+    - 通过 Lua 脚本定制编辑器工作流程
+    - <a href="/assets/">资源门户</a>提供可复用的组件
+    - 可选择通过 <a href="/assets/teal">Teal</a> 为 Lua 添加静态类型支持
+
+deployment:
+  heading: 跨平台部署
+  intro: Defold 为各个支持的平台提供统一的 API。在大多数情况下，您无需针对不同平台分别处理文件路径、渲染管线、输入方式或应用内购买系统。
+  image_alt: 将同一款 Defold 游戏导出到多个平台
+  points:
+    - 使用同一套代码和资源，一键部署到所有目标平台
+    - 支持桌面、移动、网页和主机平台
+    - 通过扩展支持 Steam、Facebook Instant Games 等更多平台
+    - 编辑器和工具可在 macOS、Windows 和 Linux 上运行
+    - 部署到移动设备时也无需安装 Xcode 或 Android Studio 等软件
+    - 支持 WebGL、WebGPU、OpenGL、Vulkan 和 Metal
+    - 构建时仅打包实际使用的资源
+
+speed:
+  heading: 开发快，运行也快
+  intro: 等待构建和测试会打断思路。Defold 简化了开发流程，让您能迅速验证新想法、反复打磨玩法或微调关卡。引擎也针对运行性能做了优化，即使在配置较低的设备上，游戏也能流畅运行。
+
+workflow:
+  heading: 即时查看修改效果
+  intro: 在 Defold 中构建游戏通常只需几秒。您甚至可以将新增或修改过的资源和游戏逻辑直接推送到电脑、手机或主机上正在运行的游戏中。
+  image_alt: 通过热重载更新正在运行的 Defold 游戏
+  points:
+    - 通过<a href="/manuals/hot-reload/">热重载</a>更新资源和逻辑，立即在游戏中查看效果
+    - 通过无线网络在真机上进行热重载、性能分析和调试
+    - 热重载时调用自定义 Lua 钩子函数，设置和检查游戏状态
+    - 包括 HTML5 在内的所有目标平台都能在数秒内完成构建
+    - 支持同步或异步加载资源数据
+    - 移动或重命名资源时自动更新引用
+    - 数据以文本文件存储，便于版本控制，也适合 AI 辅助开发和智能体工作流程
+
+profiling:
+  heading: 性能分析与调试
+  intro: 借助内置工具，您可以找出并解决性能瓶颈和程序错误，验证修改后的效果。
+  image_alt: 使用 Defold 性能分析工具检查游戏性能
+  points:
+    - 在游戏画面上实时显示性能数据
+    - 在浏览器中远程分析性能，直观查看单帧采样结果
+    - 内置游戏画面录制功能
+    - 用于访问崩溃日志的原生 API
+    - 内置调试器，可单步执行代码并查看变量值
+    - 在代码编辑器中设置条件断点
+    - 在专用选项卡中集中管理断点
+
+performance:
+  heading: 高效稳定
+  intro: Defold 体积小、启动快，即使在配置较低的设备上也能保持良好的性能。引擎架构清晰，版本更新周期稳定。
+  image_alt: 使用 Defold 开发的游戏在移动设备上流畅运行
+  points:
+    - 内存占用少，CPU 负载低，启动速度快
+    - 轻松渲染数万个游戏对象，详见 <a href="/examples/sprite/bunnymark/">Bunnymark 基准测试</a>
+    - 在老旧设备和手机浏览器上也能流畅运行
+    - 支持用<a href="/manuals/compute">计算着色器</a>处理计算密集型任务
+    - 每月发布稳定版，发布前进行为期两周的公开测试
+    - 注重长期兼容，极少引入破坏向后兼容性的更改
+    - 引擎经过精心设计，极少发生崩溃
+
+production:
+  heading: 经得起实际项目检验
+  intro: 众多已发行的游戏验证了 Defold 的可靠性。Defold 基金会为常用的第三方数据分析、商业化和游戏服务提供官方集成支持和持续维护。
+  image_alt: 集成了第三方服务的正式发行版 Defold 游戏
+  points:
+    - Google 和 Apple 推送通知 API
+    - Google、Apple、Amazon 和 Facebook 应用内购买 API
+    - Facebook SDK API
+    - Google Play 游戏服务
+    - Google Play Asset Delivery
+    - Firebase Analytics
+    - AdMob、ironSource 等广告平台和广告聚合服务
+    - WebSocket
+    - Nakama、PlayFab、Colyseus、Photon 等游戏后端服务
+    - <a href="/assets/">资源门户</a>中还有更多扩展
+
+customization:
+  heading: 按项目需要增减功能
+  intro: 通过一份<a href="/manuals/app-manifest">应用程序清单</a>即可移除不需要的功能，减小构建包体积。借助<a href="/manuals/extensions/">原生扩展</a>还可以添加新功能、接入第三方 SDK，无需单独维护一套引擎构建流程。您可以使用免配置的 Defold 云构建服务，也可以<a href="/manuals/extender-local-setup/">搭建自己的构建环境</a>。
+
+build_size:
+  heading: 引擎体积对比
+  title: 空项目构建包大小
+  subtitle: 发布版 · 默认设置 · 无额外优化
+  note: 测试使用空项目，以默认设置为各目标平台导出发布版（Release），未进行额外优化。Android 和 iOS 的数值为导出安装包的大小，HTML5 的数值为缓存为空时下载的压缩数据大小。
+
+extensions:
+  heading: 原生扩展
+  intro: 使用 Defold SDK，您可以用 C、C++、Objective-C、Java 和 JavaScript 编写引擎扩展，随项目一起构建。常见用途包括高性能计算、访问手机摄像头等硬件，以及接入广告、数据分析和其他服务的第三方 SDK。
+  image_alt: 使用原生扩展和第三方 SDK 的 Defold 项目
+  points:
+    - 直接在 Defold 中开发扩展
+    - 使用标准云构建流程，无需额外配置编译器
+    - 在云端自动构建定制版引擎
+    - 访问移动设备硬件、原生 API 以及核心运行时以外的平台功能
+    - 集成数据分析、广告、商业化 SDK、后端服务和游戏服务
+    - 在资源门户获取可直接用于正式项目的推送通知、应用内购买、Facebook API、Firebase Analytics 和游戏后端等扩展
+  more: 深入了解原生扩展
+
+customize:
+  heading: 扩展和定制引擎与编辑器
+  intro: 轻松添加库，通过原生扩展增强引擎功能，用编辑器脚本和自定义界面让编辑器适应您的工作流程。
+  image_alt: Defold 编辑器及其开箱即用的内置工具
+  points:
+    - 在多个项目间共享库
+    - 通过资源门户获取可复用的组件
+    - 用 C、C++、Objective-C、Java 或 JavaScript 编写原生扩展
+    - 通过编辑器脚本和自定义界面调整工作流程
+    - 为自定义工作流程提供独立的构建管线
+    - 与现有脚本或持续集成（CI）框架配合使用
+    - 在线查阅引擎和编辑器的完整源代码
+
+updates:
+  heading: 用 Live Update 按需加载资源
+  intro: 先发布一个精简的基础包，再在游戏运行时下载并挂载其他内容。这可以加快 HTML5 游戏的启动速度，也适合分章节发布游戏、提供可选关卡包，或等到需要时再下载大型图片、视频等资源。
+  image_alt: 使用 Defold 的 Live Update 功能分发游戏内容
+  points:
+    - 从构建包中排除指定集合和资源，留待后续加载
+    - 减小首次下载量，按需加载其余内容
+    - 将内容拆分为多个归档文件
+    - 支持 Google Play Asset Delivery
+    - 按优先级挂载多个归档文件
+    - 内置可自定义的内容校验功能
+    - 为不同环境单独配置 Live Update
+  more: 深入了解 Live Update
+
+why:
+  heading: 为什么选择 Defold？
+  intro: 答案取决于您想做什么样的游戏。对于某些项目，我们相信 Defold 是最合适的引擎。我们花了大量时间和精力，尽可能简化开发者每天都会遇到的关键操作。这些设计上的取舍正是 Defold 的独特之处。继续阅读，了解背后的设计理念，看看它能为您的团队带来什么。
+  image_alt: 手持放大镜的 Defold 豆子吉祥物
+  more: 了解选择 Defold 的理由

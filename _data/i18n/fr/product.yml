@@ -1,0 +1,267 @@
+title: Fonctionnalités de Defold pour la création de jeux 2D et 3D
+description: Explorez l’éditeur de Defold, les scripts Lua, l’animation, la physique, le débogage et la publication sur ordinateur, mobile, console et sur le Web.
+
+hero:
+  heading: Présentation de Defold
+  intro: Defold réunit tout le nécessaire pour créer et publier vos jeux. L’éditeur, le moteur, les scripts et les outils de compilation et de déploiement fonctionnent ensemble dès le premier lancement.
+  image_alt: Captures d’écran de l’éditeur Defold
+  backdrop_alt: Arrière-plan semi-transparent de l’en-tête Defold
+
+graphics:
+  heading: Créez des jeux en 2D et en 3D
+  intro: Defold se prête particulièrement bien à la création de jeux 2D. Comme le moteur a été conçu dès le départ pour la 3D, vous pouvez combiner librement la 2D et la 3D dans une même scène. Son architecture à base de composants vous aide à créer des jeux modulaires, légers et performants sur toutes les plateformes.
+
+components_3d:
+  heading: Composants 3D
+  intro: Tous les composants visuels de Defold évoluent dans un espace 3D. Ajoutez des modèles et des maillages à vos scènes, générez de la géométrie à l’exécution et réglez l’éclairage, les shaders et les effets de particules dans le même éditeur.
+  image_alt: Scène 3D en cours d’exécution dans l’éditeur Defold
+  points:
+    - Modèles et animations
+    - Maillages pour la géométrie dynamique
+    - Prise en charge du format glTF
+    - Pipeline de rendu personnalisable
+    - Matériaux personnalisés
+    - Shaders en GLSL
+
+components_2d:
+  heading: Composants 2D
+  intro: L’éditeur Defold prend en charge les formats graphiques et les techniques d’animation les plus courants en 2D. Préparez vos ressources, composez une scène et vérifiez aussitôt le résultat.
+  image_alt: Modification d’une scène de jeu 2D dans Defold
+  points:
+    - Sprites animés image par image
+    - Atlas
+    - Tilemaps
+    - Sources de tuiles
+    - Effets de particules
+    - Étiquettes de texte
+    - Interface graphique
+    - Extensions Spine et Rive
+
+gui:
+  heading: Interfaces graphiques
+  intro: Créez des interfaces de jeu, des fenêtres contextuelles et des menus dans l’éditeur visuel intégré de Defold. Disposez les éléments à l’écran et programmez leur comportement à l’aide de scripts.
+  image_alt: Nœuds et réglages de mise en page dans l’éditeur d’interfaces graphiques de Defold
+  points:
+    - Nœuds de boîte (Box)
+    - Nœuds de texte (Text)
+    - Nœuds circulaires (Pie)
+    - Calques
+    - Scripts d’interface graphique
+    - Mise à l’échelle des textures en neuf zones (9-slice)
+    - Découpage et masques au pochoir
+    - Modèles réutilisables
+    - Polices bitmap et à champ de distance
+    - Effets de particules et animations Spine
+    - Adaptation automatique de la mise en page aux changements d’orientation de l’écran
+
+particles:
+  heading: Effets de particules
+  intro: Donnez vie à vos scènes avec des effets de particules. L’éditeur intégré affiche en temps réel l’effet des réglages de chaque émetteur et modificateur.
+  image_alt: Éditeur d’effets de particules de Defold avec aperçu en temps réel
+  points:
+    - Effets de particules en 2D et en 3D
+    - Plus de 40 propriétés personnalisables
+    - Éditeur de courbes pour faire évoluer les propriétés d’une particule au cours de sa vie
+    - <a href="/examples/material/billboarding/">Orientation des particules face à la caméra</a>
+    - Plusieurs émetteurs et modificateurs par effet
+    - Modification des propriétés des particules à l’exécution
+
+design:
+  heading: Donnez vie à votre univers
+  intro: Concevez vos niveaux, vos personnages, vos boss, vos écrans et vos éléments d’interface directement dans l’éditeur de scènes. Animez les sprites, les modèles, l’interface et même les valeurs de vos scripts.
+
+editor:
+  heading: Des éditeurs visuels spécialisés
+  intro: Chaque type de ressource dispose de son propre éditeur. Ajustez facilement vos niveaux, vos personnages, vos objets, vos boss, vos écrans et les autres éléments du jeu.
+  image_alt: Disposition d’objets de jeu dans l’éditeur visuel de scènes de Defold
+  points:
+    - Éditeur visuel de scènes 3D
+    - Éditeur de tilemaps
+    - Éditeur d’effets de particules
+    - Éditeur d’interfaces graphiques
+    - Éditeur de code pour les scripts, les modules et les shaders
+    - Aperçu des modèles et des sprites
+    - Éditeurs d’atlas et de sources de tuiles
+
+animation:
+  heading: Animez chaque détail
+  intro: Le système d’animation de Defold fonctionne aussi bien avec les composants visuels qu’avec les scripts. Animez les sprites, les modèles, l’interface et les propriétés de vos scripts directement dans le moteur.
+  image_alt: Scène de jeu avec des effets visuels animés dans Defold
+  points:
+    - Animation image par image des sprites, des effets de particules et de l’interface
+    - Animation 3D des modèles
+    - Contrôle de la position de lecture des animations à l’exécution
+    - Changement de textures en cours de jeu
+    - Animation de toutes les propriétés des sprites et de l’interface graphique
+    - Animation de propriétés de script personnalisées
+    - Fonctions d’interpolation prédéfinies ou personnalisées pour toutes les animations de propriétés
+
+skeletal:
+  heading: Animation squelettique et animation de propriétés
+  intro: Animez vos modèles à l’aide d’os. Utilisez l’animation de propriétés pour réaliser des déplacements et des rotations fluides ou faire varier d’autres paramètres.
+  image_alt: Travail sur une animation squelettique dans l’éditeur Defold
+  points:
+    - <a href="/extension-spine">Extension Spine</a> pour animer les os et les modèles avec fusion d’animations, images clés et cinématique inverse
+    - <a href="/extension-rive">Extension Rive</a> avec prise en charge des machines à états, des entrées utilisateur, des événements, du texte et du contrôle des animations à l’exécution
+
+physics:
+  heading: Simulations physiques avancées
+  intro: Attribuez des formes de collision et des propriétés physiques à vos objets. Le moteur calcule leurs interactions en temps réel et vous pouvez programmer leurs réactions aux collisions.
+  image_alt: Scène 3D avec simulation physique dans l’éditeur Defold
+  points:
+    - Moteurs physiques 2D et 3D intégrés (Box2D et Bullet)
+    - Objets statiques, objets dynamiques et objets cinématiques pilotés par script
+    - Articulations et moteurs
+    - Déclencheurs
+    - Détection automatique et précise des collisions sur les tilemaps
+    - Détection des collisions à l’aide de formes ou de lancers de rayons
+
+platforms:
+  heading: Écrivez le code une fois, publiez partout
+  intro: Écrivez vos scripts, testez aussitôt vos modifications et publiez votre jeu sur plusieurs plateformes. Du premier prototype à la sortie du jeu, vous gardez le même environnement de travail.
+
+lua:
+  heading: Programmez en Lua
+  intro: Écrivez toute la logique de votre jeu en Lua. Ce langage de script est très répandu dans le jeu vidéo grâce à sa syntaxe facile à apprendre et à ses performances.
+  image_alt: Éditeur de scripts et espace de travail d’un projet Defold
+  points:
+    - Scripts en Lua
+    - Éditeur de code intégré
+    - Débogueur intégré
+    - Coloration syntaxique
+    - Saisie semi-automatique et analyse statique du code
+    - Liste des fonctions et des données du script dans la barre latérale
+    - Programmation réactive
+    - Système intégré d’échange de messages entre objets de jeu
+    - Pipeline de rendu entièrement pilotable par script avec accès aux fonctions de bas niveau
+    - Personnalisation de l’éditeur à l’aide de scripts Lua
+    - <a href="/assets/">Portail de ressources</a> avec des composants réutilisables
+    - Typage statique facultatif de Lua avec <a href="/assets/teal">Teal</a>
+
+deployment:
+  heading: Déploiement multiplateforme
+  intro: Les API de Defold sont communes à toutes les plateformes prises en charge. Dans la plupart des cas, le même code suffit pour gérer les chemins de fichiers, le rendu, les entrées et les achats intégrés sur tous les appareils.
+  image_alt: Jeu Defold exporté sur plusieurs plateformes
+  points:
+    - Déploiement en un clic sur toutes les plateformes à partir du même code et des mêmes ressources
+    - Publication sur ordinateur, mobile, console et sur le Web
+    - Prise en charge de Steam, de Facebook Instant Games et d’autres plateformes via des extensions
+    - Éditeur et outils disponibles sous macOS, Windows et Linux
+    - Déploiement sur mobile sans avoir à installer Xcode ou Android Studio
+    - WebGL, WebGPU, OpenGL, Vulkan et Metal
+    - Seules les ressources utilisées sont incluses dans le jeu
+
+speed:
+  heading: Rapide à développer, fluide à jouer
+  intro: Avec Defold, vous pouvez tester une idée, ajuster une mécanique de jeu ou peaufiner un niveau sans attendre. Le moteur est optimisé pour offrir de bonnes performances même sur les appareils peu puissants.
+
+workflow:
+  heading: Testez vos changements immédiatement
+  intro: La compilation d’un projet Defold ne prend généralement que quelques secondes. Vous pouvez même transférer de nouvelles ressources ou modifier la logique du jeu pendant qu’il tourne sur votre ordinateur, votre téléphone ou votre console.
+  image_alt: Rechargement à chaud des ressources dans un jeu Defold en cours d’exécution
+  points:
+    - <a href="/manuals/hot-reload/">Rechargement à chaud</a> des ressources et du code pour voir immédiatement le résultat dans le jeu
+    - Rechargement à chaud, profilage et débogage sur l’appareil via le réseau sans fil
+    - Fonctions Lua personnalisées pour configurer et examiner l’état du jeu lors du rechargement
+    - Compilation en quelques secondes pour toutes les plateformes, y compris HTML5
+    - Chargement synchrone ou asynchrone des ressources
+    - Mise à jour automatique des références lorsque vous déplacez ou renommez des ressources
+    - Données stockées dans des fichiers texte pour faciliter le suivi des versions et le travail avec les assistants et agents IA
+
+profiling:
+  heading: Profilage et débogage
+  intro: Les outils intégrés vous aident à trouver la cause d’un problème ou d’un ralentissement et à mesurer l’effet de vos corrections sur le jeu.
+  image_alt: Analyse des performances d’un jeu dans le profileur de Defold
+  points:
+    - Profileur visuel en temps réel à l’écran
+    - Profileur à distance dans le navigateur avec analyse visuelle image par image
+    - Enregistrement vidéo intégré des séquences de jeu
+    - API natives d’accès aux journaux de plantage
+    - Débogueur intégré avec exécution pas à pas et inspection des variables
+    - Points d’arrêt conditionnels dans l’éditeur de code
+    - Onglet dédié à la gestion des points d’arrêt
+
+performance:
+  heading: Performances et stabilité
+  intro: Defold démarre rapidement, occupe peu de place et fonctionne bien même sur les appareils modestes. Le moteur repose sur une architecture bien définie et bénéficie de mises à jour régulières.
+  image_alt: Jeu créé avec Defold fonctionnant de manière fluide sur mobile
+  points:
+    - Faible consommation de mémoire et de temps processeur, démarrage rapide
+    - Rendu de dizaines de milliers d’objets de jeu dans le <a href="/examples/sprite/bunnymark/">test de performances Bunnymark</a>
+    - Fonctionnement fluide sur les appareils anciens et les navigateurs mobiles
+    - <a href="/manuals/compute">Shaders de calcul</a> pour les opérations coûteuses
+    - Nouvelle version stable chaque mois après deux semaines de bêta publique
+    - Ruptures de compatibilité extrêmement rares
+    - Plantages du moteur très rares
+
+production:
+  heading: Un moteur éprouvé en production
+  intro: De nombreux jeux créés avec Defold sont déjà sortis. La Defold Foundation assure officiellement la prise en charge et la maintenance des intégrations avec les principaux services d’analyse, de monétisation et de jeu.
+  image_alt: Jeu créé avec Defold intégrant des services tiers
+  points:
+    - API de notifications push de Google et d’Apple
+    - API d’achats intégrés de Google, Apple, Amazon et Facebook
+    - API du SDK Facebook
+    - Google Play Game Services
+    - Google Play Asset Delivery
+    - Firebase Analytics
+    - AdMob, ironSource et autres réseaux publicitaires et services de médiation
+    - WebSocket
+    - Nakama, PlayFab, Colyseus, Photon et autres solutions serveur pour les jeux
+    - Autres extensions disponibles sur le <a href="/assets/">portail de ressources</a>
+
+customization:
+  heading: Adaptez le moteur à votre projet
+  intro: Réduisez la taille de votre jeu en désactivant les fonctionnalités inutiles dans le <a href="/manuals/app-manifest">fichier App Manifest</a>. Ajoutez de nouvelles fonctionnalités et intégrez des SDK tiers grâce aux <a href="/manuals/extensions/">extensions natives</a>. Pour compiler le jeu, utilisez le service cloud de Defold, prêt à l’emploi, ou <a href="/manuals/extender-local-setup/">configurez votre propre serveur de compilation</a>.
+
+build_size:
+  heading: Comparaison de la taille des moteurs
+  title: Taille d’un projet vide après compilation
+  subtitle: Mode Release · Paramètres par défaut · Sans optimisations
+  note: Pour chaque plateforme, nous avons exporté un projet vide en mode Release avec les paramètres par défaut, sans optimisation supplémentaire. Pour Android et iOS, les valeurs indiquent la taille du paquet d’installation. Pour HTML5, il s’agit du volume de données à télécharger après compression, avec un cache vide.
+
+extensions:
+  heading: Extensions natives
+  intro: Le SDK de Defold permet d’écrire des extensions en C, C++, Objective-C, Java et JavaScript et de les compiler avec votre projet. Elles servent notamment à accélérer les calculs complexes, à accéder à la caméra d’un téléphone ou à intégrer des SDK tiers pour la publicité, l’analyse et d’autres services.
+  image_alt: Projet Defold utilisant des extensions natives et des SDK tiers
+  points:
+    - Développement d’extensions directement dans Defold
+    - Compilation dans le cloud sans configuration supplémentaire du compilateur
+    - Compilation automatique de votre version du moteur dans le cloud
+    - Accès au matériel des appareils mobiles, aux API natives et aux fonctionnalités propres à chaque plateforme
+    - Intégration d’outils d’analyse, de publicité, de SDK de monétisation et de services serveur et de jeu
+    - Extensions prêtes à l’emploi sur le portail de ressources pour les notifications push, les achats intégrés, les API Facebook, Firebase Analytics, les serveurs de jeu et plus encore
+  more: En savoir plus sur les extensions natives
+
+customize:
+  heading: Un moteur et un éditeur personnalisables
+  intro: Ajoutez des bibliothèques, enrichissez le moteur avec des extensions natives et adaptez l’éditeur à vos habitudes de travail avec des scripts et des éléments d’interface personnalisés.
+  image_alt: Éditeur Defold et outils intégrés prêts à l’emploi
+  points:
+    - Partage de bibliothèques entre projets
+    - Portail de ressources avec des composants réutilisables
+    - Extensions natives en C, C++, Objective-C, Java et JavaScript
+    - Scripts d’éditeur et éléments d’interface personnalisés
+    - Chaîne de compilation autonome pour les besoins spécifiques
+    - Compatibilité avec vos scripts et vos systèmes d’intégration continue (CI)
+    - Code source complet du moteur et de l’éditeur accessible en ligne
+
+updates:
+  heading: Chargement de ressources avec Live Update
+  intro: Publiez d’abord une version légère de votre jeu, puis téléchargez et montez le contenu supplémentaire en cours de partie. Vous pouvez ainsi accélérer le démarrage des jeux HTML5, publier des épisodes, proposer des niveaux facultatifs ou différer le téléchargement d’images et de vidéos volumineuses jusqu’à leur utilisation.
+  image_alt: Chargement de ressources supplémentaires dans un jeu Defold avec Live Update
+  points:
+    - Possibilité d’exclure des collections et des ressources du jeu initial pour les charger plus tard
+    - Téléchargement initial réduit et chargement du reste du contenu à la demande
+    - Répartition du contenu entre plusieurs archives
+    - Prise en charge de Google Play Asset Delivery
+    - Montage de plusieurs archives par ordre de priorité
+    - Vérification du contenu intégrée et personnalisable
+    - Paramètres Live Update propres à chaque environnement
+  more: En savoir plus sur Live Update
+
+why:
+  heading: Pourquoi choisir Defold ?
+  intro: Tout dépend du jeu que vous souhaitez créer. Pour certains projets, nous pensons que Defold est le meilleur choix. Nous avons consacré beaucoup de temps à simplifier les tâches que vous répétez au quotidien pendant le développement. Découvrez les principes qui ont guidé la conception de Defold et ce qu’ils peuvent apporter à votre équipe.
+  image_alt: Mascotte de Defold tenant une loupe
+  more: Pourquoi Defold ?

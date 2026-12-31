@@ -17,12 +17,12 @@
 			{%- if platinum.size > 0 or include.empty -%}
 			<div class="donors-and-partners-group">
 				<div class="donors-and-partners-group-heading">
-					<h5>Corporate Platinum Partners</h5>
+					<h5>{{ page.t.home.partners.platinum }}</h5>
 				</div>
 				<div class="donors-and-partners-grid donors-and-partners-grid-platinum">
 					{%- for partner in platinum -%}
 						<a class="donors-and-partners-card donors-and-partners-card-platinum" href="{{ partner.link }}" target="_blank" rel="noopener">
-							<img class="donors-and-partners-logo donors-and-partners-logo-platinum" src="{{ partner.logo }}" loading="lazy" alt="{{ partner.name }} logo">
+							<img class="donors-and-partners-logo donors-and-partners-logo-platinum" src="{{ partner.logo }}" loading="lazy" alt="{{ page.t.home.partners.logo_alt | replace: '%name%', partner.name | escape }}">
 						</a>
 					{%- endfor -%}
 				</div>
@@ -32,12 +32,12 @@
 			{%- if gold.size > 0 or include.empty -%}
 			<div class="donors-and-partners-group">
 				<div class="donors-and-partners-group-heading">
-					<h5>Corporate Gold Partners</h5>
+					<h5>{{ page.t.home.partners.gold }}</h5>
 				</div>
 				<div class="donors-and-partners-grid">
 					{%- for partner in gold -%}
 						<a class="donors-and-partners-card donors-and-partners-card-standard donors-and-partners-card-gold" href="{{ partner.link }}" target="_blank" rel="noopener">
-							<img class="donors-and-partners-logo donors-and-partners-logo-standard" src="{{ partner.logo }}" loading="lazy" alt="{{ partner.name }} logo">
+							<img class="donors-and-partners-logo donors-and-partners-logo-standard" src="{{ partner.logo }}" loading="lazy" alt="{{ page.t.home.partners.logo_alt | replace: '%name%', partner.name | escape }}">
 						</a>
 					{%- endfor -%}
 				</div>
@@ -47,12 +47,12 @@
 			{%- if silver.size > 0 or include.empty -%}
 			<div class="donors-and-partners-group">
 				<div class="donors-and-partners-group-heading">
-					<h5>Corporate Silver Partners</h5>
+					<h5>{{ page.t.home.partners.silver }}</h5>
 				</div>
 				<div class="donors-and-partners-grid">
 					{%- for partner in silver -%}
 						<a class="donors-and-partners-card donors-and-partners-card-standard" href="{{ partner.link }}" target="_blank" rel="noopener">
-							<img class="donors-and-partners-logo donors-and-partners-logo-standard" src="{{ partner.logo }}" loading="lazy" alt="{{ partner.name }} logo">
+							<img class="donors-and-partners-logo donors-and-partners-logo-standard" src="{{ partner.logo }}" loading="lazy" alt="{{ page.t.home.partners.logo_alt | replace: '%name%', partner.name | escape }}">
 						</a>
 					{%- endfor -%}
 				</div>
@@ -62,12 +62,12 @@
 			{%- if bronze.size > 0 or include.empty -%}
 			<div class="donors-and-partners-group">
 				<div class="donors-and-partners-group-heading">
-					<h5>Corporate Bronze Partners</h5>
+					<h5>{{ page.t.home.partners.bronze }}</h5>
 				</div>
 				<div class="donors-and-partners-grid donors-and-partners-grid-bronze">
 					{%- for partner in bronze -%}
 						<a class="donors-and-partners-card donors-and-partners-card-compact" href="{{ partner.link }}" target="_blank" rel="noopener">
-							<img class="donors-and-partners-logo donors-and-partners-logo-compact" src="{{ partner.logo }}"{% if partner.logo2x %} srcset="{{ partner.logo2x }} 2x"{% endif %} loading="lazy" alt="{{ partner.name }} logo">
+							<img class="donors-and-partners-logo donors-and-partners-logo-compact" src="{{ partner.logo }}"{% if partner.logo2x %} srcset="{{ partner.logo2x }} 2x"{% endif %} loading="lazy" alt="{{ page.t.home.partners.logo_alt | replace: '%name%', partner.name | escape }}">
 						</a>
 					{%- endfor -%}
 				</div>
@@ -77,12 +77,12 @@
 			{%- if special.size > 0 or include.empty -%}
 			<div class="donors-and-partners-group">
 				<div class="donors-and-partners-group-heading">
-					<h5>Special Partners</h5>
+					<h5>{{ page.t.home.partners.special }}</h5>
 				</div>
 				<div class="donors-and-partners-grid">
 					{%- for partner in special -%}
 						<a class="donors-and-partners-card donors-and-partners-card-special" href="{{ partner.link }}" target="_blank" rel="noopener">
-							<img class="donors-and-partners-logo donors-and-partners-logo-special" src="{{ partner.logo }}" loading="lazy" alt="{{ partner.name }} logo">
+							<img class="donors-and-partners-logo donors-and-partners-logo-special" src="{{ partner.logo }}" loading="lazy" alt="{{ page.t.home.partners.logo_alt | replace: '%name%', partner.name | escape }}">
 						</a>
 					{%- endfor -%}
 				</div>
@@ -92,12 +92,12 @@
 			{%- if friends.size > 0 or include.empty -%}
 			<div class="donors-and-partners-group">
 				<div class="donors-and-partners-group-heading">
-					<h5>Friends of Defold</h5>
+					<h5>{{ page.t.home.partners.friends }}</h5>
 				</div>
 				<div class="donors-and-partners-grid">
 					{%- for partner in friends -%}
 						<a class="donors-and-partners-card donors-and-partners-card-friends" href="{{ partner.link }}" target="_blank" rel="noopener">
-							<img class="donors-and-partners-logo donors-and-partners-logo-friends" src="{{ partner.logo }}" loading="lazy" alt="{{ partner.name }} logo">
+							<img class="donors-and-partners-logo donors-and-partners-logo-friends" src="{{ partner.logo }}" loading="lazy" alt="{{ page.t.home.partners.logo_alt | replace: '%name%', partner.name | escape }}">
 						</a>
 					{%- endfor -%}
 				</div>
@@ -107,17 +107,17 @@
 			{%- if logodonors.size > 0 or linkdonors.size > 0 or namedonors.size > 0 -%}
 			<div class="donors-and-partners-group">
 				<div class="donors-and-partners-group-heading">
-					<h5>Top Community Donors</h5>
+					<h5>{{ page.t.home.partners.donors }}</h5>
 				</div>
 				<div class="donors-and-partners-grid donors-and-partners-grid-donors">
 					{%- for donor in logodonors -%}
 						{%- if donor.link and donor.link != "" -%}
 							<a class="donors-and-partners-card donors-and-partners-card-donor" href="{{ donor.link }}" target="_blank" rel="noopener">
-								<img class="donors-and-partners-logo donors-and-partners-logo-donor" src="{{ donor.logo }}" loading="lazy" alt="{{ donor.name }} logo">
+								<img class="donors-and-partners-logo donors-and-partners-logo-donor" src="{{ donor.logo }}" loading="lazy" alt="{{ page.t.home.partners.logo_alt | replace: '%name%', donor.name | escape }}">
 							</a>
 						{%- else -%}
 							<div class="donors-and-partners-card donors-and-partners-card-donor">
-								<img class="donors-and-partners-logo donors-and-partners-logo-donor" src="{{ donor.logo }}" loading="lazy" alt="{{ donor.name }} logo">
+								<img class="donors-and-partners-logo donors-and-partners-logo-donor" src="{{ donor.logo }}" loading="lazy" alt="{{ page.t.home.partners.logo_alt | replace: '%name%', donor.name | escape }}">
 							</div>
 						{%- endif -%}
 					{%- endfor -%}
@@ -138,12 +138,12 @@
 			{%- if memberships.size > 0 -%}
 			<div class="donors-and-partners-group">
 				<div class="donors-and-partners-group-heading">
-					<h5>Memberships</h5>
+					<h5>{{ page.t.home.partners.memberships }}</h5>
 				</div>
 				<div class="donors-and-partners-grid donors-and-partners-grid-memberships">
 					{%- for membership in memberships -%}
 						<a class="donors-and-partners-card donors-and-partners-card-platinum donors-and-partners-card-membership" href="{{ membership.link }}" target="_blank" rel="noopener">
-							<img class="donors-and-partners-logo donors-and-partners-logo-platinum" src="{{ membership.logo }}" loading="lazy" alt="{{ membership.name }} logo">
+							<img class="donors-and-partners-logo donors-and-partners-logo-platinum" src="{{ membership.logo }}" loading="lazy" alt="{{ page.t.home.partners.logo_alt | replace: '%name%', membership.name | escape }}">
 						</a>
 					{%- endfor -%}
 				</div>
@@ -152,7 +152,7 @@
 
 			{%- if include.button -%}
 			<div class="donors-and-partners-actions">
-				{% include secondary_button.html link="/donate" text="Become a partner" %}
+				{% include secondary_button.html link="/donate" text=page.t.home.partners.join %}
 			</div>
 			{%- endif -%}
 		</div>

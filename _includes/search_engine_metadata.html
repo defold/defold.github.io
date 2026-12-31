@@ -23,6 +23,7 @@ own policy; pagefind_exclude must not control search-engine metadata.
 {%- if search_page.canonical -%}
 	{%- assign canonical_url = search_page.canonical | absolute_url -%}
 {%- endif -%}
-{%- if search_page.noindex or search_page.redirect_to or search_page.layout == "redirect" or search_page.layout == "assetportal_redirect" -%}
+{%- comment -%}Keep search in the translation registry so its language menu and localized form URLs work.{%- endcomment -%}
+{%- if search_page.i18n == "search" or search_page.noindex or search_page.redirect_to or search_page.layout == "redirect" or search_page.layout == "assetportal_redirect" -%}
 	{%- assign search_engine_noindex = true -%}
 {%- endif -%}

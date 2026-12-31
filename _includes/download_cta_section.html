@@ -1,7 +1,7 @@
 {%- assign download_cta_section_classes = include.section_classes | default: "section dark page-hero page-download-cta-section" -%}
-{%- assign download_cta_title = include.title | default: "Ready to create something awesome?" -%}
-{%- assign download_cta_body = include.body | default: "Download Defold and start building your next cross-platform game with the editor, runtime, build pipeline, and tools working together out of the box." -%}
-{%- assign download_cta_button_text = include.button_text | default: "Download Defold" -%}
+{%- assign download_cta_title = include.title | default: page.t.home.download.heading -%}
+{%- assign download_cta_body = include.body | default: page.t.home.download.body -%}
+{%- assign download_cta_button_text = include.button_text | default: page.t.home.download.button -%}
 {%- assign download_cta_button_link = include.button_link | default: "/download" -%}
 {%- assign download_cta_left_image = include.left_image | default: "/images/editor/editor-screenshot-hero-left-dragosha-3d.webp" -%}
 {%- assign download_cta_right_image = include.right_image | default: "/images/editor/editor-screenshot-hero-right-dragosha@2x.webp" -%}

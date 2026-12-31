@@ -56,6 +56,8 @@
 		font: inherit;
 		font-weight: 700;
 		text-transform: none;
+		white-space: normal;
+		overflow-wrap: anywhere;
 		letter-spacing: normal;
 
 		&:hover {
@@ -90,6 +92,11 @@
 		h2 { padding-right: 3rem; }
 		button { padding-inline: 0.5rem; }
 	}
+
+	@media (max-width: 360px) {
+		padding: 1.2rem;
+		&:not([hidden]) { gap: 0.8rem; }
+	}
 }
 
 button[data-cookie-settings] {
@@ -100,6 +107,8 @@ button[data-cookie-settings] {
 	color: inherit;
 	font: inherit;
 	text-transform: none;
+	white-space: normal;
+	text-align: inherit;
 	letter-spacing: normal;
 	text-decoration: underline;
 
@@ -128,6 +137,12 @@ button[data-cookie-settings]:focus-visible {
 	border-radius: 10px;
 	font-size: 1.4rem;
 	text-align: center;
+
+	.button {
+		max-width: 100%;
+		white-space: normal !important;
+		overflow-wrap: anywhere;
+	}
 
 	span { max-width: 36rem; }
 }

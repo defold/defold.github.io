@@ -48,6 +48,20 @@
 			return;
 		}
 
+		// Reopening the unfiltered portal should not reload every asset card.
+		// Keep normal navigation when the link clears filters or opens a new tab.
+		const path = window.location.pathname.replace(/\/$/, "");
+		for (const link of document.querySelectorAll(".topnav-main-links a, .topnav-mobile a")) {
+			if (link.pathname.replace(/\/$/, "") !== path) continue;
+			link.addEventListener("click", (event) => {
+				if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
+					event.shiftKey || event.altKey || window.location.search || window.location.hash) return;
+				event.preventDefault();
+				link.closest("details")?.removeAttribute("open");
+				window.scrollTo(0, 0);
+			});
+		}
+
 		catalogs.forEach((catalog) => {
 			const filterToggle = catalog.querySelector("[data-asset-filter-toggle]");
 			const filterPanel = catalog.querySelector("[data-asset-filter-panel]");

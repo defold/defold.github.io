@@ -41,51 +41,12 @@
 			<div class="row showcase-full-details-row">
 				<div class="columns eight compact showcase-game-copy">
 					<h4 class="showcase-game-title">{{ game.name }}</h4>
-					<p>{{ game.description }}</p>
+					{%- assign game_description = page.t.showcase.descriptions[game.id] -%}
+					<p{% unless game_description or page.lang == "en" %} lang="en"{% endunless %}>{{ game_description | default: game.description }}</p>
 				</div>
 				<div class="columns four">
-					<table class="showcase-game-meta">
-					<tr>
-						<td>Developer</td>
-						<td class="lightest-text">{{ game.developer }}</td>
-					</tr>
-					{%- if game.publisher and game.publisher != "" -%}
-					<tr>
-						<td>Publisher</td>
-						<td class="lightest-text">{{ game.publisher }}</td>
-					</tr>
-					{%- endif -%}
-						{%- if game.releasedate and game.releasedate != "" -%}
-						<tr>
-							<td>Release date</td>
-							<td class="lightest-text">{{ game.releasedate }}</td>
-						</tr>
-						{%- endif -%}
-						{%- if game.license and game.license != "" -%}
-						<tr>
-							<td>License</td>
-							<td class="lightest-text">{{ game.license }}</td>
-						</tr>
-						{%- endif -%}
-						{%- if game.platforms and game.platforms != "" -%}
-						<tr>
-							<td>Platforms</td>
-							<td class="lightest-text">{{ game.platforms }}</td>
-						</tr>
-						{%- endif -%}
-						{%- if game.players and game.players != "" -%}
-						<tr>
-							<td>Players</td>
-						<td class="lightest-text">{{ game.players }}</td>
-					</tr>
-					{%- endif -%}
-					{%- if game.extrainfo and game.extrainfo != "" -%}
-					<tr>
-						<td colspan="2">{{ game.extrainfo }}</td>
-					</tr>
-					{%- endif -%}
-				</table>
-			</div>
+					{% include game_metadata.html game=game fields="developer publisher releasedate license platforms players" class="showcase-game-meta" %}
+				</div>
 			</div>
 		</article>
 	</div>

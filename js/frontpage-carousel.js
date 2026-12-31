@@ -205,7 +205,7 @@
 			const isInitiallyVisible = copyIndex === 1 && baseIndex < cardsPerView;
 
 			const card = document.createElement('a');
-			card.href = '/showcase#' + game.id;
+			card.href = config.showcaseUrl + '#' + game.id;
 			card.className = 'frontpage-showcase-card game-banner-link';
 			card.draggable = false;
 			card.dataset.gameId = game.id;
@@ -259,7 +259,9 @@
 
 			const meta = document.createElement('span');
 			meta.className = 'frontpage-showcase-card-meta';
-			meta.textContent = game.developer ? 'By ' + game.developer : 'Made with Defold';
+			meta.textContent = game.developer
+				? config.labels.developer.replace('%name%', () => game.developer)
+				: config.labels.made_with;
 
 			copy.appendChild(title);
 			copy.appendChild(meta);
@@ -441,7 +443,7 @@
 				const dot = document.createElement('button');
 				dot.type = 'button';
 				dot.className = 'game-carousel-dot';
-				dot.setAttribute('aria-label', 'Show game set ' + (index + 1));
+				dot.setAttribute('aria-label', config.labels.show_set.replace('%number%', index + 1));
 				dot.addEventListener('click', function() {
 					scrollToDot(index);
 					resumeAutoplay(false);

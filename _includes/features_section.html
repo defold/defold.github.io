@@ -1,28 +1,24 @@
+{%- assign features = page.t.home.features -%}
 <div class="section dark page-dark-section gradient-background-top-dark features-section">
 	<div class="container">
 		<div class="row feature-row-spaced">
 			<div class="column one-half">
 				<h2 id="no-setup" class="feature-heading">
 					<img class="feature-heading-icon" src="/images/icons/community-games-on-dark.svg" alt="" aria-hidden="true" loading="lazy" decoding="async"/>
-					All you need is Defold
+					{{ features.overview.heading }}
 				</h2>
-				<p>Defold is a modern, powerful and production ready all-in-one game engine ecosystem for truly cross-platform game development with an incredibly small engine footprint.</p>
+				<p>{{ features.overview.intro }}</p>
 				<div class="twocolumnlist">
 					<ul class="checkmark">
-						<li>A turn-key solution with all the building blocks you need</li>
-						<li>No setup, no registration, just download and start creating</li>
-						<li>Write game logic using Lua, enhance it with native extensions</li>
-						<li>Make 2D and 3D games and ship them to all platforms</li>
-						<li>Free forever & source available under a developer-friendly license</li>
-						<li>Small engine size, with Live Update support out of the box</li>
-						<li>Hot Reload, fast builds, profiler and debugger for quick workflow</li>
-						<li>Customize both engine and editor however you like</li>
+						{%- for point in features.overview.points -%}
+						<li>{{ point }}</li>
+						{%- endfor -%}
 					</ul>
 				</div>
 			</div>
 			<div class="column one-half">
 				{%- assign editor_image_srcset = site.data.responsive_images["/images/editor/nosetup-editor.webp"] -%}
-				{%- include webp_picture.html src="/images/editor/nosetup-editor.webp" srcset=editor_image_srcset sizes="(max-width: 399px) calc(100vw - 40px), (max-width: 799px) 85vw, (max-width: 1199px) 38.4vw, 461px" width=779 height=538 alt="Bring me Cakes by PotatoJam" class="slideinright features-section-image" loading="lazy" -%}
+				{%- include webp_picture.html src="/images/editor/nosetup-editor.webp" srcset=editor_image_srcset sizes="(max-width: 399px) calc(100vw - 40px), (max-width: 799px) 85vw, (max-width: 1199px) 38.4vw, 461px" width=779 height=538 alt=features.overview.image_alt class="slideinright features-section-image" loading="lazy" -%}
 			</div>
 		</div>
 		<div class="row feature-row-spaced">
@@ -34,9 +30,9 @@
 			<div class="columns six">
 				<h2 id="cross-platform" class="feature-heading">
 					<img class="feature-heading-icon" src="/images/icons/ic-64-ship-blue.svg" alt="" aria-hidden="true" loading="lazy" decoding="async"/>
-					Ship everywhere easily
+					{{ features.platforms.heading }}
 				</h2>
-				<p>Using just one code base, and without the need for external tools, Defold lets you publish your game to all of the major platforms:</p>
+				<p>{{ features.platforms.intro }}</p>
 				<div class="twocolumnlist">
 					<ul class="checkmark">
 						<li>Xbox</li>
@@ -60,43 +56,35 @@
 			<div class="column one-half">
 				<h2 id="no-setup" class="feature-heading">
 					<img class="feature-heading-icon" src="/images/icons/ic-no-setup.svg" alt="" aria-hidden="true" loading="lazy" decoding="async"/>
-					No setup
+					{{ features.editor.heading }}
 				</h2>
-				<p>Defold comes fully featured out of the box, with all the tools needed to build your games. There is nothing to set up or configure, and no registration is required — just download the editor. It has everything you need, including:</p>
+				<p>{{ features.editor.intro }}</p>
 				<div class="twocolumnlist">
 					<ul class="checkmark">
-						<li>Visual Editor</li>
-						<li>Code Editor</li>
-						<li>Scene Editor</li>
-						<li>ParticleFX Editor</li>
-						<li>Tilemap Editor</li>
-						<li>Lua Scripts with built-in Debugger</li>
-						<li>Native Extensions support</li>
-						<li>Building tooling</li>
-						<li>2D &amp; 3D support</li>
+						{%- for point in features.editor.points -%}
+						<li>{{ point }}</li>
+						{%- endfor -%}
 					</ul>
 				</div>
 			</div>
 			<div class="column one-half">
-				{%- include webp_picture.html src="/images/editor/editor-screenshot-hero-right-dragosha.webp" alt="Isometric turn-based roguelike by Dragosha" class="slideinright features-section-image features-section-image-compact" loading="lazy" -%}
+				{%- include webp_picture.html src="/images/editor/editor-screenshot-hero-right-dragosha.webp" alt=features.editor.image_alt class="slideinright features-section-image features-section-image-compact" loading="lazy" -%}
 			</div>
 		</div>
 		<div class="row feature-row-spaced">
 			<div class="column one-half">
-				{%- include webp_picture.html src="/images/editor/editor-screenshot-hero-left-dragosha-3d.webp" alt="Star Jammer by Ben James" class="slideinleft features-section-image features-section-image-compact" loading="lazy" -%}
+				{%- include webp_picture.html src="/images/editor/editor-screenshot-hero-left-dragosha-3d.webp" alt=features.customization.image_alt class="slideinleft features-section-image features-section-image-compact" loading="lazy" -%}
 			</div>
 			<div class="column one-half">
 				<h2 id="custom-configuration" class="feature-heading">
 					<img class="feature-heading-icon" src="/images/icons/ic-git-blue.svg" alt="" aria-hidden="true" loading="lazy" decoding="async"/>
-					Customize it as you like
+					{{ features.customization.heading }}
 				</h2>
 				<ul class="checkmark">
-					<li>Add new functionality from the <a href="/assets">Asset Portal</a>.</li>
-					<li>Write your own native code to extend the engine.</li>
-					<li>Setup your own local build environment.</li>
-					<li>Customize your workflow with Editor Scripts and UI.</li>
-					<li>Use the localized Editor (currently: EN, RU, ZH, PT).</li>
-					<li>Integrated with Atom, VS Code, Rive, Spine, TexturePacker or Tiled.</li>
+
+					{%- for point in features.customization.points -%}
+					<li>{{ point | localize_links: page }}</li>
+					{%- endfor -%}
 				</ul>
 			</div>
 		</div>
@@ -104,40 +92,40 @@
 			<div class="column one-half">
 				<h2 id="free-forever" class="feature-heading">
 					<img class="feature-heading-icon" src="/images/icons/ic-64-free.svg" alt="" aria-hidden="true" loading="lazy" decoding="async"/>
-					Free. Forever.
+					{{ features.free.heading }}
 				</h2>
 				<ul class="checkmark">
-					<li>No up-front cost.</li>
-					<li>No licensing cost.</li>
-					<li>No royalties.</li>
-					<li>No runtime fee. No any other fee.</li>
-					<li>Free forever. Thanks to <a href="/foundation">the objectives of the Defold Foundation</a>.</li>
+
+					{%- for point in features.free.points -%}
+					<li>{{ point | localize_links: page }}</li>
+					{%- endfor -%}
 				</ul>
 			</div>
 			<div class="column one-half">
-				{%- include webp_picture.html src="/images/editor/editor-screenshot-hero-right.webp" alt="Particle effects editor with live preview" class="slideinright features-section-image features-section-image-compact" loading="lazy" -%}
+				{%- include webp_picture.html src="/images/editor/editor-screenshot-hero-right.webp" alt=features.free.image_alt class="slideinright features-section-image features-section-image-compact" loading="lazy" -%}
 			</div>
 		</div>
 		<div class="row feature-row-spaced">
 			<div class="column one-half">
-				{%- include webp_picture.html src="/images/editor/editor-screenshot-duovikings.webp" alt="Duo Vikings by Flazm" class="slideinleft features-section-image features-section-image-compact" loading="lazy" -%}
+				{%- include webp_picture.html src="/images/editor/editor-screenshot-duovikings.webp" alt=features.production.image_alt class="slideinleft features-section-image features-section-image-compact" loading="lazy" -%}
 			</div>
 			<div class="column one-half">
 				<h2 id="production-ready" class="feature-heading">
 					<img class="feature-heading-icon" src="/images/icons/ic-64-performance-blue.svg" alt="" aria-hidden="true" loading="lazy" decoding="async"/>
-					Production ready
+					{{ features.production.heading }}
 				</h2>
 				<ul class="checkmark">
-					<li>Proven track record of <a href="/showcase">game releases</a> on desktop, consoles, web and mobile.</li>
-					<li>Integrations with analytics, app economy, game and platform services, and SDKs.</li>
-					<li>Actively developed, with a new release every month.</li>
-					<li>Technical <a href="/support">support contracts available</a> if needed.</li>
+
+
+					{%- for point in features.production.points -%}
+					<li>{{ point | localize_links: page }}</li>
+					{%- endfor -%}
 				</ul>
 			</div>
 		</div>
 		<div class="row center feature-cta-row">
 			<div class="columns twelve">
-				{% include primary_button.html link="/product" text="SEE THE FULL OVERVIEW" %}
+				{% include primary_button.html link="/product" text=features.more %}
 			</div>
 		</div>
 	</div>

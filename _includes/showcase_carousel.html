@@ -5,7 +5,9 @@
 {%- assign carousel_max_games = include.max_games | default: 8 -%}
 {%- assign rendered_initial_count = 0 -%}
 {%- assign rendered_initial_ids = "|" -%}
-{%- assign carousel_label = include.label | default: "Made with Defold" -%}
+{%- assign carousel_text = page.t.home.carousel -%}
+{%- assign carousel_label = include.label | default: carousel_text.made_with -%}
+{%- assign showcase_url = "/showcase" | localize_url: page -%}
 {%- assign carousel_action_link = include.action_link -%}
 {%- assign carousel_action_text = include.action_text -%}
 {%- assign carousel_source_location = include.source_location | default: "frontpage_hero" -%}
@@ -21,7 +23,7 @@
 		</div>
 		{%- endif -%}
 	</div>
-	<div id="frontpage-showcase-carousel" class="frontpage-showcase-carousel {% if include.carousel_class %}{{ include.carousel_class }}{% else %}frontpage-hero-carousel{% endif %} game" aria-label="{{ include.aria_label | default: 'Showcase games carousel' }}">
+	<div id="frontpage-showcase-carousel" class="frontpage-showcase-carousel {% if include.carousel_class %}{{ include.carousel_class }}{% else %}frontpage-hero-carousel{% endif %} game" aria-label="{{ include.aria_label | default: carousel_text.label | escape }}">
 		<div class="frontpage-showcase-viewport">
 			<div class="frontpage-showcase-track">
 				<div class="frontpage-showcase-page">
@@ -35,7 +37,7 @@
 									{%- assign game_image_path = "/images/games/" | append: game_image_src -%}
 									{%- assign game_image_loading = "eager" -%}
 									{%- assign game_image_fetchpriority = "high" -%}
-									<a href="/showcase#{{ game.id }}" class="frontpage-showcase-card game-banner-link" data-game-id="{{ game.id }}" aria-label="{{ game.name }}">
+									<a href="{{ showcase_url }}#{{ game.id }}" class="frontpage-showcase-card game-banner-link" data-game-id="{{ game.id }}" aria-label="{{ game.name }}">
 										<span class="frontpage-showcase-card-media">
 											{% if game_image_src and game_image_src != "" %}
 											{%- assign game_image_srcset = site.data.responsive_images[game_image_path] -%}
@@ -44,7 +46,7 @@
 										</span>
 										<span class="frontpage-showcase-card-copy">
 											<span class="frontpage-showcase-card-title">{{ game.name }}</span>
-											<span class="frontpage-showcase-card-meta">By {{ game.developer }}</span>
+											<span class="frontpage-showcase-card-meta">{{ carousel_text.developer | replace: '%name%', game.developer | escape }}</span>
 										</span>
 									</a>
 									{%- assign rendered_initial_count = rendered_initial_count | plus: 1 -%}
@@ -59,7 +61,7 @@
 							{%- assign game_image_path = "/images/games/" | append: game_image_src -%}
 							{%- assign game_image_loading = "eager" -%}
 							{%- assign game_image_fetchpriority = "high" -%}
-							<a href="/showcase#{{ game.id }}" class="frontpage-showcase-card game-banner-link" data-game-id="{{ game.id }}" aria-label="{{ game.name }}">
+							<a href="{{ showcase_url }}#{{ game.id }}" class="frontpage-showcase-card game-banner-link" data-game-id="{{ game.id }}" aria-label="{{ game.name }}">
 								<span class="frontpage-showcase-card-media">
 									{% if game_image_src and game_image_src != "" %}
 									{%- assign game_image_srcset = site.data.responsive_images[game_image_path] -%}
@@ -68,7 +70,7 @@
 								</span>
 								<span class="frontpage-showcase-card-copy">
 									<span class="frontpage-showcase-card-title">{{ game.name }}</span>
-									<span class="frontpage-showcase-card-meta">By {{ game.developer }}</span>
+									<span class="frontpage-showcase-card-meta">{{ carousel_text.developer | replace: '%name%', game.developer | escape }}</span>
 								</span>
 							</a>
 						{%- endfor -%}
@@ -76,7 +78,7 @@
 				</div>
 			</div>
 		</div>
-		<div id="game-carousel-dots" class="game-carousel-dots frontpage-showcase-dots" aria-label="Game carousel pagination"></div>
+		<div id="game-carousel-dots" class="game-carousel-dots frontpage-showcase-dots" aria-label="{{ carousel_text.pagination | escape }}"></div>
 	</div>
 </div>
 
@@ -139,6 +141,8 @@
 		{%- endfor -%}
 	];
 	window.frontpageCarouselConfig = {
+		showcaseUrl: {{ showcase_url | jsonify }},
+		labels: {{ carousel_text | jsonify }},
 		maxGames: {{ carousel_max_games }},
 		gamesAlreadyOrdered: true,
 		scrollSpeedPxPerSec: {{ include.scroll_speed | default: 18.8 }},

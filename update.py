@@ -300,7 +300,7 @@ def replace_frontmatter(filename, d):
 
 def append_frontmatter(filename, d):
     s = read_as_string(filename)
-    if s.startswith("---"):
+    if s.lstrip("\r\n").startswith("---"):
         parts = s.split("---", maxsplit = 2)
         d.update(yaml.safe_load(parts[1]))
         content = parts[2].strip()

@@ -2,35 +2,25 @@
 layout: page_with_learnnav
 ---
 
-{%- assign page_locale = page.locale | default: "en" -%}
-{%- assign locale_info = site.data.localeindex | where: "locale", page_locale | first -%}
-<div class="pagefind-hidden-meta" data-pagefind-filter="section">FAQ</div>
-<div class="pagefind-hidden-meta" data-pagefind-meta="section">FAQ</div>
+<div class="pagefind-hidden-meta" data-pagefind-filter="{{ page.t.search.section | escape }}">{{ page.t.docs.faq }}</div>
+<div class="pagefind-hidden-meta" data-pagefind-meta="section">{{ page.t.docs.faq }}</div>
 <div class="section lightest dark:dark">
 	<div class="container">
 		<div class="row">
 			<div class="columns ten faq content-flow" data-pagefind-body>
-				{%- if page_locale != "en" -%}
-				{%- capture urlprefix -%}/{{ locale_info.urlprefix }}/{%- endcapture -%}
-				<p><a href="{{ page.url | replace: urlprefix, "/" }}">Read this FAQ in English</a></p>
-				{%- endif -%}
-				{% include anchor_headings.html html=content anchorClass="anchor-link" %}
+				{% include learn_detail_notice.html %}
+				{%- assign localized_content = content | localize_links: page -%}
+				{% include anchor_headings.html html=localized_content anchorClass="anchor-link" %}
 			</div>
 			<div class="columns two">
-				{%- if site.data.localeindex.size > 1 -%}
+				{%- if page.alternates -%}
 				<input class="toggle" type="checkbox" checked/>
-				<label class="togglelabel">Languages</label>
+				<label class="togglelabel">{{ page.t.docs.languages }}</label>
 				<ul class="nobullet">
-				{%- for l in site.data.localeindex -%}
-					{%- if l.active -%}
+				{%- for language in page.alternates -%}
 					<li class="learn-detail-list-item">
-						{%- if l.locale == "en" -%}
-							<a class="learn-detail-list-link" href='/faq/faq'>{{ l.name }}</a>
-						{%- else -%}
-							<a class="learn-detail-list-link" href='/{{ l.locale }}/faq/faq'>{{ l.name }}</a>
-						{%- endif -%}
+						<a class="learn-detail-list-link" href="{{ language.url | escape }}" lang="{{ language.lang }}" hreflang="{{ language.lang }}"{% if language.locale == page.locale %} aria-current="page"{% endif %}>{{ language.name | escape }}</a>
 					</li>
-					{%- endif -%}
 				{%- endfor -%}
 				</ul>
 				{%- endif -%}

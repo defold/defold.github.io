@@ -2,8 +2,7 @@
 layout: base
 ---
 <div id="page">
-	{% include topnav.html style=page.nav %}
-	{% include learnnav.html showmenu=true theme="dark" %}
+	{% include topnav.html style=page.nav learn=true %}
 
 	<div id="pagecontent" {%- if page.background.size > 0 -%} style='background-image: url("{{ page.background }}");' {%- endif -%}>
 	{% include alerts.html %}

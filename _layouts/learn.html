@@ -4,48 +4,48 @@ title: Learn
 ---
 
 {%- capture page_hero_copy -%}
-<p>New to Defold? Switching from another engine? Or returning after a break? This is a great place for you to start! Pick your learning path from our curated list of written manuals, tutorials, courses, examples, videos or other tracks that match your next goal! Learn game development with Defold!</p>
+<p>{{ page.t.learn.hero.body }}</p>
 {%- endcapture -%}
 
 {%- capture page_hero_panel -%}
-<img class="page-hero-graphic" src="/images/icons/community-games-on-dark.svg" alt="Defold learning resources graphic" loading="eager" fetchpriority="high"/>
+<img class="page-hero-graphic" src="/images/icons/community-games-on-dark.svg" alt="{{ page.t.learn.hero.alt | escape }}" loading="eager" fetchpriority="high"/>
 {%- endcapture -%}
 
 {%- capture page_hero_actions -%}
-{% include primary_button.html link="/manuals" target="_blank" text="Manuals" %}
-{% include secondary_button.html link="/tutorials" text="Tutorials" %}
+{% include primary_button.html link="/manuals" target="_blank" text=page.t.learn.manuals.heading %}
+{% include secondary_button.html link="/tutorials" text=page.t.learn.tutorials.heading %}
 {%- endcapture -%}
 
-{% include page_hub_hero.html hero_class="learn-hub-hero" title="Learning Hub" copy=page_hero_copy panel=page_hero_panel aria_label="Defold learning resources illustration" %}
+{% include page_hub_hero.html hero_class="learn-hub-hero" title=page.t.learn.hero.heading copy=page_hero_copy panel=page_hero_panel aria_label=page.t.learn.hero.label %}
 
 <div class="section dark gradient-background-bottom-dark learn-hub-content">
 	<div class="container">
 		<div class="row">
 			<div class="columns full page-section-heading">
-				<h3>First steps</h3>
-				<p>Get Defold onto your machine first, launch it, and jump straight into the guided routes - picking from whatever suits you best.</p>
+				<h3>{{ page.t.learn.steps.heading }}</h3>
+				<p>{{ page.t.learn.steps.body }}</p>
 			</div>
 		</div>
 		<div class="row">
 			<div class="page-feature-grid page-grid-three page-grid-flush learn-first-steps-grid">
-				<a class="page-feature-card page-feature-card-manuals learn-start-route-card learn-first-step-route-card" href="/download/">
+				<a class="page-feature-card page-feature-card-manuals learn-start-route-card learn-first-step-route-card" href="{{ '/download/' | localize_url: page }}">
 					<span class="page-feature-card-badge" aria-hidden="true">
 						<img src="/images/icons/icon-download.svg" alt="" loading="lazy" decoding="async">
 					</span>
 					<span class="page-feature-card-copy">
-						<span class="learn-first-step-pill">Step 1</span>
-						<h3>Download Defold</h3>
-						<p>Get Defold for your operating system. Click here to download Defold ↗</p>
+						<span class="learn-first-step-pill">{{ page.t.learn.steps.download_step }}</span>
+						<h3>{{ page.t.learn.steps.download }}</h3>
+						<p>{{ page.t.learn.steps.download_body }}</p>
 					</span>
 				</a>
-				<a class="page-feature-card page-feature-card-manuals learn-start-route-card learn-first-step-route-card" href="/manuals/install/">
+				<a class="page-feature-card page-feature-card-manuals learn-start-route-card learn-first-step-route-card" href="{{ '/manuals/install/' | localize_url: page }}">
 					<span class="page-feature-card-badge" aria-hidden="true">
 						<img src="/images/icons/ic-64-box.svg" alt="" loading="lazy" decoding="async">
 					</span>
 					<span class="page-feature-card-copy">
-						<span class="learn-first-step-pill">Step 2</span>
-						<h3>Install and launch</h3>
-						<p>Unzip and launch it - that's it! No extra setup. Click here to read the details ↗</p>
+						<span class="learn-first-step-pill">{{ page.t.learn.steps.install_step }}</span>
+						<h3>{{ page.t.learn.steps.install }}</h3>
+						<p>{{ page.t.learn.steps.install_body }}</p>
 					</span>
 				</a>
 				<a class="page-feature-card page-feature-card-manuals learn-start-route-card learn-first-step-route-card" href="#start-your-journey">
@@ -53,27 +53,28 @@ title: Learn
 						<img src="/images/icons/icons-learn-export_ic-learn-tutorials.svg" alt="" loading="lazy" decoding="async">
 					</span>
 					<span class="page-feature-card-copy">
-						<span class="learn-first-step-pill">Step 3</span>
-						<h3>Start your journey</h3>
-						<p>Start from an empty template, built-in tutorials or pick a learning resource below.</p>
+						<span class="learn-first-step-pill">{{ page.t.learn.steps.start_step }}</span>
+						<h3>{{ page.t.learn.steps.start }}</h3>
+						<p>{{ page.t.learn.steps.start_body }}</p>
 					</span>
 				</a>
 			</div>
 		</div>
 		<div class="row">
 			<div class="columns full page-section-heading" id="start-your-journey">
-				<h3>Introduction</h3>
-				<p>Choose your path. If you are unsure where to start, open the first introductory manual and come back later for a more specific track.</p>
+				<h3>{{ page.t.learn.intro.heading }}</h3>
+				<p>{{ page.t.learn.intro.body }}</p>
 			</div>
 		</div>
 		<div class="row">
 			<div class="page-feature-grid page-grid-flush learn-start-route-grid">
-				{% include page_feature_card.html title="New to gamedev?" body="Start with an introduction to Defold, and then create your first project by following a selected step-by-step tutorial." link="/manuals/introduction/" icon="/images/icons/ic-32-fire.svg" card_class="page-feature-card-manuals learn-start-route-card learn-start-route-card-primary" %}
-				{% include page_feature_card.html title="Coming from Unity?" body="We've prepared a special guide for quick migration for Unity developers." link="/manuals/unity/" icon="/images/icons/ic-32-shuffle.svg" card_class="page-feature-card-manuals learn-start-route-card" %}
-				{% include page_feature_card.html title="Coming from Godot?" body="Learn how familiar Godot concepts translate to Defold, from scenes and nodes to scripts and workflows." link="/manuals/godot/" icon="/images/icons/ic-32-shuffle.svg" card_class="page-feature-card-manuals learn-start-route-card" %}
+				{% include page_feature_card.html title=page.t.learn.intro.beginner body=page.t.learn.intro.beginner_body link="/manuals/introduction/" icon="/images/icons/ic-32-fire.svg" card_class="page-feature-card-manuals learn-start-route-card learn-start-route-card-primary" %}
+				{% include page_feature_card.html title=page.t.learn.intro.unity body=page.t.learn.intro.unity_body link="/manuals/unity/" icon="/images/icons/ic-32-shuffle.svg" card_class="page-feature-card-manuals learn-start-route-card" %}
+				{% include page_feature_card.html title=page.t.learn.intro.godot body=page.t.learn.intro.godot_body link="/manuals/godot/" icon="/images/icons/ic-32-shuffle.svg" card_class="page-feature-card-manuals learn-start-route-card" %}
 			</div>
 		</div>
-		<!--div class="row">
+		{% comment %}
+		<div class="row">
 			<div class="columns full">
 				<details class="learn-secondary-starts">
 					<summary>More starting points</summary>
@@ -85,7 +86,8 @@ title: Learn
 					</div>
 				</details>
 			</div>
-		</div-->
+		</div>
+		{% endcomment %}
 	</div>
 
 	{%- comment -%}Uncomment the next line to show the pathfinder section.{%- endcomment -%}
@@ -94,27 +96,27 @@ title: Learn
 	<div class="container">
 		<div class="row">
 			<div class="columns full page-section-heading">
-				<h3>Manuals</h3>
-				<p>Continue here when you want the editor workflow and Defold mental model explained more directly, without starting from another full project.</p>
+				<h3>{{ page.t.learn.manuals.heading }}</h3>
+				<p>{{ page.t.learn.manuals.body }}</p>
 			</div>
 		</div>
 		<div class="row">
 			<div class="page-feature-grid">
-				{% include page_feature_card.html title="Editor overview" body="Get to know the editor layout, panes, welcome screen and learn how to use it conveniently." link="/manuals/editor/" icon="/images/icons/visual.svg" card_class="page-feature-card-manuals" %}
-				{% include page_feature_card.html title="Creating a project" body="Create a project from an empty setup, template, tutorial, or sample and choose the right first starting point." link="/manuals/project-setup/" icon="/images/icons/icons-learn-export_ic-learn-tutorials.svg" card_class="page-feature-card-manuals" %}
-				{% include page_feature_card.html title="Getting Help" body="Find support options, community resources, and tips on where to get your Defold questions answered quickly." link="/manuals/getting-help/" icon="/images/icons/icons-learn-export_ic-learn-forum.svg" card_class="page-feature-card-manuals" %}
+				{% include page_feature_card.html title=page.t.learn.manuals.editor body=page.t.learn.manuals.editor_body link="/manuals/editor/" icon="/images/icons/visual.svg" card_class="page-feature-card-manuals" %}
+				{% include page_feature_card.html title=page.t.learn.manuals.project body=page.t.learn.manuals.project_body link="/manuals/project-setup/" icon="/images/icons/icons-learn-export_ic-learn-tutorials.svg" card_class="page-feature-card-manuals" %}
+				{% include page_feature_card.html title=page.t.learn.manuals.help body=page.t.learn.manuals.help_body link="/manuals/getting-help/" icon="/images/icons/icons-learn-export_ic-learn-forum.svg" card_class="page-feature-card-manuals" %}
 			</div>
 		</div>
 		<div class="row">
 			<div class="page-feature-grid">
-				{% include page_feature_card.html title="Glossary" body="Look up and understand Defold-specific terminology and jargon explained in clear, practical language." link="/manuals/glossary/" icon="/images/icons/script.svg" card_class="page-feature-card-manuals" %}
-				{% include page_feature_card.html title="Building Blocks" body="Understand collections, game objects, components, and the core Defold mental model before your project grows." link="/manuals/building-blocks/" icon="/images/icons/icons-learn-export_ic-learn-lego.svg" card_class="page-feature-card-manuals" %}
-				{% include page_feature_card.html title="Components" body="Overview of Defold's main building blocks: collections, game objects, and components." link="/manuals/components/" icon="/images/icons/icons-learn-export_ic-learn-manuals.svg" card_class="page-feature-card-manuals" %}
+				{% include page_feature_card.html title=page.t.learn.manuals.glossary body=page.t.learn.manuals.glossary_body link="/manuals/glossary/" icon="/images/icons/script.svg" card_class="page-feature-card-manuals" %}
+				{% include page_feature_card.html title=page.t.learn.manuals.blocks body=page.t.learn.manuals.blocks_body link="/manuals/building-blocks/" icon="/images/icons/icons-learn-export_ic-learn-lego.svg" card_class="page-feature-card-manuals" %}
+				{% include page_feature_card.html title=page.t.learn.manuals.components body=page.t.learn.manuals.components_body link="/manuals/components/" icon="/images/icons/icons-learn-export_ic-learn-manuals.svg" card_class="page-feature-card-manuals" %}
 			</div>
 		</div>
 		<div class="row">
 			<div class="center">
-				{%- include primary_button.html text="More manuals" link="/manuals" -%}
+				{%- include primary_button.html text=page.t.learn.manuals.more link="/manuals" -%}
 			</div>
 		</div>
 	</div>
@@ -122,8 +124,8 @@ title: Learn
 	<div class="container">
 		<div class="row">
 			<div class="columns full page-section-heading">
-				<h3>Tutorials</h3>
-				<p>After the quick-start, continue with these guided tutorials. Those can be run directly from the editor.</p>
+				<h3>{{ page.t.learn.tutorials.heading }}</h3>
+				<p>{{ page.t.learn.tutorials.body }}</p>
 			</div>
 		</div>
 		<div class="row">
@@ -132,19 +134,14 @@ title: Learn
 				{%- for tutorial_path in featured_tutorial_paths -%}
 					{%- assign tutorial = site.data.learnindex.navigation.tutorials | where: "path", tutorial_path | first -%}
 					{%- if tutorial -%}
-						{%- assign image = tutorial.image | default: "/images/icons/icons-learn-export_ic-learn-tutorials.svg" -%}
-						{%- assign tutorial_slug = tutorial.path | split: "/" | last -%}
-						{%- assign tutorial_page_path = "tutorials/" | append: tutorial_slug | append: ".md" -%}
-						{%- assign tutorial_page = site.pages | where: "path", tutorial_page_path | first -%}
-						{%- assign difficulty = tutorial_page.difficulty | default: tutorial.difficulty -%}
-						{% include learn_card.html title=tutorial.name description=tutorial.description link=tutorial.path image=image author=tutorial.author difficulty=difficulty tags=tutorial.tags %}
+						{% include learn_hub_card.html kind="tutorials" item=tutorial description_limit=0 %}
 					{%- endif -%}
 				{%- endfor -%}
 			</div>
 		</div>
 		<div class="row">
 			<div class="center">
-				{%- include primary_button.html text="More tutorials" link="/tutorials" -%}
+				{%- include primary_button.html text=page.t.learn.tutorials.more link="/tutorials" -%}
 			</div>
 		</div>
 	</div>
@@ -152,8 +149,8 @@ title: Learn
 	<div class="container">
 		<div class="row">
 			<div class="columns full page-section-heading">
-				<h3>Videos</h3>
-				<p>Use videos if you learn best by watching, but keep the matching tutorial or manual pages nearby for follow-up depth and exact steps.</p>
+				<h3>{{ page.t.learn.videos.heading }}</h3>
+				<p>{{ page.t.learn.videos.body }}</p>
 			</div>
 		</div>
 		<div class="page-feature-grid page-grid-auto-fill">
@@ -161,13 +158,14 @@ title: Learn
 			{%- for video_path in featured_video_paths -%}
 				{%- assign video = site.data.learnindex.navigation.videos | where: "path", video_path | first -%}
 				{%- if video -%}
-					{% include learn_video_card.html title=video.name description=video.description embed=video.embed link=video.path author=video.author target="_blank" %}
+					{%- assign video_description = page.t.learn.videos.summaries[video.name] | default: video.description -%}
+					{% include learn_video_card.html title=video.name description=video_description embed=video.embed link=video.path author=video.author target="_blank" %}
 				{%- endif -%}
 			{%- endfor -%}
 		</div>
 		<div class="row">
 			<div class="center">
-				{%- include primary_button.html text="More videos" link="/videos" -%}
+				{%- include primary_button.html text=page.t.learn.videos.more link="/videos" -%}
 			</div>
 		</div>
 	</div>
@@ -175,8 +173,8 @@ title: Learn
 	<div class="container">
 		<div class="row">
 			<div class="columns full page-section-heading">
-				<h3>Courses</h3>
-				<p>Choose a course when you want a more structured learning sequence with less self-navigation between resources.</p>
+				<h3>{{ page.t.learn.courses.heading }}</h3>
+				<p>{{ page.t.learn.courses.body }}</p>
 			</div>
 		</div>
 		<div class="page-feature-grid">
@@ -185,13 +183,14 @@ title: Learn
 				{%- assign course = site.data.learnindex.navigation.courses | where: "path", course_path | first -%}
 				{%- if course -%}
 					{%- assign image = course.image | default: "/images/icons/icons-learn-export_ic-learn-toolbox.svg" -%}
-					{% include learn_card.html title=course.name description=course.description link=course.path image=image author=course.author tags=course.tags %}
+					{%- assign course_description = page.t.learn.courses.summaries[course.name] | default: course.description -%}
+					{% include learn_card.html title=course.name description=course_description link=course.path image=image author=course.author tags=course.tags %}
 				{%- endif -%}
 			{%- endfor -%}
 		</div>
 		<div class="row">
 			<div class="center">
-				{%- include primary_button.html text="More courses" link="/courses" -%}
+				{%- include primary_button.html text=page.t.learn.courses.more link="/courses" -%}
 			</div>
 		</div>
 	</div>
@@ -199,27 +198,27 @@ title: Learn
 	<div class="container">
 		<div class="row">
 			<div class="columns full page-section-heading">
-				<h3>Examples, reference, and FAQ</h3>
-				<p>Use these after your first tutorial when you need code patterns, exact API details, or answers to a specific problem.</p>
+				<h3>{{ page.t.learn.resources.heading }}</h3>
+				<p>{{ page.t.learn.resources.body }}</p>
 			</div>
 		</div>
 		<div class="page-feature-grid">
-			{% include page_feature_card.html title="Examples" body="A selection of code samples and examples to study, recreate and use in your games." link="/examples" icon="/images/icons/ic-64-2d3d.svg" card_class="page-feature-card-examples" %}
-			{% include page_feature_card.html title="API Reference" body="Reference documentation for Defold Lua APIs and C++ extension APIs when you need exact definitions." link="/ref/overview_defoldlua" icon="/images/icons/icons-learn-export_ic-learn-apiref.svg" card_class="page-feature-card-reference" %}
-			{% include page_feature_card.html title="FAQ" body="Answers to common questions and recurring problems when you need a quick resolution." link="/faq/faq" icon="/images/icons/icons-learn-export_ic-learn-faq.svg" card_class="page-feature-card-faq" %}
+			{% include page_feature_card.html title=page.t.learn.resources.examples body=page.t.learn.resources.examples_body link="/examples" icon="/images/icons/ic-64-2d3d.svg" card_class="page-feature-card-examples" %}
+			{% include page_feature_card.html title=page.t.learn.resources.api body=page.t.learn.resources.api_body link="/ref/overview_defoldlua" icon="/images/icons/icons-learn-export_ic-learn-apiref.svg" card_class="page-feature-card-reference" %}
+			{% include page_feature_card.html title=page.t.learn.resources.faq body=page.t.learn.resources.faq_body link="/faq/faq" icon="/images/icons/icons-learn-export_ic-learn-faq.svg" card_class="page-feature-card-faq" %}
 		</div>
 		<div class="page-text-panel page-surface-panel">
-			<h3>Community example collections</h3>
-			<p>Browse many different open-source examples, games, projects and resources from the Defold team members and from the Defold community.</p>
+			<h3>{{ page.t.learn.collections.heading }}</h3>
+			<p>{{ page.t.learn.collections.body }}</p>
 			<div class="page-button-grid page-grid-four">
-				<a class="button secondary" href="http://britzl.github.io/publicexamples/" target="_blank" rel="noopener">Björn's examples ↗</a>
-				<a class="button secondary" href="https://github.com/benjames-171/defold-games" target="_blank" rel="noopener">Ben's games ↗</a>
-				<a class="button secondary" href="https://github.com/JCash/defoldexamples" target="_blank" rel="noopener">Mathias's examples ↗</a>
-				<a class="button secondary" href="https://github.com/Jhonnyg/my-public-defold-examples" target="_blank" rel="noopener">Jhonny's examples ↗</a>
-				<a class="button secondary" href="https://forum.defold.com/t/free-source-codes-of-my-games-on-defold/79158" target="_blank" rel="noopener">Taras's games ↗</a>
-				<a class="button secondary" href="https://github.com/paweljarosz/" target="_blank" rel="noopener">Paweł's projects ↗</a>
-				<a class="button secondary" href="https://github.com/astrochili/awesome-defold" target="_blank" rel="noopener">Roman's Awesome Defold ↗</a>
-				<a class="button secondary" href="https://github.com/FlexYourBrain" target="_blank" rel="noopener">Agustin's Samples ↗</a>
+				<a class="button secondary" href="http://britzl.github.io/publicexamples/" target="_blank" rel="noopener">{{ page.t.learn.collections.bjorn }}</a>
+				<a class="button secondary" href="https://github.com/benjames-171/defold-games" target="_blank" rel="noopener">{{ page.t.learn.collections.ben }}</a>
+				<a class="button secondary" href="https://github.com/JCash/defoldexamples" target="_blank" rel="noopener">{{ page.t.learn.collections.mathias }}</a>
+				<a class="button secondary" href="https://github.com/Jhonnyg/my-public-defold-examples" target="_blank" rel="noopener">{{ page.t.learn.collections.jhonny }}</a>
+				<a class="button secondary" href="https://forum.defold.com/t/free-source-codes-of-my-games-on-defold/79158" target="_blank" rel="noopener">{{ page.t.learn.collections.taras }}</a>
+				<a class="button secondary" href="https://github.com/paweljarosz/" target="_blank" rel="noopener">{{ page.t.learn.collections.pawel }}</a>
+				<a class="button secondary" href="https://github.com/astrochili/awesome-defold" target="_blank" rel="noopener">{{ page.t.learn.collections.roman }}</a>
+				<a class="button secondary" href="https://github.com/FlexYourBrain" target="_blank" rel="noopener">{{ page.t.learn.collections.agustin }}</a>
 			</div>
 		</div>
 	</div>
@@ -227,14 +226,14 @@ title: Learn
 	<div class="container">
 		<div class="row">
 			<div class="columns full page-section-heading">
-				<h3>Community</h3>
-				<p>If you get stuck, want feedback, or want to learn from other teams using Defold, start with the community channels here.</p>
+				<h3>{{ page.t.learn.community.heading }}</h3>
+				<p>{{ page.t.learn.community.body }}</p>
 			</div>
 		</div>
 		<div class="page-feature-grid">
-			{% include page_feature_card.html title="Forum" body="Talk to the Defold team and community when you need help or want to discuss. ↗" link="//forum.defold.com" icon="/images/icons/icons-learn-export_ic-learn-forum.svg" card_class="page-feature-card-forum" %}
-			{% include page_feature_card.html title="Discord" body="Join the chat server for faster back-and-forth with other Defold users." link="/discord" icon="/images/icons/icon-discord.svg" card_class="page-feature-card-discord" %}
-			{% include page_feature_card.html title="Reddit" body="Share your work, learn from other projects, and browse Defold discussions. ↗" link="https://www.reddit.com/r/defold/" icon="/images/icons/icon-reddit.svg" card_class="page-feature-card-reddit" target="_blank" %}
+			{% include page_feature_card.html title=page.t.learn.community.forum body=page.t.learn.community.forum_body link="//forum.defold.com" icon="/images/icons/icons-learn-export_ic-learn-forum.svg" card_class="page-feature-card-forum" %}
+			{% include page_feature_card.html title=page.t.learn.community.discord body=page.t.learn.community.discord_body link="/discord" icon="/images/icons/icon-discord.svg" card_class="page-feature-card-discord" %}
+			{% include page_feature_card.html title=page.t.learn.community.reddit body=page.t.learn.community.reddit_body link="https://www.reddit.com/r/defold/" icon="/images/icons/icon-reddit.svg" card_class="page-feature-card-reddit" target="_blank" %}
 		</div>
 	</div>
 </div>

@@ -1,18 +1,14 @@
 ---
+brief: 本手册描述了如何在 Linux 上构建和运行 Defold 应用程序
 github: https://github.com/defold/doc
 layout: manual
 locale: zh
+title: Linux平台Defold开发
 toc:
 - Linux 开发
 - anchor: graphics-backends
   title: 图形后端
 - FAQ
----
-
-
----
-title: Linux平台Defold开发
-brief: 本手册描述了如何在 Linux 上构建和运行 Defold 应用程序
 ---
 
 # Linux 开发

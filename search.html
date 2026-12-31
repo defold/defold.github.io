@@ -1,5 +1,6 @@
 ---
 layout: page_with_learnnav
+i18n: search
 title: Defold Search Results
 stylesheets:
   - search
@@ -12,9 +13,13 @@ stylesheets:
 	<div class="container">
 		<div class="row">
 			<div class="columns twelve">
-				<h3>Results</h3>
+				<h3>{{ page.t.search.results | escape }}</h3>
+				{%- if page.lang != "en" -%}
+				<p><a href="/search/" hreflang="en" id="search-english">{{ page.t.search.english | escape }}</a></p>
+				{%- endif -%}
 				{% include pagefind_channel_filter.html id="search" hidden=true %}
-				<div id="pagefind-search"></div>
+				<div id="pagefind-search" data-section="{{ page.t.search.section | escape }}"
+					{% if page.t.search.pagefind %}data-pagefind-translations="{{ page.t.search.pagefind | jsonify | escape }}"{% endif %}></div>
 			</div>
 		</div>
 	</div>

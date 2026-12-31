@@ -54,7 +54,7 @@ layout: base
 
 	<div id="pagecontent">
 		<div class="apimenu sidemenu dark:dark">
-			<p><a href="/learn"><img class="logo-hor-classic-160" src="/images/logo/defold/logo_with_text/logo-hor-classic-dark-160.png" alt="Defold Learn logo" loading="lazy" decoding="async"/></a></p>
+			<p><a href="/learn" data-nav-link><img class="logo-hor-classic-160" src="/images/logo/defold/logo_with_text/logo-hor-classic-dark-160.png" alt="Defold Learn logo" loading="lazy" decoding="async"/></a></p>
 			<form action="/search" class="api-search-form pagefind-nav-search" data-pagefind-nav-search data-pagefind-search-instance="api-search-desktop" data-pagefind-fixed-panel data-pagefind-ignore role="search">
 				{% include catalog_search_field.html id="api-search-desktop" name="q" wrapper_class="learnnav-search-field" data_attribute_name="data-pagefind-nav-search-input" placeholder="Search..." aria_label="Search the API reference" %}
 				<div id="api-search-desktop-results" class="pagefind-nav-results-panel pagefind-nav-results-panel-left" data-pagefind-nav-search-panel hidden>
@@ -122,7 +122,7 @@ layout: base
 		<div class="apicontent lightest dark:dark" data-pagefind-body data-pagefind-weight="{{ api_search_weight }}">
 			<div class="dropdownmenu">
 				<p>
-					<a href="/learn"><img src="/images/logo/defold/logo_with_text/logo-hor-classic-dark-160.png" alt="Defold Learn logo" loading="lazy" decoding="async"/></a>
+					<a href="/learn" data-nav-link><img src="/images/logo/defold/logo_with_text/logo-hor-classic-dark-160.png" alt="Defold Learn logo" loading="lazy" decoding="async"/></a>
 				</p>
 				<form action="/search" class="api-search-form pagefind-nav-search" data-pagefind-nav-search data-pagefind-search-instance="api-search-mobile" data-pagefind-ignore role="search">
 					{% include catalog_search_field.html id="api-search-mobile" name="q" wrapper_class="learnnav-search-field" data_attribute_name="data-pagefind-nav-search-input" placeholder="Search..." aria_label="Search the API reference" %}
@@ -201,7 +201,7 @@ layout: base
 			{%- else -%}
 				{%- include api_c.html ref=ref -%}
 			{%- endif -%}
-			<button type="button" data-cookie-settings data-pagefind-ignore hidden>Cookie settings</button>
+			<button type="button" data-cookie-settings data-pagefind-ignore lang="{{ page.ui_lang }}" hidden>{{ page.t.nav.cookie_settings | escape }}</button>
 		</div>
 	</div>
 </div>

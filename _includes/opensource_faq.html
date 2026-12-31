@@ -1,19 +1,21 @@
+{%- assign questions = page.t.open.faq | default: site.data.opensourcefaq -%}
+{%- assign faq_contact = page.t.open.faq_contact | localize_links: page -%}
 <div class="section dark page-faq-section gradient-background-top-dark">
 	<div class="container">
 		<div class="page-section-heading">
-			<h2>Frequently Asked Questions</h2>
-			<p>Do you have a question that isn't answered here? Please <a href="/contact/#open-source">ask us</a> and we will do our best to answer!</p>
+			<h2>{{ page.t.open.faq_heading }}</h2>
+			<p>{{ faq_contact }}</p>
 		</div>
 		<div class="page-faq-grid">
-			{%- for question in site.data.opensourcefaq -%}
+			{%- for question in questions -%}
 				<article class="page-faq-card page-surface-panel">
 					<h3>{{ question.q }}</h3>
-					<p>{{ question.a }}</p>
+					<p>{{ question.a | localize_links: page }}</p>
 				</article>
 			{%- endfor -%}
 		</div>
 		<div class="page-faq-footer page-surface-panel">
-			<p>Do you have a question that isn't answered here? Please <a href="/contact/#open-source">ask us</a> and we will do our best to answer!</p>
+			<p>{{ faq_contact }}</p>
 		</div>
 	</div>
 </div>

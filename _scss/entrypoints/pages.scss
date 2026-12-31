@@ -389,7 +389,9 @@
 
 .product-hub-feature-stack {
 	display: grid;
+	grid-template-columns: minmax(0, 1fr);
 	gap: var(--page-feature-row-space);
+	overflow-wrap: anywhere;
 }
 
 .product-hub-feature-stack .feature-row-spaced,
@@ -541,6 +543,18 @@
 	width: min(100%, 240px);
 	height: auto;
 	filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.24));
+}
+
+@media (max-width: 640px) {
+	.product-why-panel .product-why-split,
+	.product-hub-section-heading-split,
+	.donate-hub-panel-header {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.product-why-panel {
+		padding: 2rem;
+	}
 }
 
 .why-hub-platforms {
