@@ -233,6 +233,12 @@
 	justify-content: center;
 }
 
+/* Name the macOS fallback for the confirmation checkmark so the first copy
+   doesn't trigger a system-wide glyph search during layout. */
+.asset-release-copy-button [data-copy-label] {
+	font-family: "Open Sans", "HelveticaNeue", "Helvetica Neue", Helvetica, Arial, "Lucida Grande", sans-serif;
+}
+
 .asset-release-copy-button-icon .octicon {
 	width: 18px;
 	height: 18px;

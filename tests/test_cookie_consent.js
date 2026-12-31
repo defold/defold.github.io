@@ -34,20 +34,28 @@ test('built pages have controls and no automatic analytics or external frames', 
 function element(choice) {
 	const target = new EventTarget();
 	target.dataset = { cookieChoice: choice };
+	target.style = { setProperty(name, value) { this[name] = value; } };
 	target.focus = target.setAttribute = () => {};
 	target.click = () => target.dispatchEvent(new Event('click'));
 	return target;
 }
 
-function loadPage(storage = new Map(), cookies = '', blockPrompt = false) {
+function loadPage(storage = new Map(), cookies = '', blockPrompt = false, suggestion = null) {
 	const window = new EventTarget();
 	const banner = element(), settings = element(), close = element();
+	const documentElement = element();
+	window.ResizeObserver = class {
+		constructor(callback) { this.callback = callback; }
+		observe(target) { target.resize = this.callback; }
+	};
 	const accept = element('accepted'), reject = element('rejected');
 	const statuses = ['accepted', 'rejected'].map(cookieStatus => ({ dataset: { cookieStatus } }));
 	const preloads = [], scripts = [], deleted = [];
 	const clock = { now };
 	const location = { hostname: 'www.defold.com', reloaded: false, reload() { this.reloaded = true; } };
 	const document = {
+		documentElement,
+		querySelector: selector => selector === '.language-suggestion' ? suggestion : null,
 		head: { appendChild: node => (node.tagName === 'link' ? preloads : scripts).push(node) },
 		createElement: tagName => ({ tagName }),
 		getElementById: () => banner,
@@ -64,13 +72,26 @@ function loadPage(storage = new Map(), cookies = '', blockPrompt = false) {
 	};
 	const context = vm.createContext({
 		window, document, location, localStorage, CustomEvent,
+		ResizeObserver: window.ResizeObserver,
 		Date: class extends Date { static now() { return clock.now; } },
 		setTimeout: () => {}, clearTimeout: () => {}
 	});
 	if (!blockPrompt) vm.runInContext(prompt, context);
 	vm.runInContext(preferences, context);
-	return { window, preloads, scripts, banner, settings, close, accept, reject, statuses, location, deleted, clock };
+	return { window, documentElement, preloads, scripts, banner, settings, close, accept, reject, statuses, location, deleted, clock };
 }
+
+test('banner resize updates scroll clearance with and without a language suggestion', () => {
+	for (const suggestion of [null, element()]) {
+		const { banner, documentElement } = loadPage(new Map(), '', false, suggestion);
+		for (const height of [190, 245, 0]) {
+			banner.offsetHeight = height;
+			banner.resize();
+			assert.equal(documentElement.style['--cookie-banner-height'], height + 'px');
+			if (suggestion) assert.equal(suggestion.style['--cookie-banner-height'], height + 'px');
+		}
+	}
+});
 
 test('only the localized status for the current choice is shown in settings', () => {
 	const page = loadPage();

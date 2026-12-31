@@ -11,8 +11,11 @@
 	// Reserve space for keyboard focus and the language suggestion while
 	// the banner is open. Its height varies with the language and viewport.
 	if (window.ResizeObserver) {
+		const suggestion = document.querySelector('.language-suggestion');
 		new ResizeObserver(function() {
-			document.documentElement.style.setProperty('--cookie-banner-height', banner.offsetHeight + 'px');
+			const height = banner.offsetHeight + 'px';
+			document.documentElement.style.setProperty('--cookie-banner-height', height);
+			if (suggestion) suggestion.style.setProperty('--cookie-banner-height', height);
 		}).observe(banner);
 	}
 
