@@ -160,6 +160,21 @@ class UpdateImportBoundaryTests(unittest.TestCase):
         self.assertNotIn("/images/games/", (ROOT / ".gitignore").read_text())
 
 
+class ExtensionApiImportTests(unittest.TestCase):
+    def test_examples_support_markdown_blocks_and_lists(self):
+        namespace = {}
+        for name in ("create_markdown", "parse_extension_parameters", "parse_script_api_members"):
+            exec(function_source(name), namespace)
+        code = '```lua\ngo.set("/gui#swap", "spine_scene", scene)\n```'
+        for examples in (code, [code], [{"desc": code}]):
+            member = {"name": "create", "type": "function", "examples": examples}
+            result = namespace["parse_script_api_members"]("resource", {"members": [member]})
+            html = result[0]["examples"]
+            self.assertIn("/gui#swap", html)
+            self.assertNotIn("<h1", html)
+            self.assertEqual(1, html.count("<pre>"))
+
+
 class GamesShowcaseImportTests(unittest.TestCase):
     def make_source(self, root: Path):
         source = root / "games-showcase-master"

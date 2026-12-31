@@ -182,14 +182,15 @@ Search results pages in every language use `noindex, follow` and stay out of the
 
 Sitemap `lastmod` values come only from an explicit `last_modified_at` front-matter date representing the last significant content update. Unknown update dates are omitted; publication dates and build timestamps are not substituted. The sitemap does not emit `priority` or `changefreq`.
 
+The [API metadata generator](_plugins/api_metadata.rb) reads the imported reference data at build time. It uses the API language, namespace and header to distinguish references with the same name. The engine version and channel apply to engine references and category overviews. Individual extension APIs have their own releases. Run `node --test tests/test_api_metadata.js` after a full build to check the published titles, descriptions and headings.
+
 ### Checking the Inter-app Communication API deployment
 
-The main build includes the IAC [manual](https://defold.com/extension-iac/) and [reference](https://defold.com/extension-iac/iac_api/). A separate GitHub Pages deployment from `defold/extension-iac` can take precedence over this entire path even when local tests pass.
+The main build serves the IAC [manual](https://defold.com/extension-iac/) and [reference](https://defold.com/extension-iac/iac_api/). Keep GitHub Pages disabled on `defold/extension-iac`. A separate deployment takes precedence over this path even when local tests pass.
 
-1. Before changing hosting, compare the project's published `docs/` tree with the main build. Confirm the manual, dependency archive, releases, images and any other downloads still work. Record the current Pages configuration for rollback.
-2. Run `node --test tests/test_api_links.js` against the built site. Deploy the main site first. Have the extension maintainer retire the separate project Pages deployment once coverage is confirmed. Leave the extension repository, releases and source documents in place.
-3. After the change propagates, run `CHECK_LIVE_IAC=1 node --test --test-name-pattern=IAC tests/test_api_links.js`. Check the manual, links, reference and symbol on production. Restore the previous project Pages configuration if an existing public resource stops working.
-4. Inspect the reference URL in Search Console and verify its selected canonical after recrawl. Once the live check passes, review any temporary IAC exclusion in the machine documentation generator.
+1. Run `node --test tests/test_api_links.js` against the built site.
+2. Run `CHECK_LIVE_IAC=1 node --test --test-name-pattern=IAC tests/test_api_links.js` to check the manual, links, reference and symbol on production.
+3. After a hosting change, inspect the reference URL in Search Console and verify its selected canonical after recrawl.
 
 ## Site localization
 

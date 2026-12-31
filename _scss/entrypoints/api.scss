@@ -129,6 +129,12 @@
 	container-type: inline-size;
 }
 
+/* Keep the original h2 dimensions for the native reference heading. */
+.apicontent .api-native-title {
+	font-size: 3.6rem;
+	line-height: 1.25;
+}
+
 @media (max-width: 800px) {
 	.apicontent  { margin-left: 0px; }
 

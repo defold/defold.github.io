@@ -5,6 +5,7 @@ require "jekyll"
 require "minitest/autorun"
 require "tmpdir"
 require "yaml"
+require_relative "../_plugins/api_metadata"
 require_relative "../_plugins/navigation"
 
 class PagefindApiChannelsTest < Minitest::Test
@@ -41,9 +42,11 @@ class PagefindApiChannelsTest < Minitest::Test
         { "branch" => branch, "type" => "Defold Lua", "api_language" => "Lua", "namespace" => "fixture",
           "filename" => "fixture-lua", "url" => "#{prefix}/fixture-lua", "name" => "Fixture" }
       end
+      refs << { "branch" => "beta", "type" => "Defold Lua", "api_language" => "Lua", "namespace" => "fixture.preview",
+                "filename" => "fixture.preview-lua", "url" => "/ref/beta/fixture.preview-lua", "name" => "Preview" }
       File.write(File.join(source, "_data", "refindex.yml"), refs.to_yaml)
       reference = {
-        "info" => { "api_language" => "Lua", "brief" => "Fixture API", "name" => "Fixture" },
+        "info" => { "api_language" => "Lua", "brief" => "Fixture API", "name" => "Fixture", "namespace" => "fixture" },
         "elements" => [{ "type" => "FUNCTION", "name" => "fixture.create", "parameters" => [],
                          "returnvalues" => [], "description" => "Create a fixture." }]
       }
@@ -55,7 +58,13 @@ class PagefindApiChannelsTest < Minitest::Test
                        [reference["elements"].first.merge("name" => "fixture.experimental")])
                    end
                    cpp = reference.merge("info" => reference["info"].merge("api_language" => "C++"))
-                   [branch, { "fixture-lua" => lua, "fixture-cpp" => cpp }]
+                   entries = { "fixture-lua" => lua, "fixture-cpp" => cpp }
+                   if branch == "beta"
+                     entries["fixturepreview-lua"] = lua.merge("info" => lua["info"].merge(
+                       "name" => "Preview", "namespace" => "fixture.preview"
+                     ))
+                   end
+                   [branch, entries]
                  end.to_yaml)
       File.write(File.join(source, "_data", "extensions.yml"), { "fixture" => reference }.to_yaml)
 
@@ -67,6 +76,8 @@ class PagefindApiChannelsTest < Minitest::Test
         write_page(source, "#{prefix}/fixture.md", data.merge("pagefind_exclude" => true))
         write_page(source, "#{prefix}/overview_defoldlua.md", data.merge("ref" => "overview"))
       end
+      write_page(source, "ref/beta/fixture.preview-lua.md",
+                 "layout" => "api", "branch" => "beta", "ref" => "fixture.preview-lua", "type" => "Defold Lua")
       write_page(source, "extension/fixture.md",
                  "layout" => "api", "branch" => "stable", "ref" => "fixture", "type" => "Extension")
       write_page(source, "manual.md", "layout" => "base")
@@ -76,7 +87,7 @@ class PagefindApiChannelsTest < Minitest::Test
       Jekyll::Site.new(Jekyll.configuration(
         "source" => source, "destination" => destination,
         "cache_dir" => File.join(directory, "cache"), "permalink" => "pretty",
-        "url" => "https://www.defold.com", "quiet" => true
+        "url" => "https://www.defold.com", "name" => "Defold", "quiet" => true
       )).process
       Dir.glob(File.join(destination, "**", "*.html"))
          .to_h { |path| [path.delete_prefix(destination), File.read(path)] }
@@ -122,6 +133,20 @@ class PagefindApiChannelsTest < Minitest::Test
       end
     end
     refute_includes html("/ref/stable/fixture-lua/"), 'data-pagefind-body'
+  end
+
+  def test_identical_changed_and_preview_only_references_keep_their_own_channels
+    VERSIONS.each do |branch, version|
+      prefix = branch == "stable" ? "/ref" : "/ref/#{branch}"
+      native = html("#{prefix}/fixture-cpp/")
+      assert_includes native, "<title>Fixture C++ API | Defold #{version} (#{branch.capitalize})</title>"
+      assert_match(/<h1 id="fixture" [^>]+data-pagefind-weight="[^"]+">Fixture<\/h1>/, native)
+      assert_equal branch == "alpha", html("#{prefix}/fixture-lua/").include?('id="fixture.experimental')
+    end
+    preview = html("/ref/beta/fixture.preview-lua/")
+    assert_includes preview, "<title>Preview (fixture.preview) Lua API | Defold 1.13.2 (Beta)</title>"
+    assert_includes preview, 'data-pagefind-filter="API channel[content]" content="Beta"'
+    assert_includes preview, 'href="/ref/overview_defoldlua/" data-api-channel="stable" data-preserve-fragment="false"'
   end
 
   def test_only_inline_search_offers_an_explicit_switch_to_english
