@@ -42,7 +42,22 @@ def llms_example_url(example_path):
     return "{}/llms/examples/{}.md".format(SITE_BASE_URL, example_path)
 
 
-def build_llms_manuals_content(index):
+def resolve_manual_links(contents, available, redirects, aggregate=False):
+    """Only link to Markdown and section IDs included in this import."""
+    def replace_link(match):
+        name, _, fragment = match.group(1).partition("#")
+        path = "/manuals/" + name.replace(":", "/").rstrip("/")
+        if path in available and not fragment:
+            if aggregate:
+                return match.group(0)
+            return "({})".format(llms_manual_url(path))
+        destination = redirects.get(path, path + "/")
+        return "({}{}{})".format(SITE_BASE_URL, destination, "#" + fragment if fragment else "")
+
+    return re.sub(r"\(#manuals:([^)]+)\)", replace_link, contents)
+
+
+def build_llms_manuals_content(index, available, redirects):
     llms_content = []
 
     # Add headline and intro
@@ -79,7 +94,7 @@ def build_llms_manuals_content(index):
                     contents = read_as_string(LLMS_DIR + path_no_anchors + ".md")
                     contents = clean_markdown(contents)
                     manuals_content.append(f"<!-- {path} -->\n")
-                    manuals_content.append(contents)
+                    manuals_content.append(resolve_manual_links(contents, available, redirects, aggregate=True))
                     manuals_content.append("")
         llms_content.append("")
     llms_content.append("")
@@ -90,6 +105,10 @@ def build_llms_manuals_content(index):
 
 
 def generate_llms_manuals(index):
+    redirects = read_as_json(os.path.join("_data", "manual_redirects.json"))
+    paths = (item["path"].split("#", 1)[0].rstrip("/")
+             for section in index["navigation"]["manuals"] for item in section["items"])
+    available = {path for path in paths if os.path.isfile(LLMS_DIR + path + ".md")}
     manuals_index = []
     manuals_included = {}
 
@@ -118,10 +137,7 @@ def generate_llms_manuals(index):
                     os.makedirs(os.path.dirname(manual_output), exist_ok=True)
                     contents = read_as_string(llms_source)
                     contents = clean_markdown(contents)
-                    def replace_manual_link(match):
-                        manual_path = match.group(1).replace(":", "/")
-                        return "({})".format(llms_manual_url(manual_path))
-                    contents = re.sub(r"\(#manuals:([^)]+)\)", replace_manual_link, contents)
+                    contents = resolve_manual_links(contents, available, redirects)
                     write_as_string(manual_output, contents)
                 manuals_index.append("- [{}]({})".format(title, llms_manual_url(manual_rel_path)))
             else:
@@ -130,7 +146,7 @@ def generate_llms_manuals(index):
         manuals_index.append("")
 
     write_as_string(os.path.join(LLMS_OUTPUT_DIR, "manuals.md"), "\n".join(manuals_index))
-    write_as_string(LLMS_MANUALS_FILE, "\n".join(build_llms_manuals_content(index)))
+    write_as_string(LLMS_MANUALS_FILE, "\n".join(build_llms_manuals_content(index, available, redirects)))
     generate_llms_full()
 
 

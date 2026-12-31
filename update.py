@@ -212,27 +212,12 @@ def write_lines(filename, lines):
     with open(filename, "w") as f:
         f.writelines(lines)
 
-def replace_in_file(filename, old, new, flags=None):
+def replace_in_file(filename, old, new, flags=0, count=0):
     with open(filename) as f:
-        if flags is None:
-            content = re.sub(old, new, f.read())
-        else:
-            content = re.sub(old, new, f.read(), flags=flags)
+        content = re.sub(old, new, f.read(), count=count, flags=flags)
 
     with open(filename, "w") as f:
         f.write(content)
-
-def replace_in_first_line(filename, old, new, flags=None):
-    with open(filename) as f:
-        lines = f.readlines()
-        if lines:
-            if flags is None:
-                lines[0] = re.sub(old, new, lines[0])
-            else:
-                lines[0] = re.sub(old, new, lines[0], flags=flags)
-
-    with open(filename, "w") as f:
-        f.writelines(lines)
 
 def append_to_file(filename, s):
     with open(filename, "a") as f:
@@ -780,8 +765,8 @@ def process_docs(download = False):
                             replace_in_file(target_file, r"\((/ref/|/assets|/tags/|/examples|/why|/product|/faq)", r"(https://defold.com\1")
                             # remove the frontmatter
                             replace_in_file(target_file, r"---\n(.*?)---\n+", r"", re.DOTALL)
-                            # put anchor in the first heading of the file
-                            replace_in_first_line(target_file, r"^(#+ .+?)$", r"\1 {}".format(anchor), re.MULTILINE)
+                            # Includes may put a preamble before the first heading.
+                            replace_in_file(target_file, r"^(#+ .+?)$", r"\1 {}".format(anchor), re.MULTILINE, count=1)
 
                     else:
                         update_file_links_with_locale(filename, r'/manuals/[^)#]+', locale)

@@ -262,7 +262,7 @@ Toggling physics debug displays the collision objects added to our game objects:
 
 When collisions occur, the relevant collision objects light up. In addition, the collision vector is displayed:
 
-Finally, see the [profiler documentation](https://defold.com/ref/profiler/) for information on how to monitor CPU and memory usage. For more information on advanced debugging techniques, see the [debugging section](https://defold.com/llms/manuals/debugging.md) in the Defold manual.
+Finally, see the [profiler documentation](https://defold.com/ref/profiler/) for information on how to monitor CPU and memory usage. For more information on advanced debugging techniques, see the [debugging section](https://defold.com/manuals/debugging/) in the Defold manual.
 
 ## Where to go from here
 

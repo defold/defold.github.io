@@ -36,7 +36,7 @@ Dynamic generation can reduce bundle size and runtime memory use, particularly f
 The runtime fonts also have the benefit of supporting full text layout, e.g. right-to-left.
 We currently use the libraries [HarfBuzz](https://github.com/harfbuzz/harfbuzz), [SheenBidi](https://github.com/Tehreer/SheenBidi), [libunibreak](https://github.com/adah1972/libunibreak) and [SkriBidi](https://github.com/memononen/Skribidi).
 
-See [Enabling Runtime Fonts](https://defold.com/llms/manuals/font#enabling-runtime-fonts.md)
+See [Enabling Runtime Fonts](https://defold.com/manuals/font/#enabling-runtime-fonts)
 
 The editor uses the engine's font renderer for font and scene text previews. Text shaping and right-to-left layout require [runtime fonts](#enabling-runtime-fonts) and the **Use full text layout system** option in the App Manifest. For offline fonts, the preview respects the font's **Characters** and **All Chars** settings.
 

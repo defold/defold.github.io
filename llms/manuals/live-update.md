@@ -12,7 +12,7 @@ The Live update functionality expands the concept of the collection proxy with a
 
 ## Archive manifests
 
-See the [Archive manifests manual](https://defold.com/llms/manuals/archive-manifest.md) for packages, file selection, Add/Remove rules, compression, and separate package output. It finishes with a screenshot walkthrough for an episode pack. Both packaging workflows use the same [runtime download and mount API](https://defold.com/llms/manuals/live-update-scripting.md).
+See the [Archive manifests manual](https://defold.com/llms/manuals/archive-manifest.md) for packages, file selection, Add/Remove rules, compression, and separate package output. It finishes with a screenshot walkthrough for an episode pack. Both packaging workflows use the same [runtime download and mount API](https://defold.com/manuals/live-update-scripting/).
 
 ## Legacy Live Update settings
 
@@ -59,7 +59,7 @@ Mounting a Zip archive or folder doesn't copy or move it. The mounted content mu
 ## Scripting with Live Update
 
 To actually use the live update content, you need to download and mount the data to your game.
-Read more about about how to [script with live update here](https://defold.com/llms/manuals/live-update-scripting.md).
+Read more about about how to [script with live update here](https://defold.com/manuals/live-update-scripting/).
 
 ## Development caveats
 

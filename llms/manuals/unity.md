@@ -228,7 +228,7 @@ An example showing how to utilise Defold script properties, factories, addressin
 Good manuals on code writing:
 - [Script manual](https://defold.com/llms/manuals/script.md)
 - [Writing code](https://defold.com/llms/manuals/writing-code.md)
-- [Debugging](https://defold.com/llms/manuals/debugging.md)
+- [Debugging](https://defold.com/manuals/debugging/)
 
 ### Built-in Code Editor
 

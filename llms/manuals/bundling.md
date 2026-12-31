@@ -40,7 +40,7 @@ Creating an HTML5 application bundle as well as optional setup is documented in 
 
 #### Facebook Instant Games
 
-It is possible to create a special version of an HTML5 application bundle specifically for Facebook Instant Games. This process is documented in the [Facebook Instant Games manual](https://defold.com/llms/manuals/instant-games.md).
+It is possible to create a special version of an HTML5 application bundle specifically for Facebook Instant Games. This process is documented in the [Facebook Instant Games manual](https://defold.com/extension-fbinstant/).
 
 ## Bundling from the command line
 

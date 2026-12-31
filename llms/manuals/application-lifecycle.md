@@ -159,7 +159,7 @@ Any factory component that has been told to spawn a game object will do that nex
 
 The last step in the update loop involves dispatching `@system` messages (`exit`, `reboot` messages, toggling the profiler, starting and stopping video capture, etc.).
 
-Then graphics are rendered, as is any rendering of the visual profiler (see the [Debugging documentation](https://defold.com/llms/manuals/debugging.md)). After the graphics rendering, a video capture is done.
+Then graphics are rendered, as is any rendering of the visual profiler (see the [Debugging documentation](https://defold.com/manuals/debugging/)). After the graphics rendering, a video capture is done.
 
 #### Frame rate and collection time step
 

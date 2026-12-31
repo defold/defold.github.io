@@ -7,7 +7,7 @@ layout: page
 {%- assign asset = site.data.assets[page.asset] -%}
 {%- capture thumb_src -%}{% include asset_thumbnail_url.html asset=asset %}{%- endcapture -%}
 {%- assign project_link = asset.project_url | default: "" -%}
-{%- assign website_link = asset.website_url | default: "" -%}
+{%- assign website_link = asset.website_url | default: "" | localize_url: page -%}
 {%- assign documentation_link = asset.documentation_url | default: "" | strip -%}
 {%- assign documentation_scheme = documentation_link | slice: 0, 8 -%}
 {%- if documentation_scheme != "https://" or documentation_link == project_link or documentation_link == website_link -%}

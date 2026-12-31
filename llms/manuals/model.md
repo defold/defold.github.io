@@ -63,7 +63,7 @@ local play_properties = { blend_duration = 0.1 }
 model.play_anim("#model", "jump", go.PLAYBACK_ONCE_FORWARD, play_properties)
 ```
 
-Models can play multiple skeletal animations at the same time using animation layers. For example, play a running animation on the base layer and a waving animation on a layer masked to the upper body. Create a definition with [`model.animation_layer()`](https://defold.com/ref/model#model.animation_layer) and pass its handle in the `layer` option to `model.play_anim()`. See [Playing multiple animations](https://defold.com/llms/manuals/model-animation#playing-multiple-animations.md) for a complete example, bone masks, blending and layer cleanup.
+Models can play multiple skeletal animations at the same time using animation layers. For example, play a running animation on the base layer and a waving animation on a layer masked to the upper body. Create a definition with [`model.animation_layer()`](https://defold.com/ref/model#model.animation_layer) and pass its handle in the `layer` option to `model.play_anim()`. See [Playing multiple animations](https://defold.com/manuals/model-animation/#playing-multiple-animations) for a complete example, bone masks, blending and layer cleanup.
 
 The animation playback cursor can be animated either by hand or through the property animation system:
 ```lua
@@ -73,7 +73,7 @@ model.play_anim("#model", "run", go.PLAYBACK_NONE)
 go.animate("#model", "cursor", go.PLAYBACK_LOOP_PINGPONG, 1, go.EASING_LINEAR, 10)
 ```
 
-Models can also use glTF morph target animations. Morph target weights are animated with `model.play_anim()` like other model animations, and can be read or overridden at runtime using [`model.get_blend_weights()`](https://defold.com/ref/model#model.get_blend_weights) and [`model.set_blend_weights()`](https://defold.com/ref/model#model.set_blend_weights). See the [morph targets section](https://defold.com/llms/manuals/model-animation#morph-targets.md) in the model animation manual for details.
+Models can also use glTF morph target animations. Morph target weights are animated with `model.play_anim()` like other model animations, and can be read or overridden at runtime using [`model.get_blend_weights()`](https://defold.com/ref/model#model.get_blend_weights) and [`model.set_blend_weights()`](https://defold.com/ref/model#model.set_blend_weights). See the [morph targets section](https://defold.com/manuals/model-animation/#morph-targets) in the model animation manual for details.
 
 ### Changing properties
 
@@ -100,7 +100,7 @@ local cursor = go.get("#model", "cursor", { key = hash("upper_body") })
 go.set("#model", "playback_rate", 0.5, { key = hash("upper_body") })
 ```
 
-The layer must be attached to this model. This includes layers started with `go.PLAYBACK_NONE`, whose properties remain accessible even though playback does not advance automatically. Property access uses the layer name rather than the handle returned by `model.animation_layer()`. See [Reading and changing layer playback](https://defold.com/llms/manuals/model-animation#reading-and-changing-layer-playback.md).
+The layer must be attached to this model. This includes layers started with `go.PLAYBACK_NONE`, whose properties remain accessible even though playback does not advance automatically. Property access uses the layer name rather than the handle returned by `model.animation_layer()`. See [Reading and changing layer playback](https://defold.com/manuals/model-animation/#reading-and-changing-layer-playback).
 
 ## Material
 

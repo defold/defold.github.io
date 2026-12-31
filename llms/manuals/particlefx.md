@@ -212,7 +212,7 @@ particlefx.play("#particles")
 particlefx.stop("#particles")
 ```
 
-To start and stop a particle effect from a GUI script see the [GUI Particle FX manual](https://defold.com/llms/manuals/gui-particlefx#controlling-the-effect.md) for more information.
+To start and stop a particle effect from a GUI script see the [GUI Particle FX manual](https://defold.com/manuals/gui-particlefx/#controlling-the-effect) for more information.
 
 A particle effect will continue to emit particles even if the game object the particle effect component belonged to is deleted.
 
@@ -227,4 +227,4 @@ The default particle effect material has the following constants that can be cha
 
 ## Project configuration
 
-The *game.project* file has a few [project settings](https://defold.com/llms/manuals/project-settings#particle-fx.md) related to particles.
+The *game.project* file has a few [project settings](https://defold.com/manuals/project-settings/#particle-fx) related to particles.

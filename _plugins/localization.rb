@@ -22,6 +22,11 @@ module Defold
       href, hash, anchor = url.sub(SITE_ORIGIN, "").partition("#")
       path, question, query = href.partition("?")
       key = path.delete_suffix("/")
+      targets = data["manual_redirect_targets"]
+      if targets
+        destination = targets["/#{locale}#{key}"] || targets[key]
+        return "#{destination}#{question}#{query}#{hash}#{anchor}" if destination
+      end
       override = data.dig("manual_fragments", "#{key}/##{anchor}") unless anchor.empty?
       return url if locale == "en" && !override
 

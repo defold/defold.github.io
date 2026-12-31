@@ -210,7 +210,7 @@ resource.set_sound(path, boom)
 
 ## Project configuration
 
-The *game.project* file has a few [project settings](https://defold.com/llms/manuals/project-settings#sound.md) related to sound components.
+The *game.project* file has a few [project settings](https://defold.com/manuals/project-settings/#sound) related to sound components.
 
 ## Sound Streaming
 

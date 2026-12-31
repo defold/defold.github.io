@@ -4,7 +4,7 @@ It is not uncommon for games to have some kind of connection to a backend servic
 
 * [HTTP Requests](https://defold.com/llms/manuals/http-requests.md)
 * [Socket connections](https://defold.com/llms/manuals/socket-connections.md)
-* [WebSocket connections](https://defold.com/llms/manuals/websocket-connections.md)
+* [WebSocket connections](https://defold.com/extension-websocket/)
 * [Online services](https://defold.com/llms/manuals/online-services.md)
 
 ## Technical details

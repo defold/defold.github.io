@@ -40,7 +40,7 @@ When you have decided on an ad network to integrate in your game you need to fol
 
 # Combining ads and in-app purchases
 
-It is quite common in mobile games to offer an [In-app purchase](https://defold.com/llms/manuals/iap.md) to get rid of ads permanently.
+It is quite common in mobile games to offer an [In-app purchase](https://defold.com/extension-iap/) to get rid of ads permanently.
 
 ## Learn more
 

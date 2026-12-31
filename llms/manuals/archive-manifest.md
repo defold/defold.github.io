@@ -87,7 +87,7 @@ Your game chooses which packages to download and mount. If you remove shared con
 Wait for successful mount callbacks before loading content.
 When the application restarts, add the required mounts again.
 
-See [Live update scripting](https://defold.com/llms/manuals/live-update-scripting.md) for the runtime workflow.
+See [Live update scripting](https://defold.com/manuals/live-update-scripting/) for the runtime workflow.
 
 ### Rule validation and preview
 

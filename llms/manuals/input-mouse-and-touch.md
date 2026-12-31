@@ -1,7 +1,7 @@
 
 It is recommended that you familiarize yourself with the general way in which input works in Defold, how to receive input and in which order input is received in your script files. Learn more about the input system in the [Input Overview manual](https://defold.com/llms/manuals/input.md).
 
-# Mouse Triggers
+# Mouse Triggers {#manuals:input-mouse-and-touch}
 Mouse triggers allow you to bind input from mouse buttons and scroll wheels to game actions.
 
 Mouse button inputs `MOUSE_BUTTON_LEFT`, `MOUSE_BUTTON_RIGHT` and `MOUSE_BUTTON_MIDDLE` are equivalent to `MOUSE_BUTTON_1`, `MOUSE_BUTTON_2` and `MOUSE_BUTTON_3`.

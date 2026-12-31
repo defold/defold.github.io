@@ -90,7 +90,7 @@ function on_message(self, message_id, message, sender)
 end
 ```
 
-Call `collectionproxy.set_collection("#level_proxy", nil)` while the proxy is neither loaded nor loading to restore the collection assigned in the editor. See the [Live Update scripting manual](https://defold.com/llms/manuals/live-update-scripting.md) for downloading and mounting content and the API reference for the `collectionproxy.RESULT_*` failure codes.
+Call `collectionproxy.set_collection("#level_proxy", nil)` while the proxy is neither loaded nor loading to restore the collection assigned in the editor. See the [Live Update scripting manual](https://defold.com/manuals/live-update-scripting/) for downloading and mounting content and the API reference for the `collectionproxy.RESULT_*` failure codes.
 
 ## Addressing into the new world
 

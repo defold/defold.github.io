@@ -100,7 +100,7 @@ go.animate("#tilemap", "tint", go.PLAYBACK_LOOP_PINGPONG, vmath.vector4(1,0,0,1)
 
 ## Project configuration
 
-The *game.project* file has a few [project settings](https://defold.com/llms/manuals/project-settings#tilemap.md) related to tilemaps.
+The *game.project* file has a few [project settings](https://defold.com/manuals/project-settings/#tilemap) related to tilemaps.
 
 ## External tools
 

@@ -113,7 +113,7 @@ The attributes specified in the material will show up as regular properties in t
 
 ## Project configuration
 
-The *game.project* file has a few [project settings](https://defold.com/llms/manuals/project-settings#sprite.md) related to sprites.
+The *game.project* file has a few [project settings](https://defold.com/manuals/project-settings/#sprite) related to sprites.
 
 ## Multi textured sprites
 

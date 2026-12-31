@@ -457,7 +457,7 @@ Components are used to give specific expression and/or functionality to game obj
 
 ## Debugging
 
-At some point your game will behave in an unexpected way and you need to figure out what is wrong. Learning how to debug is an art and fortunately Defold ships with a built-in debugger to help you out. See the [Debugging manual](#manuals:debugging) for more information.
+At some point your game will behave in an unexpected way and you need to figure out what is wrong. Learning how to debug is an art and fortunately Defold ships with a built-in debugger to help you out. See the [Debugging manual](https://defold.com/manuals/debugging/) for more information.
 
 ## Display profiles
 
@@ -810,7 +810,7 @@ An example showing how to utilise Defold script properties, factories, addressin
 Good manuals on code writing:
 - [Script manual](#manuals:script)
 - [Writing code](#manuals:writing-code)
-- [Debugging](#manuals:debugging)
+- [Debugging](https://defold.com/manuals/debugging/)
 
 ### Built-in Code Editor
 
@@ -1694,7 +1694,7 @@ Toggling physics debug displays the collision objects added to our game objects:
 
 When collisions occur, the relevant collision objects light up. In addition, the collision vector is displayed:
 
-Finally, see the [profiler documentation](https://defold.com/ref/profiler/) for information on how to monitor CPU and memory usage. For more information on advanced debugging techniques, see the [debugging section](#manuals:debugging) in the Defold manual.
+Finally, see the [profiler documentation](https://defold.com/ref/profiler/) for information on how to monitor CPU and memory usage. For more information on advanced debugging techniques, see the [debugging section](https://defold.com/manuals/debugging/) in the Defold manual.
 
 ## Where to go from here
 
@@ -1791,8 +1791,8 @@ If you run into a problem while using Defold you can try to ask the question on 
 The engine, editor and build server generates logging information that can be very valuable when asking for help and debugging an issue. Always provide log files when reporting a problem:
 
 * [Engine logs](#manuals:debugging-game-and-system-logs)
-* [Editor logs](#manuals:editor#editor-logs)
-* [Build server logs](#manuals:extensions#build-server-logs)
+* [Editor logs](https://defold.com/manuals/editor/#editor-logs)
+* [Build server logs](https://defold.com/manuals/extensions/#build-server-logs)
 
 <!-- /manuals/project-setup -->
 
@@ -2594,7 +2594,7 @@ This view has several tabs.
 
 *Curve Editor* : used when editing curves in the [Particle Editor](#manuals:particlefx).
 
-The Tools pane is also used for interacting with the integrated debugger. Read more about it in the [Debugging Manual](#manuals:debugging).
+The Tools pane is also used for interacting with the integrated debugger. Read more about it in the [Debugging Manual](https://defold.com/manuals/debugging/).
 
 ### 6. Changed Files pane
 
@@ -3783,7 +3783,7 @@ return M
 - `title` (required) — the tab title, as a string or an editor message that can be translated.
 - `location` (required) — one of `"left-top"`, `"left-bottom"`, `"right-top"`, `"right-bottom"`, or `"bottom"`.
 - `query` (optional) — uses the `selection` and `active_view` clauses described in [Commands](#commands). The matching values are passed to `render` as `opts.selection` and `opts.active_view`. A resource selection can be a node ID or a project path. Left panes use the project-wide context, including the Assets selection. Right and bottom panes try the workbench context first, then the project-wide context. The tab disappears when the query stops matching. With no query, `render` receives an empty table.
-- `render` (required) — returns an [editor UI component](#manuals:editor-scripts-ui#components) or `nil` to hide the tab and discard its content and UI state. Keep this function fast, as it runs in [immediate mode](#execution-modes). To use hooks such as `editor.ui.use_state()`, return a component created with `editor.ui.component()`. If that component returns `nil`, the tab disappears and the component keeps its hook state while mounted.
+- `render` (required) — returns an [editor UI component](https://defold.com/manuals/editor-scripts-ui/#components) or `nil` to hide the tab and discard its content and UI state. Keep this function fast, as it runs in [immediate mode](#execution-modes). To use hooks such as `editor.ui.use_state()`, return a component created with `editor.ui.component()`. If that component returns `nil`, the tab disappears and the component keeps its hook state while mounted.
 
 Users can show or hide individual tabs from **View → Panes**.
 
@@ -4039,7 +4039,7 @@ Instead of returning actions from functions that expect them, you can just read 
 
 # Editor scripts and UI {#manuals:editor-scripts-ui}
 
-This manual explains how to build UI components, create interactive dialogs, and open resources in the editor using Lua. You can also use UI components in [editor panes](#manuals:editor-scripts#panes). To get started with editor scripts, see [Editor Scripts manual](#manuals:editor-scripts). You can find the full editor API reference [here](https://defold.com/ref/editor-lua/).
+This manual explains how to build UI components, create interactive dialogs, and open resources in the editor using Lua. You can also use UI components in [editor panes](https://defold.com/manuals/editor-scripts/#panes). To get started with editor scripts, see [Editor Scripts manual](#manuals:editor-scripts). You can find the full editor API reference [here](https://defold.com/ref/editor-lua/).
 
 ## Hello world
 
@@ -5624,7 +5624,7 @@ Any factory component that has been told to spawn a game object will do that nex
 
 The last step in the update loop involves dispatching `@system` messages (`exit`, `reboot` messages, toggling the profiler, starting and stopping video capture, etc.).
 
-Then graphics are rendered, as is any rendering of the visual profiler (see the [Debugging documentation](#manuals:debugging)). After the graphics rendering, a video capture is done.
+Then graphics are rendered, as is any rendering of the visual profiler (see the [Debugging documentation](https://defold.com/manuals/debugging/)). After the graphics rendering, a video capture is done.
 
 #### Frame rate and collection time step
 
@@ -6100,7 +6100,7 @@ Your game chooses which packages to download and mount. If you remove shared con
 Wait for successful mount callbacks before loading content.
 When the application restarts, add the required mounts again.
 
-See [Live update scripting](#manuals:live-update-scripting) for the runtime workflow.
+See [Live update scripting](https://defold.com/manuals/live-update-scripting/) for the runtime workflow.
 
 ### Rule validation and preview
 
@@ -6218,7 +6218,7 @@ The Live update functionality expands the concept of the collection proxy with a
 
 ## Archive manifests
 
-See the [Archive manifests manual](#manuals:archive-manifest) for packages, file selection, Add/Remove rules, compression, and separate package output. It finishes with a screenshot walkthrough for an episode pack. Both packaging workflows use the same [runtime download and mount API](#manuals:live-update-scripting).
+See the [Archive manifests manual](#manuals:archive-manifest) for packages, file selection, Add/Remove rules, compression, and separate package output. It finishes with a screenshot walkthrough for an episode pack. Both packaging workflows use the same [runtime download and mount API](https://defold.com/manuals/live-update-scripting/).
 
 ## Legacy Live Update settings
 
@@ -6265,7 +6265,7 @@ Mounting a Zip archive or folder doesn't copy or move it. The mounted content mu
 ## Scripting with Live Update
 
 To actually use the live update content, you need to download and mount the data to your game.
-Read more about about how to [script with live update here](#manuals:live-update-scripting).
+Read more about about how to [script with live update here](https://defold.com/manuals/live-update-scripting/).
 
 ## Development caveats
 
@@ -6553,7 +6553,7 @@ Dynamic generation can reduce bundle size and runtime memory use, particularly f
 The runtime fonts also have the benefit of supporting full text layout, e.g. right-to-left.
 We currently use the libraries [HarfBuzz](https://github.com/harfbuzz/harfbuzz), [SheenBidi](https://github.com/Tehreer/SheenBidi), [libunibreak](https://github.com/adah1972/libunibreak) and [SkriBidi](https://github.com/memononen/Skribidi).
 
-See [Enabling Runtime Fonts](#manuals:font#enabling-runtime-fonts)
+See [Enabling Runtime Fonts](https://defold.com/manuals/font/#enabling-runtime-fonts)
 
 The editor uses the engine's font renderer for font and scene text previews. Text shaping and right-to-left layout require [runtime fonts](#enabling-runtime-fonts) and the **Use full text layout system** option in the App Manifest. For offline fonts, the preview respects the font's **Characters** and **All Chars** settings.
 
@@ -7964,7 +7964,7 @@ To further optimize memory usage the Defold build process will analyse the conte
 
 The collection factory component is used to spawn groups and hierarchies of game objects stored in collection files into a running game.
 
-Collections provide a powerful mechanism to create reusable templates, or "prefabs" in Defold. For an overview on Collections, see the [Building blocks documentation](#manuals:building-blocks#collections). Collections can be placed in the editor, or they can be dynamically inserted into your game.
+Collections provide a powerful mechanism to create reusable templates, or "prefabs" in Defold. For an overview on Collections, see the [Building blocks documentation](https://defold.com/manuals/building-blocks/#collections). Collections can be placed in the editor, or they can be dynamically inserted into your game.
 
 With a collection factory component you can spawn the contents of a collection file into a game world. This is analogous to performing factory spawning of all game objects inside the collection and then building the parent-child hierarchy between the objects. A typical use case is to spawn enemies consisting of multiple game objects (enemy + weapon, for instance).
 
@@ -8198,7 +8198,7 @@ function on_message(self, message_id, message, sender)
 end
 ```
 
-Call `collectionproxy.set_collection("#level_proxy", nil)` while the proxy is neither loaded nor loading to restore the collection assigned in the editor. See the [Live Update scripting manual](#manuals:live-update-scripting) for downloading and mounting content and the API reference for the `collectionproxy.RESULT_*` failure codes.
+Call `collectionproxy.set_collection("#level_proxy", nil)` while the proxy is neither loaded nor loading to restore the collection assigned in the editor. See the [Live Update scripting manual](https://defold.com/manuals/live-update-scripting/) for downloading and mounting content and the API reference for the `collectionproxy.RESULT_*` failure codes.
 
 ## Addressing into the new world
 
@@ -9140,7 +9140,7 @@ end
 
 ## Project configuration
 
-The *game.project* file has a few [project settings](#manuals:project-settings#label) related to labels.
+The *game.project* file has a few [project settings](https://defold.com/manuals/project-settings/#label) related to labels.
 
 <!-- /manuals/light -->
 
@@ -9535,7 +9535,7 @@ local play_properties = { blend_duration = 0.1 }
 model.play_anim("#model", "jump", go.PLAYBACK_ONCE_FORWARD, play_properties)
 ```
 
-Models can play multiple skeletal animations at the same time using animation layers. For example, play a running animation on the base layer and a waving animation on a layer masked to the upper body. Create a definition with [`model.animation_layer()`](https://defold.com/ref/model#model.animation_layer) and pass its handle in the `layer` option to `model.play_anim()`. See [Playing multiple animations](#manuals:model-animation#playing-multiple-animations) for a complete example, bone masks, blending and layer cleanup.
+Models can play multiple skeletal animations at the same time using animation layers. For example, play a running animation on the base layer and a waving animation on a layer masked to the upper body. Create a definition with [`model.animation_layer()`](https://defold.com/ref/model#model.animation_layer) and pass its handle in the `layer` option to `model.play_anim()`. See [Playing multiple animations](https://defold.com/manuals/model-animation/#playing-multiple-animations) for a complete example, bone masks, blending and layer cleanup.
 
 The animation playback cursor can be animated either by hand or through the property animation system:
 ```lua
@@ -9545,7 +9545,7 @@ model.play_anim("#model", "run", go.PLAYBACK_NONE)
 go.animate("#model", "cursor", go.PLAYBACK_LOOP_PINGPONG, 1, go.EASING_LINEAR, 10)
 ```
 
-Models can also use glTF morph target animations. Morph target weights are animated with `model.play_anim()` like other model animations, and can be read or overridden at runtime using [`model.get_blend_weights()`](https://defold.com/ref/model#model.get_blend_weights) and [`model.set_blend_weights()`](https://defold.com/ref/model#model.set_blend_weights). See the [morph targets section](#manuals:model-animation#morph-targets) in the model animation manual for details.
+Models can also use glTF morph target animations. Morph target weights are animated with `model.play_anim()` like other model animations, and can be read or overridden at runtime using [`model.get_blend_weights()`](https://defold.com/ref/model#model.get_blend_weights) and [`model.set_blend_weights()`](https://defold.com/ref/model#model.set_blend_weights). See the [morph targets section](https://defold.com/manuals/model-animation/#morph-targets) in the model animation manual for details.
 
 ### Changing properties
 
@@ -9572,7 +9572,7 @@ local cursor = go.get("#model", "cursor", { key = hash("upper_body") })
 go.set("#model", "playback_rate", 0.5, { key = hash("upper_body") })
 ```
 
-The layer must be attached to this model. This includes layers started with `go.PLAYBACK_NONE`, whose properties remain accessible even though playback does not advance automatically. Property access uses the layer name rather than the handle returned by `model.animation_layer()`. See [Reading and changing layer playback](#manuals:model-animation#reading-and-changing-layer-playback).
+The layer must be attached to this model. This includes layers started with `go.PLAYBACK_NONE`, whose properties remain accessible even though playback does not advance automatically. Property access uses the layer name rather than the handle returned by `model.animation_layer()`. See [Reading and changing layer playback](https://defold.com/manuals/model-animation/#reading-and-changing-layer-playback).
 
 ## Material
 
@@ -9845,7 +9845,7 @@ particlefx.play("#particles")
 particlefx.stop("#particles")
 ```
 
-To start and stop a particle effect from a GUI script see the [GUI Particle FX manual](#manuals:gui-particlefx#controlling-the-effect) for more information.
+To start and stop a particle effect from a GUI script see the [GUI Particle FX manual](https://defold.com/manuals/gui-particlefx/#controlling-the-effect) for more information.
 
 A particle effect will continue to emit particles even if the game object the particle effect component belonged to is deleted.
 
@@ -9860,7 +9860,7 @@ The default particle effect material has the following constants that can be cha
 
 ## Project configuration
 
-The *game.project* file has a few [project settings](#manuals:project-settings#particle-fx) related to particles.
+The *game.project* file has a few [project settings](https://defold.com/manuals/project-settings/#particle-fx) related to particles.
 
 <!-- /manuals/sound -->
 
@@ -10076,7 +10076,7 @@ resource.set_sound(path, boom)
 
 ## Project configuration
 
-The *game.project* file has a few [project settings](#manuals:project-settings#sound) related to sound components.
+The *game.project* file has a few [project settings](https://defold.com/manuals/project-settings/#sound) related to sound components.
 
 ## Sound Streaming
 
@@ -10199,7 +10199,7 @@ The attributes specified in the material will show up as regular properties in t
 
 ## Project configuration
 
-The *game.project* file has a few [project settings](#manuals:project-settings#sprite) related to sprites.
+The *game.project* file has a few [project settings](https://defold.com/manuals/project-settings/#sprite) related to sprites.
 
 ## Multi textured sprites
 
@@ -10349,7 +10349,7 @@ go.animate("#tilemap", "tint", go.PLAYBACK_LOOP_PINGPONG, vmath.vector4(1,0,0,1)
 
 ## Project configuration
 
-The *game.project* file has a few [project settings](#manuals:project-settings#tilemap) related to tilemaps.
+The *game.project* file has a few [project settings](https://defold.com/manuals/project-settings/#tilemap) related to tilemaps.
 
 ## External tools
 
@@ -12825,7 +12825,7 @@ end
 
 It is recommended that you familiarize yourself with the general way in which input works in Defold, how to receive input and in which order input is received in your script files. Learn more about the input system in the [Input Overview manual](#manuals:input).
 
-# Key Triggers
+# Key Triggers {#manuals:input-key-and-text}
 Key triggers allow you to bind single key keyboard input to game actions. Each key is mapped separately into a corresponding action. Key triggers are used to tie specific buttons to specific functions, like character movement with the arrow or WASD keys. If you need to read arbitrary keyboard input, use text triggers (see below).
 
 ```lua
@@ -12868,7 +12868,7 @@ The `marked-text` is used primarily for Asian keyboards where multiple keypresse
 
 It is recommended that you familiarize yourself with the general way in which input works in Defold, how to receive input and in which order input is received in your script files. Learn more about the input system in the [Input Overview manual](#manuals:input).
 
-# Mouse Triggers
+# Mouse Triggers {#manuals:input-mouse-and-touch}
 Mouse triggers allow you to bind input from mouse buttons and scroll wheels to game actions.
 
 Mouse button inputs `MOUSE_BUTTON_LEFT`, `MOUSE_BUTTON_RIGHT` and `MOUSE_BUTTON_MIDDLE` are equivalent to `MOUSE_BUTTON_1`, `MOUSE_BUTTON_2` and `MOUSE_BUTTON_3`.
@@ -12989,7 +12989,7 @@ In both cases there is a need to convert from the screen space coordinates of th
 
 It is recommended that you familiarize yourself with the general way in which input works in Defold, how to receive input and in which order input is received in your script files. Learn more about the input system in the [Input Overview manual](#manuals:input).
 
-# Gamepads
+# Gamepads {#manuals:input-gamepads}
 Gamepad triggers allow you to bind standard gamepad input to game functions. Gamepad input offers bindings for:
 
 - Left and right sticks (direction and clicks)
@@ -14752,7 +14752,7 @@ It is not uncommon for games to have some kind of connection to a backend servic
 
 * [HTTP Requests](#manuals:http-requests)
 * [Socket connections](#manuals:socket-connections)
-* [WebSocket connections](#manuals:websocket-connections)
+* [WebSocket connections](https://defold.com/extension-websocket/)
 * [Online services](#manuals:online-services)
 
 ## Technical details
@@ -15482,7 +15482,7 @@ Rendering of the nodes in a GUI component are done from top to bottom of the nod
 
 Rendering of nodes are done per component. This means that nodes from different GUI components will not be batched.
 
-The ability to arrange nodes in hierarchies makes it easy to group nodes into manageable units. But hierarchies can effectively break batch rendering if you mix different node types. It is possible to more effectively batch GUI nodes while maintaining node hierarchies using GUI layers. You can read more about GUI layers and how they affect draw calls in the [GUI manual](#manuals:gui#layers-and-draw-calls).
+The ability to arrange nodes in hierarchies makes it easy to group nodes into manageable units. But hierarchies can effectively break batch rendering if you mix different node types. It is possible to more effectively batch GUI nodes while maintaining node hierarchies using GUI layers. You can read more about GUI layers and how they affect draw calls in the [GUI manual](https://defold.com/manuals/gui/#layers-and-draw-calls).
 
 <!-- /manuals/material -->
 
@@ -16875,7 +16875,7 @@ Defold supports automation at several levels. Choosing an interface appropriate 
 | [Editor UI scripts](#manuals:editor-scripts-ui) | Custom visual tools, popups, configurators, or user interfaces utilizing Editor Scripts |
 | [Editor HTTP API](#manuals:editor-http-api) | Control the open game project in the Defold Editor via OpenAPI operations, project resources, builds, editor commands, previews, preferences, console output, or editor scripts for custom operations, external tools, IDE integrations, and test controllers |
 | [Bob CLI](#manuals:bob) | Building a project, creating data archives or standalone bundles from the command line, reports, CI |
-| [Lifecycle hooks](#manuals:editor-http-api#lifecycle-hooks) | Validation or generation before and after editor builds or bundling |
+| [Lifecycle hooks](https://defold.com/manuals/editor-http-api/#lifecycle-hooks) | Validation or generation before and after editor builds or bundling |
 | [Engine HTTP service](#manuals:engine-service) | Running Defold game engine (`dmengine`) inspection, development services, profiling, runtime messages, or extension-defined runtime automation APIs, external tools querying, sending commands to a running debug build |
 | [Automation Bridge](https://github.com/defold/extension-automation-bridge) | official Defold extension that provides additional engine runtime automation endpoints |
 | [Automated tests](#manuals:automated-testing) | Testing game logic, messages, components, input, physics, and engine behavior, scene inspection, visual feedback e.g. via [editor preview](#manuals:editor-http-api), injected input, live application state, [running test collections](#manuals:automated-testing) |
@@ -17992,7 +17992,7 @@ Creating an HTML5 application bundle as well as optional setup is documented in 
 
 #### Facebook Instant Games
 
-It is possible to create a special version of an HTML5 application bundle specifically for Facebook Instant Games. This process is documented in the [Facebook Instant Games manual](#manuals:instant-games).
+It is possible to create a special version of an HTML5 application bundle specifically for Facebook Instant Games. This process is documented in the [Facebook Instant Games manual](https://defold.com/extension-fbinstant/).
 
 ## Bundling from the command line
 
@@ -19886,7 +19886,7 @@ When you have decided on an ad network to integrate in your game you need to fol
 
 # Combining ads and in-app purchases
 
-It is quite common in mobile games to offer an [In-app purchase](#manuals:iap) to get rid of ads permanently.
+It is quite common in mobile games to offer an [In-app purchase](https://defold.com/extension-iap/) to get rid of ads permanently.
 
 ## Learn more
 
@@ -22220,9 +22220,9 @@ Allowed keys are for platform specific compile flags are:
 * `linkFlags` - Flags that should be passed to the linker
 * `libs` - Additional libraries to include when linking
 * `defines` - Defines to set when building
-* `swiftFlags` - Flags that should be passed to the Swift compiler (iOS and macOS). Only a fixed set of flags is allowed, see [Swift in native extensions](#manuals:extensions-swift#compiler-options).
-* `additionalSwiftIncludePaths` - Folders in the extension that the Swift compiler searches for headers and modules (iOS and macOS), see [Swift in native extensions](#manuals:extensions-swift#compiler-options).
-* `additionalFrameworkSearchPaths` - Folders in the extension that are searched for frameworks when compiling and linking the extension (iOS and macOS), see [Swift in native extensions](#manuals:extensions-swift#compiler-options).
+* `swiftFlags` - Flags that should be passed to the Swift compiler (iOS and macOS). Only a fixed set of flags is allowed, see [Swift in native extensions](https://defold.com/manuals/extensions-swift/#compiler-options).
+* `additionalSwiftIncludePaths` - Folders in the extension that the Swift compiler searches for headers and modules (iOS and macOS), see [Swift in native extensions](https://defold.com/manuals/extensions-swift/#compiler-options).
+* `additionalFrameworkSearchPaths` - Folders in the extension that are searched for frameworks when compiling and linking the extension (iOS and macOS), see [Swift in native extensions](https://defold.com/manuals/extensions-swift/#compiler-options).
 * `aaptExtraPackages` - Extra package name that should be generated (Android)
 * `aaptExcludePackages` - Regexp (or exact names) of packages to exclude (Android)
 * `aaptExcludeResourceDirs` - Regexp (or exact names) of resource directories to exclude (Android)
@@ -22905,4 +22905,4 @@ To use old environment you should go through following steps:
             instanceId: emsdk-2011
     ```
     Url should be in following format: `http://:9000`, where `service_network_alias` - network alias from step 1. 9000 - standard port for Extender (can be different if you are using custom Extender configuration).
-3. Run local Extender as it described in [How to run local Extender with preconfigured artifacts](#manuals:extender-local-setup#how-to-run-local-extender-with-preconfigured-artifacts).
+3. Run local Extender as it described in [How to run local Extender with preconfigured artifacts](https://defold.com/manuals/extender-local-setup/#how-to-run-local-extender-with-preconfigured-artifacts).

@@ -86,7 +86,7 @@ This view has several tabs.
 
 *Curve Editor* : used when editing curves in the [Particle Editor](https://defold.com/llms/manuals/particlefx.md).
 
-The Tools pane is also used for interacting with the integrated debugger. Read more about it in the [Debugging Manual](https://defold.com/llms/manuals/debugging.md).
+The Tools pane is also used for interacting with the integrated debugger. Read more about it in the [Debugging Manual](https://defold.com/manuals/debugging/).
 
 ### 6. Changed Files pane
 

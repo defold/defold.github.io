@@ -1,7 +1,7 @@
 
 It is recommended that you familiarize yourself with the general way in which input works in Defold, how to receive input and in which order input is received in your script files. Learn more about the input system in the [Input Overview manual](https://defold.com/llms/manuals/input.md).
 
-# Gamepads
+# Gamepads {#manuals:input-gamepads}
 Gamepad triggers allow you to bind standard gamepad input to game functions. Gamepad input offers bindings for:
 
 - Left and right sticks (direction and clicks)
