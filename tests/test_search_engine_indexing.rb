@@ -8,6 +8,7 @@ require "rexml/document"
 require "time"
 require "tmpdir"
 require "yaml"
+require_relative "../_plugins/api_metadata"
 
 class SearchEngineIndexingTest < Minitest::Test
   ROOT = File.expand_path("..", __dir__)
@@ -38,6 +39,19 @@ class SearchEngineIndexingTest < Minitest::Test
       FileUtils.cp(File.join(ROOT, "robots.txt"), source)
       %w[404.html test.html games.html].each { |name| FileUtils.cp(File.join(ROOT, name), source) }
 
+      box2d = { "info" => { "name" => "Box2D", "namespace" => "b2d", "api_language" => "Lua",
+                            "description_html" => "<p>Use <code>b2d</code> for physics. More details.</p>" } }
+      bullet = { "info" => { "name" => "Bullet", "namespace" => "bullet3d", "api_language" => "Lua",
+                             "brief" => "Bullet physics" } }
+      File.write(File.join(source, "_data", "ref.json"), {
+        "stable" => { "b2d-lua" => box2d },
+        "beta" => { "b2d-lua" => box2d, "bullet3d-lua" => bullet },
+        "alpha" => { "b2d-lua" => { "info" => box2d["info"].merge("description_html" => "<p>New physics API.</p>") } }
+      }.to_json)
+      File.write(File.join(source, "_data", "extensions.json"), {
+        "extension-iap_iap" => { "info" => { "name" => "extension-iap", "namespace" => "iap", "language" => "Lua",
+                                             "description" => "Use [IAP](https://defold.com/) for purchases. [icon:ios]" } }
+      }.to_json)
       api = { "layout" => "api", "ref" => "b2d-lua", "type" => "Defold Lua" }
       %w[stable beta alpha].each do |branch|
         prefix = branch == "stable" ? "ref" : "ref/#{branch}"
@@ -129,16 +143,29 @@ class SearchEngineIndexingTest < Minitest::Test
 
   def test_engine_api_titles_identify_the_channel_and_version
     {
-      "/ref/b2d-lua/" => "1.13.1 (Stable)",
-      "/ref/beta/b2d-lua/" => "1.13.2 (Beta)",
-      "/ref/alpha/b2d-lua/" => "1.14.0 (Alpha)",
-      "/ref/beta/bullet3d-lua/" => "1.13.2 (Beta)",
-      "/ref/alpha/overview_defoldlua/" => "1.14.0 (Alpha)"
-    }.each do |path, version|
-      assert_includes html(path), "<title>Documentation | Defold #{version}</title>"
+      "/ref/b2d-lua/" => "Box2D (b2d) Lua API | Defold 1.13.1 (Stable)",
+      "/ref/beta/b2d-lua/" => "Box2D (b2d) Lua API | Defold 1.13.2 (Beta)",
+      "/ref/alpha/b2d-lua/" => "Box2D (b2d) Lua API | Defold 1.14.0 (Alpha)",
+      "/ref/beta/bullet3d-lua/" => "Bullet (bullet3d) Lua API | Defold 1.13.2 (Beta)",
+      "/ref/alpha/overview_defoldlua/" => "Lua API overview | Defold 1.14.0 (Alpha)",
+      "/extension-iap/iap_api/" => "iap Lua API (extension-iap) | Defold"
+    }.each do |path, title|
+      assert_includes html(path), "<title>#{title}</title>"
     end
-    assert_includes html("/extension-iap/iap_api/"), "<title>Documentation | Defold</title>"
     assert_includes html("/pagefind-only/"), "<title>Documentation | Defold</title>"
+  end
+
+  def test_api_descriptions_use_the_current_reference_and_channel
+    {
+      "/ref/b2d-lua/" => "b2d (Lua, Stable 1.13.1) — Use b2d for physics.",
+      "/ref/beta/b2d-lua/" => "b2d (Lua, Beta 1.13.2) — Use b2d for physics.",
+      "/ref/alpha/b2d-lua/" => "b2d (Lua, Alpha 1.14.0) — New physics API.",
+      "/ref/beta/bullet3d-lua/" => "bullet3d (Lua, Beta 1.13.2) — Bullet physics",
+      "/extension-iap/iap_api/" => "iap (extension-iap) — Use IAP for purchases."
+    }.each do |path, description|
+      assert_includes html(path), %(<meta name="description" content="#{description}">)
+      assert_includes html(path), %(<meta property="og:description" content="#{description}">)
+    end
   end
 
   def test_aliases_and_redirects_remain_excluded

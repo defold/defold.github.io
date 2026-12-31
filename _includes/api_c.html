@@ -21,7 +21,7 @@
 
 {%- assign global_namespaces = "dmAlign~dmArray~dmHash~dmStringFunc~dmLog" | split:"~" -%}
 
-<h2 id="{{ ref.info.name | slugify }}" data-pagefind-weight="{{ 7 | times: api_search_weight }}">{{ ref.info.name | capitalize }}</h2>
+<h1 id="{{ ref.info.name | slugify }}" class="api-native-title" data-pagefind-weight="{{ 7 | times: api_search_weight }}">{{ ref.info.name | capitalize }}</h1>
 <p>{{ ref.info.description }}</p>
 
 <table class="compact">

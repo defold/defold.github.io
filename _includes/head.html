@@ -4,13 +4,16 @@
 {%- assign default_url = page.default_url | default: page.url -%}
 
 {%- assign first_heading = page.toc.first.title | default: page.toc.first -%}
-{%- assign page_title = page.title | default: first_heading | default: site.name | strip_html | normalize_whitespace | strip -%}
+{%- assign page_title = page.api_title | default: page.title | default: first_heading | default: site.name | strip_html | normalize_whitespace | strip -%}
 {%- assign page_title_downcase = page_title | downcase -%}
 {%- if page.seo_title -%}
 	{%- assign seo_title = page.seo_title | strip_html | normalize_whitespace | strip -%}
-{%- elsif page.layout == "api" and page.branch and page.type != "Extension" -%}
-	{%- assign engine_version = site.data.engine_versions[page.branch] -%}
-	{%- capture seo_title -%}{{ page_title }} | {{ site.name }}{% if engine_version %} {{ engine_version }}{% endif %} ({{ page.branch | capitalize }}){%- endcapture -%}
+{%- elsif page.layout == "api" and page.branch -%}
+	{%- assign seo_title = page_title | append: " | " | append: site.name -%}
+	{%- if page.type != "Extension" or page.ref == "overview" -%}
+		{%- assign engine_version = site.data.engine_versions[page.branch] -%}
+		{%- capture seo_title -%}{{ seo_title }}{% if engine_version %} {{ engine_version }}{% endif %} ({{ page.branch | capitalize }}){%- endcapture -%}
+	{%- endif -%}
 {%- elsif default_url == "/" or default_url == "/index.html" -%}
 	{%- assign seo_title = page_title -%}
 {%- elsif page_title_downcase contains "defold" -%}
