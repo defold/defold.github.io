@@ -1,5 +1,5 @@
 ---
 layout: redirect
 title: API reference
-redirect_to: /ref/types/
+redirect_to: /ref/types-lua/
 ---

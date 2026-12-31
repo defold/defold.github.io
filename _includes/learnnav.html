@@ -18,7 +18,7 @@
 					<ul class="sidemenu">
 						{%- for path in learn_paths -%}
 						{%- assign item = path | split: "/" | last -%}
-						<li><a href="{{ path | localize_url: page }}" data-learn-label="{{ item }}" class="{% if page.url contains item %}bold{% endif %}">{{ page.t.docs[item] }}</a></li>
+						<li><a href="{{ path | append: '/' | localize_url: page }}" data-learn-label="{{ item }}" class="{% if page.url contains item %}bold{% endif %}">{{ page.t.docs[item] }}</a></li>
 						{%- endfor -%}
 						<li><a href="{{ '/codepad/' | localize_url: page }}" class="{% if page.url contains 'codepad' %}bold{% endif %}">Codepad</a></li>
 					</ul>
@@ -51,7 +51,7 @@
 				<div class="topnav-mobile-panel">
 					{%- for path in learn_paths -%}
 					{%- assign item = path | split: "/" | last -%}
-					<a href="{{ path | localize_url: page }}" data-learn-label="{{ item }}" class="topnav-mobile-link{% if page.url contains item %} active{% endif %}">{{ page.t.docs[item] }}</a>
+					<a href="{{ path | append: '/' | localize_url: page }}" data-learn-label="{{ item }}" class="topnav-mobile-link{% if page.url contains item %} active{% endif %}">{{ page.t.docs[item] }}</a>
 					{%- endfor -%}
 					<a href="{{ '/codepad/' | localize_url: page }}" class="topnav-mobile-link{% if page.url contains 'codepad' %} active{% endif %}">Codepad ↗</a>
 					<form action="{{ search_url }}" class="learnnav-mobile-search learnnav-search-form pagefind-nav-search" data-pagefind-nav-search data-pagefind-search-instance="learnnav-search-mobile" data-pagefind-ignore role="search">

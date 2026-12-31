@@ -1,5 +1,5 @@
 ---
 layout: redirect
 title: API reference
-redirect_to: /ref/strings/
+redirect_to: /ref/strings-c/
 ---

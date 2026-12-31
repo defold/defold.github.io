@@ -29,17 +29,17 @@
 			<nav class="topnav-main-links" data-nav-aria="primary" aria-label="{{ nav.primary | escape }}">
 				<ul>
 					{%- for item in main_links -%}
-					<li><a href="{{ item | prepend: '/' | localize_url: page }}" data-nav-label="{{ item }}">{{ nav[item] | escape }}</a></li>
+					<li><a href="{{ item | prepend: '/' | append: '/' | localize_url: page }}" data-nav-label="{{ item }}">{{ nav[item] | escape }}</a></li>
 					{%- endfor -%}
 				</ul>
 			</nav>
 
 			<div class="topnav-actions" data-nav-aria="quick_links" aria-label="{{ nav.quick_links | escape }}">
 				<ul>
-					<li><a href="{{ '/ref/overview_defoldlua' | localize_url: page }}">API</a></li>
-					<li><a href="{{ '/open' | localize_url: page }}" data-nav-label="open">{{ nav.open | escape }}</a></li>
-					<li><a href="{{ '/download' | localize_url: page }}" data-nav-label="download">{{ nav.download | escape }}</a></li>
-					<li><a href="{{ '/donate' | localize_url: page }}" class="nav-donate-link"><span data-nav-label="donate">{{ nav.donate | escape }}</span>&nbsp;&nbsp;<span class="nav-donate-heart" aria-hidden="true">❤️</span></a></li>
+					<li><a href="{{ '/ref/overview_defoldlua/' | localize_url: page }}">API</a></li>
+					<li><a href="{{ '/open/' | localize_url: page }}" data-nav-label="open">{{ nav.open | escape }}</a></li>
+					<li><a href="{{ '/download/' | localize_url: page }}" data-nav-label="download">{{ nav.download | escape }}</a></li>
+					<li><a href="{{ '/donate/' | localize_url: page }}" class="nav-donate-link"><span data-nav-label="donate">{{ nav.donate | escape }}</span>&nbsp;&nbsp;<span class="nav-donate-heart" aria-hidden="true">❤️</span></a></li>
 				</ul>
 			</div>
 
@@ -59,12 +59,12 @@
 							{%- if item == 'assets' -%}
 								{%- assign label = "asset_portal" -%}
 							{%- endif -%}
-							<a href="{{ item | prepend: '/' | localize_url: page }}" class="topnav-mobile-link{% if active_section contains item %} active{% endif %}" data-nav-label="{{ label }}">{{ nav[label] | escape }}</a>
+							<a href="{{ item | prepend: '/' | append: '/' | localize_url: page }}" class="topnav-mobile-link{% if active_section contains item %} active{% endif %}" data-nav-label="{{ label }}">{{ nav[label] | escape }}</a>
 						{%- endfor -%}
-						<a href="{{ '/ref/overview_defoldlua' | localize_url: page }}" class="topnav-mobile-link{% if page.url contains 'ref' %} active{% endif %}">API</a>
-						<a href="{{ '/open' | localize_url: page }}" class="topnav-mobile-link{% if page.url contains 'open' %} active{% endif %}" data-nav-label="open">{{ nav.open | escape }}</a>
-						<a href="{{ '/download' | localize_url: page }}" class="topnav-mobile-link{% if page.url contains 'download' %} active{% endif %}" data-nav-label="download">{{ nav.download | escape }}</a>
-						<a href="{{ '/donate' | localize_url: page }}" class="topnav-mobile-link topnav-mobile-link-donate{% if page.url contains 'donate' %} active{% endif %}"><span data-nav-label="donate">{{ nav.donate | escape }}</span>&nbsp;&nbsp;<span class="nav-donate-heart" aria-hidden="true">❤️</span></a>
+						<a href="{{ '/ref/overview_defoldlua/' | localize_url: page }}" class="topnav-mobile-link{% if page.url contains 'ref' %} active{% endif %}">API</a>
+						<a href="{{ '/open/' | localize_url: page }}" class="topnav-mobile-link{% if page.url contains 'open' %} active{% endif %}" data-nav-label="open">{{ nav.open | escape }}</a>
+						<a href="{{ '/download/' | localize_url: page }}" class="topnav-mobile-link{% if page.url contains 'download' %} active{% endif %}" data-nav-label="download">{{ nav.download | escape }}</a>
+						<a href="{{ '/donate/' | localize_url: page }}" class="topnav-mobile-link topnav-mobile-link-donate{% if page.url contains 'donate' %} active{% endif %}"><span data-nav-label="donate">{{ nav.donate | escape }}</span>&nbsp;&nbsp;<span class="nav-donate-heart" aria-hidden="true">❤️</span></a>
 					</div>
 				</details>
 			</div>

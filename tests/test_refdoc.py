@@ -27,7 +27,8 @@ class StableReferenceUrlTests(unittest.TestCase):
                         self.assertEqual(content, (root / (name + ".md")).read_text())
                         redirect = (root / "stable" / (name + ".md")).read_text()
                         self.assertIn("layout: redirect\n", redirect)
-                        self.assertIn("redirect_to: /ref/%s/\n" % name, redirect)
+                        target = "b2d-lua" if name == "b2d" else name
+                        self.assertIn("redirect_to: /ref/%s/\n" % target, redirect)
                         self.assertNotIn("layout: api\n", redirect)
 
 

@@ -1,5 +1,5 @@
 ---
 layout: redirect
 title: API reference
-redirect_to: /ref/font/
+redirect_to: /ref/font-lua/
 ---

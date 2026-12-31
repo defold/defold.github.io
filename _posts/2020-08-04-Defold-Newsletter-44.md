@@ -36,7 +36,7 @@ In this second edition of the Creator Spotlight we invited Niclas (aka Totebo), 
 ### Defold Colors
 The Defold Colors library provides customizable palettes and color utility features to a Defold game engine project.
 
-[ASSET PORTAL](https://defold.com/assets/defold-colors)
+ASSET PORTAL
 
 ### Android Billing 3.0
 The official In-app purchase extension has been updated to support Android Billing 3.0.

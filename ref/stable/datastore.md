@@ -1,5 +1,5 @@
 ---
 layout: redirect
 title: API reference
-redirect_to: /ref/datastore/
+redirect_to: /ref/datastore-c/
 ---
