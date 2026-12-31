@@ -833,8 +833,12 @@ def parse_script_api_members(api_name, api):
                 elements.extend(parse_script_api_members(api_name + "." + member_name, m))
         else:
             element["name"] = m.get("name", "")
+        source_examples = m.get("examples") or []
+        # A YAML block scalar is one Markdown example, including any '#' in Lua strings.
+        if isinstance(source_examples, str):
+            source_examples = [source_examples]
         examples = []
-        for e in m.get("examples", []):
+        for e in source_examples:
             desc = e.get("desc", "") if isinstance(e, dict) else str(e)
             examples.append(md.convert(desc))
         element["examples"] = "\n".join(examples)
