@@ -1,4 +1,4 @@
-# Debugging game logic {#manuals:debugging-game-logic}
+# Debugging game logic
 
 Defold contains an integrated Lua debugger with an inspection facility. Together with the built-in [profiling tools](https://defold.com/llms/manuals/profiling.md) it is a powerful tool that can help finding the cause of bugs in your game logic or help analyze performance issues.
 
@@ -7,6 +7,7 @@ Defold contains an integrated Lua debugger with an inspection facility. Together
 The simplest way to debug your game in Defold is to use [print debugging](http://en.wikipedia.org/wiki/Debugging#Techniques). Use `print()` or [`pprint()`](https://defold.com/ref/builtins#pprint) statements to watch variables or indicate the flow of execution. If a game object without a script acts weird, you can just attach a script to it with the sole purpose of debugging. Using any of the printing functions will print to the *Console* view in the editor and to the [game log](https://defold.com/llms/manuals/debugging-game-and-system-logs.md).
 
 In addition to printing, the engine can also draw debug text and straight lines on the screen. This is done by posting messages to the `@render` socket:
+
 ```lua
 -- Draw value of "my_val" with debug text on the screen
 msg.post("@render:", "draw_text", { text = "My value: " .. my_val, position = vmath.vector3(200, 200, 0) })
@@ -98,7 +99,8 @@ The current editor cannot connect to older engines that only support MobDebug. N
 
 ### Starting the listener
 
-Build your project first. From the project directory containing `build/default/game.projectc`, run the native debug engine with these [startup configuration overrides](https://defold.com/llms/manuals/project-settings.md):
+Build your project first. From the project directory containing `build/default/game.projectc`, run the native debug engine with these [startup configuration overrides](https://defold.com/llms/manuals/project-settings.md#setting-config-values-on-engine-startup):
+
 ```sh
 dmengine --config=debugger.enabled=1 \
   --config=debugger.port=8172 --config=debugger.wait=1
@@ -113,7 +115,7 @@ Connect your DAP client to `127.0.0.1:8172`. The engine waits for the client to 
 | `debugger.port` | `8172` | TCP listening port. Use `0` to select an available port. |
 | `debugger.wait` | `0` | Set to `1` to wait for the debugger client's configuration before running startup scripts. |
 
-You can also add these values to the [Debugger section of game.project](https://defold.com/llms/manuals/project-settings.md). The editor configures the listener automatically for `Debug ▸ Start/Attach`, so manual configuration is only needed when starting the listener yourself.
+You can also add these values to the [Debugger section of game.project](https://defold.com/llms/manuals/project-settings.md#debugger). The editor configures the listener automatically for `Debug ▸ Start/Attach`, so manual configuration is only needed when starting the listener yourself.
 
 The engine log reports the selected address and port. With `debugger.wait=0`, the game starts immediately and you can attach later. With `debugger.wait=1`, it waits until the client has finished configuring the session, including breakpoints. For local debug launches, the editor selects an available port automatically.
 
@@ -122,6 +124,7 @@ Disconnecting a client resumes execution and leaves the listener available for a
 ### Enabling the listener while running
 
 To enable the listener from a script without restarting the game:
+
 ```lua
 if debugger then
     local port = debugger.start(0)
@@ -148,6 +151,7 @@ Use a client that supports attaching directly to a DAP server over TCP. Configur
 #### VS Code
 
 Install the [Lua Debug extension](https://marketplace.visualstudio.com/items?itemName=actboy168.lua-debug) (`actboy168.lua-debug`), open the folder containing `game.project` in VS Code, and add this configuration to `.vscode/launch.json`:
+
 ```json
 {
   "version": "0.2.0",

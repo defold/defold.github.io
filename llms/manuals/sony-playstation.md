@@ -1,4 +1,4 @@
-# Game development for PlayStation®4 and PlayStation®5 consoles  {#manuals:sony-playstation}
+# Game development for PlayStation®4 and PlayStation®5 consoles
 Due to licensing restrictions, access to Defold versions with support for development on PS4 and PS5 is not included in the standard version of Defold. In order to get access to versions of Defold with PS4 and PS5 game development support you need to be registered as a licensed PS4 and PS5 game developer respectively.
 
 ## Registering as developer for PS4 and PS5 game development

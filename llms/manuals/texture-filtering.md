@@ -1,4 +1,4 @@
-# Texture filtering and sampling {#manuals:texture-filtering}
+# Texture filtering and sampling
 
 Texture filtering decides the visual result in cases when a _texel_ (a pixel in a texture) is not perfectly aligned with a screen pixel. This happens when you move a graphical element that contains the texture less than a pixel. The following filter methods are available:
 
@@ -8,7 +8,7 @@ Nearest
 Linear
 : The texel will be averaged with its neighbors before coloring the screen pixel. This produces smooth appearances for slow, continuous motions as a Sprite will bleed into the pixels before fully coloring them--thus it is possible to move a Sprite less than a whole pixel.
 
-The setting for which filtering to use is stored in the [Project Settings](https://defold.com/llms/manuals/project-settings.md) file. There are two settings:
+The setting for which filtering to use is stored in the [Project Settings](https://defold.com/llms/manuals/project-settings.md#graphics) file. There are two settings:
 
 default_texture_min_filter
 : Minifying filtering applies whenever the texel is smaller than the screen pixel.
@@ -17,6 +17,7 @@ default_texture_mag_filter
 : Magnifying filtering applies whenever the texel is larger than the screen pixel.
 
 Both settings accept the values `linear`, `nearest`, `nearest_mipmap_nearest`, `nearest_mipmap_linear`, `linear_mipmap_nearest` or `linear_mipmap_linear`. For example:
+
 ```ini
 [graphics]
 default_texture_min_filter = nearest

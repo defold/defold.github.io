@@ -1,4 +1,4 @@
-# Defold for Unity users {#manuals:unity}
+# Defold for Unity users
 
 If you have prior experience with Unity, this guide helps you become productive in Defold quickly. It focuses on essentials and points you to the official Defold manuals whenever deeper details are needed.
 
@@ -18,6 +18,23 @@ To customize Defold to your needs, you can write your own or use existing:
 3. Altered build of the engine and editor, as the full source code and a build pipeline is available.
 
 We also recommend checking out a video by Game From Scratch about [Defold for Unity developers](https://www.youtube.com/watch?v=-3CzCbd4QZ0).
+
+---
+
+## Installation
+
+1. Download Defold for your OS.
+2. Unzip it and launch.
+
+That’s it. No hub, no additional SDK, toolchains or platform bundles installation. That’s why we say Defold has zero setup.
+
+If you need more details read this short [Installation manual](https://defold.com/llms/manuals/install.md).
+
+### Versions
+
+Defold is updated frequently and does not have an “LTS” track. We recommend using the newest version always. New versions are released regularly - usually monthly, with about two weeks of public beta. You can update Defold directly in the Editor.
+
+---
 
 ## Welcome screen
 
@@ -48,6 +65,56 @@ This is a quick way to get something done in Defold quickly, follow the steps, a
 8. Build your project by clicking `Project` -> `Build` or shortcut `Ctrl`+`B` (`Cmd`+`B` on Mac).
 
 You just built your first project in Defold and should see your text in the window. The concepts of game object and component should be familiar to you. The collections, outline, properties and why we needed to move the label a bit in the top-right direction are explained below.
+
+---
+
+## Defold Editor Overview
+
+We’ll present the Defold Editor here from the perspective of what a Unity user might want to know at first, but we encourage you to check out the full [Editor Overview manual](https://defold.com/llms/manuals/editor.md) after.
+
+### Editors comparison
+
+The first difference you'll notice between Unity and Defold is the default Editor layout. We're showing a Unity Editor with a slightly modified layout to match Defold's default layout. They're placed side by side for easier visual comparison of the main panes, as you should more easily recognise the Unity tabs.
+
+### 2D and 3D scene orientation
+
+The scene view can be used in both 2D and 3D workflows. A typical 2D setup uses an orthographic view with the grid on the X-Y plane:
+
+To work in 3D, turn off the **2D** toggle in the toolbar. This changes the view orientation and switches to the 3D grid settings. You can use the **Grid Settings** dropdown to adjust the grid plane and appearance.
+
+For a perspective view, enable **Perspective camera** in the toolbar:
+
+You can also change the view through the **View** menu.
+
+### Defold panes overview
+
+The Defold Editor is divided into 6 main panes.
+
+Below is a comparison of Defold naming and functional differences:
+
+| Defold | Unity | Differences |
+|---|---|---|
+| 1. Assets | Project (Assets Browser) | In Defold Assets pane is docked on the left. Defold does not create any `meta` files. |
+| 2. Main Editor | Scene View | The Defold Editor is context-sensitive (different editors for different file types), while Unity uses separate specialized windows (e.g., Animator, Shader Graph). Defold also has a built-in code editor. |
+| 3. Outline | Hierarchy | Defold reflects only the currently opened file or the selected element (game object or component), not a global hierarchy. |
+| 4. Properties | Inspector | Defold shows only the properties for the **current selection** in the Outline, not for all components in the game object. |
+| 5. Tools | Console | Defold provides tools in tabs such as Console, Curve Editor, Build Errors, Search Results, Breakpoints, and the Debugger. |
+| 6. Changed Files | Unity Version Control (Plastic) | In Defold, once Git is integrated into your project, changed files are shown here. You can still use Git externally. |
+
+Other useful Editor related naming:
+
+| Defold | Unity | Differences |
+|---|---|---|
+| Game Build | Game Preview | Shows the running game built with the engine. Defold can run multiple instances of the game from the Editor, similar to Unity 6+ Multiplayer Play Mode. In Defold the game always runs in a separate window, not docked. Defold can also run the game on an external device (e.g., a mobile phone), similar to Unity Remote. |
+| Tabs | Tabs | Defold allows side-by-side editing in two panes within the Main Editor view. Tabs and panes are docked inside a single Editor window; pane visibility can be toggled (`F6`, `F7`, `F8`) and pane sizes can be adjusted. |
+| Toolbar | Toolbar / Scene View Options | Only in newer Unity versions, the transform tools have been moved into the Scene view, similar to Defold. |
+| Console | Console | Defold Console is not detachable. Build errors in Defold appear in a separate `Build Errors` tab. |
+| Build Errors | Compilation Errors in Console | Lua scripts are interpreted, so there are no compilation errors. However, your project is built, and some errors may appear during the build. Defold also uses a Lua Language Server for static analysis for scripts. |
+| Search Results | Search / Project Search | Filtering by types and labels is not present in Defold. |
+| Curve Editor | Unity Curve Editor | Defold Curve Editor allows editing curves for particle effect properties only. |
+| [Debugger](https://defold.com/llms/manuals/debugging.md) | Visual Studio Debugger | Debugger is fully integrated in Defold out of the box. There is an additional tab to track, enable and disable breakpoints. |
+
+---
 
 ## Key Concepts
 
@@ -99,7 +166,7 @@ The table below presents similar Unity components for quick lookup, with links f
 
 #### Extensions and custom components
 
-Defold also has official [Spine](/extension-spine/) and [Rive](/extension-rive/) components available via extensions.
+Defold also has official [Spine](https://defold.com/llms/manuals/extension-spine.md) and [Rive](https://defold.com/llms/manuals/extension-rive.md) components available via extensions.
 
 You can also create your own [custom Components](https://github.com/defold/extension-simpledata) using Native Extensions, like e.g. this community created [Object Interpolation Component](https://github.com/indiesoftby/defold-object-interpolation).
 
@@ -111,7 +178,7 @@ Some Components require **"Resources"**, similar to Unity, for example, sprites 
 
 | Defold | Unity | Differences |
 |---|---|---|
-| [Atlas](https://defold.com/llms/manuals/atlas.md) | Sprite Atlas / Texture2D | Defold also has an [extension for Texture Packer](https://defold.com/extension-texturepacker/). |
+| [Atlas](https://defold.com/llms/manuals/atlas.md) | Sprite Atlas / Texture2D | Defold also has an [extension for Texture Packer](https://defold.com/llms/manuals/extension-texturepacker.md). |
 | [Tile source](https://defold.com/llms/manuals/tilesource.md) | Tile Palette + Asset | In Defold, a tile source can be used as the texture for tilemaps, but also for sprites or particles. |
 | [Font](https://defold.com/llms/manuals/font.md) | Font | Used by the Defold Label component or text nodes in GUI, similar to Text/TextMeshPro in Unity. |
 | [Material](https://defold.com/llms/manuals/material.md) | Material | In Defold, shaders are named: vertex program and fragment program. |
@@ -129,7 +196,31 @@ Unity scenes share by default the same global game state and physics simulation,
 2. Create a separate game *world* at runtime, with its own game objects, physics world, engine operations and addressing namespace via a collection loaded at bootstrap or via a `Collection Proxy` component.
 
 Factories and Proxy components are also explained below.
-Read more about Collections in the [Building Blocks manual](https://defold.com/llms/manuals/building-blocks.md).
+Read more about Collections in the [Building Blocks manual](https://defold.com/llms/manuals/building-blocks.md#collections).
+
+---
+
+## Project Resources and Assets
+
+Unity and Defold both store game content in the project directory, but they differ in how assets are tracked and prepared.
+
+### Assets
+
+Unity keeps assets in `Assets/` and generates `.meta` files. Defold has no meta files. The project in Defold is just your folder structure, precisely like on disk - and the `Assets` pane mirrors it always.
+
+### Resource Formats
+
+Unity imports and converts assets into some other formats behind the scenes. In Defold, you work directly with source resources (`.png`, `.gltf`, `.wav`, `.ogg`, etc.) and assign them to `Components`.
+
+Unity can use a single image as a Sprite. In Defold, images can be used directly for Models/Meshes, but Sprites/GUI/Tilemaps/Particles require an atlas (packed textures) or a tilesource (grid-based tiles).
+
+Most Defold resources are stored as text, which is version-control friendly.
+
+### Library Cache
+
+Unity generates a `Library/` folder for imported assets. Defold doesn’t have such a directory; assets are processed during builds, with cached outputs under the build folder (and optional local/remote build caches).
+
+---
 
 ## Code Writing
 
@@ -160,6 +251,7 @@ Defold is more specific about its default architecture. A game object may have a
 For reusable gameplay behaviour, Unity developers often move toward composition: smaller `MonoBehaviour` scripts such as `Health.cs`, `Attack.cs`, or `EnemyFinder.cs` attached to the same GameObject. In Defold, you usually keep one attached `.script` as the host or coordinator and put reusable logic in regular Lua modules.
 
 In Unity, this composition might look like this:
+
 ```text
 Player
 ├── PlayerMovement.cs
@@ -169,6 +261,7 @@ Player
 ```
 
 In Defold, the same responsibilities are often split between one attached script and reusable modules:
+
 ```text
 player.go
 ├── sprite
@@ -183,6 +276,7 @@ modules/
 ```
 
 The attached `.script` becomes the host or coordinator. The Lua modules contain reusable logic, similar to how small `MonoBehaviour` scripts often contain one responsibility in Unity.
+
 ```lua
 local movement = require "modules.player_movement"
 local attack = require "modules.player_attack"
@@ -213,7 +307,7 @@ The important difference is not that Defold prevents modular architecture - it i
 | Unity | Defold |
 |---|---|
 | Attach several `MonoBehaviour` scripts in the Inspector | Attach one `.script` and compose Lua modules in code |
-| Use `GetComponent()` or serialized fields to connect behaviours | Store module instances on `self` and use addresses/messages between objects |
+| Use `GetComponent<T>()` or serialized fields to connect behaviours | Store module instances on `self` and use addresses/messages between objects |
 | Each component can have its own lifecycle methods | The host script routes `init()`, `update()`, `on_message()`, `final()`, etc. |
 | Many architectural styles are possible | Messaging-oriented, explicit code composition is the common practice |
 
@@ -228,7 +322,7 @@ An example showing how to utilise Defold script properties, factories, addressin
 Good manuals on code writing:
 - [Script manual](https://defold.com/llms/manuals/script.md)
 - [Writing code](https://defold.com/llms/manuals/writing-code.md)
-- [Debugging](https://defold.com/manuals/debugging/)
+- [Debugging](https://defold.com/llms/manuals/debugging.md)
 
 ### Built-in Code Editor
 
@@ -254,6 +348,128 @@ Defold uses a concept of `Material` that connects `.fp` and `.vp` shaders, sampl
 
 Read more about materials in the [Materials manual](https://defold.com/llms/manuals/material.md).
 
+---
+
+## Messaging System
+
+In Defold, objects don’t hold direct references to each other. There’s no `GetComponent`, no cross-object method calls between scripts, and no global scene access like in Unity.
+
+Instead, scripts communicate via message passing: you send messages to other scripts, rather than calling methods or accessing components directly. What those objects do with the messages is up to them.
+
+This can feel unfamiliar at first, but it promotes loose coupling and reduces tight interdependencies.
+
+### Sending a message
+
+In Unity, communication usually looks like this:
+
+```c#
+var enemy = GameObject.Find("Enemy");
+enemy.GetComponent<EnemyAI>().TakeDamage(10);
+```
+
+So objects can directly reference each other and call methods on other scripts. Everything exists in one shared scene space.
+
+In Defold you send a message from one script to another script (or other component):
+
+```lua
+msg.post("#my_component", "my_message", { my_name = "Defold" })
+```
+
+And can handle those messages in script:
+
+```lua
+function on_message(self, message_id, messsage)
+    if message_id == hash("my_message") then
+        print("Hello ", message.my_name)
+    end
+end
+```
+
+Ignore `#` and `hash` for now, we'll get to this later. The rest should be straightforward. You can send a message to any component (even to the same script) of any instantiated game object.
+
+#### Components other than scripts
+
+Sometimes you send messages to e.g. `Sprite` or `Collision` components, for example, to enable or disable them. Sometimes `Components` send messages to your script, for example, when collision occurs, so you can handle it. Defold internally uses the same messaging system, for engine events and gameplay communication.
+
+Messaging system is somewhat similar to Unity’s SendMessage or event systems, though the addressing and conventions differ.
+
+You can read more details in the [Message Passing Manual](https://defold.com/llms/manuals/message-passing.md).
+
+### Addressing
+
+Objects and components in Defold are identified by addresses, known as URLs.
+
+Every instantiated object and component has its own unique address, and you don’t need to traverse a scene graph to find them. This makes addressing explicit and direct.
+
+A simple URL in Defold might look like this:
+```lua
+"/player"
+```
+
+This is *conceptually* similar to:
+```c#
+GameObject.Find("player")
+```
+
+Now it's time to explain why `"/"` or `"#"` were used in addresses.
+
+Defold URL (similar to [URL](https://en.wikipedia.org/wiki/URL)), consist of three parts:
+
+```yaml
+socket: /path #fragment
+```
+
+or, described more in Defold naming:
+
+```yaml
+collection: /gameobject #component
+```
+Spaces are added in the above descriptions only to separate those 3 parts visually.
+
+So simply put:
+1. `collection:` identifies the collection context, with `:` at the end.
+2. `/path` identifies the Game Object, with `/` preceding the ID.
+3. `#fragment` identifies the specific component on that object (such as a script, sprite, or collision component), with `#` preceding the ID.
+
+#### Static address
+
+Those identifiers are determined on creation of each, and never change, even if you alter the parent-child relationships. You can set them in Property `Id` in files, or you get them in runtime from calls to `factory.create` or `collectionfactory.create`, when instantiating.
+
+#### Relative addressing
+
+You don’t always need to use a full URL.
+
+If you send messages within the same collection (the same *world*), you can omit the socket part:
+
+```yaml
+/gameobject #component
+```
+If you are sending to a component within the same game object, you can omit the game object part as well:
+
+```yaml
+#component
+```
+
+Two useful shorthands are:
+- `#` for sending to this *Script* component
+- `.` for sending to all components in this *Game Object*
+
+Relative addressing and shorthands allow you to write URLs that are reusable in different contexts and game objects without specifying full paths.
+
+### Messaging to GUI and render
+
+Because Defold separates the GUI world from the Game Object world, you can also send messages from your game object `.scripts` to `.gui_scripts`.
+
+You can also send messages to special system namespaces using an identifier that starts with `@`. For example, the render system can be addressed via `@render`: and you can use this to control certain built-in rendering features, such as changing the projection in the default render script:
+
+```lua
+msg.post("@render:", "use_stretch_projection", { near = -1, far = 1 })
+```
+
+More details you can find in the [Addressing manual](https://defold.com/llms/manuals/addressing.md).
+
+---
+
 ## Prefabs and instances
 
 Unity can instantiate anything in the Scene statically or dynamically, and Defold can do the same. In Unity you take a Prefab and call `Instantiate(prefab)`. In Defold you have 3 components for instantiating content:
@@ -265,6 +481,7 @@ Unity can instantiate anything in the Scene statically or dynamically, and Defol
 ### Factory
 
 Once you have a `Factory` component defined with its `Prototype` property set to the appropriate Game Object file, spawning is as simple as calling in code:
+
 ```lua
 factory.create("#my_factory")
 ```
@@ -272,6 +489,7 @@ factory.create("#my_factory")
 This uses the address of the component, in this case - a relative path using the identifier `"#my_factory"`.
 
 It returns the identifier of the newly created instance, so if you need to use it later, it’s worth storing it in a variable:
+
 ```lua
 local new_instance_id = factory.create("#my_factory")
 ```
@@ -287,6 +505,7 @@ The difference between `Factory` and `Collection Factory` component is that Coll
 Such a distinction is not present in Unity, it doesn't have a dedicated concept that matches Defold's Collection Factory. The closest analogy is just a nested Prefab that contains a hierarchy of objects.
 
 It returns a **table** with ids of all spawned instances:
+
 ```lua
 local spawned_instances = collectionfactory.create("#my_collectionfactory")
 ```
@@ -296,6 +515,7 @@ Check more details in the [Collection Factory manual](https://defold.com/llms/ma
 #### Custom properties of instances
 
 When calling `factory.create()` or `collectionfactory.create()` you can also specify optional parameters such as position, rotation, scale and script properties, so you can control exactly how and where the instance appears, and how it behaves e.g.:
+
 ```lua
 local scale_2d = vmath.vector3(0.5, 0.5, 1.0)
 factory.create("#my_factory", my_position, my_rotation, my_properties, scale_2d)
@@ -314,11 +534,13 @@ Check more details in the [Resource Management manual](https://defold.com/llms/m
 The `Collection Proxy` refers to a specific `*.collection` file, but instead of injecting the objects into the *current world* (like factories), it **loads and instantiates a new game world**. This is somewhat similar to loading an entire scene in Unity, but with stricter separation.
 
 In Unity you might load an additive scene like this:
+
 ```c#
 SceneManager.LoadSceneAsync("Level2", LoadSceneMode.Additive);
 ```
 
 In Defold you load the new collection just by sending a message to the `Collection Proxy` component:
+
 ```lua
 msg.post("#myproxy", "load")
 ```
@@ -334,6 +556,56 @@ This isolation can be a huge advantage when implementing level transitions, mini
 If you’ve ever used multiple scenes in Unity and needed them to behave independently, think of a `Collection Proxy` as a way to bring that concept directly into Defold.
 
 Check more details in the [Collection Proxy manual](https://defold.com/llms/manuals/collection-proxy.md).
+
+---
+
+## Application Lifecycle
+
+You’re familiar with a set of Unity lifecycle events: `Awake`, `Start`, `Update`, `FixedUpdate`, `LateUpdate`, `OnDestroy` or `OnApplicationQuit`.
+
+Defold also has a well-defined application lifecycle, but the concepts and terminology differ. Defold exposes lifecycle stages through a set of predefined Lua callbacks that are called by the engine during initialization, each frame, and finalization.
+
+Here’s a comparison:
+
+| Defold | Unity | Comment |
+|-|-|-|
+| `init()` | `Awake()` / `Start()` / `OnEnable()`| Defold has a single initialization entry point and callback - init(). It is called on every component on its creation. |
+| `on_input` | Input Methods | Defold receives inputs, when [input focus is set for the script](https://defold.com/llms/manuals/input.md#input-focus). Processed first in the update loop. |
+| `fixed_update()` | `FixedUpdate()` | Called at fixed timestep. To enable it in Defold, you have to set the `Use Fixed Timestep` - [details](https://defold.com/llms/manuals/project-settings.md#use-fixed-timestep). It runs before `update()`. |
+| `update()` | `Update()` | Called once per frame with delta time. |
+| `late_update()` | `LateUpdate()` | Called after `update()`, just before the frame renders. Available since 1.12.0. |
+| `on_message` | Message Receiver | Defold's core callback for receiving messages. Processed when any message is in a queue. |
+| `final` | `OnDisable` / `OnDestroy` / `OnApplicationQuit` | Defold calls `final()` callbacks for each component when its game object is destroyed in runtime (using `go.delete()`) or world/collection is unloaded and during application termination for all remaining objects. |
+
+Remember that Defold doesn't guarantee any order of execution between components, when multiple ones are initialized/updated/removed at once. Decoupled design is encouraged.
+
+### Initialization
+
+Think of Defold’s `init()` as combining elements of Unity’s `Awake()`, `Start()` and `OnEnable()` into a single entry point where the engine has already set everything up and you can safely prepare your component state.
+
+### When messages are handled?
+
+Because you can already post messages in `init()`, the messages are dispatched first just after the initialization.
+
+Messages are handled then after each internal processing loop, every time there is something in a queue, so `on_message()` can be called, for example, even several times in an update loop.
+
+### Update loop
+
+Every frame, Defold runs through a sequence of operations — handling input, dispatching messages, triggering script and GUI updates, applying physics, transforms, and in the end rendering graphics.
+
+### Finalization
+
+In Defold, cleanup is always tied to deletion or unloading of the world, and your only per-component exit hook is `final()`.
+
+A subtle difference from Unity’s model is that there is no distinction between a component being disabled and the entire application quitting.
+
+### Rendering
+
+Render script (`*.render_script`) is a part of the rendering pipeline, which also participates in the lifecycle with its own `init()`, `update()`, and `on_message()` callbacks, but they operate on the render thread and are separate from game object and GUI script logic.
+
+For further details read the [Application Lifecycle Manual](https://defold.com/llms/manuals/application-lifecycle.md).
+
+---
 
 ## GUI
 
@@ -379,8 +651,8 @@ But you shouldn’t mimic Unity Sorting Layers with lots of tags, because in Def
 ## Where to go from here?
 
 - [Defold examples](https://defold.com/examples)
-- [Tutorials](/tutorials)
-- [Manuals](/manuals)
+- [Tutorials](https://defold.com/tutorials)
+- [Manuals](https://defold.com/manuals)
 - [API References](https://defold.com/ref/go)
 - [FAQ](https://defold.com/faq/faq)
 

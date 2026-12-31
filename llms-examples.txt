@@ -255,6 +255,7 @@ The standard free file version contains 45 animation clips, including idle, walk
 The GUI lists them as buttons. Clicking a button sends a message from the GUI script to the model script, which then plays the selected animation on the model component.
 
 The model script owns animation playback. It defines a message id called `play_model_animation` and starts a default animation in `init()`:
+
 ```lua
 local MSG_PLAY_MODEL_ANIMATION = hash("play_model_animation")
 local DEFAULT_ANIMATION = hash("Sword_Idle")
@@ -269,6 +270,7 @@ end
 ```
 
 When the script receives a `play_model_animation` message, it reads the animation id from the message and plays that animation on the local model component:
+
 ```lua
 function on_message(self, message_id, message, sender)
 	if message_id == MSG_PLAY_MODEL_ANIMATION then
@@ -280,11 +282,13 @@ end
 The GUI script owns the button list and input handling. It stores all animation names in an `ANIMATIONS` table. During `init()`, it finds the matching GUI nodes, sets the button text, and stores each button node together with its animation name.
 
 The GUI script also acquires input focus:
+
 ```lua
 msg.post(".", "acquire_input_focus")
 ```
 
 When the user clicks or taps, `on_input()` checks every button with `gui.pick_node()`. If the pointer is inside a button, the GUI script sends a message to the model script:
+
 ```lua
 msg.post(MODEL_SCRIPT, MSG_PLAY_MODEL_ANIMATION, {
 	animation_id = hash(button.animation_id),
@@ -297,6 +301,7 @@ The GUI script does not call `model.play_anim()` directly. This keeps the GUI re
 ## Messages from GUI to Game objects
 
 The GUI component and the model component live on different game objects. Instead of making the GUI script directly control the model component, the GUI sends a small command message:
+
 ```lua
 play_model_animation
 ```
@@ -1981,6 +1986,7 @@ The project uses assets from the [Shape Characters](https://kenney.nl/assets/sha
 
 ## Project Structure
 The scene is built from several independent scrolling layers.
+
 ```
 main.collection
 ├── floor.collection
@@ -3137,6 +3143,7 @@ Controls enemy spawning with keyboard input. Consists of:
 
 The spawner script defines three different enemy types: `random`, `diagonal`, and `straight`.
 Uses a factory to create enemies and store their ids and properties in a look-up table:
+
 ```lua
 local properties = ENEMY_TYPES[enemy_type]
 local id factory.create("#enemyfactory", position)
@@ -3377,6 +3384,7 @@ Controls enemy spawning with keyboard input. Consists of:
 
 The spawner script defines three different enemy types: `random`, `diagonal`, and `straight`.
 Uses factory to create enemies with specific properties:
+
 ```lua
 local properties = ENEMY_TYPES[enemy_type]
 factory.create("#enemyfactory", position, nil, properties)
@@ -5245,7 +5253,7 @@ It's also important to enable full text layout system and Rich Text in the custo
 2. When prewarming completes, `on_prewarmed()` sets the Rich Text string on the `text` node and starts a looping zoom animation with `gui.animate()` and `gui.EASING_INOUTSINE`.
 3. In `update()` we change the emoji every second, cycling through rocket, smile, wink and thumbs up.
 
-The Rich Text markup uses ``, ``, ``, `` and `` to style and animate portions of the text without creating extra nodes.
+The Rich Text markup uses `<color>`, `<wave>`, `<shake>`, `<size>` and `<gradient>` to style and animate portions of the text without creating extra nodes.
 Read more about Rich Text tags in [the Rich Text markup manual](https://defold.com/manuals/font-richtext/).
 
 Credits
@@ -7118,6 +7126,7 @@ We added two game objects and two models to which we assigned our new `screenspa
 - material properties: we added a new sampler to set a second texture to be used as a pattern, and user-defined uniforms to control the fragment shader.
 
 The last important thing is to pass the screen size to the shader to adjust the aspect ratio:
+
 ```lua
 local w, h = window.get_size()
 go.set("#model", "screen_size", vmath.vector4(w, h, 0, 0))
@@ -7531,6 +7540,7 @@ The material also declares a user fragment constant named `tint`. The fragment s
 ## How It Works
 
 The vertex shader receives each vertex position, its texture coordinates, and the model's world matrix. It passes the texture coordinates to the fragment shader, then transforms the local vertex position with:
+
 ```glsl
 mtx_proj * mtx_view * mtx_world * vec4(position.xyz, 1.0)
 ```
@@ -7850,6 +7860,7 @@ This example shows how to create a basic mesh component in the shape of a triang
 [Project files](https://github.com/defold/examples/tree/master/mesh/triangle)
 
 This example contains a game object with a mesh component in the shape of a triangle. The triangle is defined in `triangle.buffer` as the three points of the triangle in the `position` stream. The triangle also defines the colors at each point. The colors get mixed automatically when the triangle is drawn by the shader.
+
 ```
 [
     {
@@ -7922,6 +7933,7 @@ This example shows how to create a textured mesh component in the shape of a rec
 [Project files](https://github.com/defold/examples/tree/master/mesh/textured)
 
 This example contains a game object with a mesh component in the shape of a rectangle (quad). The quad is defined in `quad.buffer` as the four points (triangle strip) in the `position` stream. The triangle also defines the texture coordinate (UV) at each point.
+
 ```
 [
     {
@@ -8863,6 +8875,7 @@ The glTF model has two material slots, `Base` and `TestMaterial`. Both slots use
 ## How It Works
 
 `morph_target.script` stores the animation names in a small table. In `init()`, it acquires input focus and starts `TheWave` with:
+
 ```lua
 model.play_anim("#model", "TheWave", go.PLAYBACK_LOOP_FORWARD)
 ```
@@ -9028,6 +9041,7 @@ The Model component uses `/assets/materials/morph_target.material`. This materia
 `morph_target_set_weight.script` acquires input focus, cancels the model's default animation, and initializes the morph weight to `0.0`. A weight of `0.0` shows the base cube, while a weight of `1.0` applies the sphere morph target fully.
 
 When the pointer moves, the script divides `action.screen_x` by the window width to get a normalized value from left to right. It stores that value in the first entry of a weights table and calls:
+
 ```lua
 model.set_blend_weights("#model", { weight })
 ```
@@ -9878,6 +9892,7 @@ This example demonstrates how to rotate a 3D object towards the mouse cursor.
 
 ## How It Works
 First, the script that controls the rotation needs a reference to the active camera. This is done by sending a message in `init`:
+
 ```lua
 	msg.post("/turret#turret_controller", "register_camera", {
 		url = msg.url("#camera")
@@ -9885,6 +9900,7 @@ First, the script that controls the rotation needs a reference to the active cam
 ```
 
 In turret_controller.script we use the camera to build a picking ray - a line that starts at the camera and goes through the cursor position in the world:
+
 ```lua
 -- z = 0 -> near plane, z = 1 -> far plane (normalized depth)
 local p0 = camera.screen_to_world(
@@ -10680,6 +10696,7 @@ On startup the script stores the current atlas name, reads back the authored emi
 7. plays the ParticleFX again
 
 The helper function `set_emitter_properties()` applies properties per emitter by passing the emitter id in `keys`:
+
 ```lua
 go.set("#particles", "image", image, { keys = { "emitter_top" } })
 go.set("#particles", "animation", animation, { keys = { "emitter_top" } })
@@ -15606,6 +15623,7 @@ The caster-side polygon offset and receiver-side bias solve related problems at 
 The script sends the camera URL and all shadow properties to the `@render:` socket from `init()` using a `set_directional_shadow` message. To change them at runtime, send the same message again with the new values. Changing `resolution` recreates the shadow render target.
 
 `shadow_mapping.on_message()` stores the configuration and updates the material constants. Four scalar receiver settings are packed into one `shadow_params` vector:
+
 ```text
 shadow_params.x = PCF kernel size: 1, 3, or 5
 shadow_params.y = PCF sample spacing in texels
@@ -15649,6 +15667,7 @@ The depth texture uses nearest filtering because the shader performs explicit de
 ### Comparing Depth and Applying Shadows
 
 The receiver vertex shader transforms each model vertex into world space and then into homogeneous shadow-texture space with:
+
 ```text
 mtx_shadow = clip_to_texture_matrix * shadow_projection * shadow_view
 ```
@@ -16979,6 +16998,7 @@ The setup in this example consists of a custom render script and a game object c
 The model uses a material with a render predicate/tag named `postprocess`. The material uses a basic shader program in `invert.fp` to invert the color of anything drawn with the material.
 
 The render script is a copy of the default render script with added code to create a fullscreen render target. The render target has a color and depth buffer, and it will be resized if the screen resolution changes:
+
 ```lua
 local function create_postprocess_rt(self, width, height)
     local color_params = {
@@ -17182,6 +17202,7 @@ This example shows how to convert world positions to screen coordinates for UI p
 * Demonstrates practical use of world-to-screen conversion for positioning UI elements relative to 3D objects.
 
 Note: The reference Lua version does not preserve depth information and always returns `z = 0` to keep the code simpler.
+
 ```lua
 --- Converts a world position to screen coordinates.
 -- This function transforms a 3D world position to 2D screen coordinates using the camera's
@@ -17765,6 +17786,7 @@ This example shows how to change the image of a sprite
 The example shows a game object with a sprite and a script with three script properties to reference different tilesource images. The script lets the user change which image to use on the sprite.
 
 It is also possible to use a script property to reference an atlas instead of a tilesource:
+
 ```lua
 go.property("hero", resource.atlas("/assets/hero.atlas"))
 

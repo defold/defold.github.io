@@ -1,4 +1,4 @@
-# Working offline {#manuals:working-offline}
+# Working offline
 
 Defold does in most cases not require an internet connection to work. There is however a few situations when an internet connection is needed:
 
@@ -17,13 +17,13 @@ If you only have an internet connection for limited periods of time and don't wi
 
 If a problem is detected in the editor you get a choice to report the issue to the Defold issue tracker. The issue tracker is [hosted on GitHub](https://www.github.com/defold/editor2-issues) which means you need an internet connection to report the issue.
 
-If you encounter an issue while offline you can manually report it later using the [Report Issue option in the Help menu](https://defold.com/llms/manuals/getting-help.md) of the editor.
+If you encounter an issue while offline you can manually report it later using the [Report Issue option in the Help menu](https://defold.com/llms/manuals/getting-help.md#report-a-problem-from-the-editor) of the editor.
 
 ## Fetching dependencies
 
 Defold supports a system where developers can share code and assets through something called [Library Projects](https://defold.com/llms/manuals/libraries.md). Libraries are zip files that can be hosted anywhere online. You typically find Defold library projects on GitHub and other online source code repositories.
 
-A project can add a library as a [project dependency in the project settings](https://defold.com/llms/manuals/project-settings.md). Dependencies are downloaded/updated when the project is opened or any time when the *Fetch Libraries* option is selected from the *Project* menu.
+A project can add a library as a [project dependency in the project settings](https://defold.com/llms/manuals/project-settings.md#dependencies). Dependencies are downloaded/updated when the project is opened or any time when the *Fetch Libraries* option is selected from the *Project* menu.
 
 If you need to work offline and in multiple projects you can download dependencies in advance and then share them using a local server. Dependencies on GitHub are usually available from the Releases tab of the project repository:
 

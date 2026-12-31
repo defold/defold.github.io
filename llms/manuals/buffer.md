@@ -1,6 +1,7 @@
-# Buffer {#manuals:buffer}
+# Buffer
 
 The Buffer resource is used to describe one or more streams of values, for instance positions or colours. Each stream has a name, data type, count and the data itself. Example:
+
 ```
 [
   {

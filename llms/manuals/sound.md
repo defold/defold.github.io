@@ -1,4 +1,4 @@
-# Sound {#manuals:sound}
+# Sound
 
 Defold's sound implementation is simple but powerful. There are only two concepts that you need to be aware of:
 
@@ -15,7 +15,7 @@ Sound components can only be instanced in-place in a game object. Create a new g
 The created component has a set of properties that should be set:
 
 *Sound*
-: Should be set to a sound file in your project. The file should be in _Wave_, _Ogg Vorbis_ or _Ogg Opus_ format. Defold supports 8-bit and 16-bit PCM Wave files. Ogg Opus playback is optional and requires **Include Sound Decoder: Opus** in the [App Manifest](https://defold.com/llms/manuals/app-manifest.md); the Opus decoder is not included by default.
+: Should be set to a sound file in your project. The file should be in _Wave_, _Ogg Vorbis_ or _Ogg Opus_ format. Defold supports 8-bit and 16-bit PCM Wave files. Ogg Opus playback is optional and requires **Include Sound Decoder: Opus** in the [App Manifest](https://defold.com/llms/manuals/app-manifest.md#sound); the Opus decoder is not included by default.
 
 *Looping*
 : If checked the sound will play back in _Loopcount_ times or until explicitly stopped.
@@ -38,6 +38,7 @@ The created component has a set of properties that should be set:
 ## Playing the sound
 
 When you have a sound component set up properly, you can cause it to play its sound by calling [`sound.play()`](https://defold.com/ref/sound/#sound.play:url-[play_properties]-[complete_function]):
+
 ```lua
 local play_id = sound.play("go#sound", {delay = 1, gain = 0.5, pan = -1.0, speed = 1.25})
 ```
@@ -51,6 +52,7 @@ Each message sent to a component will cause it to play another instance of the s
 ### Controlling individual voices
 
 [`sound.set_gain()`](https://defold.com/ref/sound/#sound.set_gain) and [`sound.set_pan()`](https://defold.com/ref/sound/#sound.set_pan) accept an optional third argument with a `play_id`. Use the ID returned by `sound.play()` and the URL of the same sound component:
+
 ```lua
 function init(self)
     -- Save the ID of a voice that will start in one second.
@@ -67,6 +69,7 @@ end
 These targeted calls leave other voices and the component's gain and pan defaults unchanged. They work for delayed and paused voices, so the new values apply when the voice starts or resumes. An unknown ID or an ID whose playback has finished has no effect.
 
 Omit `play_id` to update all voices and the component defaults used for future playback:
+
 ```lua
 sound.set_gain("go#sound", 0.8)
 sound.set_pan("go#sound", 0.0)
@@ -77,6 +80,7 @@ Passing `{ play_id = nil }` also omits the ID. If you clear a saved ID when play
 ## Stopping the sound
 
 If you wish to stop playing a sound you can call [`sound.stop()`](https://defold.com/ref/sound/#sound.stop:url):
+
 ```lua
 sound.stop("go#sound")
 ```
@@ -90,13 +94,14 @@ The sound system has 4 levels of gain:
 - The gain set on the group via a [`sound.set_group_gain()`](https://defold.com/ref/sound#sound.set_group_gain) function call.
 - The gain set on the `master` group. This can be altered with `sound.set_group_gain(hash("master"), gain)`.
 
-When **Use Linear Gain** is enabled in the [Sound project settings](https://defold.com/llms/manuals/project-settings.md) (the default), the output gain is the result of these four gains multiplied. A gain of `1.0` is unity gain (0 dB). When linear gain is disabled, Defold applies a nonlinear curve during mixing, so the direct four-way multiplication and decibel conversion below do not describe the resulting output level.
+When **Use Linear Gain** is enabled in the [Sound project settings](https://defold.com/llms/manuals/project-settings.md#sound) (the default), the output gain is the result of these four gains multiplied. A gain of `1.0` is unity gain (0 dB). When linear gain is disabled, Defold applies a nonlinear curve during mixing, so the direct four-way multiplication and decibel conversion below do not describe the resulting output level.
 
 ## Sound groups
 
 Any sound component with a sound group name specified will be put in a sound group with that name. If you don't specify a group the sound will be assigned to the `master` group. You can also explicitly set the group on a sound component to `master` which has the same effect.
 
 A few functions are available to get all available groups, get the string name, get and set gain, rms (see http://en.wikipedia.org/wiki/Root_mean_square) and peak gain. There is also a function that allows you to test if the target device's music player is running:
+
 ```lua
 -- If sound playing on this iPhone/Android device, silence everything
 if sound.is_music_playing() then
@@ -111,9 +116,11 @@ The groups are identified with a hash value. The string name can be retrieved wi
 You should not write code that relies on the string value of a sound group since they are not available in release builds.
 
 With **Use Linear Gain** enabled, convert a positive gain value to decibels with the standard formula:
+
 ```math
 db = 20 \times \log \left( gain \right)
 ```
+
 ```lua
 for i, group_hash in ipairs(sound.get_groups()) do
     -- The name string is only available in debug. Returns "unknown_*" in release.
@@ -145,6 +152,7 @@ Defold 1.10.2 corrected a long-standing attenuation of roughly 3 dB in the sound
 If your game plays the same sound on an event and that event is triggered often, you run the risk of playing the same sound two times or more almost at the same time. If that happens, the sounds will be _phase shifted_ which can result in some very noticeable artifacts.
 
 The easiest way to deal with this problem is to build a gate that filters sound messages and does not allow the same sound to be played more than once within a set interval:
+
 ```lua
 -- Don't allow the same sound to be played within "gate_time" interval.
 local gate_time = 0.3
@@ -182,6 +190,7 @@ end
 ```
 
 To use the gate, simply send it a `play_gated_sound` message and specify the target sound component and sound gain. The gate will call `sound.play()` with the target sound component if the gate is open:
+
 ```lua
 msg.post("/sound_gate#script", "play_gated_sound", { soundcomponent = "/sounds#explosion1", gain = 1.0 })
 ```
@@ -202,6 +211,7 @@ You can manipulate sounds in runtime through a number of different properties (r
 
 `sound`
 : The resource path to the sound (`hash`). You can use the resource path to change the sound using `resource.set_sound(path, buffer)`. Example:
+
 ```lua
 local boom = sys.load_resource("/sounds/boom.wav")
 local path = go.get("#sound", "sound")
@@ -210,7 +220,7 @@ resource.set_sound(path, boom)
 
 ## Project configuration
 
-The *game.project* file has a few [project settings](https://defold.com/manuals/project-settings/#sound) related to sound components.
+The *game.project* file has a few [project settings](https://defold.com/llms/manuals/project-settings.md#sound) related to sound components.
 
 ## Sound Streaming
 

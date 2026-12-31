@@ -1,4 +1,4 @@
-# Automated testing and verification {#manuals:automated-testing}
+# Automated testing and verification
 
 Automated testing verifies Defold code and content with explicit, machine-readable evidence. Use this manual to design tests that work with local scripts, CI (Continuous Integration) runners, and coding agents alike. It covers module tests, running collections, browser tests, runtime automation, visual checks, headless builds, and provides useful good practices.
 
@@ -39,6 +39,7 @@ Each test should:
 5. emit a structured result description.
 
 Prefer isolated test collections for tests. A project can select a test bootstrap collection through a temporary project setting in `game.project`:
+
 ```ini
 [bootstrap]
 main_collection = /test/test.collectionc
@@ -59,6 +60,7 @@ For example, [DefTest](https://defold.com/assets/deftest/) is a unit-testing lib
 A framework's console/log summary can be useful to developers, but an unattended automatic controller still needs an explicit completion result. Add a small adapter around the framework callback or summary if necessary, for the controller to process the tests results easily.
 
 A simple results description can use a unique prefix followed by one JSON object on each physical console line:
+
 ```text
 TEST {"run":"8f13","event":"suite_start","tests":2}
 TEST {"run":"8f13","event":"case","name":"player_moves","status":"pass","duration_ms":3}
@@ -74,7 +76,7 @@ Include a unique run identifier so output from an old or concurrent process cann
 
 When a game runs from the editor, it provides both current console history and a continuous stream. Close the stream after a matching suite completion event, process termination, an error, or a configured timeout and line limit.
 
-Read more in the [editor HTTP API manual](https://defold.com/llms/manuals/editor-http-api.md).
+Read more in the [editor HTTP API manual](https://defold.com/llms/manuals/editor-http-api.md#reading-console-output).
 
 ### Persisted logs
 
@@ -86,9 +88,10 @@ The project can use built-in `print()` and `pprint()` functions, or e.g. any oth
 
 A runtime automation API can inspect and control a live debug engine. It can be used when tests must find runtime objects, inject input, wait for visible state, or capture the rendered result.
 
-Read the [engine service manual](https://defold.com/llms/manuals/engine-service.md) for more details.
+Read the [engine service manual](https://defold.com/llms/manuals/engine-service.md#automation-bridge-extension) for more details.
 
 The following example uses the [Automation Bridge](https://github.com/defold/extension-automation-bridge) Python helper structure. The project must include a compatible version of the debug extension, expose an element with the given automation id, and publish the `screen` application state:
+
 ```python
 from automation_bridge import editor
 
@@ -111,7 +114,7 @@ Automation Bridge is an extension, not part of the core engine. Consult its [Pyt
 
 ## Browser tests for HTML5
 
-The editor can create and serve an HTML5 build through its current `build-html5` command, as described in the [editor HTTP API manual](https://defold.com/llms/manuals/editor-http-api.md). Bob can also create an HTML5 bundle without the editor.
+The editor can create and serve an HTML5 build through its current `build-html5` command, as described in the [editor HTTP API manual](https://defold.com/llms/manuals/editor-http-api.md#building-html5). Bob can also create an HTML5 bundle without the editor.
 
 External browser automation tools such as Playwright, Puppeteer, Selenium, WebdriverIO or Cypress can:
 
@@ -133,7 +136,7 @@ One can create screenshot of the resource files in the default scene view in the
 
 | Method | Purpose |
 | --- | --- |
-| [Editor preview](https://defold.com/llms/manuals/editor-http-api.md) | Loaded resource layout e.g. level or GUI, atlas composition, tilemap inspection, static scene composition, editor rendering and shaders correctness, or making documentation thumbnails |
+| [Editor preview](https://defold.com/llms/manuals/editor-http-api.md#rendering-scene-previews) | Loaded resource layout e.g. level or GUI, atlas composition, tilemap inspection, static scene composition, editor rendering and shaders correctness, or making documentation thumbnails |
 | [Runtime screenshot](https://defold.com/llms/manuals/engine-service.md) | The rendered state of a running build in a controlled scenario |
 
 You can use image comparison e.g. for regression tests. Store the difference image and comparison metrics when a check fails.
@@ -145,6 +148,7 @@ A multimodal model can evaluate semantic conditions in visual inspection that ar
 Use Bob the builder CLI tool for editor-independent CI.
 
 You can use it to resolve dependencies, build a game, an archive, or a standalone bundle, and generate a JSON report:
+
 ```sh
 mkdir -p build/reports
 
@@ -155,6 +159,7 @@ java -jar bob.jar \
 ```
 
 Build a headless test bundle with dedicated settings:
+
 ```sh
 java -jar bob.jar \
   --root . \

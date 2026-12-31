@@ -1,4 +1,4 @@
-# Collision objects {#manuals:physics-objects}
+# Collision objects
 
 A collision object is a component you use to give a game object physical behaviour. A collision object has physical properties like weight, restitution and friction and its spatial extension is defined by one or more _shapes_ that you attach to the component. Defold supports the following types of collision objects:
 
@@ -6,7 +6,7 @@ Static objects
 : Static objects never move but a dynamic object that collides with a static object will react by bouncing and/or sliding. Static objects are very useful for building level geometry (i.e. ground and walls) that does not move. They are also cheaper performance-wise than dynamic objects. You cannot move or otherwise change static objects.
 
 Dynamic objects
-: Dynamic objects are simulated by the physics engine. The engine solves all collisions and applies resulting forces. Dynamic objects are good for objects that should behave realistically. The most common way to affect them is indirectly, by [applying forces](https://defold.com/ref/physics/#apply_force) or changing the angular [damping](https://defold.com/ref/physics/#angular_damping) and [velocity](https://defold.com/ref/physics/#linear_velocity) and the linear [damping](https://defold.com/ref/physics/#linear_damping) and [velocity](https://defold.com/ref/physics/#angular_velocity). It is also possible to directly manipulate the position and orientation of a dynamic object when the [Allow Dynamic Transforms setting](https://defold.com/llms/manuals/project-settings.md) is enabled in *game.project*.
+: Dynamic objects are simulated by the physics engine. The engine solves all collisions and applies resulting forces. Dynamic objects are good for objects that should behave realistically. The most common way to affect them is indirectly, by [applying forces](https://defold.com/ref/physics/#apply_force) or changing the angular [damping](https://defold.com/ref/physics/#angular_damping) and [velocity](https://defold.com/ref/physics/#linear_velocity) and the linear [damping](https://defold.com/ref/physics/#linear_damping) and [velocity](https://defold.com/ref/physics/#angular_velocity). It is also possible to directly manipulate the position and orientation of a dynamic object when the [Allow Dynamic Transforms setting](https://defold.com/llms/manuals/project-settings.md#allow-dynamic-transforms) is enabled in *game.project*.
 
 Kinematic objects
 : Kinematic objects register collisions with other physics objects, but the physics engine do not perform any automatic simulation. The job of resolving collisions, or ignoring them, is left to you ([learn more](https://defold.com/llms/manuals/physics-resolving-collisions.md)). Kinematic objects are very good for player or script controlled objects that require fine grained control of the physical reactions, like a player character.
@@ -44,6 +44,7 @@ Friction
 : Friction makes it possible for objects to slide realistically against each other. The friction value is usually set between `0` (no friction at all---a very slippery object) and `1` (strong friction---an abrasive object). However, any positive value is valid.
 
   The friction strength is proportional to the normal force (this is called Coulomb friction). When the friction force is computed between two shapes (`A` and `B`), the friction values of both objects are combined by the geometric mean:
+
 ```math
 F = sqrt( F_A * F_B )
 ```
@@ -54,6 +55,7 @@ Restitution
 : The restitution value sets the "bounciness" of the object. The value is usually between 0 (inelastic collision—the object does not bounce at all) and 1 (perfectly elastic collision---the object's velocity will be exactly reflected in the bounce)
 
   Restitution values between two shapes (`A` and `B`) are combined using the following formula:
+
 ```math
 R = max( R_A, R_B )
 ```

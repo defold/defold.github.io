@@ -1,8 +1,8 @@
-# Collection factories {#manuals:collection-factory}
+# Collection factories
 
 The collection factory component is used to spawn groups and hierarchies of game objects stored in collection files into a running game.
 
-Collections provide a powerful mechanism to create reusable templates, or "prefabs" in Defold. For an overview on Collections, see the [Building blocks documentation](https://defold.com/manuals/building-blocks/#collections). Collections can be placed in the editor, or they can be dynamically inserted into your game.
+Collections provide a powerful mechanism to create reusable templates, or "prefabs" in Defold. For an overview on Collections, see the [Building blocks documentation](https://defold.com/llms/manuals/building-blocks.md#collections). Collections can be placed in the editor, or they can be dynamically inserted into your game.
 
 With a collection factory component you can spawn the contents of a collection file into a game world. This is analogous to performing factory spawning of all game objects inside the collection and then building the parent-child hierarchy between the objects. A typical use case is to spawn enemies consisting of multiple game objects (enemy + weapon, for instance).
 
@@ -15,6 +15,7 @@ The *collection proxy* component is used to create a new game world, including a
 We then add a *Collection factory* to a gameobject that will take care of the spawning and set `bean.collection` as the component's *Prototype*:
 
 Spawning a `bean` and shield is now just a matter of calling the `collectionfactory.create()` function:
+
 ```lua
 local bean_ids = collectionfactory.create("#bean_factory")
 ```
@@ -55,6 +56,7 @@ pprint(bean_ids)
 ## Properties
 
 When spawning a collection, you can pass property parameters to each game object by constructing a table where the keys are object ids and the values are tables with the script properties to set.
+
 ```lua
 local props = {}
 props[hash("/bean")] = { shield = false }
@@ -62,6 +64,7 @@ local ids = collectionfactory.create("#bean_factory", nil, nil, props)
 ```
 
 Supposing the `bean` game object in `bean.collection` defines the `shield` property. [The Script property manual](https://defold.com/llms/manuals/script-properties.md) contains information on script properties.
+
 ```lua
 -- bean/controller.script
 go.property("shield", true)
@@ -83,6 +86,7 @@ With the box checked, you have two options for usage:
 
 Synchronous loading
 : Call [`collectionfactory.create()`](https://defold.com/ref/collectionfactory/#collectionfactory.create:url-[position]-[rotation]-[properties]-[scale]) when you want to spawn objects. This  will load the resources synchronously, which may cause a hitch, then spawn new instances.
+
   ```lua
   function init(self)
       -- No factory resources are loaded when the collection factory’s
@@ -105,6 +109,7 @@ Synchronous loading
 
 Asynchronous loading
 : Call [`collectionfactory.load()`](https://defold.com/ref/collectionfactory/#collectionfactory.load:[url]-[complete_function]) to explicitly load the resources asynchronously. When the resources are ready for spawning, a callback is received.
+
   ```lua
   function load_complete(self, url, result)
       -- Loading is complete, resources are ready to spawn
@@ -134,6 +139,7 @@ Asynchronous loading
 It is possible to change which *Prototype* a collection factory can create by checking the *Dynamic Prototype* checkbox in the collection factory properties.
 
 When the *Dynamic Prototype* option is checked the collection factory component can change prototype using the `collectionfactory.set_prototype()` function. Example:
+
 ```lua
 collectionfactory.unload("#factory") -- unload the previous resources
 collectionfactory.set_prototype("#factory", "/main/levels/level1.collectionc")

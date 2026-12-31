@@ -1,4 +1,4 @@
-# Game and system log {#manuals:debugging-game-and-system-logs}
+# Game and system log
 
 The game log shows all of the output from the engine, native extensions and your game logic. The [print()](https://defold.com/ref/base/#print:...) and [pprint()](https://defold.com/ref/builtins/?q=pprint#pprint:v) commands can be used from your scripts and Lua modules to show information in the game log. You can use the functions in the [`dmLog` namespace](https://defold.com/ref/dmLog/) to write to the game log from native extensions. The game log can be read from the editor, from a terminal window, using platform specific tools or from a log file.
 
@@ -13,6 +13,7 @@ When you run your game locally from the editor or connected to the [mobile devel
 ## Reading the game log from the terminal
 
 When you run a Defold game from the terminal the log will show in the terminal window itself. On Windows and Linux you type the name of the executable in the terminal to start the game. On macOS you need to launch the engine from within the .app file:
+
 ```
 $ > ./mygame.app/Contents/MacOS/mygame
 ```
@@ -37,21 +38,25 @@ The `adb` command line tool is an easy to use and versatile program that is used
 Download the Android SDK Platform-Tools from: https://developer.android.com/studio/releases/platform-tools. You find the *adb* tool in */platform-tools/*. Alternatively, platform specific packages can be installed through respective package managers.
 
 On Ubuntu Linux:
+
 ```
 $ sudo apt-get install android-tools-adb
 ```
 
 On Fedora 18/19:
+
 ```
 $ sudo yum install android-tools
 ```
 
 On macOS (Homebrew)
+
 ```
 $ brew cask install android-platform-tools
 ```
 
 You can verify that `adb` works by connecting your Android device to your computer via USB and issue the following command:
+
 ```
 $ adb devices
 List of devices attached
@@ -61,6 +66,7 @@ List of devices attached
 If your device does not show up, verify that you have enabled *USB debugging* on the Android device. Open the device *Settings* and look for *Developer options* (or *Development*).
 
 Once installed and setup, connect your device with USB, open a terminal and run:
+
 ```txt
 $ cd <path_to_android_sdk>/platform-tools/
 $ adb logcat
@@ -69,6 +75,7 @@ $ adb logcat
 The device will then dump all the output to the current terminal, along with any prints from the game.
 
 If you want to see only Defold application outputs use this command:
+
 ```txt
 $ cd <path_to_android_sdk>/platform-tools/
 $ adb logcat -s defold
@@ -90,6 +97,7 @@ You have multiple options to read game and system logs on iOS:
 2. You can use the LLDB debugger to attach to a game running on device. To debug a game it needs to be signed with a “Apple Developer Provisioning Profile” that include the device you want to debug on. Bundle the game from the editor and supply the provisioning profile in the bundle dialog (bundling for iOS is only available on macOS).
 
 To launch the game and attach the debugger you will need a tool called [ios-deploy](https://github.com/phonegap/ios-deploy). Install and debug your game by running the following in a terminal:
+
 ```txt
 $ ios-deploy --debug --bundle <path_to_game.app> # NOTE: not the .ipa file
 ```

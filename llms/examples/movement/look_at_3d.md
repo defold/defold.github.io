@@ -23,6 +23,7 @@ This example demonstrates how to rotate a 3D object towards the mouse cursor.
 
 ## How It Works
 First, the script that controls the rotation needs a reference to the active camera. This is done by sending a message in `init`:
+
 ```lua
 	msg.post("/turret#turret_controller", "register_camera", {
 		url = msg.url("#camera")
@@ -30,6 +31,7 @@ First, the script that controls the rotation needs a reference to the active cam
 ```
 
 In turret_controller.script we use the camera to build a picking ray - a line that starts at the camera and goes through the cursor position in the world:
+
 ```lua
 -- z = 0 -> near plane, z = 1 -> far plane (normalized depth)
 local p0 = camera.screen_to_world(

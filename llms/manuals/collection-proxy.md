@@ -1,4 +1,4 @@
-# Collection proxy {#manuals:collection-proxy}
+# Collection proxy
 
 The collection proxy component is used to load and unload new game "worlds" dynamically based on the content of a collection file. They can be used to implement switching between game levels, GUI screens, loading and unloading of narrative "scenes" throughout a level, loading/unloading of mini-games and more.
 
@@ -10,11 +10,11 @@ Collection proxies differ from [collection factory components](https://defold.co
 
 1. Add a collection proxy component to a game object by `right-clicking` a game object and selecting `Add Component ▸ Collection Proxy` from the context menu.
 
-2. Set the *Collection* property to reference a collection that you wish to load at runtime. The reference is a build-time dependency, so Defold compiles the collection and its dependencies. To distribute them separately, assign the collection to a package in an [archive manifest](https://defold.com/llms/manuals/archive-manifest.md), or check *Exclude* when using [legacy Live Update settings](https://defold.com/llms/manuals/live-update.md).
+2. Set the *Collection* property to reference a collection that you wish to load at runtime. The reference is a build-time dependency, so Defold compiles the collection and its dependencies. To distribute them separately, assign the collection to a package in an [archive manifest](https://defold.com/llms/manuals/archive-manifest.md), or check *Exclude* when using [legacy Live Update settings](https://defold.com/llms/manuals/live-update.md#legacy-live-update-settings).
 
 ## Bootstrap
 
-When the Defold engine starts it loads and instantiates all game objects from a *bootstrap collection* into the runtime. It then initializes and enables the game objects and their components. Which bootstrap collection the engine should use is set in the [project settings](https://defold.com/llms/manuals/project-settings.md). By convention this collection file is usually named `main.collection`.
+When the Defold engine starts it loads and instantiates all game objects from a *bootstrap collection* into the runtime. It then initializes and enables the game objects and their components. Which bootstrap collection the engine should use is set in the [project settings](https://defold.com/llms/manuals/project-settings.md#main-collection). By convention this collection file is usually named `main.collection`.
 
 To fit the game objects and their components the engine allocates the memory needed for the whole "game world" into which the contents of the bootstrap collection are instantiated. A separate physics world is also created for any collision objects and physics simulation.
 
@@ -25,6 +25,7 @@ If the collection that is loaded contains collection proxy components, the colle
 ## Loading a collection
 
 Dynamically loading a collection via proxy is done by sending a message called `"load"` to the proxy component from a script:
+
 ```lua
 -- Tell the proxy "myproxy" to start loading.
 msg.post("#myproxy", "load")
@@ -33,6 +34,7 @@ msg.post("#myproxy", "load")
 The proxy component will instruct the engine to allocate space for a new world. A separate runtime physics world is also created and all the game objects in the collection "`mylevel.collection`" are instantiated.
 
 The new world gets its name from the *Name* property in the collection file, in this example it is set to "`mylevel`". The name has to be unique. If the *Name* set in the collection file is already used for a loaded world, the engine will signal a name collision error:
+
 ```txt
 ERROR:GAMEOBJECT: The collection 'default' could not be created since there is already a socket with the same name.
 WARNING:RESOURCE: Unable to create resource: build/default/mylevel.collectionc
@@ -40,6 +42,7 @@ ERROR:GAMESYS: The collection /mylevel.collectionc could not be loaded.
 ```
 
 When the engine has finished loading the collection, the collection proxy component will send a message named `"proxy_loaded"` back to the script that sent the `"load"` message. The script can then initialize and enable the collection as a reaction to the message:
+
 ```lua
 function on_message(self, message_id, message, sender)
     if message_id == hash("proxy_loaded") then
@@ -68,6 +71,7 @@ end
 [`collectionproxy.set_collection()`](https://defold.com/ref/collectionproxy/#collectionproxy.set_collection) can redirect an excluded, unloaded proxy to a compiled collection, which is useful after mounting a Live Update package. The proxy must have *Exclude* checked and must not be loaded or loading. The path must end in `.collectionc`. The collection and all of its dependencies must be available to the resource system when the proxy is loaded.
 
 Check the return value before loading the proxy. Initialize and enable the new world only after receiving `proxy_loaded`:
+
 ```lua
 local function load_mounted_level()
     local ok, result = collectionproxy.set_collection(
@@ -90,22 +94,25 @@ function on_message(self, message_id, message, sender)
 end
 ```
 
-Call `collectionproxy.set_collection("#level_proxy", nil)` while the proxy is neither loaded nor loading to restore the collection assigned in the editor. See the [Live Update scripting manual](https://defold.com/manuals/live-update-scripting/) for downloading and mounting content and the API reference for the `collectionproxy.RESULT_*` failure codes.
+Call `collectionproxy.set_collection("#level_proxy", nil)` while the proxy is neither loaded nor loading to restore the collection assigned in the editor. See the [Live Update scripting manual](https://defold.com/llms/manuals/live-update-scripting.md) for downloading and mounting content and the API reference for the `collectionproxy.RESULT_*` failure codes.
 
 ## Addressing into the new world
 
 The *Name* set in the collection file properties is used to address game objects and components in the loaded world. If you, for instance, create a loader object in the bootstrap collection you may need to communicate with it from any loaded collection:
+
 ```lua
 -- tell the loader to load the next level:
 msg.post("main:/loader#script", "load_level", { level_id = 2 })
 ```
 
-And if you need to communicate with a game object in the loaded collection from the loader you can send a message using the [full URL to the object](https://defold.com/llms/manuals/addressing.md):
+And if you need to communicate with a game object in the loaded collection from the loader you can send a message using the [full URL to the object](https://defold.com/llms/manuals/addressing.md#urls):
+
 ```lua
 msg.post("mylevel:/myobject", "hello")
 ```
 
 It is not possible to directly access game objects in a loaded collection from outside of the collection:
+
 ```lua
 local position = go.get_position("mylevel:/myobject")
 -- loader.script:42: function called can only access instances within the same collection.
@@ -114,6 +121,7 @@ local position = go.get_position("mylevel:/myobject")
 ## Unloading a world
 
 To unload a loaded collection, you send messages corresponding to the converse steps of the loading:
+
 ```lua
 -- unload the level
 msg.post("#myproxy", "disable")
@@ -133,6 +141,7 @@ msg.post("#myproxy", "unload")
 If you don’t need the finer grained control, you can send the `"unload"` message directly without first disabling and finalizing the collection. The proxy will then automatically disable and finalize the collection before it’s unloaded.
 
 When the collection proxy has finished unloading the collection it will send a `"proxy_unloaded"` message back to the script that sent the `"unload"` message:
+
 ```lua
 function on_message(self, message_id, message, sender)
     if message_id == hash("proxy_unloaded") then
@@ -148,20 +157,22 @@ Collection proxy updates can be scaled by altering the _time step_. This means t
 
 * Physics simulation speed
 * The `dt` passed to `update()`
-* [Game object and gui property animations](https://defold.com/llms/manuals/animation.md)
-* [Flipbook animations](https://defold.com/llms/manuals/animation.md)
+* [Game object and gui property animations](https://defold.com/llms/manuals/property-animation.md)
+* [Flipbook animations](https://defold.com/llms/manuals/flipbook-animation.md)
 * [Particle FX simulations](https://defold.com/llms/manuals/particlefx.md)
 * Timer speed
 
 You can also set the update mode, which allows you to control if the scaling should be performed discretely (which only makes sense with a scale factor below 1.0) or continuously.
 
 You control the scale factor and the scaling mode by sending the proxy a `set_time_step` message:
+
 ```lua
 -- update loaded world at one-fifth-speed.
 msg.post("#myproxy", "set_time_step", {factor = 0.2, mode = 1}
 ```
 
 To see what's happening when changing the time step, we can create an object with the following code in a script component and put it in the collection we're altering the timestep of:
+
 ```lua
 function update(self, dt)
     print("update() with timestep (dt) " .. dt)
@@ -169,6 +180,7 @@ end
 ```
 
 With a time step of 0.2, we get the following result in the console:
+
 ```txt
 INFO:ENGINE: Defold Engine 1.2.37 (6b3ae27)
 INFO:ENGINE: Loading data from: build/default

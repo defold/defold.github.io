@@ -1,4 +1,4 @@
-# GUI pie nodes {#manuals:gui-pie}
+# GUI pie nodes
 
 Pie nodes are used to create circular or ellipsoid objects ranging from plain circles to pies and square doughnut shapes.
 
@@ -28,6 +28,7 @@ If you set a texture on the node, the texture image is applied flat, with the co
 ## Modify pie nodes at runtime
 
 Pie nodes respond to any generic node manipulation functions for setting size, pivot, color and so forth. A few pie node only functions and properties exist:
+
 ```lua
 local pienode = gui.get_node("my_pie_node")
 

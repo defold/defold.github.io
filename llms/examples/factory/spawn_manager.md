@@ -26,6 +26,7 @@ Controls enemy spawning with keyboard input. Consists of:
 
 The spawner script defines three different enemy types: `random`, `diagonal`, and `straight`.
 Uses a factory to create enemies and store their ids and properties in a look-up table:
+
 ```lua
 local properties = ENEMY_TYPES[enemy_type]
 local id factory.create("#enemyfactory", position)

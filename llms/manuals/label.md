@@ -1,4 +1,4 @@
-# Label {#manuals:label}
+# Label
 
 A *Label* component renders a piece of text on screen, in game space. By default it is sorted and drawn with all sprite and tile graphics. The component has a set of properties that governs how the text is rendered. Defold's GUI supports text but it can be tricky to place GUI elements in the game world. Labels make this easier.
 
@@ -12,9 +12,10 @@ Set the *Font* property to the font you want to use and make sure to set the *Ma
 
 ## Vector fonts and color emoji
 
-To use a Vector font, follow the [Vector font setup](https://defold.com/llms/manuals/font.md), assign the `.font` resource to the Label's *Font* property, and set the Label's *Material* to `/builtins/fonts/label-vector.material`. Use *Font Size* to control the displayed size.
+To use a Vector font, follow the [Vector font setup](https://defold.com/llms/manuals/font.md#vector-fonts), assign the `.font` resource to the Label's *Font* property, and set the Label's *Material* to `/builtins/fonts/label-vector.material`. Use *Font Size* to control the displayed size.
 
-For color emoji, also complete the [COLRv1 fallback and bundling setup](https://defold.com/llms/manuals/font.md). The example below assumes a Label with the id `label` and a script on the same game object. Leave the Label's *Text* empty to display the greeting only after its glyphs are ready:
+For color emoji, also complete the [COLRv1 fallback and bundling setup](https://defold.com/llms/manuals/font.md#color-emoji). The example below assumes a Label with the id `label` and a script on the same game object. Leave the Label's *Text* empty to display the greeting only after its glyphs are ready:
+
 ```lua
 function init(self)
     local text = "Hello 😀 🍎 🚀"
@@ -76,7 +77,7 @@ Note that the default material has shadow rendering disabled for performance rea
 : The font resource to use for this label.
 
 *Material*
-: The material to use for rendering this label. Select a material that matches the font's mode or source (Bitmap, SDF, Vector or BMFont). See [Font materials](https://defold.com/llms/manuals/font.md) for the matching built-in Label materials.
+: The material to use for rendering this label. Select a material that matches the font's mode or source (Bitmap, SDF, Vector or BMFont). See [Font materials](https://defold.com/llms/manuals/font.md#font-materials) for the matching built-in Label materials.
 
 ### Blend modes
 The *Blend Mode* property defines how the component graphics should be blended with the graphics behind it. These are the available blend modes and how they are calculated:
@@ -108,15 +109,17 @@ By setting the *Pivot* property you can change the alignment mode for the text.
 
 ## Text on an arc or curve
 
-You can curve text along a circle or a scripted 3D Bézier curve using labels and [GUI text nodes](https://defold.com/llms/manuals/gui-text.md). For curved text, Defold can still apply text shaping, rich text formatting, and line breaks.
+You can curve text along a circle or a scripted 3D Bézier curve using labels and [GUI text nodes](https://defold.com/llms/manuals/gui-text.md#text-on-an-arc-or-curve). For curved text, Defold can still apply text shaping, rich text formatting, and line breaks.
 
 For a circle, set **Arc Radius** and **Arc Angle** in the editor or use the `arc_radius` and `arc_angle` properties at runtime. The label origin is the center of the circle, and the signed radius positions the first baseline in local units. The angle is in degrees from `0` (ordinary layout) to `360` (full circle). With **Line Break** enabled, the arc length controls wrapping. The active arc takes precedence over **Size**.
+
 ```lua
 go.set("#label", "arc_radius", 160)
 go.set("#label", "arc_angle", 90)
 ```
 
 For a custom path, pass at least two ordered knots to [`label.set_curve()`](https://defold.com/ref/label/#label.set_curve). Each knot has a local `position`. The optional `in_handle` and `out_handle` vectors are offsets from that knot. The first knot's `up` vector sets the initial text orientation. Knots can also specify `roll_degrees` and uniform `scale`.
+
 ```lua
 local knots = {
     { position = { 0, 0, 0 }, out_handle = { 60, 80, 0 }, up = { 0, 1, 0 } },
@@ -148,6 +151,7 @@ You can manipulate labels in runtime by getting and setting the label text as we
 
 `size`
 : The label size (`vector3`)
+
 ```lua
 function init(self)
     -- Set the text of the "my_label" component in the same game object
@@ -178,4 +182,4 @@ end
 
 ## Project configuration
 
-The *game.project* file has a few [project settings](https://defold.com/manuals/project-settings/#label) related to labels.
+The *game.project* file has a few [project settings](https://defold.com/llms/manuals/project-settings.md#label) related to labels.

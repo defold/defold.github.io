@@ -1,4 +1,4 @@
-# Script properties {#manuals:script-properties}
+# Script properties
 
 Script properties provide a simple and powerful way of defining and exposing custom properties for a specific game object instance. Script properties can be edited on specific instances directly in the editor and their settings can be used in code to alter the behavior of a game object. There are many cases where script properties are very useful:
 
@@ -50,6 +50,7 @@ Script properties are parsed when building the project. Value expressions are no
 ### Text properties
 
 A string default defines a text property. Text properties support UTF-8 and newline characters and are edited in a multiline field in the editor:
+
 ```lua
 go.property("greeting", "Hello!\nWelcome, José!")
 
@@ -61,6 +62,7 @@ end
 Select a script component in a game object or collection to override its text properties, just like other script properties. Embedded NUL characters are not allowed in defaults or overrides.
 
 Other scripts can read and write a text property through the script component's URL. For example, put the script above and a label on a game object named `speaker` in the collection, with component ids `script` and `label`. Update them from another script's `init()`:
+
 ```lua
 function init(self)
     local greeting = go.get("/speaker#script", "greeting")
@@ -74,6 +76,7 @@ Changing the script property does not automatically update the label; the last l
 ## Accessing script properties
 
 Any defined script property is available as a stored member in `self`, the script instance reference:
+
 ```lua
 -- my_script.script
 go.property("my_property", 1)
@@ -87,6 +90,7 @@ end
 ```
 
 User-defined script properties can also be read with `go.get()` and written with `go.set()`. Numeric properties, including vectors and quaternions, can be animated with `go.animate()`. Text properties can be read and written, but cannot be animated:
+
 ```lua
 -- another.script
 
@@ -101,6 +105,7 @@ go.animate("myobject#my_script", "my_property", go.PLAYBACK_LOOP_PINGPONG, 100, 
 ## Factory created objects
 
 If you use a factory to create the game object, it is possible to set script properties at creation time:
+
 ```lua
 local props = { health = 50, target = msg.url("player") }
 local id = factory.create("#can_factory", nil, nil, props)
@@ -111,6 +116,7 @@ local can_health = go.get(url, "health")
 ```
 
 When spawning a hierarchy of game objects through `collectionfactory.create()` you need to pair object id's with property tables. These are put together in a table and passed to the `create()` function:
+
 ```lua
 local props = {}
 props[hash("/can1")] = { health = 150 }
@@ -127,6 +133,7 @@ If several script components attached to a game object define the same property,
 ## Resource properties
 
 Resource properties are defined just like the script properties for the basic data types:
+
 ```lua
 go.property("my_atlas", resource.atlas("/atlas.atlas"))
 go.property("my_font", resource.font("/font.font"))
@@ -138,6 +145,7 @@ go.property("my_tile_source", resource.tile_source("/tilesource.tilesource"))
 When a resource property is defined it shows up in the *Properties* view as any other script property, but as a file/resource browser field:
 
 You access and use the resource properties using `go.get()` or via the `self` script instance reference and using `go.set()`:
+
 ```lua
 function init(self)
   go.set("#sprite", "image", self.my_atlas)

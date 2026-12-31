@@ -1,8 +1,8 @@
-# GUI text nodes {#manuals:gui-text}
+# GUI text nodes
 
 Defold supports a specific type of GUI node that allows text to be rendered in a GUI scene. Any font resource added to a project can be used for text node rendering.
 
-The editor preview supports text shaping and right-to-left layout using the engine's font renderer. See [text layout support](https://defold.com/llms/manuals/font.md) for the required font and App Manifest settings.
+The editor preview supports text shaping and right-to-left layout using the engine's font renderer. See [text layout support](https://defold.com/llms/manuals/font.md#text-layout-support-eg-right-to-left) for the required font and App Manifest settings.
 
 ## Adding text nodes
 
@@ -24,9 +24,10 @@ Text nodes have a set of special properties:
 
 ## Vector fonts and color emoji
 
-Follow the [Vector font setup](https://defold.com/llms/manuals/font.md), add the `.font` resource to the GUI scene's *Fonts*, and select it on the text node. Set the font resource's *Material* to `/builtins/fonts/font-vector.material`. Use the node's *Font Size* to control the displayed size.
+Follow the [Vector font setup](https://defold.com/llms/manuals/font.md#vector-fonts), add the `.font` resource to the GUI scene's *Fonts*, and select it on the text node. Set the font resource's *Material* to `/builtins/fonts/font-vector.material`. Use the node's *Font Size* to control the displayed size.
 
-For color emoji, also complete the [COLRv1 fallback and bundling setup](https://defold.com/llms/manuals/font.md). Create a text node with the id `text`, leave its *Text* empty, and add the following to the GUI scene's `.gui_script`:
+For color emoji, also complete the [COLRv1 fallback and bundling setup](https://defold.com/llms/manuals/font.md#color-emoji). Create a text node with the id `text`, leave its *Text* empty, and add the following to the GUI scene's `.gui_script`:
+
 ```lua
 function init(self)
     local node = gui.get_node("text")
@@ -62,6 +63,7 @@ By setting the node pivot you can change the alignment mode for the text.
 ## Text on an arc or curve
 
 Set **Arc Radius** and **Arc Angle** on the text node in the editor, or set the properties from a GUI script:
+
 ```lua
 local node = gui.get_node("text")
 gui.set(node, "arc_radius", 160)
@@ -71,7 +73,7 @@ gui.set(node, "arc_angle", 90)
 The node origin is at the center of the circle. To bend text along a custom path, call [`gui.set_curve(node, knots, options)`](https://defold.com/ref/gui/#gui.set_curve) with positions in node-local coordinates.
 Call `gui.set_curve(node, nil)` to clear the path.
 
-See the [Label manual](https://defold.com/llms/manuals/label.md) for details on the knot format, wrapping, and layout precedence.
+See the [Label manual](https://defold.com/llms/manuals/label.md#text-on-an-arc-or-curve) for details on the knot format, wrapping, and layout precedence.
 
 ## Modifying text nodes in runtime
 
@@ -80,6 +82,7 @@ Text nodes respond to any generic node manipulation functions for setting size, 
 * To change the font of a text node, use the [`gui.set_font()`](https://defold.com/ref/gui/#gui.set_font) function.
 * To change the line break behavior of a text node, use the [`gui.set_line_break()`](https://defold.com/ref/gui/#gui.set_line_break) function.
 * To change the content of a text node, use the [`gui.set_text()`](https://defold.com/ref/gui/#gui.set_text) function.
+
 ```lua
 function on_message(self, message_id, message, sender)
     if message_id == hash("set_score") then

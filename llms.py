@@ -1,13 +1,16 @@
 import html
 import os
 import re
+from pathlib import Path
+from urllib.parse import urljoin, urlsplit
+
+import yaml
 
 from example_scripts import example_include_name, split_example_scripts
 from utils import list_files, read_as_json, read_as_string, rmtree, write_as_string
 
 
 SITE_BASE_URL = "https://defold.com"
-LLMS_DIR = "_llms"
 LLMS_OUTPUT_DIR = "llms"
 LLMS_MANUALS_DIR = os.path.join(LLMS_OUTPUT_DIR, "manuals")
 LLMS_APIS_DIR = os.path.join(LLMS_OUTPUT_DIR, "apis")
@@ -18,20 +21,21 @@ LLMS_EXAMPLES_FILE = "llms-examples.txt"
 LLMS_FULL_FILE = "llms-full.txt"
 
 
-def add_anchor_to_first_heading(contents, anchor, prefix):
-    lines = contents.splitlines()
+def first_heading(lines):
+    in_code = False
     for i, line in enumerate(lines):
-        if line.startswith("# "):
-            lines[i] = "{} {{#{}:{}}}".format(line, prefix, anchor)
-            break
+        if line.strip().startswith("```"):
+            in_code = not in_code
+        elif not in_code and re.match(r"^#{1,6} .+", line):
+            return i
+
+
+def add_anchor_to_first_heading(contents, anchor):
+    lines = contents.splitlines()
+    i = first_heading(lines)
+    if i is not None:
+        lines[i] = "{} {{#{}}}".format(lines[i], anchor)
     return "\n".join(lines)
-
-
-def llms_manual_url(manual_path):
-    manual_path = manual_path.lstrip("/")
-    if manual_path.startswith("manuals/"):
-        manual_path = manual_path[len("manuals/"):]
-    return "{}/llms/manuals/{}.md".format(SITE_BASE_URL, manual_path)
 
 
 def llms_api_url(api_name):
@@ -42,111 +46,188 @@ def llms_example_url(example_path):
     return "{}/llms/examples/{}.md".format(SITE_BASE_URL, example_path)
 
 
-def resolve_manual_links(contents, available, redirects, aggregate=False):
-    """Only link to Markdown and section IDs included in this import."""
-    def replace_link(match):
-        name, _, fragment = match.group(1).partition("#")
-        path = "/manuals/" + name.replace(":", "/").rstrip("/")
-        if path in available and not fragment:
-            if aggregate:
-                return match.group(0)
-            return "({})".format(llms_manual_url(path))
-        destination = redirects.get(path, path + "/")
-        return "({}{}{})".format(SITE_BASE_URL, destination, "#" + fragment if fragment else "")
-
-    return re.sub(r"\(#manuals:([^)]+)\)", replace_link, contents)
+def manual_id(path):
+    """Use the reader path for extension guides and keep existing manual filenames."""
+    return path.removeprefix("/manuals/").lstrip("/")
 
 
-def build_llms_manuals_content(index, available, redirects):
-    llms_content = []
+def manual_anchor(path):
+    return "manuals:" + manual_id(path).replace("/", ":")
 
-    # Add headline and intro
-    llms_content.append("# Defold Documentation\n")
-    llms_content.append("> Defold is a free game engine with free source code access. It's designed for creating 2D and 3D games across multiple platforms, including mobile, desktop, web, and consoles.\n")
 
-    llms_content.append("This document contains [Defold's official documentation](https://defold.com/manuals/) in a single-file easy-to-search form.")
-    llms_content.append("If you find any issues, please report them [as a GitHub issue](https://github.com/defold/doc/issues), and contributions are very welcome in the form of [pull requests](https://github.com/defold/doc/pulls).\n")
+def expand_manual_include(match):
+    content = read_as_string(Path("_includes") / match[1])
+    for key, value in re.findall(r"(\w+)=['\"]([^'\"]+)['\"]", match[2]):
+        content = content.replace("{{ include." + key + " }}", value)
+    return content
 
-    # Add sections from index
-    manuals_content = []
-    manuals_included = {}
-    llms_content.append("## Manuals\n")
-    for section in index["navigation"]["manuals"]:
-        section_title = section["name"]
-        llms_content.append(f"### {section_title}\n")
-        for item in section["items"]:
-            path = item["path"]
-            title = item["name"]
-            path_no_anchors = re.sub(r"(/)?#.+", "", path)
-            if manuals_included.get(path_no_anchors):
-                print(f" -> already included {path}")
-                anchor = manuals_included.get(path_no_anchors)
-                llms_content.append(f"- [{title}](#{anchor})")
-            else:
-                if not os.path.exists(LLMS_DIR + path_no_anchors + ".md"):
-                    url = path if "https://" in path else "https://defold.com" + path
-                    llms_content.append(f"- [{title}]({url})")
-                    print(f" -> skipping {path}")
-                else:
-                    anchor = path_no_anchors.replace("/", ":").lstrip(":")
-                    manuals_included[path_no_anchors] = anchor
-                    llms_content.append(f"- [{title}](#{anchor})")
-                    contents = read_as_string(LLMS_DIR + path_no_anchors + ".md")
-                    contents = clean_markdown(contents)
-                    manuals_content.append(f"<!-- {path} -->\n")
-                    manuals_content.append(resolve_manual_links(contents, available, redirects, aggregate=True))
-                    manuals_content.append("")
-        llms_content.append("")
-    llms_content.append("")
 
-    llms_content.extend(manuals_content)
+def manual_sources(redirects):
+    """Read the same English snapshots on docs and extension-only updates."""
+    manuals = {}
+    files = sorted(Path("manuals").rglob("*.md")) + sorted(Path(".").glob("extension-*/**/*.md"))
+    for source in files:
+        text = read_as_string(source)
+        if not text.startswith("---\n"):
+            continue
+        # Horizontal rules inside a guide belong to the body.
+        _, header, body = re.split(r"^---\n", text, maxsplit=2, flags=re.MULTILINE)
+        meta = yaml.safe_load(header) or {}
+        if (meta.get("layout") != "manual" or meta.get("locale", meta.get("language", "en")) != "en"
+                or meta.get("published") is False or meta.get("noindex") or meta.get("redirect_to")):
+            continue
 
-    return llms_content
+        route = source.parent if source.name == "index.md" else source.with_suffix("")
+        path = "/" + route.as_posix()
+        # A restored manual at a formerly redirected URL takes priority.
+        if path in redirects and len(body.strip().splitlines()) == 1:
+            links = re.findall(r"\]\(([^)]+)\)", body)
+            if len(links) == 1 and links[0].rstrip("/") == redirects[path].rstrip("/"):
+                continue
+        if re.search(r'^(?:Deprecated manual!|This (?:manual|document) has been replaced by |<meta http-equiv="refresh")',
+                     body, re.MULTILINE):
+            continue
+
+        body = re.sub(r"{% include (shared/(?:[\w-]+/)*[\w.-]+\.md)(.*?)%}", expand_manual_include, body.lstrip("\n"))
+        body = body.replace("{% raw %}", "").replace("{% endraw %}", "")
+        body = clean_markdown(body)
+        # Chapters often share their parent extension's front matter title.
+        lines = body.splitlines()
+        heading = first_heading(lines)
+        if heading is None:
+            title = meta.get("title") or source.stem
+            body = f"# {title}\n\n{body}"
+        else:
+            title = lines[heading].split(" ", 1)[1]
+        manuals[path] = (title, body)
+    return manuals
+
+
+class ManualLinks:
+    """Resolve reader paths against the current export, before adding query and fragment."""
+
+    def __init__(self, manuals, redirects):
+        self.manuals = manuals
+        self.redirects = redirects
+        self.fragments = yaml.safe_load(read_as_string("_data/manual_fragments.yml")) or {}
+        self.apis = {}
+        # A legacy /api link is unambiguous only for a single-API extension.
+        by_extension = {}
+        for ref in read_as_json("_data/refindex.json"):
+            if ref["type"] == "Extension" and ref["branch"] == "stable":
+                path = ref["url"].rstrip("/")
+                if (Path(LLMS_APIS_DIR) / (ref["filename"] + ".md")).is_file():
+                    self.apis[path] = ref["filename"]
+                    by_extension.setdefault(path.rsplit("/", 1)[0], []).append(ref["filename"])
+        for extension, names in by_extension.items():
+            if len(names) == 1:
+                self.apis.setdefault(extension + "/api", names[0])
+
+    def resolve(self, url, source="", aggregate=False):
+        if url.startswith("#"):
+            return url
+        parsed = urlsplit(urljoin(SITE_BASE_URL + source + "/", url))
+        if parsed.netloc not in ("defold.com", "www.defold.com") or parsed.scheme not in ("https", "http"):
+            return url
+
+        path = parsed.path.rstrip("/")
+        # Some extension chapters link to a sibling using just its filename.
+        if source.startswith("/extension-") and path not in self.manuals and "/" not in url:
+            sibling = source.rsplit("/", 1)[0] + "/" + parsed.path.rsplit("/", 1)[-1]
+            if sibling in self.manuals:
+                path = sibling
+        if path not in self.manuals:
+            path = self.redirects.get(path, path).rstrip("/")
+
+        fragment = parsed.fragment
+        override = self.fragments.get(path + "/#" + fragment, {})
+        if "path" in override:
+            path, fragment = override["path"].rstrip("/"), ""
+        else:
+            fragment = override.get("default", fragment)
+
+        if path in self.manuals:
+            if aggregate and not parsed.query and not fragment:
+                return "#" + manual_anchor(path)
+            path = "/llms/manuals/" + manual_id(path) + ".md"
+        elif not fragment and path in self.apis:
+            path = "/llms/apis/" + self.apis[path] + ".md"
+        elif (source.startswith("/extension-") and url.startswith("./") and
+              Path(path).suffix and not Path(path[1:]).is_file()):
+            # Repository files outside docs/ aren't part of the published site.
+            return "https://github.com/defold/{}/blob/HEAD/{}".format(source.split("/")[1], url[2:])
+        else:
+            path = parsed.path
+        return urlsplit(SITE_BASE_URL)._replace(path=path, query=parsed.query, fragment=fragment).geturl()
+
+    def render(self, text, source, aggregate=False):
+        def replace_link(match):
+            if match[1] is None:  # Inline code
+                return match[0]
+            return "](" + self.resolve(match[1], source, aggregate) + ")"
+
+        def rewrite(chunk):
+            return re.sub(r"`[^`\n]+`|\]\(([^)\s]+)\)", replace_link, chunk)
+
+        return apply_outside_code(text, rewrite)
 
 
 def generate_llms_manuals(index):
-    redirects = read_as_json(os.path.join("_data", "manual_redirects.json"))
-    paths = (item["path"].split("#", 1)[0].rstrip("/")
-             for section in index["navigation"]["manuals"] for item in section["items"])
-    available = {path for path in paths if os.path.isfile(LLMS_DIR + path + ".md")}
-    manuals_index = []
-    manuals_included = {}
+    redirects = read_as_json("_data/manual_redirects.json")
+    manuals = manual_sources(redirects)
+    links = ManualLinks(manuals, redirects)
+    # Navigation determines order and labels, never which guides get exported.
+    sections = list(index["navigation"]["manuals"])
+    listed = {item["path"].split("#", 1)[0].rstrip("/")
+              for section in sections for item in section["items"]}
+    extra = [{"name": title, "path": path} for path, (title, _) in manuals.items() if path not in listed]
+    if extra:
+        sections.append({"name": "Additional manuals", "items": extra})
 
-    os.makedirs(LLMS_OUTPUT_DIR, exist_ok=True)
-    rmtree(LLMS_MANUALS_DIR)
-    os.makedirs(LLMS_MANUALS_DIR, exist_ok=True)
-
-    manuals_index.append("# Defold Manuals\n")
-    manuals_index.append("These are per-manual files generated for LLM usage.\n")
-
-    for section in index["navigation"]["manuals"]:
-        section_title = section["name"]
-        manuals_index.append(f"## {section_title}\n")
+    manuals_index = [
+        "# Defold Manuals\n",
+        "These are per-manual files generated for LLM usage.\n",
+    ]
+    combined = [
+        "# Defold Documentation\n",
+        "> Defold is a free game engine with free source code access. It's designed for creating 2D and 3D games across multiple platforms, including mobile, desktop, web, and consoles.\n",
+        "This document contains [Defold's official documentation](https://defold.com/manuals/) in a single-file easy-to-search form.",
+        "If you find any issues, please report them [as a GitHub issue](https://github.com/defold/doc/issues), and contributions are very welcome in the form of [pull requests](https://github.com/defold/doc/pulls).\n",
+        "## Manuals\n",
+    ]
+    ordered = {}
+    for section in sections:
+        manuals_index.append("## " + section["name"] + "\n")
+        combined.append("### " + section["name"] + "\n")
         for item in section["items"]:
-            path = item["path"]
+            url = item["path"]
+            path = url.split("#", 1)[0].rstrip("/")
             title = item["name"]
-            path_no_anchors = re.sub(r"(/)?#.+", "", path)
-            llms_source = LLMS_DIR + path_no_anchors + ".md"
-            if os.path.exists(llms_source):
-                manual_rel_path = path_no_anchors.lstrip("/")
-                if manual_rel_path.startswith("manuals/"):
-                    manual_rel_path = manual_rel_path[len("manuals/"):]
-                manual_output = os.path.join(LLMS_MANUALS_DIR, manual_rel_path + ".md")
-                if not manuals_included.get(path_no_anchors):
-                    manuals_included[path_no_anchors] = manual_rel_path
-                    os.makedirs(os.path.dirname(manual_output), exist_ok=True)
-                    contents = read_as_string(llms_source)
-                    contents = clean_markdown(contents)
-                    contents = resolve_manual_links(contents, available, redirects)
-                    write_as_string(manual_output, contents)
-                manuals_index.append("- [{}]({})".format(title, llms_manual_url(manual_rel_path)))
-            else:
-                url = path if "https://" in path else "https://defold.com" + path
-                manuals_index.append(f"- [{title}]({url})")
+            link = links.resolve(url)
+            manuals_index.append(f"- [{title}]({link})")
+            if path in manuals:
+                ordered.setdefault(path, url)
+                link = "#" + manual_anchor(path)
+            combined.append(f"- [{title}]({link})")
         manuals_index.append("")
+        combined.append("")
+
+    combined.append("")
+    rmtree(LLMS_MANUALS_DIR)
+    for path, url in ordered.items():
+        _, body = manuals[path]
+        output = Path(LLMS_MANUALS_DIR) / (manual_id(path) + ".md")
+        output.parent.mkdir(parents=True, exist_ok=True)
+        write_as_string(output, links.render(body, path))
+        combined.append(f"<!-- {url} -->\n")
+        # Namespace headings only in the combined file. Standalone Markdown
+        # keeps its original heading IDs, including targets of deep links.
+        anchored = add_anchor_to_first_heading(body, manual_anchor(path))
+        combined.append(links.render(anchored, path, aggregate=True))
+        combined.append("")
 
     write_as_string(os.path.join(LLMS_OUTPUT_DIR, "manuals.md"), "\n".join(manuals_index))
-    write_as_string(LLMS_MANUALS_FILE, "\n".join(build_llms_manuals_content(index, available, redirects)))
+    write_as_string(LLMS_MANUALS_FILE, "\n".join(combined))
     generate_llms_full()
 
 
@@ -199,7 +280,7 @@ def apply_outside_code(text, transform):
     for line in lines:
         if line.strip().startswith("```"):
             if buffer:
-                output.extend(transform("\n".join(buffer)).splitlines())
+                output.extend(transform("\n".join(buffer)).split("\n"))
                 buffer = []
             output.append(line)
             in_code = not in_code
@@ -209,7 +290,7 @@ def apply_outside_code(text, transform):
         else:
             buffer.append(line)
     if buffer:
-        output.extend(transform("\n".join(buffer)).splitlines())
+        output.extend(transform("\n".join(buffer)).split("\n"))
     return "\n".join(output)
 
 
@@ -217,7 +298,7 @@ def strip_inline_html(text):
     if not text:
         return ""
 
-    def transform(chunk):
+    def strip_tags(chunk):
         chunk = re.sub(r"<\s*kbd\s*>(.*?)</\s*kbd\s*>", r"`\1`", chunk, flags=re.IGNORECASE | re.DOTALL)
         chunk = re.sub(r"<\s*code\s*>(.*?)</\s*code\s*>", r"`\1`", chunk, flags=re.IGNORECASE | re.DOTALL)
         chunk = re.sub(r"<\s*br\s*/?\s*>", "\n", chunk, flags=re.IGNORECASE)
@@ -225,6 +306,11 @@ def strip_inline_html(text):
         chunk = re.sub(r"<\s*p\s*>", "", chunk, flags=re.IGNORECASE)
         chunk = re.sub(r"</?[^>]+>", "", chunk)
         return chunk
+
+    def transform(chunk):
+        # Literal tags in inline code are part of the example.
+        return "".join(part if i % 2 else strip_tags(part)
+                       for i, part in enumerate(re.split(r"(`[^`\n]+`)", chunk)))
 
     return apply_outside_code(text, transform)
 
@@ -541,7 +627,7 @@ def build_llms_apis_content(cpp_entries, lua_entries, extension_entries):
     for entry in cpp_entries + lua_entries + extension_entries:
         apis_content.append("<!-- {} -->\n".format(entry["output_name"]))
         api_md = render_api_markdown(entry["info"], entry["elements"])
-        apis_content.append(add_anchor_to_first_heading(api_md, entry["output_name"], "apis"))
+        apis_content.append(add_anchor_to_first_heading(api_md, "apis:" + entry["output_name"]))
         apis_content.append("")
 
     return apis_content
@@ -793,7 +879,7 @@ def generate_llms_examples():
                 continue
             examples_content.append("<!-- {} -->\n".format(path))
             example_md = read_as_string(output_path)
-            examples_content.append(add_anchor_to_first_heading(example_md, path.replace("/", ":"), "examples"))
+            examples_content.append(add_anchor_to_first_heading(example_md, "examples:" + path.replace("/", ":")))
             examples_content.append("")
 
     write_as_string(os.path.join(LLMS_OUTPUT_DIR, "examples.md"), "\n".join(examples_index))
@@ -802,8 +888,3 @@ def generate_llms_examples():
 
 
 # replace the relative links to anchors
-def path_to_manuals_anchor(match):
-    path = match.group(2)
-    anchor = path.replace("/", ":").lstrip(":")
-    anchor = re.sub(r":#.*", "", anchor) # temporarily strip in-documentanchors
-    return f"(#manuals:{anchor})"

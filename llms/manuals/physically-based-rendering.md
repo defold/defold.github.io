@@ -1,4 +1,4 @@
-# Physically Based Rendering (PBR) {#manuals:physically-based-rendering}
+# Physically Based Rendering (PBR)
 
 Physically Based Rendering (PBR) is a shading approach that models how light interacts with surfaces using physical principles. Material properties such as base color, metallic factor and roughness describe the surface independently of the scene's lighting.
 
@@ -6,7 +6,7 @@ Built-in glTF materials provide PBR lighting. Defold also exposes imported glTF 
 
 ## Built-in PBR materials
 
-Assign a glTF or GLB file to the *Scene* property of a [Model component](https://defold.com/llms/manuals/model.md). When the editor offers to fill in materials and textures, choose `Auto Fill` to apply the scene's generated material bindings, replacing existing bindings if present. These materials use the built-in glTF shaders and can reference embedded images directly. Choose `Keep Current` to preserve your bindings and assign materials and textures manually. See the [model import workflow](https://defold.com/llms/manuals/importing-models.md) for browsing embedded resources and selecting individual meshes.
+Assign a glTF or GLB file to the *Scene* property of a [Model component](https://defold.com/llms/manuals/model.md). When the editor offers to fill in materials and textures, choose `Auto Fill` to apply the scene's generated material bindings, replacing existing bindings if present. These materials use the built-in glTF shaders and can reference embedded images directly. Choose `Keep Current` to preserve your bindings and assign materials and textures manually. See the [model import workflow](https://defold.com/llms/manuals/importing-models.md#using-a-model) for browsing embedded resources and selecting individual meshes.
 
 The following materials are available in `/builtins/materials/`. Choose the variant that matches your model and whether it uses instancing:
 
@@ -17,7 +17,7 @@ The following materials are available in `/builtins/materials/`. Choose the vari
 | Skinned (animated), non-instanced | `gltf_skinned.material` |
 | Skinned (animated), instanced | `gltf_skinned_instanced.material` |
 
-All four use local vertex space and the same `gltf.fp` fragment shader. The skinned variants perform skinning on the GPU. See the [model material requirements](https://defold.com/llms/manuals/model.md) for GPU skinning and instancing.
+All four use local vertex space and the same `gltf.fp` fragment shader. The skinned variants perform skinning on the GPU. See the [model material requirements](https://defold.com/llms/manuals/model.md#material) for GPU skinning and instancing.
 
 For manual texture bindings, the built-in materials use these sampler names:
 
@@ -29,7 +29,7 @@ For manual texture bindings, the built-in materials use these sampler names:
 | Occlusion | `PbrMaterial_occlusionTexture` | Occlusion in R |
 | Emissive | `PbrMaterial_emissiveTexture` | RGB color |
 
-Set up a [camera](https://defold.com/llms/manuals/camera.md) and add [light components](https://defold.com/llms/manuals/light.md) to illuminate the model. The shader uses directional, point and spot lights for direct lighting, plus ambient lights for a simple ambient contribution. The materials have the `model` tag, which the default render script draws. A custom render script must draw a matching predicate.
+Set up a [camera](https://defold.com/llms/manuals/camera.md#using-the-camera) and add [light components](https://defold.com/llms/manuals/light.md) to illuminate the model. The shader uses directional, point and spot lights for direct lighting, plus ambient lights for a simple ambient contribution. The materials have the `model` tag, which the default render script draws. A custom render script must draw a matching predicate.
 
 ### Built-in shader behavior
 
@@ -109,6 +109,7 @@ The built-in helpers separate texture sampling from surface preparation, BRDF ca
 ### Example shader
 
 This fragment shader raises the minimum roughness while retaining the built-in lighting. It works with the vertex programs used by all four glTF material variants:
+
 ```glsl
 #version 140
 
@@ -152,6 +153,7 @@ You can replace `lighting.indirect` with your own environment lighting or global
 For a fully custom shader, declare a uniform block named `PbrMaterial` with the recognized member names and types. Defold fills matching fields from the source glTF material. The declarations below describe the available feature structs; include only those your shader needs. Declaring a struct supplies data, but your shader must implement its sampling and lighting behavior.
 
 Do not redeclare the uniform block or `PbrMetallicRoughness` when including `gltf_sampling.glsl`, which already declares them. The following declarations are an alternative for shaders that manage their own material inputs.
+
 ```glsl
 struct PbrMetallicRoughness
 {
@@ -235,6 +237,7 @@ struct PbrIridescence
 ```
 
 The common properties and feature structs are members of the uniform block. The packed components are:
+
 ```glsl
 uniform PbrMaterial
 {
@@ -275,13 +278,13 @@ If you change a PBR block's layout while hot reloading, rebuild and reload the m
 
 ### Batching
 
-Sharing a Defold `.material` resource does not by itself guarantee that models batch together. Different imported glTF material values or material indices can split batches, even when meshes use the same shader. A draw uses one imported PBR material. The other [model instancing requirements](https://defold.com/llms/manuals/material.md), including matching textures and constants, still apply.
+Sharing a Defold `.material` resource does not by itself guarantee that models batch together. Different imported glTF material values or material indices can split batches, even when meshes use the same shader. A draw uses one imported PBR material. The other [model instancing requirements](https://defold.com/llms/manuals/material.md#instancing), including matching textures and constants, still apply.
 
 ### Constants
 
 Feature fields use names such as `pbrMetallicRoughness.baseColorFactor`; common fields use names such as `pbrEmissiveFactorAndStrength`. The engine populates these constants from the imported material, or from a default material when the model has no material data. Setting defaults in the `.material` resource does not override the imported values.
 
-To customize the built-in shading, edit the sampled `PBRMaterial` before deriving its BRDF values, as in the example above. For additional runtime controls, declare your own shader constants and use the [model material constant API](https://defold.com/llms/manuals/model.md).
+To customize the built-in shading, edit the sampled `PBRMaterial` before deriving its BRDF values, as in the example above. For additional runtime controls, declare your own shader constants and use the [model material constant API](https://defold.com/llms/manuals/model.md#material-constants).
 
 ## Next steps
 

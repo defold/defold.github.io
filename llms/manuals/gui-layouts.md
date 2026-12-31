@@ -1,4 +1,4 @@
-# Layouts {#manuals:gui-layouts}
+# Layouts
 
 Defold supports GUIs that automatically adapt to screen orientation changes on mobile devices. By using this feature you can design GUIs that adapt to the orientation and aspect ratio of a range of screen sizes. It is also possible to create layouts that match particular device models.
 
@@ -56,6 +56,7 @@ Since the *Default* layout is used as fallback in runtime if there are no better
 ## Layout change messages
 
 When the layout changes, a `layout_changed` message is posted to the GUI component’s script. This happens when the engine changes layout automatically (Auto Layout Selection ON) or when your script calls `gui.set_layout()` and the layout actually changes. The message contains the hashed id of the layout so the script can perform logic depending on which layout is selected:
+
 ```lua
 function on_message(self, message_id, message, sender)
   if message_id == hash("layout_changed") and message.id == hash("My Landscape") then
@@ -67,6 +68,7 @@ end
 ```
 
 In addition, the current render script receives a message whenever the window (game view) changes and this includes orientation changes.
+
 ```lua
 function on_message(self, message_id, message)
   if message_id == hash("window_resized") then
@@ -78,7 +80,7 @@ end
 
 When orientation is switched, the GUI layout manager will automatically scale and reposition GUI nodes according to your layout and node properties. In-game content, however, is rendered in a separate pass (by default) with a stretch-fit projection into the current window. To change this behavior, either supply your own modified render script, or use a camera [library](https://defold.com/assets/).
 
-For custom UI placement around camera cutouts, refresh `window.get_reserved_areas()` on `window.WINDOW_EVENT_RESIZED` even when the selected GUI layout stays the same. On iOS, a 180° rotation can leave the window dimensions and safe-area insets unchanged while moving the obstruction. See [Reserved screen areas](https://defold.com/llms/manuals/porting-guidelines.md) for the refresh example and how its coordinates in window pixels relate to GUI adjustment.
+For custom UI placement around camera cutouts, refresh `window.get_reserved_areas()` on `window.WINDOW_EVENT_RESIZED` even when the selected GUI layout stays the same. On iOS, a 180° rotation can leave the window dimensions and safe-area insets unchanged while moving the obstruction. See [Reserved screen areas](https://defold.com/llms/manuals/porting-guidelines.md#reserved-screen-areas) for the refresh example and how its coordinates in window pixels relate to GUI adjustment.
 
 ## Manual layout selection (Lua)
 
@@ -92,6 +94,7 @@ When Auto Layout Selection is OFF for the Display Profiles in use, the engine wo
 - Emits `layout_changed` when the layout actually changes.
 
 Example:
+
 ```lua
 function init(self)
     -- Manually apply the "Portrait" layout
@@ -108,6 +111,7 @@ end
 - For the default layout, returns the current scene resolution.
 
 Example:
+
 ```lua
 local layouts = gui.get_layouts()
 for id, size in pairs(layouts) do

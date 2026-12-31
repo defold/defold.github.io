@@ -1,4 +1,4 @@
-# Font files {#manuals:font}
+# Font files
 
 Fonts are used to render text on Label components and GUI text nodes. Defold supports several font file formats:
 
@@ -36,7 +36,7 @@ Dynamic generation can reduce bundle size and runtime memory use, particularly f
 The runtime fonts also have the benefit of supporting full text layout, e.g. right-to-left.
 We currently use the libraries [HarfBuzz](https://github.com/harfbuzz/harfbuzz), [SheenBidi](https://github.com/Tehreer/SheenBidi), [libunibreak](https://github.com/adah1972/libunibreak) and [SkriBidi](https://github.com/memononen/Skribidi).
 
-See [Enabling Runtime Fonts](https://defold.com/manuals/font/#enabling-runtime-fonts)
+See [Enabling Runtime Fonts](https://defold.com/llms/manuals/font.md#enabling-runtime-fonts)
 
 The editor uses the engine's font renderer for font and scene text previews. Text shaping and right-to-left layout require [runtime fonts](#enabling-runtime-fonts) and the **Use full text layout system** option in the App Manifest. For offline fonts, the preview respects the font's **Characters** and **All Chars** settings.
 
@@ -148,7 +148,7 @@ Vector fonts render glyph faces from curves so they remain sharp as the displaye
 1. Create a `.font` resource, for example `/fonts/ui.font`, and select a TrueType or OpenType source in its *Font* property. The built-in `/builtins/fonts/vera_mo_bd.ttf` can be used for ordinary text.
 2. Set *Mode* to **Vector**, *Glyph Generation* to **Dynamic**, and *Material* to `/builtins/fonts/font-vector.material`. These are the defaults for newly created font resources.
 3. Enable **Use full text layout system** in an App Manifest assigned to your project. Follow [Enabling Runtime Fonts](#enabling-runtime-fonts) to configure the custom engine.
-4. Enable [Shader ▸ Exclude GLES 2.0](https://defold.com/llms/manuals/project-settings.md) in *game.project*.
+4. Enable [Shader ▸ Exclude GLES 2.0](https://defold.com/llms/manuals/project-settings.md#exclude-gles-20) in *game.project*.
 5. Assign the font to a [Label](https://defold.com/llms/manuals/label.md) or add it to a GUI scene's *Fonts* and select it on a [text node](https://defold.com/llms/manuals/gui-text.md). For a Label, also set the component's *Material* to `/builtins/fonts/label-vector.material`. Set the component or node's *Font Size* to the desired display size.
 
 Vector glyph faces use curve textures, but enabled outlines and shadows still generate SDF bitmap data and consume glyph-cache texture memory. *Outline/Shadow Bitmap Size* sets that bitmap resolution independently of the Label or GUI text node's *Font Size*. Set *Outline Alpha* and *Shadow Alpha* to `0` when those effects are not needed to avoid generating their bitmap data.
@@ -160,14 +160,15 @@ Vector fonts can render COLRv1 color emoji, including palette colors and linear 
 For example, copy the COLRv1 [Noto Color Emoji font](https://github.com/google/fonts/blob/main/ofl/notocoloremoji/NotoColorEmoji-Regular.ttf) into your project as `/fonts/NotoColorEmoji-Regular.ttf`. Choose the COLRv1 version: other emoji fonts may use a different color format even when their filename ends in `.ttf`.
 
 Append `/fonts/NotoColorEmoji-Regular.ttf` to **Project ▸ Custom Resources** in *game.project*. With no other custom resources, the setting is:
+
 ```ini
 [project]
 custom_resources = /fonts/NotoColorEmoji-Regular.ttf
 ```
 
-A font path written in Lua does not cause the font file to be bundled. [Custom Resources](https://defold.com/llms/manuals/project-settings.md) makes this source font available to [`font.add_font()`](https://defold.com/ref/font/#font.add_font), which loads it through the resource system. Pass the source font's string path when loading it from the bundle.
+A font path written in Lua does not cause the font file to be bundled. [Custom Resources](https://defold.com/llms/manuals/project-settings.md#custom-resources) makes this source font available to [`font.add_font()`](https://defold.com/ref/font/#font.add_font), which loads it through the resource system. Pass the source font's string path when loading it from the bundle.
 
-Add the fallback once per shared font resource. The change affects every Label and GUI text node using that font, and adding the same fallback twice raises an error. If using both the [Label example](https://defold.com/llms/manuals/label.md) and the [GUI example](https://defold.com/llms/manuals/gui-text.md) with the same `.font`, coordinate initialization so the fallback is added once before either example prewarms or displays text. The examples prewarm the complete text after adding the fallback and display it when the callback succeeds.
+Add the fallback once per shared font resource. The change affects every Label and GUI text node using that font, and adding the same fallback twice raises an error. If using both the [Label example](https://defold.com/llms/manuals/label.md#vector-fonts-and-color-emoji) and the [GUI example](https://defold.com/llms/manuals/gui-text.md#vector-fonts-and-color-emoji) with the same `.font`, coordinate initialization so the fallback is added once before either example prewarms or displays text. The examples prewarm the complete text after adding the fallback and display it when the callback succeeds.
 
 ## Distance field fonts
 
@@ -269,6 +270,7 @@ function init(self)
     font.add_font(self.font_collection, self.language_ttf_hash)
 end
 ```
+
 ```lua
 function final(self)
     -- Remove the association and release the font reference.

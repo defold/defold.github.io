@@ -1,4 +1,4 @@
-# Live update {#manuals:live-update}
+# Live update
 
 **Deprecated.** The legacy `liveupdate.settings` packaging workflow described below is deprecated. Use [Archive manifests](https://defold.com/llms/manuals/archive-manifest.md) for new projects. The runtime Live Update API remains supported and mounts content from either workflow.
 
@@ -12,7 +12,7 @@ The Live update functionality expands the concept of the collection proxy with a
 
 ## Archive manifests
 
-See the [Archive manifests manual](https://defold.com/llms/manuals/archive-manifest.md) for packages, file selection, Add/Remove rules, compression, and separate package output. It finishes with a screenshot walkthrough for an episode pack. Both packaging workflows use the same [runtime download and mount API](https://defold.com/manuals/live-update-scripting/).
+See the [Archive manifests manual](https://defold.com/llms/manuals/archive-manifest.md) for packages, file selection, Add/Remove rules, compression, and separate package output. It finishes with a screenshot walkthrough for an episode pack. Both packaging workflows use the same [runtime download and mount API](https://defold.com/llms/manuals/live-update-scripting.md).
 
 ## Legacy Live Update settings
 
@@ -26,7 +26,7 @@ Bundle and launch the application to test package delivery. `Project ▸ Build` 
 
 ## Live Update on Android
 
-It is possible to use Play Asset Delivery to download and mount Live Update content. Learn more [in the official manual](https://defold.com/extension-pad/).
+It is possible to use Play Asset Delivery to download and mount Live Update content. Learn more [in the official manual](https://defold.com/llms/manuals/extension-pad.md).
 
 ## Content verification
 
@@ -59,7 +59,7 @@ Mounting a Zip archive or folder doesn't copy or move it. The mounted content mu
 ## Scripting with Live Update
 
 To actually use the live update content, you need to download and mount the data to your game.
-Read more about about how to [script with live update here](https://defold.com/manuals/live-update-scripting/).
+Read more about about how to [script with live update here](https://defold.com/llms/manuals/live-update-scripting.md).
 
 ## Development caveats
 

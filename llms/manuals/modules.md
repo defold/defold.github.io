@@ -1,4 +1,4 @@
-# Lua modules {#manuals:modules}
+# Lua modules
 
 Lua modules allow you to structure your project and create reusable library code. It is generally a good idea to avoid duplication in your projects. Defold allows you to use Lua's module functionality to include script files into other script files. This allows you to encapsulate functionality (and data) in an external script file for reuse in game object and GUI script files.
 
@@ -7,6 +7,7 @@ Lua modules allow you to structure your project and create reusable library code
 Lua code stored in files with file ending `.lua` somewhere in your game project structure can be loaded with `require` into script and gui script files. To create a new Lua module file, right click the folder you want to create it in in the *Assets* view, then select `New... ▸ Lua Module`. Give the file a unique name and press `Ok`:
 
 Suppose the following code is added to the file "`main/anim.lua`":
+
 ```lua
 function direction_animation(direction, char)
     local d = ""
@@ -24,6 +25,7 @@ end
 ```
 
 Then it's possible for any script to load this file with `require` and use the function:
+
 ```lua
 require "main.anim"
 
@@ -49,6 +51,7 @@ Note that it is usually a bad idea to use the global scope to store state and de
 ## Modules
 
 To encapsulate data and functions, Lua uses _modules_. A Lua module is a regular Lua table that is used to contain functions and data. The table is declared local not to pollute the global scope:
+
 ```lua
 local M = {}
 
@@ -63,6 +66,7 @@ return M
 ```
 
 The module can then be used. Again, it is preferred to assign it to a local variable:
+
 ```lua
 local m = require "mymodule"
 m.hello() --> "Hello world!"
@@ -71,6 +75,7 @@ m.hello() --> "Hello world!"
 ## Hot reloading modules
 
 Consider a simple module:
+
 ```lua
 -- module.lua
 local M = {} -- creates a new table in the local scope
@@ -79,6 +84,7 @@ return M
 ```
 
 And a user of the module:
+
 ```lua
 local m = require "module"
 print(m.value) --> "4711" (even if "module.lua" is changed and hot reloaded)
@@ -93,6 +99,7 @@ Secondly, Lua caches files loaded with `require`. The first time a file is requi
 To properly hot reload a module, you need to reload the module, reset the cache and then reload all files that uses the module. This is far from optimal.
 
 Instead, you might consider a workaround to use _during development_: put the module table in the global scope and have `M` refer to the global table instead of creating a new table each time the file evaluates. Reloading the module then changes the contents of the global table:
+
 ```lua
 --- module.lua
 
@@ -107,6 +114,7 @@ return M
 ## Modules and state
 
 Stateful modules keep an internal state that is shared between all users of the module and can be compared to singletons:
+
 ```lua
 local M = {}
 
@@ -124,6 +132,7 @@ A stateless module on the other hand doesn’t keep any internal state. Instead 
 
 Using a state table
 : Perhaps the easiest approach is to use a constructor function that returns a new table containing only state. The state is explicitly passed to the module as the first parameter of every function that manipulates the state table.
+
   ```lua
   local M = {}
 
@@ -156,6 +165,7 @@ Using a state table
 
 Using metatables
 : Another approach is to use a constructor function that returns a new table with state and the public functions of the module each time it’s called:
+
   ```lua
   local M = {}
 
@@ -179,6 +189,7 @@ Using metatables
   ```
 
   Use the module like this:
+
   ```lua
   local m = require "main.mymodule"
   local my_state = m.new(42)
@@ -188,6 +199,7 @@ Using metatables
 
 Using closures
 :  A third way is to return a closure containing all state and functions. There is no need to pass the instance as an argument (either explicitly or implicitly using the colon operator) like when using metatables. This method is also somewhat faster than using metatables since function calls does not need to go through the `__index` metamethods but each closure contains its own copy of the methods so memory consumption is higher.
+
   ```lua
   local M = {}
 
@@ -211,6 +223,7 @@ Using closures
   ```
 
   Use the module like this:
+
   ```lua
   local m = require "main.mymodule"
   local my_state = m.new(42)

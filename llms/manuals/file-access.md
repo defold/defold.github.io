@@ -1,10 +1,11 @@
-# Working with files {#manuals:file-access}
+# Working with files
 There are many different ways to create and/or access files. The file paths and the ways your access these files varies depending on the type of file and the location of the file.
 
 ## Functions for file and folder access
 Defold provides several different functions to work with files:
 
 * You can use the standard [`io.*` functions](https://defold.com/ref/io/) to read and write files. These functions give you very fine-grained control over the entire I/O process.
+
 ```lua
 -- open myfile.txt for writing in binary mode
 -- returns nil plus error message on failure
@@ -41,6 +42,7 @@ print(s) -- Foobar
 * You can use [`os.rename()`](https://defold.com/ref/os/#os.rename:oldname-newname) and [`os.remove()`](https://defold.com/ref/os/#os.remove:filename) to rename and remove files.
 
 * You can use [`sys.save()`](https://defold.com/ref/sys/#sys.save:filename-table) and [`sys.load()`](https://defold.com/ref/sys/#sys.load:filename) to read and write Lua tables. Additional [`sys.*`](https://defold.com/ref/sys/) functions exist to help with platform independent file path resolution.
+
 ```lua
 -- get a platform independent path to the file "highscore" for application "mygame"
 local path = sys.get_save_file("mygame", "highscore")
@@ -80,11 +82,12 @@ When saving and loading application specific files such as high scores, user set
 You can include files with your application using bundle resources and custom resources.
 
 #### Custom Resources
-Custom resources are bundled in the main game archive using the [*Custom Resources* field](https://defold.com/llms/manuals/project-settings.md) in *game.project*.
+Custom resources are bundled in the main game archive using the [*Custom Resources* field](https://defold.com/llms/manuals/project-settings.md#custom-resources) in *game.project*.
 
 The *Custom Resources* field should contain a comma separated list of resources that will be included in the main game archive. If directories are specified, all files and directories in that directory are recursively included. You can read the files using [`sys.load_resource()`](https://defold.com/ref/sys/#sys.load_resource).
 
-Extensions can also contribute these files through `ext.properties`. Their paths are combined with the project's custom resources in both editor builds and Bob archives. See [extension custom resources](https://defold.com/llms/manuals/extensions.md).
+Extensions can also contribute these files through `ext.properties`. Their paths are combined with the project's custom resources in both editor builds and Bob archives. See [extension custom resources](https://defold.com/llms/manuals/extensions.md#custom-resources).
+
 ```lua
 -- Load level data into a string
 local data, error = sys.load_resource("/assets/level_data.json")
@@ -98,11 +101,12 @@ end
 ```
 
 #### Bundle Resources
-Bundle resources are additional files and folders located as a part of your application bundle using the [*Bundle Resources* field](https://defold.com/llms/manuals/project-settings.md) in *game.project*.
+Bundle resources are additional files and folders located as a part of your application bundle using the [*Bundle Resources* field](https://defold.com/llms/manuals/project-settings.md#bundle-resources) in *game.project*.
 
 The *Bundle Resources* field should contain a comma separated list of directories containing resource files and folders that should be copied as-is into the resulting package when bundling. The directories must be specified with an absolute path from the project root, for example `/res`. The resource directory must contain subfolders named by `platform`, or `architecture-platform`.
 
 Supported platforms are `ios`, `android`, `osx`, `win32`, `linux`, `web`, `switch` A subfolder named `common` is also allowed, containing resource files common for all platforms. Example:
+
 ```
 res
 ├── win32
@@ -117,6 +121,7 @@ res
 ```
 
 You can use [`sys.get_application_path()`](https://defold.com/ref/sys/#sys.get_application_path:) to get the path to where the application is stored. Use this application base path to create the final absolute path to the files you need access to. Once you have the absolute path of these files you can use the `io.*` and `os.*` functions to access the files.
+
 ```lua
 local path = sys.get_application_path()
 local f = io.open(path .. "/mycommonfile.txt", "rb")

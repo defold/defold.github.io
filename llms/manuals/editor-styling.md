@@ -1,4 +1,4 @@
-# Editor styling {#manuals:editor-styling}
+# Editor styling
 
 You can modify the colors, typography and other visual aspects of the editor using a custom stylesheet:
 
@@ -13,6 +13,7 @@ The editor will on startup load your custom stylesheet and apply it on top of th
 ## Changing color
 
 The default colors are defined in [`_palette.scss`](https://github.com/defold/defold/blob/editor-dev/editor/styling/stylesheets/base/_palette.scss) and look like this:
+
 ```
 * {
 	// Background
@@ -44,6 +45,7 @@ The basic theme is divided into three groups of colors (with darker and lighter 
 * Text color - text and icons
 
 As an example, if you add this to your custom `editor.css` stylesheet in `.defold` folder in user home:
+
 ```
 * {
 	-df-background-darker:    derive(#0a0a42, -10%);
@@ -59,6 +61,7 @@ You will get the following look in your editor:
 ## Changing fonts
 
 The editor uses two fonts: `Dejavu Sans Mono` for code and mono spaced text (errors) and `Source Sans Pro` for the rest of the UI. The font definitions are mainly found in [`_typography.scss`](https://github.com/defold/defold/blob/editor-dev/editor/styling/stylesheets/base/_typography.scss) and look like this:
+
 ```
 @font-face {
   src: url("SourceSansPro-Light.ttf");
@@ -87,6 +90,7 @@ and so on...
 ```
 
 The main font is defined in a root element which makes it quite easy to replace the font in most places. Add this to your `editor.css`:
+
 ```
 @import url('https://fonts.googleapis.com/css2?family=Architects+Daughter&display=swap');
 
@@ -98,6 +102,7 @@ The main font is defined in a root element which makes it quite easy to replace 
 You will get the following look in your editor:
 
 It is also possible to use a local font instead of a web font:
+
 ```
 @font-face {
   font-family: 'Comic Sans MS';

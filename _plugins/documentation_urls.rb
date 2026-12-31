@@ -59,7 +59,11 @@ module Defold
       site.pages.each do |page|
         next unless page.url.start_with?("/llms/") && page.html?
 
-        destination = if page.url.start_with?("/llms/manuals/", "/llms/examples/")
+        # Mustache and other source examples can contain literal Liquid delimiters.
+        page.data["render_with_liquid"] = false
+        destination = if page.url.start_with?("/llms/manuals/extension-")
+                        page.url.delete_prefix("/llms/manuals")
+                      elsif page.url.start_with?("/llms/manuals/", "/llms/examples/")
                         page.url.delete_prefix("/llms")
                       else
                         apis[page.url]

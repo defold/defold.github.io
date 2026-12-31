@@ -1,4 +1,4 @@
-# Materials {#manuals:material}
+# Materials
 
 Materials are used to express how a graphical component (a sprite, tilemap, font, GUI node, model etc) should be rendered.
 
@@ -126,6 +126,7 @@ go.animate("#sprite", "tint", go.PLAYBACK_LOOP_PINGPONG, vmath.vector4(1,0,0,1),
 There are some caveats to updating the vertex attributes however, whether or not a component can use the value depends on the semantic type of the attribute. For example, a sprite component supports the `SEMANTIC_TYPE_POSITION` so if you update an attribute that has this semantic type, the component will ignore the overridden value since the semantic type dictates that the data should always be produced by the sprites position.
 
 Model components also expose custom material attributes through `go.get()`, `go.set()` and `go.animate()`. For example, after defining an attribute named `my_attribute` in the model material:
+
 ```lua
 go.set("#model", "my_attribute", vmath.vector4(1, 0, 0, 1))
 go.animate("#model", "my_attribute", go.PLAYBACK_LOOP_PINGPONG,
@@ -135,6 +136,7 @@ go.animate("#model", "my_attribute", go.PLAYBACK_LOOP_PINGPONG,
 Only the first mesh in a model with multiple meshes can currently be addressed this way. Updating a non-instanced per-vertex attribute may also rebuild and upload vertex data proportional to the mesh size, so frequent updates can be expensive for large meshes.
 
 In cases where that a vertex attribute is either a scalar or a vector type other than a `Vec4` you can still set the data using `go.set`:
+
 ```lua
 -- The last two components in the vec4 will not be used!
 go.set("#sprite", "sprite_position_2d", vmath.vector4(my_x,my_y,0,0))
@@ -144,6 +146,7 @@ go.animate("#sprite", "sprite_position_2d", go.PLAYBACK_LOOP_PINGPONG, vmath.vec
 `Mat2`, `Mat3` and `Mat4` attributes all use `vmath.matrix4` values with `go.set()` and `go.get()`. Setting a `Mat2` or `Mat3` attribute takes the upper-left 2×2 or 3×3 part of the matrix. Reading it returns a `vmath.matrix4` with the unused rows and columns filled from an identity matrix.
 
 For example, with a `Mat2` attribute named `custom_mat2` and semantic type `None` in a model's material:
+
 ```lua
 local value = vmath.matrix4()
 value.m00 = 2
@@ -160,6 +163,7 @@ Always assign the complete matrix. Flattened values such as `vmath.vector4` and 
 ### Examples of using custom vertex attributes
 
 Using a texture transform attribute to convert UV coordinates to atlas space:
+
 ```glsl
 #version 140
 
@@ -213,6 +217,7 @@ As a simple example, the following scene has four game objects with a model comp
 The material is configured as such, with a single custom vertex attribute that is repeated per instance:
 
 The vertex shader has multiple per-instance attributes specified:
+
 ```glsl
 // Per vertex attributes
 attribute highp vec4 position;
@@ -234,6 +239,7 @@ To verify that the instancing works in this case, you can look at the web profil
 OpenGL 3.1 on desktop and OpenGL ES 3.0 on mobile provide instancing as a core feature. Older OpenGL ES and WebGL contexts may still support it through an extension such as `ANGLE_instanced_arrays`; other older adapters do not. When instancing is unavailable, rendering still works by default, but may be less performant.
 
 Use `graphics.get_adapter_info()` to detect support and select a cheaper material or omit instance-heavy content when necessary. The `features` field is an array of the supported feature constants, not a table keyed by those constants:
+
 ```lua
 local function has_context_feature(feature)
     local adapter_info = graphics.get_adapter_info()
@@ -294,9 +300,10 @@ Shader constants, or "uniforms" are values that are passed from the engine to ve
 : A matrix to compute normal orientation. The world transform might include non-uniform scaling, which breaks the orthogonality of the combined world-view transform. The normal matrix is used to avoid issues with the direction when transforming normals. (The normal matrix is the transpose inverse of the world-view matrix).
 
 `CONSTANT_TYPE_TIME`
-: An engine-provided `vector4` where `.x` is elapsed time since engine start, `.y` is the delta time from the previous frame, and `.z` and `.w` are currently zero. The engine updates this value automatically; it does not need to be updated with `go.set()`. See the [Shadertoy tutorial](/tutorials/shadertoy/#animation) for an example.
+: An engine-provided `vector4` where `.x` is elapsed time since engine start, `.y` is the delta time from the previous frame, and `.z` and `.w` are currently zero. The engine updates this value automatically; it does not need to be updated with `go.set()`. See the [Shadertoy tutorial](https://defold.com/tutorials/shadertoy/#animation) for an example.
 
   Declare a Time constant named `time` in a modern GLSL uniform block:
+
   ```glsl
   uniform fragment_inputs
   {
@@ -305,9 +312,10 @@ Shader constants, or "uniforms" are values that are passed from the engine to ve
   ```
 
 `CONSTANT_TYPE_USER`
-: A vector4 constant that you can use for any custom data you want to pass into your shader programs. You can set the initial value of the constant in the constant definition, but it is mutable through the functions [go.set()](https://defold.com/ref/go/#go.set) / [go.animate()](https://defold.com/ref/go/#go.animate). You can also retrieve the value with [go.get()](https://defold.com/ref/go/#go.get). Changing a material constant of a single component instance [breaks render batching and will result in additional draw calls](https://defold.com/llms/manuals/render.md).
+: A vector4 constant that you can use for any custom data you want to pass into your shader programs. You can set the initial value of the constant in the constant definition, but it is mutable through the functions [go.set()](https://defold.com/ref/go/#go.set) / [go.animate()](https://defold.com/ref/go/#go.animate). You can also retrieve the value with [go.get()](https://defold.com/ref/go/#go.get). Changing a material constant of a single component instance [breaks render batching and will result in additional draw calls](https://defold.com/llms/manuals/render.md#draw-calls-and-batching).
 
 Example:
+
 ```lua
 go.set("#sprite", "tint", vmath.vector4(1,0,0,1))
 
@@ -315,9 +323,10 @@ go.animate("#sprite", "tint", go.PLAYBACK_LOOP_PINGPONG, vmath.vector4(1,0,0,1),
 ```
 
 `CONSTANT_TYPE_USER_MATRIX4`
-: A matrix4 constant that you can use for any custom data you want to pass into your shader programs. You can set the initial value of the constant in the constant definition, but it is mutable through the functions [go.set()](https://defold.com/ref/go/#go.set) / [go.animate()](https://defold.com/ref/go/#go.animate). You can also retrieve the value with [go.get()](https://defold.com/ref/go/#go.get). Changing a material constant of a single component instance [breaks render batching and will result in additional draw calls](https://defold.com/llms/manuals/render.md).
+: A matrix4 constant that you can use for any custom data you want to pass into your shader programs. You can set the initial value of the constant in the constant definition, but it is mutable through the functions [go.set()](https://defold.com/ref/go/#go.set) / [go.animate()](https://defold.com/ref/go/#go.animate). You can also retrieve the value with [go.get()](https://defold.com/ref/go/#go.get). Changing a material constant of a single component instance [breaks render batching and will result in additional draw calls](https://defold.com/llms/manuals/render.md#draw-calls-and-batching).
 
 Example:
+
 ```lua
 go.set("#sprite", "m", vmath.matrix4())
 ```
@@ -325,6 +334,7 @@ go.set("#sprite", "m", vmath.matrix4())
 ### GUI node material constants
 
 Inside a GUI script, read and write a node's material constants with `gui.get()` and `gui.set()` rather than the `go` functions. Vector components, matrix constants, and constant arrays are supported. Array indices in the options table are 1-based:
+
 ```lua
 local node = gui.get_node("button")
 
@@ -340,7 +350,7 @@ In order for a material constant of type `CONSTANT_TYPE_USER` or `CONSTANT_TYPE_
 
 Samplers are used to sample the color information from a texture (a tile source or atlas). The color information can then be used for calculations in the shader program.
 
-Sprite, tilemap, GUI and particle effect components automatically bind their image texture to the first declared `sampler2D`. Sprite components also support multiple textures: every sampler declared in the material becomes a named image slot in the Sprite component. The first texture supplies the sprite's animation data and drives the frame sequence. For each frame, its image id is used to find the corresponding image in every additional texture, which supplies its own UVs. The assigned atlases or tile sources should therefore contain matching frame ids and similarly shaped images; differing polygon-packed shapes can cause texture bleeding. See [Multi textured sprites](https://defold.com/llms/manuals/sprite.md) for details.
+Sprite, tilemap, GUI and particle effect components automatically bind their image texture to the first declared `sampler2D`. Sprite components also support multiple textures: every sampler declared in the material becomes a named image slot in the Sprite component. The first texture supplies the sprite's animation data and drives the frame sequence. For each frame, its image id is used to find the corresponding image in every additional texture, which supplies its own UVs. The assigned atlases or tile sources should therefore contain matching frame ids and similarly shaped images; differing polygon-packed shapes can cause texture bleeding. See [Multi textured sprites](https://defold.com/llms/manuals/sprite.md#multi-textured-sprites) for details.
 
 For a component or render workflow that does not expose an additional texture slot, use [`render.enable_texture()`](https://defold.com/ref/render/#render.enable_texture) to bind extra texture samplers from the render script.
 
@@ -400,6 +410,7 @@ Max Anisotropy
 ## Constants buffers
 
 When the rendering pipeline draws, it pulls constant values from a default system constants buffer. You can create a custom constants buffer to override the default constants and instead set shader program uniforms programmatically in the render script:
+
 ```lua
 self.constants = render.constant_buffer() -- <1>
 self.constants.tint = vmath.vector4(1, 0, 0, 1) -- <2>

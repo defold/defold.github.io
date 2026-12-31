@@ -1,4 +1,4 @@
-# Animation {#manuals:animation}
+# Animation
 
 Defold has built-in support for many types of animation that you can use as a source of graphics for components:
 
@@ -8,5 +8,5 @@ Defold has built-in support for many types of animation that you can use as a so
 
 Additional animation formats can be added through extensions:
 
-* [Rive animation](/extension-rive) - Playing vector based 2D skeletal animations
-* [Spine animation](/extension-spine) - Playing textured 2D skeletal animations
+* [Rive animation](https://defold.com/llms/manuals/extension-rive.md) - Playing vector based 2D skeletal animations
+* [Spine animation](https://defold.com/llms/manuals/extension-spine.md) - Playing textured 2D skeletal animations

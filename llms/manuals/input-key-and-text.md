@@ -1,7 +1,7 @@
 
 It is recommended that you familiarize yourself with the general way in which input works in Defold, how to receive input and in which order input is received in your script files. Learn more about the input system in the [Input Overview manual](https://defold.com/llms/manuals/input.md).
 
-# Key Triggers {#manuals:input-key-and-text}
+# Key Triggers
 Key triggers allow you to bind single key keyboard input to game actions. Each key is mapped separately into a corresponding action. Key triggers are used to tie specific buttons to specific functions, like character movement with the arrow or WASD keys. If you need to read arbitrary keyboard input, use text triggers (see below).
 
 ```lua
@@ -21,6 +21,7 @@ Text triggers are used to read arbitrary text input. There are two types of text
 
 ## Text
 The `text` captures normal text input. It sets the `text` field of the action table to a string containing the typed character. The action is only fired at the press of the button, no `release` or `repeated` action is sent.
+
 ```lua
 function on_input(self, action_id, action)
     if action_id == hash("text") then

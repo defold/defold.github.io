@@ -1,4 +1,4 @@
-# Archive manifests {#manuals:archive-manifest}
+# Archive manifests
 
 An archive manifest (`.archivemanifest`) describes how your game's resources are divided into archives. It contains **packages**, which group resources for delivery, and **rules** that determine which files and dependencies belong to each package.
 
@@ -87,7 +87,7 @@ Your game chooses which packages to download and mount. If you remove shared con
 Wait for successful mount callbacks before loading content.
 When the application restarts, add the required mounts again.
 
-See [Live update scripting](https://defold.com/manuals/live-update-scripting/) for the runtime workflow.
+See [Live update scripting](https://defold.com/llms/manuals/live-update-scripting.md) for the runtime workflow.
 
 ### Rule validation and preview
 
@@ -103,8 +103,8 @@ An archive manifest has two independent groups of named presets under **Compress
 
 The container determines the external package's output format:
 
-- **ZIP** writes a single `.zip` file. Use it for packages you want to host, download, and mount with a `zip:` URI. ZIP compression applies to the entries stored in that container.
-- **Folder** writes a `/` directory. Use it when your deployment tools need to process individual package files or assemble another delivery format. Folder adds no container compression.
+- **ZIP** writes a single `<package-name>.zip` file. Use it for packages you want to host, download, and mount with a `zip:` URI. ZIP compression applies to the entries stored in that container.
+- **Folder** writes a `<package-name>/` directory. Use it when your deployment tools need to process individual package files or assemble another delivery format. Folder adds no container compression.
 - A **custom Java provider** can use another container format and its own settings.
 
 You can set the ZIP level from `-1` to `9`, with a default of `1`. Set it to `-1` to use the Java default and `0` to disable ZIP compression. Higher levels allow more compression work during packaging, so compare the resulting size and build time for your content.
@@ -136,6 +136,7 @@ After you define named packages in the manifest, choose Bob's output options to 
 | `--package common --package episodes_00_09` | Only the two selected packages. No application bundle is created. |
 
 Use `--all-packages` when producing the application and all downloadable content together:
+
 ```sh
 java -jar bob.jar --platform arm64-macos --all-packages \
     --bundle-output bundle_output build bundle
@@ -143,7 +144,8 @@ java -jar bob.jar --platform arm64-macos --all-packages \
 
 Replace `arm64-macos` with your [target platform](https://defold.com/llms/manuals/bob.md). In the editor's platform bundling dialog, **Publish Live Update content** enables this separation of Base and external packages.
 
-Repeat `--package ` when producing only selected packages:
+Repeat `--package <name>` when producing only selected packages:
+
 ```sh
 java -jar bob.jar --platform arm64-macos \
     --package common --package episodes_00_09 build bundle

@@ -1,4 +1,4 @@
-# The Defold scene editor {#manuals:scene-editing}
+# The Defold scene editor
 
 The **Scene Editor** is the visual editor used to build and edit scenes such as collections, game objects, and other visual assets.
 

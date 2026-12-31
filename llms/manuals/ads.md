@@ -1,4 +1,4 @@
-# Ads {#manuals:ads}
+# Ads
 
 Ads has become a very common way of monetizing web and mobile games and it has turned into a billion dollar industry. As a developer you get paid based on the number of people watching the ads you show in your game. It is usually as simple as more viewers equals more money, but other factors also have an impact on how much you get paid:
 
@@ -29,18 +29,18 @@ Rewarded ads (also know as Incentivized ads) are optional and therefore less obt
 The [Defold Asset Portal](https://defold.com/tags/stars/ads/) contains several assets which integrate with ad providers:
 
 * [AdMob](https://defold.com/assets/admob-defold/) - Show ads using the Google AdMob network.
-* [AppLovin MAX](https://defold.com/extension-applovin/) - Show ads using AppLovin MAX ad mediation.
+* [AppLovin MAX](https://defold.com/llms/manuals/extension-applovin.md) - Show ads using AppLovin MAX ad mediation.
 * [Facebook Instant Games](https://defold.com/assets/facebookinstantgames/) - Show ads in your Facebook Instant Game.
-* [LevelPlay](https://defold.com/extension-levelplay/) - Show ads using Unity LevelPlay ad mediation.
+* [LevelPlay](https://defold.com/llms/manuals/extension-levelplay.md) - Show ads using Unity LevelPlay ad mediation.
 * [Unity Ads](https://defold.com/assets/defvideoads/) - Show ads using the Unity Ads network.
 
 # How to integrate ads in your game
 
-When you have decided on an ad network to integrate in your game you need to follow the installation and usage instructions for that particular *asset*. What you typically do is to first add the extension as a [project dependency](https://defold.com/llms/manuals/libraries.md). Once you have the asset added to your project you can proceed with the integration and call the functions specific to the asset to load and show ads.
+When you have decided on an ad network to integrate in your game you need to follow the installation and usage instructions for that particular *asset*. What you typically do is to first add the extension as a [project dependency](https://defold.com/llms/manuals/libraries.md#setting-up-library-dependencies). Once you have the asset added to your project you can proceed with the integration and call the functions specific to the asset to load and show ads.
 
 # Combining ads and in-app purchases
 
-It is quite common in mobile games to offer an [In-app purchase](https://defold.com/extension-iap/) to get rid of ads permanently.
+It is quite common in mobile games to offer an [In-app purchase](https://defold.com/llms/manuals/extension-iap.md) to get rid of ads permanently.
 
 ## Learn more
 

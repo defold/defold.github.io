@@ -1,4 +1,4 @@
-# Model component {#manuals:model}
+# Model component
 
 Defold is at its core a 3D engine. Even when you work with 2D material only all rendering is done in 3D, but orthographically projected onto the screen. Defold allows you to utilize full 3D content by including 3D assets, or _Models_ into your collections. You can build games in strictly 3D with only 3D assets, or you can mix 3D and 2D content as you wish.
 
@@ -36,14 +36,14 @@ Apart from the properties *Id*, *Position* and *Rotation* the following componen
 In addition to the properties above there will also be a field to assign a material for every mesh of the model:
 
 *Material*
-: Set this property to a material suitable for the model. Use a built-in `gltf` material for physically based rendering of glTF material properties, a built-in `model` material for general model shading, or your own custom material. See the [material variants below](#material) and the [PBR manual](https://defold.com/llms/manuals/physically-based-rendering.md).
+: Set this property to a material suitable for the model. Use a built-in `gltf` material for physically based rendering of glTF material properties, a built-in `model` material for general model shading, or your own custom material. See the [material variants below](#material) and the [PBR manual](https://defold.com/llms/manuals/physically-based-rendering.md#built-in-pbr-materials).
 
 Depending on the material there will be one or more texture properties:
 
 *Texture*
-: Select a standalone texture or an embedded image from a glTF or GLB file in the *Assets* pane. Standalone Radiance `.hdr` images can be assigned here. See [HDR source textures](https://defold.com/llms/manuals/texture-profiles.md) for preview behavior and compatible profiles.
+: Select a standalone texture or an embedded image from a glTF or GLB file in the *Assets* pane. Standalone Radiance `.hdr` images can be assigned here. See [HDR source textures](https://defold.com/llms/manuals/texture-profiles.md#hdr-source-textures) for preview behavior and compatible profiles.
 
-Selecting a glTF or GLB *Scene*, or changing its *Mesh* selection, can offer to fill the material and texture bindings. `Auto Fill` replaces existing bindings with those from the source; `Keep Current` preserves your bindings while applying the new scene or mesh selection. See the [model import workflow](https://defold.com/llms/manuals/importing-models.md).
+Selecting a glTF or GLB *Scene*, or changing its *Mesh* selection, can offer to fill the material and texture bindings. `Auto Fill` replaces existing bindings with those from the source; `Keep Current` preserves your bindings while applying the new scene or mesh selection. See the [model import workflow](https://defold.com/llms/manuals/importing-models.md#using-a-model).
 
 Defold prepares model geometry at build time. Models with identical compiled geometry can share geometry buffers while retaining their own transforms, material bindings, and mesh selection.
 
@@ -58,14 +58,16 @@ You can manipulate models in runtime through a number of different functions and
 ### Runtime animation
 
 Defold provides powerful support for controlling animation in runtime. More in the [model animation manual](https://defold.com/llms/manuals/model-animation.md):
+
 ```lua
 local play_properties = { blend_duration = 0.1 }
 model.play_anim("#model", "jump", go.PLAYBACK_ONCE_FORWARD, play_properties)
 ```
 
-Models can play multiple skeletal animations at the same time using animation layers. For example, play a running animation on the base layer and a waving animation on a layer masked to the upper body. Create a definition with [`model.animation_layer()`](https://defold.com/ref/model#model.animation_layer) and pass its handle in the `layer` option to `model.play_anim()`. See [Playing multiple animations](https://defold.com/manuals/model-animation/#playing-multiple-animations) for a complete example, bone masks, blending and layer cleanup.
+Models can play multiple skeletal animations at the same time using animation layers. For example, play a running animation on the base layer and a waving animation on a layer masked to the upper body. Create a definition with [`model.animation_layer()`](https://defold.com/ref/model#model.animation_layer) and pass its handle in the `layer` option to `model.play_anim()`. See [Playing multiple animations](https://defold.com/llms/manuals/model-animation.md#playing-multiple-animations) for a complete example, bone masks, blending and layer cleanup.
 
 The animation playback cursor can be animated either by hand or through the property animation system:
+
 ```lua
 -- set the run animation
 model.play_anim("#model", "run", go.PLAYBACK_NONE)
@@ -73,7 +75,7 @@ model.play_anim("#model", "run", go.PLAYBACK_NONE)
 go.animate("#model", "cursor", go.PLAYBACK_LOOP_PINGPONG, 1, go.EASING_LINEAR, 10)
 ```
 
-Models can also use glTF morph target animations. Morph target weights are animated with `model.play_anim()` like other model animations, and can be read or overridden at runtime using [`model.get_blend_weights()`](https://defold.com/ref/model#model.get_blend_weights) and [`model.set_blend_weights()`](https://defold.com/ref/model#model.set_blend_weights). See the [morph targets section](https://defold.com/manuals/model-animation/#morph-targets) in the model animation manual for details.
+Models can also use glTF morph target animations. Morph target weights are animated with `model.play_anim()` like other model animations, and can be read or overridden at runtime using [`model.get_blend_weights()`](https://defold.com/ref/model#model.get_blend_weights) and [`model.set_blend_weights()`](https://defold.com/ref/model#model.set_blend_weights). See the [morph targets section](https://defold.com/llms/manuals/model-animation.md#morph-targets) in the model animation manual for details.
 
 ### Changing properties
 
@@ -95,12 +97,13 @@ A model also has a number of different properties that can be manipulated using 
 : The model textures where N is 0-15 (`hash`). You can read these properties with `go.get()` and change them using a texture resource property and `go.set()`. Defold supports at most 16 textures per draw, but the number usable by a shader may be lower on graphics adapters with a smaller texture-sampler limit.
 
 The `animation`, `cursor` and `playback_rate` properties address the base animation by default. To access an additional layer, use its name hash as the `key`:
+
 ```lua
 local cursor = go.get("#model", "cursor", { key = hash("upper_body") })
 go.set("#model", "playback_rate", 0.5, { key = hash("upper_body") })
 ```
 
-The layer must be attached to this model. This includes layers started with `go.PLAYBACK_NONE`, whose properties remain accessible even though playback does not advance automatically. Property access uses the layer name rather than the handle returned by `model.animation_layer()`. See [Reading and changing layer playback](https://defold.com/manuals/model-animation/#reading-and-changing-layer-playback).
+The layer must be attached to this model. This includes layers started with `go.PLAYBACK_NONE`, whose properties remain accessible even though playback does not advance automatically. Property access uses the layer name rather than the handle returned by `model.animation_layer()`. See [Reading and changing layer playback](https://defold.com/llms/manuals/model-animation.md#reading-and-changing-layer-playback).
 
 ## Material
 
@@ -115,17 +118,17 @@ The following built-in materials are available in `/builtins/materials/`:
 | Skinned (animated), non-instanced | `model_skinned.material` | `gltf_skinned.material` |
 | Skinned (animated), instanced | `model_skinned_instanced.material` | `gltf_skinned_instanced.material` |
 
-The `gltf` materials provide built-in metallic/roughness lighting using the imported glTF material data. See the [PBR manual](https://defold.com/llms/manuals/physically-based-rendering.md) for texture bindings, lights and custom shaders.
+The `gltf` materials provide built-in metallic/roughness lighting using the imported glTF material data. See the [PBR manual](https://defold.com/llms/manuals/physically-based-rendering.md#built-in-pbr-materials) for texture bindings, lights and custom shaders.
 
 All of these built-in materials use local vertex space. For skinned models, local vertex space allows the vertex shader to perform skinning on the GPU using a bone-matrix texture; local vertex space is also required for model instancing. A custom material intended for GPU-skinned or instanced models should therefore use the *Local* vertex-space setting.
 
-The bone-matrix cache uses an `RGBA32F` texture. If the active graphics adapter does not support that texture format, Defold cannot create an animated Model component that uses a local-space material. On OpenGL ES 2.0 and WebGL 1.0, support therefore depends on the adapter's floating-point texture extension. For compatibility with an adapter that lacks it, use a custom world-space material, which uses CPU skinning and cannot use model instancing. The cache dimensions can be adjusted with the [Model project settings](https://defold.com/llms/manuals/project-settings.md).
+The bone-matrix cache uses an `RGBA32F` texture. If the active graphics adapter does not support that texture format, Defold cannot create an animated Model component that uses a local-space material. On OpenGL ES 2.0 and WebGL 1.0, support therefore depends on the adapter's floating-point texture extension. For compatibility with an adapter that lacks it, use a custom world-space material, which uses CPU skinning and cannot use model instancing. The cache dimensions can be adjusted with the [Model project settings](https://defold.com/llms/manuals/project-settings.md#model).
 
 If you need to create custom materials for your models, see the [Material documentation](https://defold.com/llms/manuals/material.md) for information. The [Shader manual](https://defold.com/llms/manuals/shader.md) contains information on how shader programs work.
 
 ### Material constants
 
-The default model material has the following constants that can be changed using [go.set()](https://defold.com/ref/go/#go.set) or [go.animate()](https://defold.com/ref/go/#go.animate) (refer to the [Material manual for more details](https://defold.com/llms/manuals/material.md)). Examples:
+The default model material has the following constants that can be changed using [go.set()](https://defold.com/ref/go/#go.set) or [go.animate()](https://defold.com/ref/go/#go.animate) (refer to the [Material manual for more details](https://defold.com/llms/manuals/material.md#vertex-and-fragment-constants)). Examples:
 ```lua
 go.set("#model", "tint", vmath.vector4(1,0,0,1))
 go.animate("#model", "tint", go.PLAYBACK_LOOP_PINGPONG, vmath.vector4(1,0,0,1), go.EASING_LINEAR, 2)
@@ -137,6 +140,7 @@ go.animate("#model", "tint", go.PLAYBACK_LOOP_PINGPONG, vmath.vector4(1,0,0,1), 
 ## Rendering
 
 The default render script draws materials with the `model` tag, including the built-in model and glTF materials. To render them in a custom render script, create a matching predicate and draw it with a view and projection suitable for your scene. For instance:
+
   ```lua
 
   function init(self)

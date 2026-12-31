@@ -1,4 +1,4 @@
-# Defold for Flash users {#manuals:flash}
+# Defold for Flash users
 
 This guide presents Defold as an alternative for Flash game developers. It covers some of the key concepts used in Flash game development, and explains the corresponding tools and methods in Defold.
 
@@ -55,6 +55,7 @@ The addressing model and message passing are key concepts in Defold game develop
 In order to dynamically create movie clips in Flash, ActionScript Linkage first needs to be set up:
 
 This creates a class (`Logo` in this case), which then enables instantiation of new instances of this class. Adding an instance of the `Logo` class to the Stage could be done as below:
+
 ```as
 var logo:Logo = new Logo();
 addChild(logo);
@@ -67,6 +68,7 @@ In Defold, dynamic generation of game objects is achieved through the use of *fa
 It is important to note that factories, like all components, need to be added to a game object before they can be used. In this example, we have created a game object called `factories`, to hold our factory component:
 
 The function to call to generate an instance of the `logo` game object is:
+
 ```lua
 local logo_id = factory.create("factories#logo_factory")
 ```
@@ -83,7 +85,7 @@ As discussed in the movie clips section above, the Stage is essentially the top 
 
 The Defold equivalent of the Flash Stage is a collection. When the engine starts up it creates a new game world based on the content of a collection file. By default, this file is called `main.collection` but you can change which collection is loaded at startup by accessing the *game.project* settings file that is in the root of every Defold project:
 
-Collections are containers that are used in the editor to organize game objects and other collections. The contents of a collection can also be spawned via script into the runtime using a [collection factory](https://defold.com/llms/manuals/collection-factory.md), which works the same way as a regular game object factory. This is useful for spawning groups of enemies, or a pattern of coin collectables, for instance. In the screenshot below, we have manually placed two instances of the `logos` collection into the `main` collection.
+Collections are containers that are used in the editor to organize game objects and other collections. The contents of a collection can also be spawned via script into the runtime using a [collection factory](https://defold.com/llms/manuals/collection-factory.md#spawning-a-collection), which works the same way as a regular game object factory. This is useful for spawning groups of enemies, or a pattern of coin collectables, for instance. In the screenshot below, we have manually placed two instances of the `logos` collection into the `main` collection.
 
 In some cases, you want to load a completely new game world. The [collection proxy](https://defold.com/llms/manuals/collection-proxy.md) component allows you to create a new game world based on the contents of a collection file. This would be useful for scenarios such as loading new game levels, mini games, or cutscenes.
 
@@ -97,7 +99,7 @@ Motion tweens allow the animation of various properties of an object, including 
 
 ## Defold—property animation
 
-Defold works with pixel images as opposed to vector graphics, thus it does not have an equivalent for shape tweening. However, motion tweening has a powerful equivalent in [property animation](https://defold.com/ref/go/#go.animate). This is accomplished via script, using the `go.animate()` function. The `go.animate()` function tweens a property (such as color, scale, rotation or position) from the starting value to the desired end value, using one of many available easing functions (including custom ones). Where Flash required user implementation of more advanced easing functions, Defold includes [many easing functions](https://defold.com/llms/manuals/property-animation.md) built-into the engine.
+Defold works with pixel images as opposed to vector graphics, thus it does not have an equivalent for shape tweening. However, motion tweening has a powerful equivalent in [property animation](https://defold.com/ref/go/#go.animate). This is accomplished via script, using the `go.animate()` function. The `go.animate()` function tweens a property (such as color, scale, rotation or position) from the starting value to the desired end value, using one of many available easing functions (including custom ones). Where Flash required user implementation of more advanced easing functions, Defold includes [many easing functions](https://defold.com/llms/manuals/property-animation.md#easing) built-into the engine.
 
 Where Flash makes use of keyframes of graphics on a timeline for animation, one of the main methods of graphic animation in Defold is by flipbook animation of imported image sequences. Animations are organized in a game object component known as an atlas. In this instance we have an atlas for a game character with an animation sequence called `run`. This consists of a series of png files:
 
@@ -106,6 +108,7 @@ Where Flash makes use of keyframes of graphics on a timeline for animation, one 
 In Flash, the display list determines what is shown and in what order. The ordering of objects in a container (such as the Stage) is handled by an index. Objects added to a container using the `addChild()` method will automatically occupy the top position of the index, starting from 0 and incrementing with each additional object. In the screenshot below, we have generated three instances of the `logo` movie clip:
 
 The positions in the display list are indicated by the numbers next to each `logo` instance. Ignoring any code to handle the x/y position of the movie clips, the above could have been generated like so:
+
 ```as
 var logo1:Logo = new Logo();
 var logo2:Logo = new Logo();
@@ -117,6 +120,7 @@ addChild(logo3);
 ```
 
 Whether an object is displayed above or below another object is determined by their relative positions in the display list index. This is well illustrated by swapping the index positions of two objects, for instance:
+
 ```as
 swapChildren(logo2,logo3);
 ```
@@ -134,6 +138,7 @@ Unlike in Flash where the editor only implies depth indexing (and allows modific
 Note that the z position of a game object nested in one or more collections is decided by its own z position, together with that of all its parents. For instance, imagine the `logo` game objects above were placed in a `logos` collection which in turn was placed in `main` (see screenshot below). If the `logos` collection had a z position of 0.9, the z positions of the game objects contained within would be 0.9, 1.0, and 1.1. Therefore, `logo3` would not be rendered as its z position is greater than 1.
 
 The z position of a game object can of course be changed using script. Assume the below is located in the script component of a game object:
+
 ```lua
 local pos = go.get_position()
 pos.z  = 0.5
@@ -145,6 +150,7 @@ go.set_position(pos)
 Basic collision detection in Flash is achieved by using the `hitTestObject()` method. In this example, we have two movie clips: `bullet` and `bullseye`. These are illustrated in the screenshot below. The blue boundary box is visible when selecting the symbols in the Flash editor, and it is these boundary boxes that drive the result of the `hitTestObject()` method.
 
 Collision detection using `hitTestObject()` is done as follows:
+
 ```as
 bullet.hitTestObject(bullseye);
 ```
@@ -152,6 +158,7 @@ bullet.hitTestObject(bullseye);
 Using the boundary boxes in this case would not be appropriate, as a hit would be registered in the scenario below:
 
 An alternative to `hitTestObject()` is the `hitTestPoint()` method. This method contains a `shapeFlag` parameter, which allows hit tests to be conducted against the actual pixels of an object as opposed to the bounding box. Collision detection using `hitTestPoint()` could be done as below:
+
 ```as
 bullseye.hitTestPoint(bullet.x, bullet.y, true);
 ```
@@ -202,7 +209,7 @@ on_input
 on_reload
 :   Called when the script component is reloaded.
 
-The callback functions listed above are all optional and can be removed if not used. For details on how to set up input, please refer to the [input manual](https://defold.com/llms/manuals/input.md). A common pitfall occurs when working with collection proxies - please refer to [this section](https://defold.com/llms/manuals/input.md) of the input manual for more information.
+The callback functions listed above are all optional and can be removed if not used. For details on how to set up input, please refer to the [input manual](https://defold.com/llms/manuals/input.md). A common pitfall occurs when working with collection proxies - please refer to [this section](https://defold.com/llms/manuals/input.md#input-dispatch-and-on_input) of the input manual for more information.
 
 As discussed in the collision detection section, collision events are dealt with through the sending of messages to the game objects involved. Their respective script components receive the message in their `on_message` callback functions.
 
@@ -217,16 +224,19 @@ Defold does not include a native button component, nor can clicks be easily dete
 ## Debugging
 
 In Flash, the `trace()` command is your friend when debugging. The Defold equivalent is `print()`, and is used in the same way as `trace()`:
+
 ```lua
 print("Hello world!"")
 ```
 
 You can print multiple variables using one `print()` function:
+
 ```lua
 print(score, health, ammo)
 ```
 
 There is also a `pprint()` function (pretty print), which is useful when dealing with tables. This function prints the content of tables, including nested tables. Consider the script below:
+
 ```lua
 factions = {"red", "green", "blue"}
 world = {name = "Terra", teams = factions}
@@ -234,11 +244,13 @@ pprint(world)
 ```
 
 This contains a table (`factions`) nested in a table (`world`). Using the regular `print()` command would output the unique id of the table, but not the actual contents:
+
 ```
 DEBUG:SCRIPT: table: 0x7ff95de63ce0
 ```
 
 Using the `pprint()` function as illustrated above gives more meaningful results:
+
 ```
 DEBUG:SCRIPT:
 {
@@ -252,6 +264,7 @@ DEBUG:SCRIPT:
 ```
 
 If your game uses collision detection, you can toggle physics debugging by posting the message below:
+
 ```lua
 msg.post("@system:", "toggle_physics_debug")
 ```
@@ -262,13 +275,13 @@ Toggling physics debug displays the collision objects added to our game objects:
 
 When collisions occur, the relevant collision objects light up. In addition, the collision vector is displayed:
 
-Finally, see the [profiler documentation](https://defold.com/ref/profiler/) for information on how to monitor CPU and memory usage. For more information on advanced debugging techniques, see the [debugging section](https://defold.com/manuals/debugging/) in the Defold manual.
+Finally, see the [profiler documentation](https://defold.com/ref/profiler/) for information on how to monitor CPU and memory usage. For more information on advanced debugging techniques, see the [debugging section](https://defold.com/llms/manuals/debugging.md) in the Defold manual.
 
 ## Where to go from here
 
 - [Defold examples](https://defold.com/examples)
-- [Tutorials](/tutorials)
-- [Manuals](/manuals)
+- [Tutorials](https://defold.com/tutorials)
+- [Manuals](https://defold.com/manuals)
 - [Reference](https://defold.com/ref/go)
 - [FAQ](https://defold.com/faq/faq)
 

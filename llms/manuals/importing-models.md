@@ -1,4 +1,4 @@
-# Importing 3D models {#manuals:importing-models}
+# Importing 3D models
 Defold supports models, skeletons and animations in the glTF 2.0 (GL Transmission Format) format. Use *.gltf* or *.glb* files for 3D models. The glTF is a modern format designed for transferring and loading 3D data in game engines and real-time applications.
 
 You can use tools such as Maya, 3ds Max, SketchUp and Blender to create or convert 3D models to glTF.
@@ -17,7 +17,7 @@ Embedded images can be used directly from a glTF or GLB file without extracting 
 
 Defold preserves the positions and transforms from the imported glTF file and does not automatically re-center the model during import. The editor preview and runtime use the imported transforms consistently: skinned or bone-parented meshes preserve their local, skeleton-relative transforms, while rigid meshes retain their flattened world placement.
 
-A [Model component](https://defold.com/llms/manuals/model.md) can select a single named mesh from the imported scene. Leaving its *Mesh* field empty uses the whole scene and preserves the transforms described above. Selecting a mesh uses its local geometry without the glTF node transforms, so place it using the model component or game object's transform.
+A [Model component](https://defold.com/llms/manuals/model.md#model-properties) can select a single named mesh from the imported scene. Leaving its *Mesh* field empty uses the whole scene and preserves the transforms described above. Selecting a mesh uses its local geometry without the glTF node transforms, so place it using the model component or game object's transform.
 
 If a model created with an older version of Defold changes position or orientation after being reimported, correct the transform in Blender or another authoring tool and export the *.gltf* or *.glb* file again.
 
@@ -42,13 +42,13 @@ Expand a *.gltf* or *.glb* file in the *Assets* pane to browse its meshes, gener
 
 The resources exposed inside the file are read-only. To create an editable Model resource for a mesh, copy the mesh and paste it into a project folder. The resulting *.model* file still references the imported glTF or GLB file. To change the source geometry or embedded images, edit the asset in your authoring tool and export it again.
 
-Editor scripts can enumerate these resources with `editor.resource_children(path)`. See [Traversing project resources](https://defold.com/llms/manuals/editor-scripts.md) for an example that recursively visits resources inside folders and glTF/GLB files.
+Editor scripts can enumerate these resources with `editor.resource_children(path)`. See [Traversing project resources](https://defold.com/llms/manuals/editor-scripts.md#traversing-project-resources) for an example that recursively visits resources inside folders and glTF/GLB files.
 
 ### KTX2 textures
 
 Model textures can use *.ktx2* sources, either as external files or as images embedded in a *.gltf* or *.glb* file. Import external files alongside the model. Embedded KTX2 images appear under the scene in the *Assets* pane and can be assigned directly to material texture fields or through `Auto Fill`.
 
-[Texture profiles](https://defold.com/llms/manuals/texture-profiles.md) determine whether to keep the KTX2 source format or convert it to the configured output formats. **Keep KTX2 Format** preserves the source encoding format when texture compression is enabled, but image processing can still require re-encoding. Check the format's support on your target devices and account for possible additional quality loss when recompressing an already compressed texture. See [KTX2 input formats and previews](https://defold.com/llms/manuals/importing-graphics.md).
+[Texture profiles](https://defold.com/llms/manuals/texture-profiles.md#ktx2-source-textures) determine whether to keep the KTX2 source format or convert it to the configured output formats. **Keep KTX2 Format** preserves the source encoding format when texture compression is enabled, but image processing can still require re-encoding. Check the format's support on your target devices and account for possible additional quality loss when recompressing an already compressed texture. See [KTX2 input formats and previews](https://defold.com/llms/manuals/importing-graphics.md#ktx2-textures).
 
 ## Using a model
 Once you have imported the model, use it in a [Model component](https://defold.com/llms/manuals/model.md):
@@ -60,13 +60,13 @@ Once you have imported the model, use it in a [Model component](https://defold.c
 5. For an animated model, set the *Skeleton* property to the *.gltf* or *.glb* file containing the skeleton. This is often the same file used for *Scene* when mesh, skeleton and animations are exported together.
 6. Create an *Animation Set* file for the animations and assign it to the *Animations* property. Set *Default Animation* if you want an animation to start automatically.
 
-The editor offers to fill bindings when the selected glTF or GLB source exposes materials. It resolves both embedded images and external image references. The generated materials use the built-in glTF shaders; see the [PBR manual](https://defold.com/llms/manuals/physically-based-rendering.md) for lighting and supported material effects.
+The editor offers to fill bindings when the selected glTF or GLB source exposes materials. It resolves both embedded images and external image references. The generated materials use the built-in glTF shaders; see the [PBR manual](https://defold.com/llms/manuals/physically-based-rendering.md#built-in-pbr-materials) for lighting and supported material effects.
 
 ### Assigning materials and textures manually
 
-If you choose `Keep Current`, or need custom shading, set each *Material* property to a suitable material. The built-in `gltf` materials provide PBR shading; the built-in `model` materials and your own materials are also available. See the [Model manual](https://defold.com/llms/manuals/model.md) for the static, skinned and instanced variants and their requirements.
+If you choose `Keep Current`, or need custom shading, set each *Material* property to a suitable material. The built-in `gltf` materials provide PBR shading; the built-in `model` materials and your own materials are also available. See the [Model manual](https://defold.com/llms/manuals/model.md#material) for the static, skinned and instanced variants and their requirements.
 
-Assign each texture to the corresponding material texture field. You can use an embedded image exposed under the glTF or GLB file in the *Assets* pane, or a separate image asset in the project. For materials with multiple samplers, match each texture to its intended sampler; the [PBR manual lists the built-in glTF sampler names](https://defold.com/llms/manuals/physically-based-rendering.md).
+Assign each texture to the corresponding material texture field. You can use an embedded image exposed under the glTF or GLB file in the *Assets* pane, or a separate image asset in the project. For materials with multiple samplers, match each texture to its intended sampler; the [PBR manual lists the built-in glTF sampler names](https://defold.com/llms/manuals/physically-based-rendering.md#built-in-pbr-materials).
 
 ## Exporting to glTF
 The exported *.gltf* or *.glb* file contains all the vertices, edges and faces that make up the model, as well as _UV coordinates_ (what part of the texture image maps to a certain part of the mesh) if you have defined them, the bones in the skeleton and animation data.

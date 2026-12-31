@@ -1,4 +1,4 @@
-# Atlas {#manuals:atlas}
+# Atlas
 
 While single images are often used as source for sprites, for performance reasons, images need to be combined into larger sets of images, called atlases. Combining sets of smaller images into atlases is especially important on mobile devices where memory and processing power is more scarce than on desktop machines or dedicated game consoles.
 
@@ -120,6 +120,7 @@ It is possible to create a texture and an atlas at runtime.
 ### Creating a Texture resource at runtime
 
 Use [`resource.create_texture(path, params)`](https://defold.com/ref/resource/#resource.create_texture:path-table) to create a new texture resource:
+
 ```lua
   local params = {
     width  = 128,
@@ -131,6 +132,7 @@ Use [`resource.create_texture(path, params)`](https://defold.com/ref/resource/#r
 ```
 
 Once the texture has been created you can use [`resource.set_texture(path, params, buffer)`](https://defold.com/ref/resource/#resource.set_texture:path-table-buffer) to set the pixels of the texture:
+
 ```lua
   local width = 128
   local height = 128
@@ -154,6 +156,7 @@ Once the texture has been created you can use [`resource.set_texture(path, param
 It is possible to use `resource.set_texture()` to also update a sub-region of the texture by using a buffer width and height less than the full size of the texture and by changing the x and y parameters to `resource.set_texture()`.
 
 The texture can be used directly on a [model component](https://defold.com/llms/manuals/model.md) using `go.set()`:
+
 ```lua
   go.set("#model", "texture0", my_texture_id)
 ```
@@ -161,6 +164,7 @@ The texture can be used directly on a [model component](https://defold.com/llms/
 ### Creating an Atlas at runtime
 
 If the texture should be used on a [sprite component](https://defold.com/llms/manuals/sprite.md) it first needs to be used by an atlas. Use [`resource.create_atlas(path, params)`](https://defold.com/ref/resource/#resource.create_atlas:path-table) to create an Atlas:
+
 ```lua
   local params = {
     texture = texture_id,

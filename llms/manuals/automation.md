@@ -1,4 +1,4 @@
-# Automation in Defold {#manuals:automation}
+# Automation in Defold
 
 This manual provides the overall description and links to the separate manuals for each topic.
 
@@ -10,10 +10,10 @@ Defold supports automation at several levels. Choosing an interface appropriate 
 | [Editor UI scripts](https://defold.com/llms/manuals/editor-scripts-ui.md) | Custom visual tools, popups, configurators, or user interfaces utilizing Editor Scripts |
 | [Editor HTTP API](https://defold.com/llms/manuals/editor-http-api.md) | Control the open game project in the Defold Editor via OpenAPI operations, project resources, builds, editor commands, previews, preferences, console output, or editor scripts for custom operations, external tools, IDE integrations, and test controllers |
 | [Bob CLI](https://defold.com/llms/manuals/bob.md) | Building a project, creating data archives or standalone bundles from the command line, reports, CI |
-| [Lifecycle hooks](https://defold.com/manuals/editor-http-api/#lifecycle-hooks) | Validation or generation before and after editor builds or bundling |
+| [Lifecycle hooks](https://defold.com/llms/manuals/editor-http-api.md#lifecycle-hooks) | Validation or generation before and after editor builds or bundling |
 | [Engine HTTP service](https://defold.com/llms/manuals/engine-service.md) | Running Defold game engine (`dmengine`) inspection, development services, profiling, runtime messages, or extension-defined runtime automation APIs, external tools querying, sending commands to a running debug build |
 | [Automation Bridge](https://github.com/defold/extension-automation-bridge) | official Defold extension that provides additional engine runtime automation endpoints |
-| [Automated tests](https://defold.com/llms/manuals/automated-testing.md) | Testing game logic, messages, components, input, physics, and engine behavior, scene inspection, visual feedback e.g. via [editor preview](https://defold.com/llms/manuals/editor-http-api.md), injected input, live application state, [running test collections](https://defold.com/llms/manuals/automated-testing.md) |
+| [Automated tests](https://defold.com/llms/manuals/automated-testing.md) | Testing game logic, messages, components, input, physics, and engine behavior, scene inspection, visual feedback e.g. via [editor preview](https://defold.com/llms/manuals/editor-http-api.md#rendering-scene-previews), injected input, live application state, [running test collections](https://defold.com/llms/manuals/automated-testing.md#tests-in-a-running-collection) |
 | Shell scripts or task runners | Generation, formatting, validation, and repeatable tasks, ordinary file operations |
 | External platform-specific and web browser automation tools | Desktop testing tools, HTML5 interaction tests, screenshots, web integrations |
 | AI coding agents and multimodal models | Tasks where a deterministic approach is difficult or impossible to implement, semantic analysis of scenes, GUI layouts, or runtime screenshots |

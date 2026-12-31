@@ -1,4 +1,4 @@
-## HTTP requests {#manuals:http-requests}
+## HTTP requests
 
 Defold can make normal HTTP requests using the `http.request()` function.
 
@@ -7,6 +7,7 @@ Defold can make normal HTTP requests using the `http.request()` function.
 When you send a native HTTP GET request, keep the combined URL path and query to 3,999 bytes or fewer. Defold allocates a 4,000-byte buffer for this string and one byte is reserved, so any longer request will fail or get truncated. Make sure you measure the final, encoded string, including any percent-encoded characters.
 
 This is the most basic request to get some data from the server. Example:
+
 ```lua
 local function handle_response(self, id, response)
 	print(response.status, response.response)
@@ -22,6 +23,7 @@ HTTP requests are automatically cached in the client to improve network performa
 ### HTTP POST
 
 When sending data, like a score or some authentication data, to a server it is typically done using a POST requests:
+
 ```lua
 local function handle_response(self, id, response)
 	print(response.status, response.response)
@@ -38,6 +40,7 @@ Defold HTTP requests also support the HEAD, DELETE and PUT methods. The CONNECT 
 ### How to work with the HTTP response
 
 The `response` table returned in the callback contains all of the information necessary to implement granular response handling. Two of the key fields are `status` and `response`:
+
 ```lua
 
 local function handle_response(self, id, response)
@@ -61,6 +64,7 @@ end
 ```
 
 When the response contains a large blob of binary data such as an image or a music track it might make sense to write the data to a file instead of loading it into memory:
+
 ```lua
 -- in this example we download myimage.png and write it directly to a file on disk
 
@@ -81,11 +85,12 @@ end
 http.request("https://www.foobar.com/myimage.png", "GET", handle_response, nil, nil, options)
 ```
 
-Another use-case for loading large amounts of data over the network is sound streaming, when "chunks" of sound data are loaded from a URL and fed into a sound resource. A complete example can be found in the [Sound Streaming manual](https://defold.com/llms/manuals/sound-streaming.md).
+Another use-case for loading large amounts of data over the network is sound streaming, when "chunks" of sound data are loaded from a URL and fed into a sound resource. A complete example can be found in the [Sound Streaming manual](https://defold.com/llms/manuals/sound-streaming.md#sound-streaming).
 
 ### Request headers
 
 It is possible to set additional headers when sending a request. This can for instance be used to set an `Authorization` header or `Content-Type` to tell the server which format the request body has.
+
 ```Lua
 local function handle_response(self, id, response)
 	print(response.status, response.response)
@@ -115,14 +120,15 @@ http.request("https://www.myserver.com/content", "GET", handle_response, headers
 
 Defold will automatically set a couple of request headers:
 
-* `If-None-Match: ` will be set with the ETag of any previously cached response.
+* `If-None-Match: <etag>` will be set with the ETag of any previously cached response.
 * `Transfer-Encoding: chunked` will be set if the request body is larger than 16384 bytes.
 * `Content-Length` will be set with the size of the request body (unless the request is chunked).
-* `Range: bytes=-` will be set if requesting a partial response, for instance when [streaming sounds](https://defold.com/llms/manuals/sound-streaming.md).
+* `Range: bytes=<from>-<to>` will be set if requesting a partial response, for instance when [streaming sounds](https://defold.com/llms/manuals/sound-streaming.md#sound-streaming).
 
 ### Response headers
 
 The server response may contain one or more response headers. These are available on the `response` table:
+
 ```lua
 local function handle_response(self, id, response)
 	for header,value in pairs(response.headers) do

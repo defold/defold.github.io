@@ -1,4 +1,4 @@
-# Using AI coding agents with Defold {#manuals:ai-agents}
+# Using AI coding agents with Defold
 
 Coding agents utilising LLM and multimodal models can inspect, modify, and verify Defold projects by calling the same model-neutral interfaces used by developers, local scripts, IDE integrations, and CI. You can use an agent when the work requires investigation and adaptation.
 
@@ -106,7 +106,7 @@ Retrieve only the relevant pages for the task. It is recommended to use the full
 
 ## Bounded change and verification loops
 
-Agents should follow the same [inspect, change, verify, evaluate loop](https://defold.com/llms/manuals/automation.md) as any other automation.
+Agents should follow the same [inspect, change, verify, evaluate loop](https://defold.com/llms/manuals/automation.md#the-automation-loop) as any other automation.
 
 Before changing files, it is good to define the acceptance criteria and optionally also:
 * the permitted files and operations;
@@ -121,7 +121,7 @@ Good practices on automated testing and verification are described in [this manu
 
 ## Multimodal evaluation
 
-An agent with image input can inspect [editor previews](https://defold.com/llms/manuals/editor-http-api.md), runtime screenshots, visual differences, and browser captures.
+An agent with image input can inspect [editor previews](https://defold.com/llms/manuals/editor-http-api.md#rendering-scene-previews), runtime screenshots, visual differences, and browser captures.
 
 Use multimodal evaluation for semantic questions such as clipped labels, overlapping controls, unclear selection states, composition, or content outside a safe area. Define the expected viewport and criteria in advance.
 

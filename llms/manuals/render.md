@@ -1,4 +1,4 @@
-# Render {#manuals:render}
+# Render
 
 Every object that is shown on screen by the engine: sprites, models, tiles, particles or GUI nodes, are drawn by a renderer. At the heart of the renderer is a render script that controls the render pipeline. By default, every 2D object is drawn with the correct bitmap with the specified blending and at the correct Z depth---so you might not have to ever think about rendering beyond ordering and simple blending. For most 2D games, the default pipeline functions well, but your game might have special requirements. If that is the case, Defold allows you to write a tailor-made rendering pipeline.
 
@@ -29,12 +29,14 @@ To be able to control the draw order of objects, you create render _predicates_.
 Each object that is drawn onto the screen has a material attached to it that controls how the object should be drawn to the screen. In the material, you specify one or more _tags_ that should be associated with the material.
 
 In your render script, you can then create a *render predicate* and specify which tags should belong to that predicate. When you tell the engine to draw the predicate, each object with a material containing all of the tags specified for the predicate will be drawn.
+
 ```
 Sprite 1        Sprite 2        Sprite 3        Sprite 4
 Material A      Material A      Material B      Material C
   outlined        outlined        greyscale       outlined
   tree            tree            tree            house
 ```
+
 ```lua
 -- a predicate matching all sprites with tag "tree"
 local trees = render.predicate({"tree"})
@@ -67,6 +69,7 @@ The stretch projection will always draw an area of your game that is equal to th
 *Stretch projection with the window stretched horizontally*
 
 The stretch projection is the default projection but if you have changed from it and need to switch back you do it by sending a message to the render script:
+
 ```lua
 msg.post("@render:", "use_stretch_projection", { near = -1, far = 1 })
 ```
@@ -82,6 +85,7 @@ Just like the stretch projection the fixed fit projection will always show an ar
 *Fixed fit projection with the window reduced to 50% of original size*
 
 You enable the fixed fit projection by sending a message to the render script:
+
 ```lua
 msg.post("@render:", "use_fixed_fit_projection", { near = -1, far = 1 })
 ```
@@ -97,6 +101,7 @@ The fixed projection will retain the original aspect ratio and render your game 
 *Fixed projection with zoom set to 2 and window reduced to 50% of original size*
 
 You enable the fixed projection by sending a message to the render script:
+
 ```lua
 msg.post("@render:", "use_fixed_projection", { near = -1, far = 1, zoom = 2 })
 ```
@@ -111,6 +116,7 @@ Orthographic cameras support an `Orthographic Mode` that controls how the camera
 - `Auto Cover` (cover) fills the window and may crop.
 
 You can switch modes in the Editor or at runtime via the Camera API:
+
 ```lua
 -- Use auto-fit behavior with an orthographic camera
 camera.set_orthographic_mode("main:/go#camera", camera.ORTHO_MODE_AUTO_FIT)
@@ -123,12 +129,14 @@ local mode = camera.get_orthographic_mode("main:/go#camera")
 The render API in Defold lets developers perform something called frustum culling. When frustum culling is enabled any graphics that lies outside of a defined bounding box or frustum will be ignored. In a large game world where only a portion is visible at a time, frustum culling can dramatically reduce the amount of data that needs to be sent to the GPU for rendering, thus increasing performance and saving battery (on mobile devices). It is common to use the view and projection of the camera to create the bounding box. The default render script uses the view and projection (from the camera) to calculate a frustum.
 
 Enable frustum culling for a draw call by passing a view-projection matrix in the `frustum` option to `render.draw()`:
+
 ```lua
 local frustum = self.proj * self.view
 render.draw(predicates.particle, { frustum = frustum })
 ```
 
 When rendering with a camera component, `render.set_camera()` can use the camera's view-projection matrix automatically for subsequent draw calls:
+
 ```lua
 render.set_camera("main:/go#camera", { use_frustum = true })
 render.draw(predicates.particle)
@@ -150,7 +158,7 @@ Frustum culling is implemented in the engine per component type. Current status:
 | Tilemap     | YES       |
 | Rive        | NO        |
 
-1 = Mesh bounding box needs to be set by the developer. [Learn more](https://defold.com/llms/manuals/mesh.md).
+1 = Mesh bounding box needs to be set by the developer. [Learn more](https://defold.com/llms/manuals/mesh.md#frustum-culling).
 
 Component primitives use counter-clockwise vertex winding, with the primitive normal pointing towards the camera. Sprites, GUI nodes, tilemaps (tilegrids), and Particle FX use the same winding as other component types, so the same face-culling settings can be used for all components.
 
@@ -170,6 +178,7 @@ Below is the code for a custom render script that is a slightly modified version
 
 init()
 : The function `init()` is used to set up the predicates, the view and clear color. These variables will be used during the actual rendering.
+
 ```lua
 function init(self)
     -- Define the render predicates. Each predicate is drawn by itself and
@@ -191,6 +200,7 @@ update()
 : The `update()` function is called once each frame. It records rendering commands that the engine executes using the active graphics backend. Use it to select cameras, configure render state and draw predicates.
 
   This example contains the setup necessary to draw 3D models. The `init()` function defined a `self.predicates.model` predicate. Elsewhere a material with the tag "model" has been created. There are also some model components that use the material:
+
 ```lua
 function update(self)
     local state = self.state
@@ -254,6 +264,7 @@ So far this is a simple and straightforward render script. It draws in the same 
 
 on_message()
 : A render script can define an `on_message()` function and receive messages from other parts of your game or app. A common case where an external component sends information to the render script is the _camera_. A camera component that has acquired camera focus will automatically send its view and projection to the render script each frame. This message is named `"set_view_projection"`:
+
 ```lua
 local MSG_CLEAR_COLOR =         hash("clear_color")
 local MSG_WINDOW_RESIZED =      hash("window_resized")
@@ -275,6 +286,7 @@ end
 ```
 
 However, any script of GUI script can send messages to the render script though the special `@render` socket:
+
 ```lua
 -- Change the clear color.
 msg.post("@render:", "clear_color", { color = vmath.vector4(0.3, 0.4, 0.5, 0) })
@@ -284,6 +296,7 @@ msg.post("@render:", "clear_color", { color = vmath.vector4(0.3, 0.4, 0.5, 0) })
 To pass in certain engine resources into the render script, you can add these into the `Render Resources` table in the `.render` file assigned to the project:
 
 Using these resources in a render script:
+
 ```lua
 -- "my_material" will now be used for all draw calls associated with the predicate
 render.enable_material("my_material")
@@ -302,11 +315,12 @@ Defold currently only supports `Materials` and `Render Targets` as referenced re
 
 ### Multisampled render targets
 
-Render targets support multisample anti-aliasing (MSAA). This smooths geometry edges in an offscreen render pass. The target's sample count is independent of [Display ▸ Samples](https://defold.com/llms/manuals/project-settings.md), which controls anti-aliasing for the window.
+Render targets support multisample anti-aliasing (MSAA). This smooths geometry edges in an offscreen render pass. The target's sample count is independent of [Display ▸ Samples](https://defold.com/llms/manuals/project-settings.md#samples), which controls anti-aliasing for the window.
 
 For a `.render_target` resource, set **Sample Count** in the editor to `1`, `2`, `4`, `8` or `16`. A value of `1` disables multisampling. Add the resource to your `.render` file's **Render Resources** table and use its assigned name with `render.set_render_target()`, as in the example above.
 
 Alternatively, create a target in your render script's `init()`. Put `sample_count` in the outer parameter table, alongside the attachments:
+
 ```lua
 self.offscreen = render.render_target({
     sample_count = 4,
@@ -327,6 +341,7 @@ self.present_predicate = render.predicate({"present"})
 This example uses a color-only target. All color, depth and stencil attachments in a target share its sample count. Add a depth attachment and the usual depth-test state if the pass requires depth testing.
 
 For the following `update()` fragment, give the scene materials the `scene` tag and a full-screen quad's material the `present` tag. The quad's material must sample texture unit `0`. Set the appropriate view and projection for each pass:
+
 ```lua
 render.set_render_target(self.offscreen)
 render.set_viewport(0, 0, 1024, 1024)
@@ -347,6 +362,7 @@ Switching away from the target finishes the pass and resolves its multisampled c
 The requested sample count defaults to `1` and must be a positive integer. Graphics backends reduce unsupported requests to a supported power-of-two count, falling back to `1` if necessary, and log a warning when the count changes. Higher sample counts increase the memory needed for the attachments.
 
 When using a render target resource, inspect its effective count from a game object `.script` with `resource.get_render_target_info()`. For example, after adding `/render/offscreen.render_target` to **Render Resources**:
+
 ```lua
 function init(self)
     local info = resource.get_render_target_info("/render/offscreen.render_targetc")
@@ -361,6 +377,7 @@ Use this effective count when checking device support instead of assuming that t
 Textures in Defold are represented internally as a handle, which essentially equates to a number that should uniquely identify a texture object anywhere in the engine. This means that you can bridge the gameobject world with the rendering world by passing these handles between the render system and a gameobject script. For example, a script can create a dynamic texture in a script attached to a gameobject and send this to the renderer to be used as a global texture in a draw command.
 
 In a `.script` file:
+
 ```lua
 local my_texture_resource = resource.create_texture("/my_texture.texture", tparams)
 -- note: my_texture_resource is a hash to the resource path, which can't be used as a handle!
@@ -371,6 +388,7 @@ msg.post("@render:", "set_texture", { handle = my_texture_handle.handle })
 ```
 
 In a `.render_script` file:
+
 ```lua
 function on_message(self, message_id, message)
     if message_id == hash("set_texture") then
@@ -390,6 +408,7 @@ There is currently no way of changing which texture a resource should point to, 
 ## Values captured by draw commands
 
 A `render.draw()` command captures its supplied constant-buffer values when the command is recorded. This behavior is already available in Defold 1.13.2. Changing the buffer later in the render script does not change an earlier recorded draw, so you can reuse a constant buffer across passes:
+
 ```lua
 -- self.scene_predicate was created with render.predicate() in init().
 local constants = render.constant_buffer()
@@ -406,7 +425,7 @@ This captures draw values, not copies of texture contents or other GPU resources
 
 ## Render command limit
 
-The commands a render script records in a frame are stored in a preallocated buffer. Its size is set by the [*Max Render Commands*](https://defold.com/llms/manuals/project-settings.md) setting (`graphics.max_render_commands`) in *game.project*, which defaults to 1024. Every recorded call counts, not only `render.draw()`: clears, state changes, viewports, render target, material and texture switches all use a command each. If a frame records more commands than the limit, a Lua error is raised and the whole frame is not rendered. Release builds print no error, so the frame is simply missing. Render scripts that draw many passes per frame, such as cube map captures or several shadow passes, may need a higher value. The current value can be read with `sys.get_config_int("graphics.max_render_commands", 1024)`.
+The commands a render script records in a frame are stored in a preallocated buffer. Its size is set by the [*Max Render Commands*](https://defold.com/llms/manuals/project-settings.md#max-render-commands) setting (`graphics.max_render_commands`) in *game.project*, which defaults to 1024. Every recorded call counts, not only `render.draw()`: clears, state changes, viewports, render target, material and texture switches all use a command each. If a frame records more commands than the limit, a Lua error is raised and the whole frame is not rendered. Release builds print no error, so the frame is simply missing. Render scripts that draw many passes per frame, such as cube map captures or several shadow passes, may need a higher value. The current value can be read with `sys.get_config_int("graphics.max_render_commands", 1024)`.
 
 ## Supported graphics APIs
 The Defold render script API translates render operations into the following graphics APIs:
@@ -414,7 +433,7 @@ The Defold render script API translates render operations into the following gra
 | System   | Graphics API               | Note                     |
 |----------|----------------------------|--------------------------|
 | macOS    | Metal, OpenGL 3.3 or Vulkan | Metal is the default; Vulkan via MoltenVK |
-| Windows  | OpenGL 3.3, Vulkan 1.1 or DirectX 12 | DX12 is the default from 1.14.2; select additional backends in the [app manifest](https://defold.com/llms/manuals/app-manifest.md) for fallback |
+| Windows  | OpenGL 3.3, Vulkan 1.1 or DirectX 12 | DX12 is the default from 1.14.2; select additional backends in the [app manifest](https://defold.com/llms/manuals/app-manifest.md#graphics) for fallback |
 | Linux x86-64 | OpenGL 3.3 or Vulkan 1.1 | From 1.14.2, Vulkan is preferred with OpenGL fallback |
 | Linux ARM64  | OpenGL ES or Vulkan 1.1   | From 1.14.2, Vulkan is preferred with OpenGL ES fallback |
 | Android  | OpenGLES 3.0 or Vulkan 1.1 | Optional fallback to OpenGLES 2.0 (see below) |
@@ -422,9 +441,9 @@ The Defold render script API translates render operations into the following gra
 | iOS simulator | Metal                | Always Metal |
 | HTML5    | WebGL 2.0 or WebGPU        | Optional fallback to WebGL 1.0 (see below) |
 
-In Defold 1.14.1, Windows and Linux x86-64 default to OpenGL, and Linux ARM64 defaults to OpenGL ES. See the [application manifest graphics settings](https://defold.com/llms/manuals/app-manifest.md) for backend selection and fallback behavior.
+In Defold 1.14.1, Windows and Linux x86-64 default to OpenGL, and Linux ARM64 defaults to OpenGL ES. See the [application manifest graphics settings](https://defold.com/llms/manuals/app-manifest.md#graphics) for backend selection and fallback behavior.
 
-Since Defold 1.14.1, OpenGLES 2.0 and WebGL 1.0 shaders are excluded by default. To support these graphics APIs, disable [Exclude GLES 2.0](https://defold.com/llms/manuals/project-settings.md) in *game.project* (`shader.exclude_gles_sm100 = 0`).
+Since Defold 1.14.1, OpenGLES 2.0 and WebGL 1.0 shaders are excluded by default. To support these graphics APIs, disable [Exclude GLES 2.0](https://defold.com/llms/manuals/project-settings.md#exclude-gles-20) in *game.project* (`shader.exclude_gles_sm100 = 0`).
 
 ## System messages
 
@@ -433,6 +452,7 @@ Since Defold 1.14.1, OpenGLES 2.0 and WebGL 1.0 shaders are excluded by default.
 
 `"window_resized"`
 : The engine will send this message on changes of the window size. You can listen to this message to alter rendering when the target window size changes. On desktop this means that the actual game window has been resized and on mobile devices this message is sent whenever an orientation change happens.
+
 ```lua
 local MSG_WINDOW_RESIZED =      hash("window_resized")
 
@@ -446,6 +466,7 @@ end
 
 `"draw_line"`
 : Draw debug line. Use to visualize `ray_casts`, vectors and more. Lines are drawn with the `render.draw_debug3d()` call.
+
 ```lua
 -- draw a white line
 local p1 = vmath.vector3(0, 0, 0)
@@ -456,6 +477,7 @@ msg.post("@render:", "draw_line", { start_point = p1, end_point = p2, color = co
 
 `"draw_text"`
 : Draw debug text. Use to print debug information. The text is drawn with the built-in `always_on_top.font` font. The system font has a material with tag `debug_text` and is rendered with other text in the default render script.
+
 ```lua
 -- draw a text message
 local pos = vmath.vector3(500, 500, 0)
@@ -473,6 +495,7 @@ Defold will try to batch render operation to reduce the number of draw calls acc
 ### Batch rules for non-GUI components
 
 Each `render.draw()` call controls how matching world-ordered entries are sorted. The default is `render.SORT_BACK_TO_FRONT`; use `render.SORT_FRONT_TO_BACK` for near-to-far rendering, or `render.SORT_NONE` to retain insertion order:
+
 ```lua
 render.draw(self.opaque_predicate, {
     sort_order = render.SORT_FRONT_TO_BACK
@@ -504,4 +527,4 @@ Rendering of the nodes in a GUI component are done from top to bottom of the nod
 
 Rendering of nodes are done per component. This means that nodes from different GUI components will not be batched.
 
-The ability to arrange nodes in hierarchies makes it easy to group nodes into manageable units. But hierarchies can effectively break batch rendering if you mix different node types. It is possible to more effectively batch GUI nodes while maintaining node hierarchies using GUI layers. You can read more about GUI layers and how they affect draw calls in the [GUI manual](https://defold.com/manuals/gui/#layers-and-draw-calls).
+The ability to arrange nodes in hierarchies makes it easy to group nodes into manageable units. But hierarchies can effectively break batch rendering if you mix different node types. It is possible to more effectively batch GUI nodes while maintaining node hierarchies using GUI layers. You can read more about GUI layers and how they affect draw calls in the [GUI manual](https://defold.com/llms/manuals/gui.md#layers-and-draw-calls).

@@ -16,7 +16,7 @@ import requests
 import refdoc
 import yaml
 
-from llms import LLMS_DIR, generate_llms_manuals, generate_llms_apis, generate_llms_examples, path_to_manuals_anchor
+from llms import generate_llms_manuals, generate_llms_apis, generate_llms_examples
 from utils import list_files, read_as_json, read_as_string, rmtree, write_as_string
 from scripts import dedupe_examples_wasm
 from scripts.example_bundle_validation import validate_example_bundle, validate_source_archive
@@ -212,9 +212,9 @@ def write_lines(filename, lines):
     with open(filename, "w") as f:
         f.writelines(lines)
 
-def replace_in_file(filename, old, new, flags=0, count=0):
+def replace_in_file(filename, old, new, flags=0):
     with open(filename) as f:
-        content = re.sub(old, new, f.read(), count=count, flags=flags)
+        content = re.sub(old, new, f.read(), flags=flags)
 
     with open(filename, "w") as f:
         f.write(content)
@@ -402,20 +402,6 @@ def update_file_links_with_locale(filename, pattern, locale):
         f.write(updated_content)
 
 
-
-def include_matched_file(match):
-    path = os.path.join("_includes", match.group(1))
-    if os.path.exists(path):
-        contents = read_as_string(path).replace("\\", "\\\\")
-        if match.group(2):
-            # find all variable pairs in the match, i.e. key='value'
-            variables = re.findall(r"(\w+)=['\"]([^'\"]+)['\"]", match.group(2))
-            for key, value in variables:
-                contents = contents.replace("{{ include." + key + " }}", value)
-        return contents
-    else:
-        print("include_matched_file: file {} does not exists".format(path))
-        sys.exit(1)
 
 LEARN_TAG_PRIORITY = [
     "manual",
@@ -742,33 +728,7 @@ def process_docs(download = False):
                         "github": "https://github.com/defold/doc",
                         "toc": toc,
                     })
-                    if locale == "en":
-                        # preprocess docs pages for llms-full.txt to a temporary folder _llms/
-                        contents = read_as_string(filename)
-                        if "This manual has been replaced by the" in contents or "This manual has moved" in contents or "This manual has been moved" in contents:
-                            pass
-                        else:
-                            target_dir = os.path.join(LLMS_DIR, manuals_dst_dir)
-                            os.makedirs(target_dir, exist_ok=True)
-                            target_file = os.path.join(LLMS_DIR, filename)
-                            with open(target_file, "w") as f:
-                                f.write(contents)
-                            # include files
-                            replace_in_file(target_file, r"\{\% include (shared\/.*?\.md)(.+?)\%\}", include_matched_file)
-                            # generate anchor in format {#manuals:introduction}
-                            anchor = "{#" + filename[:-3].replace("/", ":").lstrip(":") + "}"
-                            # replace the relative links to anchors in .md files
-                            replace_in_file(target_file, r"\((/|https://.{0,4}defold\.com/)?manuals/(.+?)(/)?\)", path_to_manuals_anchor)
-                            # convert links to assets and other resources to absolute links
-                            replace_in_file(target_file, r"\.\./images/", r"https://defold.com/manuals/images/")
-                            replace_in_file(target_file, r"\.\./assets/", r"https://defold.com/manuals/assets/")
-                            replace_in_file(target_file, r"\((/ref/|/assets|/tags/|/examples|/why|/product|/faq)", r"(https://defold.com\1")
-                            # remove the frontmatter
-                            replace_in_file(target_file, r"---\n(.*?)---\n+", r"", re.DOTALL)
-                            # Includes may put a preamble before the first heading.
-                            replace_in_file(target_file, r"^(#+ .+?)$", r"\1 {}".format(anchor), re.MULTILINE, count=1)
-
-                    else:
+                    if locale != "en":
                         update_file_links_with_locale(filename, r'/manuals/[^)#]+', locale)
                         replace_in_file(filename, r"\.\.\/images\/", r"/manuals/images/")
                         replace_in_file(filename, r"\.\.\/assets\/", r"/manuals/assets/")
@@ -828,9 +788,6 @@ def process_docs(download = False):
         shared_images_src_dir = os.path.join(DOC_DIR, "docs", "en", "shared", "images")
         shared_images_dst_dir = os.path.join("shared", "images")
         rmcopytree(shared_images_src_dir, shared_images_dst_dir)
-
-        print("...generating llms/manuals")
-        generate_llms_manuals(index)
 
         print("Done")
 
@@ -1844,7 +1801,9 @@ if "all" in args.commands:
     commands.remove("commit")
     args.commands = commands
 
-for command in args.commands:
+# Refresh the export once, after all guides and linked API snapshots are available.
+manual_imports = {"docs", "extensions", "refdoc"}
+for i, command in enumerate(args.commands):
     if command == "help":
         parser.print_help()
         print(help)
@@ -1852,7 +1811,7 @@ for command in args.commands:
     elif command == "docs":
         process_docs(download = args.download)
     elif command == "extensions":
-        for extension in args.extensions:
+        for extension in args.extensions or []:
             process_extension(extension, download = args.download)
     elif command == "examples":
         changed_examples = parse_changed_examples(args.changed_examples)
@@ -1870,3 +1829,7 @@ for command in args.commands:
         commit_changes()
     else:
         print("Unknown command {}".format(command))
+
+    if command in manual_imports and manual_imports.isdisjoint(args.commands[i + 1:]):
+        print("...generating llms/manuals")
+        generate_llms_manuals(read_as_json("_data/learnindex.json"))

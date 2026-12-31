@@ -1,4 +1,4 @@
-# Inter-app communication {#manuals:iac}
+# Inter-app communication
 
 Applications can on most operating systems be launched in several ways:
 
@@ -21,6 +21,7 @@ We recommend using a link to a zip file of a [specific release](https://github.c
 ## Using the extension
 
 The API is very easy to use. You provide the extension with a listener function and react to listener callbacks.
+
 ```
 local function iac_listener(self, payload, type)
      if type == iac.TYPE_INVOCATION then

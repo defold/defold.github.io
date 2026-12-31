@@ -1,4 +1,4 @@
-# Introduction {#manuals:adapting-graphics-to-screen-size}
+# Introduction
 
 There are several things to consider when adapting your game and graphics to different screen sizes:
 
@@ -14,11 +14,11 @@ This manual will address some of these things and suggest best practices.
 
 ## How to change how your content is rendered
 
-The Defold render script give you total control over the entire rendering pipeline. The render script decides the order as well as what and how to draw things. The default behavior of the render script is to always draw the same area of pixels, defined by the width and height in the *game.project* file, regardless if the window is resized or the actual screen resolution doesn't match. This will result in the content being stretched if the aspect ratio changes and zoomed in or out if the window size changes. In some games this might be acceptable, but it is more likely that you want to show more or less game content if the screen resolution or aspect ratio is different, or at least make sure to zoom the content without changing the aspect ratio. The default stretch behavior can easily be changed and you can read more about how to do this in the [Render manual](https://defold.com/llms/manuals/render.md).
+The Defold render script give you total control over the entire rendering pipeline. The render script decides the order as well as what and how to draw things. The default behavior of the render script is to always draw the same area of pixels, defined by the width and height in the *game.project* file, regardless if the window is resized or the actual screen resolution doesn't match. This will result in the content being stretched if the aspect ratio changes and zoomed in or out if the window size changes. In some games this might be acceptable, but it is more likely that you want to show more or less game content if the screen resolution or aspect ratio is different, or at least make sure to zoom the content without changing the aspect ratio. The default stretch behavior can easily be changed and you can read more about how to do this in the [Render manual](https://defold.com/llms/manuals/render.md#default-view-projection).
 
 ## Retro/8-bit graphics
 
-Retro/8-bit graphics often refer to games emulating the graphical style of old game consoles or computers with their low resolution and limited color palette. As an example the Nintendo Entertainment System (NES) had a screen resolution of 256x240, the Commodore 64 had 320x200 and the Gameboy had 160x144, all of which are only a fraction of the size of modern screens. In order to make games emulating this graphical style and screen resolution playable on a modern high resolution screen the graphics has to be upscaled or zoomed several times. One simple way of doing this is to draw all of your graphics in the low resolution and style that you wish to emulate and zoom the graphics when it is rendered. This can easily be achieved in Defold using the render script and the [Fixed Projection](https://defold.com/llms/manuals/render.md) set to a suitable zoom value.
+Retro/8-bit graphics often refer to games emulating the graphical style of old game consoles or computers with their low resolution and limited color palette. As an example the Nintendo Entertainment System (NES) had a screen resolution of 256x240, the Commodore 64 had 320x200 and the Gameboy had 160x144, all of which are only a fraction of the size of modern screens. In order to make games emulating this graphical style and screen resolution playable on a modern high resolution screen the graphics has to be upscaled or zoomed several times. One simple way of doing this is to draw all of your graphics in the low resolution and style that you wish to emulate and zoom the graphics when it is rendered. This can easily be achieved in Defold using the render script and the [Fixed Projection](https://defold.com/llms/manuals/render.md#fixed-projection) set to a suitable zoom value.
 
 Let's take this tileset and player character ([source](https://ansimuz.itch.io/grotto-escape-game-art-pack)) and use them for an 8-bit retro game with a resolution of 320x200:
 
@@ -27,6 +27,7 @@ Setting 320x200 in the *game.project* file and launching the game would look lik
 The window is absolutely tiny on a modern high resolution screen! Increasing the window size four times to 1280x800 makes it more suitable for a modern screen:
 
 Now that the window size is more reasonable we also need to do something about the graphics. It's so small it's very hard to see what is going on in the game. We can use the render script to set a fixed and zoomed projection:
+
 ```Lua
 msg.post("@render:", "use_fixed_projection", { zoom = 4 })
 ```
@@ -50,6 +51,7 @@ When the *Subpixels* option is disabled sprites will never get rendered on half 
 When dealing with high resolution graphics we need to approach project and content setup in a different way than for retro/8-bit graphics. With bitmap graphics you need to create your content in such a way that it looks good on a high resolution screen when shown at a 1:1 scale.
 
 Just like for retro/8-bit graphics you need to change the render script. In this case you want the graphics to scale with the screen size while maintaining the original aspect ratio:
+
 ```Lua
 msg.post("@render:", "use_fixed_fit_projection")
 ```
@@ -64,11 +66,11 @@ If you also wish to support high resolution retina screens you can enable this i
 
 High DPI lets the game use the display's pixel density for its rendering resolution. The *Width* and *Height* settings still define the project's logical resolution, while the rendering scale depends on the platform and display. For example, at a scale of 2, images imported at twice their intended size and drawn at 0.5x can retain their detail on a dense display.
 
-On HTML5, the scale starts with the browser's device pixel ratio. `html5.min_pixel_ratio` and `html5.max_pixel_ratio` can bound this scale when `display.high_dpi` is enabled. Each limit defaults to `0` (disabled), and fractional ratios, including values below `1`, are supported. These limits change the canvas rendering resolution while preserving its CSS display size. With High DPI disabled, the ratio stays at `1`. See [Pixel ratio limits](https://defold.com/llms/manuals/html5.md) for an example that caps rendering on dense displays.
+On HTML5, the scale starts with the browser's device pixel ratio. `html5.min_pixel_ratio` and `html5.max_pixel_ratio` can bound this scale when `display.high_dpi` is enabled. Each limit defaults to `0` (disabled), and fractional ratios, including values below `1`, are supported. These limits change the canvas rendering resolution while preserving its CSS display size. With High DPI disabled, the ratio stays at `1`. See [Pixel ratio limits](https://defold.com/llms/manuals/html5.md#pixel-ratio-limits) for an example that caps rendering on dense displays.
 
 ## Creating an adaptive GUI
 
-The system for creating GUI components is built around a number of basic building blocks, or [nodes](https://defold.com/llms/manuals/gui.md), and while it may seem overly simple it can be used to create anything from buttons to complex menus and popups. The GUIs that you create can be configured to automatically adapt to screen size and orientation changes. You can for instance keep *nodes* anchored to the top, bottom or sides of the screen and nodes can either keep their size or stretch. The relationship between *nodes* as well as their size and appearance can also be configured to change when the screen size or orientation changes.
+The system for creating GUI components is built around a number of basic building blocks, or [nodes](https://defold.com/llms/manuals/gui.md#node-types), and while it may seem overly simple it can be used to create anything from buttons to complex menus and popups. The GUIs that you create can be configured to automatically adapt to screen size and orientation changes. You can for instance keep *nodes* anchored to the top, bottom or sides of the screen and nodes can either keep their size or stretch. The relationship between *nodes* as well as their size and appearance can also be configured to change when the screen size or orientation changes.
 
 ### *Node* properties
 
@@ -78,7 +80,7 @@ Each *node* in a gui has a pivot point, a horizontal and vertical anchor as well
 * The anchor mode controls how the node’s vertical and horizontal position is altered when the scene boundaries, or the parent node’s boundaries are stretched to fit the physical screen size.
 * The adjust mode setting controls what happens to a node when the scene boundaries, or the parent node’s boundaries, are adjusted to fit the physical screen size.
 
-You can learn more about these properties [in the GUI manual](https://defold.com/llms/manuals/gui.md).
+You can learn more about these properties [in the GUI manual](https://defold.com/llms/manuals/gui.md#node-properties).
 
 ### Layouts
 
@@ -87,6 +89,7 @@ Defold supports GUIs that automatically adapt to screen orientation changes on m
 ### Display density
 
 Use [`window.get_display_density()`](https://defold.com/ref/window/#window.get_display_density) for a platform-specific estimate in dots per inch. It returns `96` on platforms without an estimate. To scale a size designed for a reference density, use [`window.get_display_density_scale(reference_dpi)`](https://defold.com/ref/window/#window.get_display_density_scale). The reference must be positive. For example, to scale a size designed for Android's 160 dpi baseline:
+
 ```lua
 local size = 48 * window.get_display_density_scale(160)
 ```
@@ -97,4 +100,4 @@ This estimate is intended for UI sizing. Use `window.get_display_scale()` for th
 
 The *Debug* menu contains an option to simulate the resolution of either a certain device model resolution or a custom resolution. While the application is running you can select `Debug->Simulate Resolution` and pick one of the device models from the list. The running application window will resize and you'll be able to see how your game looks in a different resolution or with a different aspect ratio.
 
-When you switch or rotate the simulated device, Defold resizes the window without changing the design resolution from *game.project*. GUI layouts and stretch projection will still be calculated based on those original dimensions. External tools can resize a debug window through the [engine service](https://defold.com/llms/manuals/engine-service.md).
+When you switch or rotate the simulated device, Defold resizes the window without changing the design resolution from *game.project*. GUI layouts and stretch projection will still be calculated based on those original dimensions. External tools can resize a debug window through the [engine service](https://defold.com/llms/manuals/engine-service.md#window-metrics-and-resizing).

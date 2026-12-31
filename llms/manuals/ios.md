@@ -1,4 +1,4 @@
-# iOS development {#manuals:ios}
+# iOS development
 
 Bundling a game for iOS is available only on Mac version of the Defold Editor.
 
@@ -70,13 +70,14 @@ Simulator bundles run only in the iOS Simulator on Apple Silicon Macs. They do n
 
 Press *Create Bundle* and you will then be prompted to specify where on your computer the bundle will be created.
 
-You specify what icon to use for the app, the launch screen storyboard and so forth in the *game.project* project settings file in the [iOS section](https://defold.com/llms/manuals/project-settings.md).
+You specify what icon to use for the app, the launch screen storyboard and so forth in the *game.project* project settings file in the [iOS section](https://defold.com/llms/manuals/project-settings.md#ios).
 
 ### High refresh rates
 
 Enable **iOS → Use High Refresh Rate** in *game.project* to render above 60 Hz on supported displays, up to 120 Hz on ProMotion devices. Defold requests **Display → Update Frequency**. Set it to `0` to request the display maximum. iOS may use a nearby supported rate, such as 80 Hz for a 90 Hz request.
 
 Defold's default *Info.plist* sets the iPhone opt-in when the setting is enabled. If you supply a custom *Info.plist*, add the following inside its main dictionary:
+
 ```xml
 <key>CADisableMinimumFrameDurationOnPhone</key>
 <true/>
@@ -89,29 +90,31 @@ The setting is disabled by default. Higher frame rates can increase power use.
 You can choose *Home Indicator Mode* in the *iOS* section of *game.project*. The default, *Deferred*, protects all screen edges and requires two swipes to return Home. Choose *System* to use normal system gestures, including a single swipe to return Home.
 
 Choose *Auto Hide* to use normal system gestures and also request automatic hiding of the Home Indicator. You can set this mode directly in *game.project*:
+
 ```ini
 [ios]
 home_indicator_mode = auto_hide
 ```
 
-Rebundle and test on a device with a Home Indicator. iOS decides when the indicator is visible; choosing *Auto Hide* does not guarantee that it stays hidden. On iOS 26 and later, the system may hide it in both *System* and *Auto Hide* modes. See [Home Indicator Mode](https://defold.com/llms/manuals/project-settings.md) for all values and their gesture behavior.
+Rebundle and test on a device with a Home Indicator. iOS decides when the indicator is visible; choosing *Auto Hide* does not guarantee that it stays hidden. On iOS 26 and later, the system may hide it in both *System* and *Auto Hide* modes. See [Home Indicator Mode](https://defold.com/llms/manuals/project-settings.md#home-indicator-mode) for all values and their gesture behavior.
 
 ### Reserved areas and rotation
 
-`window.get_reserved_areas()` reports camera cutouts and the Dynamic Island on iOS 27.1 and later, including UIKit's interaction margins. iOS orientation transitions also send `window.WINDOW_EVENT_RESIZED`, including rotations that leave the window dimensions and safe-area insets unchanged. Refresh any UI placement based on these areas on every resize callback. See [Reserved screen areas](https://defold.com/llms/manuals/porting-guidelines.md) for coordinates, limitations and a refresh example.
+`window.get_reserved_areas()` reports camera cutouts and the Dynamic Island on iOS 27.1 and later, including UIKit's interaction margins. iOS orientation transitions also send `window.WINDOW_EVENT_RESIZED`, including rotations that leave the window dimensions and safe-area insets unchanged. Refresh any UI placement based on these areas on every resize callback. See [Reserved screen areas](https://defold.com/llms/manuals/porting-guidelines.md#reserved-screen-areas) for coordinates, limitations and a refresh example.
 
 ### Custom Info.plist and local target discovery
 
 The built-in iOS `Info.plist` contains the Bonjour service and local-network usage description required for automatic Editor target discovery in non-release builds. A custom `Info.plist` replaces that built-in base manifest. If a custom manifest is used for a debug build and you need target discovery, profiling, hot reload, or log streaming over the local network, include these entries:
+
 ```xml
-{% raw %}{{^variant_release}}{% endraw %}
+{{^variant_release}}
 <key>NSBonjourServices</key>
 <array>
     <string>_defold._tcp</string>
 </array>
 <key>NSLocalNetworkUsageDescription</key>
 <string>Discover Defold targets on the local network.</string>
-{% raw %}{{/variant_release}}{% endraw %}
+{{/variant_release}}
 ```
 
 The Mustache condition keeps the discovery entries out of release bundles. The usage-description string is shown to the user by iOS and can be adjusted or localized. Remove the condition only if the release application itself uses the same Bonjour service and local-network functionality.
@@ -141,7 +144,7 @@ This type of executable is typically used during development of a game as it has
 
 This variant has the debugging features disabled. This options should be chosen when the game is ready to be released to the app store or in other ways shared with players. It is not recommended to release a game with the debugging features enabled for a number of reasons:
 
-* The debugging features take up a little bit of size in the binary, and [it is a best practice to try to keep the binary size of a released game as small as possible](https://defold.com/llms/manuals/optimization.md).
+* The debugging features take up a little bit of size in the binary, and [it is a best practice to try to keep the binary size of a released game as small as possible](https://defold.com/llms/manuals/optimization-size.md).
 * The debugging features takes a little bit of CPU time as well. This can impact the performance of the game if a user has a low-end hardware. On mobile phones the increased CPU usage will also contribute to heating and battery drain.
 * The debugging features may expose information about the game that is not intended for the eyes of the players, either from a security, cheating or fraud perspective.
 
@@ -158,7 +161,7 @@ You need [ios-deploy](https://github.com/ios-control/ios-deploy) command lint to
 $ brew install ios-deploy
 ```
 
-If the editor can't detect the install location of the ios-deploy tool, you will need to specify it in [Preferences](https://defold.com/llms/manuals/editor-preferences.md).
+If the editor can't detect the install location of the ios-deploy tool, you will need to specify it in [Preferences](https://defold.com/llms/manuals/editor-preferences.md#tools).
 
 ### Creating a storyboard
 
@@ -223,6 +226,7 @@ The editor writes an *.ipa* file which is an iOS application bundle. To install 
 * iTunes
 
 You can also use the `xcrun simctl` command line tool to work with the iOS simulators available via Xcode:
+
 ```
 # show a list of available devices
 xcrun simctl list
@@ -266,12 +270,14 @@ A: Make sure that you are using the same bundle identifier in your Defold projec
 
 #### Q: How can I check the entitlements of a bundled application?
 A: From [Inspect the entitlements of a built app](https://developer.apple.com/library/archive/technotes/tn2415/_index.html#//apple_ref/doc/uid/DTS40016427-CH1-APPENTITLEMENTS):
+
 ```sh
 codesign -d --ent :- /path/to/the.app
 ```
 
 #### Q: How can I check the entitlements of a provisioning profile
 A: From [Inspecting a profile's entitlements](https://developer.apple.com/library/archive/technotes/tn2415/_index.html#//apple_ref/doc/uid/DTS40016427-CH1-PROFILESENTITLEMENTS):
+
 ```sh
 security cms -D -i /path/to/iOSTeamProfile.mobileprovision
 ```

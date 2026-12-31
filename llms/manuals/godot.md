@@ -1,4 +1,4 @@
-# Defold for Godot users {#manuals:godot}
+# Defold for Godot users
 
 If you have experience with Godot, you already know much of what you need to make a game in Defold. This guide explains where that experience can help you quickly make a game in Defold and points out where it works differently to avoid common pitfalls. For the purpose of this article, we used Godot 4.7.
 
@@ -53,6 +53,49 @@ This is a quick way to get something done in Defold quickly, follow the steps, a
 8. Build your project by clicking `Project` -> `Build` or shortcut `Ctrl`+`B` (`Cmd`+`B` on Mac).
 
 You just built your first project in Defold and should see your text in the window. The concepts of game object and component should be familiar to you. The collections, outline, properties and why we needed to move the label a bit in the top-right direction are explained below.
+
+---
+
+## Defold editor overview
+
+The main panes will look familiar, although their names and positions differ. We adjusted the panels in the Godot Editor to make it similar to the default Defold view for a quick comparison:
+
+| Godot | Defold | Comments for Defold editor |
+|---|---|---|
+| FileSystem dock | Assets | To manage files and folders in your project - 1:1 with your project directory on your disk. |
+| 2D/3D view and resource editors | Main editor | Changes with the file you open: a collection, GUI, atlas, script, and so on. Can be split into two panes. |
+| Scene dock | Outline | Shows the structure of the current resource. It is not a global runtime scene tree. |
+| Inspector | Properties | Shows properties for the selected object, component, or resource. |
+| Output and Debugger | Tools | Includes Console, Build Errors, Search Results, and the debugger. |
+| Version control integration | Changed Files | Shows changes when the project uses Git. |
+
+In the 3D Editor in Defold, you can also see a toolbar in the top right corner - read more about it [in the Scene Editing manual](https://defold.com/llms/manuals/scene-editing.md#toolbar-overview).
+
+### 2D and 3D scene orientation
+
+The scene view can be used in both 2D and 3D workflows. A typical 2D setup uses an orthographic view with the grid on the X-Y plane:
+
+To work in 3D, turn off the **2D** toggle in the toolbar. This changes the view orientation and switches to the 3D grid settings. You can use the **Grid Settings** dropdown to adjust the grid plane and appearance.
+
+For a perspective view, enable **Perspective camera** in the toolbar:
+
+You can also change the view through the **View** menu.
+
+### Panes
+
+Defold panes cannot be detached into separate windows, but you can resize them by dragging their edges. You can also toggle their visibility with `F6`, `F7`, and `F8` or through the `View` menu:
+
+### Coordinates
+
+With the default render script and no camera component in your Defold collection, the coordinates `(0, 0)` will appear at the bottom-left of the game window in a 2D setup, where positive Y points **up**, and positive X - right.
+
+Godot's usual 2D screen coordinates have positive Y pointing **down**. Keep this difference in mind when transferring positions or movement code.
+
+In Godot's 3D coordinate system, positive Y points up, as it does in Defold. Defold supports both 2D and 3D games using a shared 3D coordinate system. A typical 2D setup uses the XY plane with an orthographic projection. You can configure the camera differently if needed.
+
+Read more details about the Defold Editor in the [Editor overview manual](https://defold.com/llms/manuals/editor.md).
+
+---
 
 ## Key concepts
 
@@ -128,6 +171,101 @@ Let's summarize it all:
 | `PackedScene.instantiate()` | Factory or collection factory | Creates a game object or a group of game objects in the current world and returns their identifiers. |
 | Scene switching through `SceneTree` + `PackedScene.instantiate()` | Collection proxy | Loads and creates a new separate world and spawns game objects inside it. |
 
+---
+
+## Code writing
+
+Defold Editor comes with a built-in text editor for all text files and scripts. Defold supports auto-completion, formatting, Structure (layout with data and functions) and more. Check out the details in [Using the built-in Code Editor manual](https://defold.com/llms/manuals/writing-code.md#using-the-built-in-code-editor).
+
+You can also open all Defold text-based files and scripts in an external editor. Defold supports a handful of features for easier integration and usage of Defold from external tools, like VS Code. Read more details in [Using an external code editor manual](https://defold.com/llms/manuals/writing-code.md#using-an-external-code-editor)
+
+### Lua and scripts
+
+Defold gameplay scripts use the Lua language. It might feel similar to GDScript, but there are some meaningful differences. Defold also supports Teal - a statically typed dialect of Lua. Defold can also utilise Native Extensions written in C, C++, C#, Objective-C, Java, or JavaScript, depending on the target platform, similar to GDExtensions, but we'll talk about them separately.
+
+In Defold you will mainly work with these Lua files:
+
+| File | Purpose |
+|---|---|
+| `.script` | Game logic and behavior, using APIs such as `go`, `factory`, `sprite`, `tilemap`, or `physics` to control other game objects and components. |
+| `.gui_script` | Specialized for GUI, defines behavior using the `gui` API. |
+| `.render_script` | Rendering, using the `render` API. |
+| `.lua` | Reusable Lua modules loaded with `require()`, imagine code libraries or utility scripts. |
+
+Lua tables can hold data, functions, or both. You do not need to recreate GDScript's class hierarchy to organize your code. Put reusable logic in modules, and call it from the script that owns the relevant behavior.
+
+Defold uses Lua 5.1-compatible scripting. For language differences and platform details, read [Lua in Defold](https://defold.com/llms/manuals/lua.md).
+
+### Application lifecycle
+
+In general a Defold game starts with an initialization phase and ends with a finalization phase. Between these phases, each frame an update loop is running, updating transforms, components, executing code and handling messages.
+
+Defold scripts use a set of application lifetime Lua function callbacks, similarly to other game engines, including Godot. The callback names in Defold are different, but their roles should be familiar:
+
+| Godot | Defold | Notes |
+|---|---|---|
+| `_ready()` | `init(self)` | Initialize instance data and acquire input focus if needed. |
+| `_process(delta)` | `update(self, dt)` | Update once per frame. |
+| `_physics_process(delta)` | `fixed_update(self, dt)` | Update at a fixed timestep when enabled. |
+| `_input(event)` | `on_input(self, action_id, action)` | Handle input delivered to the object's input listeners. |
+| Signal callback | `on_message(self, message_id, message, sender)` | Receive messages from scripts or engine components. |
+| `_exit_tree()` | `final(self)` | Clean up when the script instance is finalized. |
+
+Godot calls children's `_ready()` before their parent's. Defold does not guarantee initialization or update order between game objects and components. Use messages to coordinate objects instead of relying on one object's `init()` running first.
+
+If you intend to use `fixed_update()`, set **Engine ▸ Fixed Update Frequency** to a positive value in `game.project`, such as 60 and enable **Physics ▸ Use Fixed Timestep**.
+
+Defold also provides `late_update(self, dt)` for work after regular updates and before rendering, such as adjusting a camera. A final transform update can still follow it if needed.
+
+Note that disabling a component is different from deleting it.
+
+Read the [Application lifecycle manual](https://defold.com/llms/manuals/application-lifecycle.md) for the full sequence and the callbacks available to each script type.
+
+### Instance data vs local data
+
+Each script component instance receives its own `self` in callbacks for storing instance state, such as `self.health` or `self.target`. Even two script components on the same game object have separate `self` values. `self` is userdata with table-like field access, not a Lua table, so operations such as `pairs(self)` do not work. In Godot, instance variables (`var`) serve a similar purpose.
+
+Godot treats every `.gd` file as a Class Blueprint. When you attach a `.gd` file to 10 enemies, Godot instantiates 10 separate class objects, giving each one its own copy of top-level var declarations.
+
+Defold runs a `.script` file as a chunk of Lua code when the script resource is loaded. Each script component instance receives its own `self` in lifecycle callbacks such as `init(self)` and `update(self, dt)`.
+
+This is different from a local variable declared at the top of a Defold `.script` file - as it is then shared by **all instances** of that script. In Godot, static variables (`static var`) map to Defold's file-level local variables.
+
+In the above example, changing one instance's `self.has_shield` to `true` does not affect the other instances. On the other hand, the local variable `color` is shared by instances using this script file, so changing it could affect all of those instances.
+
+### Properties
+
+For an editable instance's **property**, use `go.property()`. The property is available through `self`. Like `@export`, this exposes a value in the editor. In Defold you will see them in `Properties`:
+
+For comparison, in Godot **GDScript**, attached to a `Node3D`:
+
+```gdscript
+extends Node3D
+
+@export var speed: float = 100.0
+
+func _process(delta):
+    position.x += speed * delta
+```
+
+In Defold **Lua**, attached as a script component:
+
+```lua
+go.property("speed", 100)
+
+function update(self, dt)
+    local position = go.get_position()
+    position.x = position.x + self.speed * dt
+    go.set_position(position)
+end
+```
+
+The Lua property is available as `self.speed`, and can also be supplied when spawning an object. Defold transforms use `vector3` even in 2D, so you still specify a Z coordinate.
+
+See [Script properties](https://defold.com/llms/manuals/script-properties.md) for supported property types and [Scripts](https://defold.com/llms/manuals/script.md) for more examples.
+
+---
+
 ## Messages and addressing
 
 Godot Signals let an object announce an event to connected listeners. Defold scripts commonly communicate by posting a message to an object or component address.
@@ -145,6 +283,7 @@ In Defold, the `player` game object has `player.script`. The `hud` game object h
 The Player and GUI are siblings in Godot. The Player connects its `score_changed` signal to a method in the GUI script, which then updates the Label.
 
 **GDScript**, `player.gd`:
+
 ```gdscript
 extends Node2D
 
@@ -169,6 +308,7 @@ In Godot, the `Player` defines a signal named `score_changed`. During `_ready()`
 In Defold, bind the **Space** key to the `collect` action in your input bindings. The `player` initializes its score in `init()` and requests input focus to receive input events. When `collect(self)` is called, it increments the score and posts a `score_changed` message to `/hud#gui`, carrying the new score in the message table.
 
 **Lua**, `player.script`:
+
 ```lua
 function init(self)
     self.score = 0
@@ -194,6 +334,7 @@ Unlike Godot, Defold does not require the Player to connect a signal to the GUI 
 Then, the GUI receives the value and updates its score text.
 
 **GDScript**, `gui.gd`, attached to `GUI` (`CanvasLayer`):
+
 ```gdscript
 extends CanvasLayer
 
@@ -206,6 +347,7 @@ The GUI script receives the emitted value through `set_score()`. It then updates
 The Defold GUI script first retrieves its score text node using `gui.get_node()`. When the GUI component receives a message, `on_message()` checks its identifier. If it is `score_changed`, the script reads `message.value` and updates the text using `gui.set_text()`.
 
 **Lua**, `hud.gui_script`, assigned to the GUI component:
+
 ```lua
 function init(self)
     self.score_node = gui.get_node("score")
@@ -222,7 +364,7 @@ Importantly, the Defold message is addressed to the GUI **component**, not direc
 
 Both screenshots show the initial text `Score: 0`. These example scripts replace the entire text with the numeric value after a score change.
 
-`msg.post()` queues the message for later dispatch instead of immediately calling the receiver, and it does not return a result from the receiving script. Messages are often dispatched within the same frame, but this is not guaranteed: dispatch passes are bounded, so a long message chain may extend beyond the frame. If the receiver needs to reply, it can post another message to the original sender using the sender URL supplied to `on_message()`. See [Message chains](https://defold.com/llms/manuals/message-passing.md) for details.
+`msg.post()` queues the message for later dispatch instead of immediately calling the receiver, and it does not return a result from the receiving script. Messages are often dispatched within the same frame, but this is not guaranteed: dispatch passes are bounded, so a long message chain may extend beyond the frame. If the receiver needs to reply, it can post another message to the original sender using the sender URL supplied to `on_message()`. See [Message chains](https://defold.com/llms/manuals/message-passing.md#message-chains) for details.
 
 There is also a difference when communicating with multiple listeners. A Godot signal can be connected to several methods, and emitting it notifies all connected listeners. A Defold message is sent to a particular address. To notify multiple recipients, the sender can post separate messages or the game can implement a subscription system.
 
@@ -231,6 +373,7 @@ There is also a difference when communicating with multiple listeners. A Godot s
 There is no general `get_node()` equivalent that returns a Lua object representing another script instance. You use an identifier or **URL** with an engine API, such as `go.get_position()`, `go.set()`, or `msg.post()`.
 
 A URL in Defold has three parts:
+
 ```lua
 socket:/path#component
 ```
@@ -259,6 +402,76 @@ Defold's physics groups of the collision objects are collision filters (which gr
 
 Read the [Addressing](https://defold.com/llms/manuals/addressing.md) and [Message passing](https://defold.com/llms/manuals/message-passing.md) manuals early. Many first-project questions are answered there.
 
+---
+
+## Autoloads and shared state
+
+You can also use Lua modules for direct Lua function calls instead of communication using the Defold messaging system.
+
+If you use an **Autoload** in Godot to hold shared data, a Lua module in Defold can serve that purpose. Save the module as e.g. `modules/game_state.lua`, then load it with `require "modules.game_state"`.
+
+**GDScript**, with `game_state.gd` registered as an Autoload named `GameState`:
+
+```gdscript
+extends Node
+var score: int = 0
+```
+
+Equivalent in **Lua**, `modules/game_state.lua`:
+
+```lua
+local M = { score = 0 }
+return M
+```
+
+Another script can then use the shared data:
+
+**GDScript**:
+
+```gdscript
+func add_point():
+    GameState.score += 1
+```
+
+**Lua**:
+
+```lua
+local game_state = require "modules.game_state"
+
+local function add_point()
+    game_state.score = game_state.score + 1
+end
+```
+
+Function `require()` caches the module, so callers share its returned table. Game object, GUI, and render scripts share the Lua state. Note that unloading a collection proxy does not reset module data. You can reset it explicitly when starting a new game.
+
+Remember that a Lua module in Defold is not a game object and does not receive lifecycle, message or input callbacks. If you're using Autoload to run logic every frame, play sounds, or manage level transitions, put that behavior in a script of an object in the collection. You can also explicitly create and call a function to handle the lifecycle callbacks in the scripts.
+
+Lua module `my_module`:
+
+```lua
+local M = {}
+
+function M.init(self)
+    print("My init")
+end
+
+return M
+```
+
+Lua script:
+```lua
+local my_module = require "my_module"
+
+function init(self)
+    my_module.init(self)
+end
+```
+
+For per-instance data, a module can return a function that creates a new table, which you then can store on `self`. See the [Modules manual](https://defold.com/llms/manuals/modules.md) for more details and hot reload considerations.
+
+---
+
 ## Spawning objects and loading levels
 
 ### Factories
@@ -270,6 +483,7 @@ Similarly for collections, add a **Collection Factory** to use a given `.collect
 For example in Godot, the spawner below is a `Node2D` at the origin of our scene with a script that instantiates bullets:
 
 **GDScript**:
+
 ```gdscript
 extends Node2D
 
@@ -287,6 +501,7 @@ In Defold, we have a game object with the factory component with the id `bullet_
 The screenshot calls the factory in `init()`. The following helper shows how to supply a spawn position and return the identifier:
 
 **Lua**:
+
 ```lua
 local function spawn_bullet()
     local position = vmath.vector3(200, 100, 0)
@@ -298,6 +513,7 @@ end
 The Defold function returns an object **identifier** - it's not an object with methods. Pass it to `go` functions, or construct a component URL with `msg.url(nil, id, "controller")` if the spawned object has a script component named `controller`.
 
 A collection factory returns a table mapping prototype object ids to spawned ids. Keep it to delete the spawned objects later:
+
 ```lua
 local ids = collectionfactory.create("#collection_factory")
 -- Later, when the spawned objects are no longer needed:
@@ -336,6 +552,50 @@ Loading content later from the bundle and downloading content later are differen
 
 Read more about [Resource management in the manual](https://defold.com/llms/manuals/resource.md).
 
+---
+
+## Input
+
+Godot's `InputMap` corresponds to Defold's `.input_binding` file. You can assign a device (keyboard, gamepad, mouse, touch, text) trigger to an action name, and select the binding file under **Input ▸ Game Binding** in `game.project`.
+
+In Defold, the receiving game object must **acquire input focus**. This places it on the input stack. Its script and GUI components can then receive `on_input()` callbacks.
+
+The screenshot shows Space bound to `collect`. The following separate example uses an action named `fire`, which you must also add to your input bindings:
+
+**GDScript**:
+
+```gdscript
+extends Node
+
+func _input(event):
+    if event.is_action_pressed("fire"):
+        print("Fire")
+```
+
+**Lua**:
+
+```lua
+function init(self)
+    msg.post(".", "acquire_input_focus")
+end
+
+function on_input(self, action_id, action)
+    if action_id == hash("fire") and action.pressed then
+        print("Fire")
+    end
+end
+```
+
+The `action` table includes values such as `pressed`, `released`, and `value`, depending on the input.
+
+Input travels through the stack from the most recently focused listener. Return `true` from `on_input()` to consume an action, for example when a menu handles a click.
+
+For a proxy-loaded world, the object holding the proxy must acquire input focus as well as the listeners inside that world. Missing either step is a common reason for a working input script to stop receiving input after a level change.
+
+Read the [Input manual](https://defold.com/llms/manuals/input.md), [Mouse and touch](https://defold.com/llms/manuals/input-mouse-and-touch.md), and [Gamepads](https://defold.com/llms/manuals/input-gamepads.md) for more details.
+
+---
+
 ## Physics and collisions
 
 A Defold **Collision Object** is an equivalent to Godot's physics bodies. It combines physics settings **and** collision shapes in a single component. In Defold you can choose to use 2D or 3D physics in `game.project`, and additionally choose which physics engine version is used or disable physics altogether in the App Manifest.
@@ -362,6 +622,74 @@ You can also handle physics events through a [collision events listener](https:/
 There are different primitive and complex collision shapes available. Read more in the [Shapes manual](https://defold.com/llms/manuals/physics-shapes.md).
 
 Read the [Physics overview](https://defold.com/llms/manuals/physics.md), [Collision objects](https://defold.com/llms/manuals/physics-objects.md), [Collision messages](https://defold.com/llms/manuals/physics-messages.md), and [Ray casts](https://defold.com/llms/manuals/physics-ray-casts.md) for more information and APIs.
+
+---
+
+## GUI
+
+Defold's UI lives in a **GUI component**, created from a `.gui` file. Inside it, you can arrange GUI nodes such as boxes, text, and pies. A dedicated `.gui_script` controls the GUI component, similar to a script attached to a `CanvasLayer` in Godot.
+
+These nodes belong to the GUI, not the game object's transform hierarchy. By default, GUI is drawn on top of the game and does not move with the game camera or the object holding the GUI component.
+
+Assign a `.gui_script` to control the nodes with `gui.get_node()`, `gui.set_text()`, and other `gui` functions. The `gui` API is available only in GUI scripts, while the `go` API is only for game object scripts. Use messages between the two, as in the score example above.
+
+Templates let you reuse another GUI's node hierarchy - it's similar to reusing a node in Godot.
+
+Defold supplies very simple nodes as building blocks for UI rather than a set of ready-made widgets such as Godot's Button or layout Containers. To make a button, combine e.g. a box and text with input handling in the GUI script, and use `gui.pick_node()` to check whether a pointer is over it.
+
+Defold also supports **Layers** in GUI, similarly to layers in Godot's `CanvasLayer`. The layers in Defold are names rather than numbers, and their order in "Layers" defines the draw order.
+
+Anchors, pivots, adjust modes, and [GUI layouts](https://defold.com/llms/manuals/gui-layouts.md) help adapt your interface to different screens. They are similar, but do not perform the exact same job as Godot's layout Containers.
+
+For a larger or more complex UI, you can add your own layout and widget code or use a community library such as [Druid](https://defold.com/assets/druid/).
+
+Read the [GUI](https://defold.com/llms/manuals/gui.md) and [GUI script](https://defold.com/llms/manuals/gui-script.md) manuals for more details.
+
+## Animation
+
+Defold has several animation tools rather than a single equivalent to `AnimationPlayer`:
+
+- **Flipbook animation** plays image sequences on sprites and GUI boxes.
+- **Model animation** plays imported skeletal animations on 3D models.
+- **Property animation** interpolates values with `go.animate()` or `gui.animate()`.
+- **[Spine](https://github.com/defold/extension-spine)**, **[Rive](https://github.com/defold/extension-rive)** or **[SpriteLoop](https://github.com/Balkan-Ram-Games/spriteloop-defold)** are additional animation formats available through extensions.
+
+### Tweens - Defold property animations
+
+A simple Godot Tween maps well to a property animation in Defold. These examples both move an object to `X = 200` over half a second:
+
+**GDScript**, on a `Node2D`:
+
+```gdscript
+func move_to_target():
+    var tween = create_tween()
+    tween.set_trans(Tween.TRANS_QUAD)
+    tween.set_ease(Tween.EASE_OUT)
+    tween.tween_property(self, "position:x", 200.0, 0.5)
+```
+
+**Lua**, in a game object script:
+
+```lua
+local function move_to_target()
+    go.animate(".", "position.x", go.PLAYBACK_ONCE_FORWARD,
+        200, go.EASING_OUTQUAD, 0.5)
+end
+```
+
+For sequences that change several properties, play sounds, or trigger gameplay events, coordinate the steps in Lua. Defold does not yet have a specialized animation timeline editor. The Curve Editor in Defold's Tools pane is used to edit ParticleFX property curves over a particle's lifetime.
+
+See [Animation](https://defold.com/llms/manuals/animation.md), [Property animation](https://defold.com/llms/manuals/property-animation.md), [Flipbook animation](https://defold.com/llms/manuals/flipbook-animation.md), and [Model animation](https://defold.com/llms/manuals/model-animation.md). The overview also links to the Spine and Rive extensions.
+
+## Tilemaps
+
+A Defold `Tilemap` component uses a **tile source** containing a grid of tiles. You can paint tiles on layers in the built-in tilemap editor and change them at runtime through the `tilemap` API.
+
+Defold's built-in tilemap uses a rectangular grid. Godot terrain sets and autotiling rules do not transfer directly to Defold yet. You can recreate the needed behavior in code or use a suitable external map tool with export to Defold, e.g. [Tiled](https://doc.mapeditor.org/en/stable/manual/export-defold/?utm_source=defold&utm_medium=referral&utm_campaign=defold&utm_content=defold-website) or [TileSetter](https://www.tilesetter.org/docs/exporting?utm_source=defold&utm_medium=referral&utm_campaign=defold&utm_content=defold-website#defold).
+
+See the [Tilemap manual](https://defold.com/llms/manuals/tilemap.md).
+
+---
 
 ## Rendering pipeline
 
@@ -392,6 +720,50 @@ With the default render script, the last enabled camera is used automatically. I
 A camera changes how world coordinates map to the screen. When handling pointer input in the world, use the [Camera API](https://defold.com/ref/camera/) conversion functions instead of assuming the pointer coordinates are world positions. GUI nodes picking still uses GUI coordinates, by default.
 
 Read the [Camera manual](https://defold.com/llms/manuals/camera.md) for projection, zoom, and coordinate conversion.
+
+---
+
+## Exporting a game
+
+Defold calls exporting **bundling**. Choose **Project ▸ Bundle**, select a target platform, and configure the bundle options. The editor provides all the build tools, so you do not need to install anything like Godot-style export templates separately.
+
+The `game.project` holds project and platform settings, including the main collection, input bindings, display size, and more. Platform signing and store requirements may still apply, and projects with native extensions need a network connection to build a custom engine through the cloud build service, or you can set it up manually to work locally.
+
+Your final bundle size depends on assets, extensions, and build settings. Generate a `Build Report` to see what your game includes.
+
+Read [Bundling](https://defold.com/llms/manuals/bundling.md), [Project settings](https://defold.com/llms/manuals/project-settings.md), and [HTML5](https://defold.com/llms/manuals/html5.md). Test a bundle on your target platform early, especially if your game uses shaders, native extensions or platform services.
+
+## Libraries and extensions
+
+Defold projects can add **Library Dependencies** containing shared scripts and resources. Add their archive URLs in `game.project` and fetch the libraries. Defold [Asset Portal](https://defold.com/assets/) is a useful and recommended place to find them. There is a useful editor extension **Asset Store** that allows you to search for and download assets directly in Defold Editor, like in Godot.
+
+For editor customization, **Editor Scripts and UI** can add commands, automate tasks, and create custom editor UI - maybe for faster level editing, resources creation, auto-tiling, or other common development tasks. They serve some of the purposes of Godot's `EditorPlugin` and `@tool`, but use Defold's own `editor` API and lifecycle.
+
+For engine functionality beyond Lua, **Native Extensions** can expose native code to scripts or add components and platform integrations. They fill a similar role to GDExtension, with a different API and build process.
+
+See [Libraries](https://defold.com/llms/manuals/libraries.md), [Editor scripts](https://defold.com/llms/manuals/editor-scripts.md), and [Native extensions](https://defold.com/llms/manuals/extensions.md).
+
+## Hot reload
+
+In Defold you can Hot Reload a running game. Build and run the game, edit a supported resource, save it, and then choose **File ▸ Hot Reload** to update it. Hot reload also works with a targeted debug build on a device.
+
+Note that reloading a script does not call `init()` again. Existing instance data remains, so a new initialization value will not automatically appear on `self`. Use `on_reload(self)` if you need to adjust existing state, or rebuild when you need a fresh start. Reloading a Lua module that returns a new table does not replace references to the old table held by other scripts. See the [Modules manual](https://defold.com/llms/manuals/modules.md) for more details.
+
+Read [Hot reload manual](https://defold.com/llms/manuals/hot-reload.md).
+
+## Breakpoints and debugging
+
+The editor provides breakpoints, stepping, and inspection through its built-in debugger. Use the Console for runtime output and Build Errors for build problems. The profiler helps you inspect frame time, memory, and rendering, while build reports show which resources contribute to bundle size.
+
+See [Debugging game logic](https://defold.com/llms/manuals/debugging-game-logic.md), and [Profiling](https://defold.com/llms/manuals/profiling.md).
+
+## Automated workflows
+
+Defold supports automated workflows or AI-assisted development through several interfaces. Editor Scripts can automate repetitive tasks, while the editor's HTTP API, documented through OpenAPI, lets external tools and AI agents inspect projects, execute commands, and trigger builds. The engine's HTTP service and Automation Bridge extension enable runtime inspection, input simulation, and screenshots. Together, these tools allow AI coding agents such as Codex, Claude Code, and Cursor to modify projects, build games, test behavior, and fix problems in repeated cycles.
+
+See [Automation](https://defold.com/llms/manuals/automation.md), [Editor HTTP API](https://defold.com/llms/manuals/editor-http-api.md), [Engine service](https://defold.com/llms/manuals/engine-service.md), and [Automated testing](https://defold.com/llms/manuals/automated-testing.md) for more details.
+
+---
 
 ## Common pitfalls
 
@@ -451,7 +823,7 @@ Check out [Defold Learn Hub](https://defold.com/learn/) - it collects all manual
 - [Addressing](https://defold.com/llms/manuals/addressing.md)
 - [Message passing](https://defold.com/llms/manuals/message-passing.md)
 - [Defold examples](https://defold.com/examples/)
-- [Tutorials](/tutorials/)
+- [Tutorials](https://defold.com/tutorials/)
 - [API reference](https://defold.com/ref/go/)
 
 If you get stuck, ask on the [Defold Forum](https://forum.defold.com/) or [Discord](https://defold.com/discord/). A small project and a description of the Godot behavior you want to recreate make it easier for others to help.

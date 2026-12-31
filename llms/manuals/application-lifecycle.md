@@ -1,4 +1,4 @@
-# Application lifecycle {#manuals:application-lifecycle}
+# Application lifecycle
 
 The lifecycle of a Defold application or game is, on the large scale, simple. The engine moves through three stages of execution: initialization, the update loop (where apps and games spend most of their time), and finalization.
 
@@ -39,6 +39,7 @@ The engine then performs a full `Post Update` pass - the same pass that is perfo
 This pass carries out message delivery, actual factory game object spawning, and object deletion. Note that the `Post Update` pass includes a "dispatch messages" sequence that not only delivers queued messages, but also processes messages sent to collection proxies. Any subsequent proxy updates (enable, disable, init, final, loading, and mark for unloading) are performed during those steps.
 
 It is entirely possible to load a [collection proxy](https://defold.com/llms/manuals/collection-proxy.md) during `init()`, ensure all its contained objects are initialized, and then unload the collection through the proxy - all this before the first component `update()` is called, i.e. before the engine has left the initialization stage and entered the update loop:
+
 ```lua
 function init(self)
     print("init()")
@@ -98,7 +99,7 @@ The order in which game object component `update()` functions are called is unsp
 
 For collision object components, physics messages (collisions, triggers, ray cast responses etc.) are dispatched throughout the encompassing game object to all components that contain a script with the `on_message()` function.
 
-If a [fixed timestep](https://defold.com/llms/manuals/physics.md) is used for physics simulation, there may also be a call to the `fixed_update()` function in all script components. This function is useful in physics based games when you wish to manipulate physics objects at regular intervals to achieve a stable physics simulation.
+If a [fixed timestep](https://defold.com/llms/manuals/physics.md#physics-updates) is used for physics simulation, there may also be a call to the `fixed_update()` function in all script components. This function is useful in physics based games when you wish to manipulate physics objects at regular intervals to achieve a stable physics simulation.
 
 #### Transforms
 
@@ -159,7 +160,7 @@ Any factory component that has been told to spawn a game object will do that nex
 
 The last step in the update loop involves dispatching `@system` messages (`exit`, `reboot` messages, toggling the profiler, starting and stopping video capture, etc.).
 
-Then graphics are rendered, as is any rendering of the visual profiler (see the [Debugging documentation](https://defold.com/manuals/debugging/)). After the graphics rendering, a video capture is done.
+Then graphics are rendered, as is any rendering of the visual profiler (see the [Debugging documentation](https://defold.com/llms/manuals/debugging.md)). After the graphics rendering, a video capture is done.
 
 #### Frame rate and collection time step
 

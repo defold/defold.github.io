@@ -1,4 +1,4 @@
-# Profiling {#manuals:profiling}
+# Profiling
 
 Defold includes profiling tools integrated with the engine and build pipeline. They help find performance, memory, and resource-usage problems. Runtime profiling data can be consumed by several facilities:
 
@@ -8,11 +8,12 @@ Defold includes profiling tools integrated with the engine and build pipeline. T
 * macOS debug builds using Metal can save [GPU traces](#metal-gpu-trace-capture) for inspection in Xcode.
 * HTML5 builds can publish Defold scopes to the browser's Web Performance API.
 
-The **Profiler** setting in the [App Manifest](https://defold.com/llms/manuals/app-manifest.md) controls whether profiler code is linked into a build. **Debug Only** is the default, **None** excludes it, and **Always** includes it in both debug and release builds. The `profiler` settings in *game.project* control runtime behavior but do not link excluded profiler code back into a build. In particular, **Track CPU** controls CPU usage sampling; it is separate from the App Manifest choice.
+The **Profiler** setting in the [App Manifest](https://defold.com/llms/manuals/app-manifest.md#profiler) controls whether profiler code is linked into a build. **Debug Only** is the default, **None** excludes it, and **Always** includes it in both debug and release builds. The `profiler` settings in *game.project* control runtime behavior but do not link excluded profiler code back into a build. In particular, **Track CPU** controls CPU usage sampling; it is separate from the App Manifest choice.
 
 ## The runtime visual profiler
 
 Builds that include profiler support feature a runtime visual profiler that displays live information overlaid on the running application:
+
 ```lua
 function on_reload(self)
     -- Toggle the visual profiler on hot reload.
@@ -21,6 +22,7 @@ end
 ```
 
 The visual profiler provides a number of different function that can be used to change the way the visual profiler presents its data:
+
 ```lua
 
 profiler.set_ui_mode()
@@ -42,6 +44,7 @@ The Frame profiler allows you to sample your game while it is running and analyz
 The frame profiler is divided into several sections that all give different views into the running game. Press the Pause button in the top right corner to temporarily stop the profiler from updating the views.
 
 When you use multiple targets simultaneously, you can manually switch between them by changing the Connection Address field at the top of the page to match the Remotery profiler URL shown in the console when the target started:
+
 ```
 INFO:ENGINE: Defold Engine 1.3.4 (80b1b73)
 INFO:DLIB: Initialized Remotery (ws://127.0.0.1:17815/rmt)
@@ -59,13 +62,13 @@ Global Properties
 
 The LuaMem value is the amount of memory in kilobytes used by the Lua VM as reported by the Lua garbage collector. Memory is the amount of memory in kilobytes used by the engine.
 
-The [Max Sample Count setting](https://defold.com/llms/manuals/project-settings.md) limits the number of profiler samples recorded per thread per frame. If the profiler reports that the limit was exceeded, first check native-extension profiling code for an unmatched scope begin/end pair. Raise the cap only when a legitimate frame contains more scopes than the configured limit.
+The [Max Sample Count setting](https://defold.com/llms/manuals/project-settings.md#max-sample-count) limits the number of profiler samples recorded per thread per frame. If the profiler reports that the limit was exceeded, first check native-extension profiling code for an unmatched scope begin/end pair. Raise the cap only when a legitimate frame contains more scopes than the configured limit.
 
 ### Resource profiler
 The Resource profiler allows you to inspect your game while it is running and analyze resource use in detail. To access the profiler:
 
 1. Start a debug build of your game on your target device.
-2. Open the [engine service address](https://defold.com/llms/manuals/engine-service.md) in a browser: `http://:/`. Use the address and port reported by the running engine in the console.
+2. Open the [engine service address](https://defold.com/llms/manuals/engine-service.md#availability-and-port-discovery) in a browser: `http://<address>:<port>/`. Use the address and port reported by the running engine in the console.
 
 The resource profiler is divided into 2 sections, one showing a hierarchical view of the collections, game objects and components currently instantiated in your game, and the other showing all currently loaded resources.
 
@@ -77,7 +80,8 @@ Resources view
 
 #### Resource loading times
 
-You can also inspect how long individual resources take to load. Enable [Resource → Profile](https://defold.com/llms/manuals/project-settings.md) in *game.project* before launching the game. In the text view, this setting is:
+You can also inspect how long individual resources take to load. Enable [Resource → Profile](https://defold.com/llms/manuals/project-settings.md#profile) in *game.project* before launching the game. In the text view, this setting is:
+
 ```ini
 [resource]
 profile = 1
@@ -102,13 +106,14 @@ An em dash (`—`) means no completed measurement is available, for example beca
 
 ## Metal GPU trace capture
 
-The [engine HTTP service](https://defold.com/llms/manuals/engine-service.md) can capture Metal GPU commands to a *.gputrace* document on macOS. Open the completed trace in Xcode to inspect the captured frames. This feature is built into the debug engine.
+The [engine HTTP service](https://defold.com/llms/manuals/engine-service.md#metal-gpu-trace-endpoint) can capture Metal GPU commands to a *.gputrace* document on macOS. Open the completed trace in Xcode to inspect the captured frames. This feature is built into the debug engine.
 
 ### Launch and check support
 
-Create a macOS [Debug bundle](https://defold.com/llms/manuals/bundling.md) with the native Metal graphics backend included. If you use an App Manifest, select a **Graphics (macOS)** option that includes Metal; see [graphics backends](https://defold.com/llms/manuals/app-manifest.md).
+Create a macOS [Debug bundle](https://defold.com/llms/manuals/bundling.md#release-vs-debug) with the native Metal graphics backend included. If you use an App Manifest, select a **Graphics (macOS)** option that includes Metal; see [graphics backends](https://defold.com/llms/manuals/app-manifest.md#graphics).
 
 Launch the bundle's executable from a terminal with `METAL_CAPTURE_ENABLED=1` and select the Metal adapter. Replace the bundle path and executable name in this example:
+
 ```sh
 METAL_CAPTURE_ENABLED=1 \
     "/absolute/path/MyGame.app/Contents/MacOS/MyGame" --graphics-adapter=metal
@@ -116,7 +121,8 @@ METAL_CAPTURE_ENABLED=1 \
 
 The environment variable must be set when the engine starts. Setting it only in a terminal used for HTTP requests does not enable capture in an already running engine.
 
-In a second terminal, use the [engine service port printed in the log](https://defold.com/llms/manuals/engine-service.md). The following examples use `curl` and `jq`:
+In a second terminal, use the [engine service port printed in the log](https://defold.com/llms/manuals/engine-service.md#availability-and-port-discovery). The following examples use `curl` and `jq`:
+
 ```sh
 ENGINE_URL="http://127.0.0.1:<port>"
 curl -fsS "$ENGINE_URL/openapi.json" | jq '.paths["/profiler/gputrace"]'
@@ -128,6 +134,7 @@ The route is registered only on macOS. A `null` entry in the OpenAPI document me
 ### Capture and inspect frames
 
 Choose a writable absolute output path ending in `.gputrace`, with an existing parent directory and no trace already at that path. The path is on the computer running the engine. For a local engine, this example creates a fresh temporary directory and requests one frame:
+
 ```sh
 GPU_TRACE_DIR=$(mktemp -d /tmp/defold-gputrace.XXXXXX)
 GPU_TRACE_PATH="$GPU_TRACE_DIR/frame.gputrace"
@@ -141,6 +148,7 @@ curl -fsS -X POST \
 `frames` is optional, defaults to `1`, and accepts integers from `1` to `10000`. Capture starts before the next rendered frame and stops after the requested number of complete frames have been submitted. Keep the game rendering while waiting. Only one capture can be pending or active; another start request returns HTTP 409 with `error.code: "gputrace_active"`.
 
 `POST` returns HTTP 200 with `ok: true` and `data.state: "pending"` when the capture is scheduled. Capture completion is reported by later status requests. Repeat the status request until `data.state` becomes `complete`, `canceled` or `failed`:
+
 ```sh
 curl -fsS "$ENGINE_URL/profiler/gputrace" | jq
 ```
@@ -157,6 +165,7 @@ curl -fsS "$ENGINE_URL/profiler/gputrace" | jq
 `GET` describes the current or most recent capture. Check that `data.path` matches your requested path. A failed capture still returns HTTP 200 with `ok: true`; inspect `data.state` and `data.error` to determine the result. For an automated client, poll with a delay and a timeout.
 
 After the state is `complete`, open the trace in Xcode on the engine's Mac:
+
 ```sh
 open -a Xcode "$GPU_TRACE_PATH"
 ```
@@ -166,6 +175,7 @@ The HTTP endpoint returns status; the trace is saved at `data.path` on the engin
 ### Cancel or stop a capture
 
 To cancel a pending capture or finish an active capture early:
+
 ```sh
 curl -fsS -X DELETE "$ENGINE_URL/profiler/gputrace" | jq
 ```
@@ -174,9 +184,10 @@ A pending capture changes to `canceled`. For an active capture, `data.stop_reque
 
 ## Android Perfetto system traces
 
-Android debug builds can coordinate a Perfetto capture from the [engine service](https://defold.com/llms/manuals/engine-service.md). The trace can include CPU scheduling and frequency, Android graphics events, and GPU data exposed by the device and driver. Recording uses Android's built-in tools and writes the trace on the computer running [ADB](https://defold.com/llms/manuals/android.md).
+Android debug builds can coordinate a Perfetto capture from the [engine service](https://defold.com/llms/manuals/engine-service.md#android-perfetto-endpoints). The trace can include CPU scheduling and frequency, Android graphics events, and GPU data exposed by the device and driver. Recording uses Android's built-in tools and writes the trace on the computer running [ADB](https://defold.com/llms/manuals/android.md#installing-an-apk).
 
 1. Start the debug game on the connected device. Set `ENGINE_URL` to the address and port of its engine service. Request a capture plan, for example for five seconds:
+
    ```sh
    curl -fsS "$ENGINE_URL/profiler/perfetto" \
      -H 'Content-Type: application/json' \
@@ -184,8 +195,9 @@ Android debug builds can coordinate a Perfetto capture from the [engine service]
    ```
 
 2. Download the configuration from the returned `config_url` on the same engine service and save it locally as `config_filename`.
-3. Run the returned `record_command` from the directory containing the configuration. Use Command Prompt (`cmd.exe`) on Windows. If several devices are connected, add `-s ` after `adb`.
+3. Run the returned `record_command` from the directory containing the configuration. Use Command Prompt (`cmd.exe`) on Windows. If several devices are connected, add `-s <serial>` after `adb`.
 4. With the recorder still running, send a second request from another terminal. Replace `CAPTURE_ID` with the returned `capture_id`:
+
    ```sh
    curl -fsS "$ENGINE_URL/profiler/perfetto" \
      -H 'Content-Type: application/json' \
@@ -211,7 +223,7 @@ This browser timeline is separate from both the in-game visual profiler and the 
 
 Enable **Generate bundle report** in the editor's bundle dialog to write `report.html` alongside the bundle. Open it in a browser to inspect Base and any exported packages. The report shows resource counts, compiled sizes, and the sizes of the generated package files or folders. Select a package or search resource and source paths across packages.
 
-With [Bob](https://defold.com/llms/manuals/bob.md), use `--bundle-report-html ` with `bundle` to generate the same report. Use `--build-report-html ` or `--build-report-json ` with `build` to inspect compiled resources before archive and container compression.
+With [Bob](https://defold.com/llms/manuals/bob.md), use `--bundle-report-html <file>` with `bundle` to generate the same report. Use `--build-report-html <file>` or `--build-report-json <file>` with `build` to inspect compiled resources before archive and container compression.
 
 ## External tools
 In addition to the built-in tools, there is a wide range of free high quality tracing and profiling tools available. Here is a selection:

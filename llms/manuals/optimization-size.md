@@ -1,4 +1,4 @@
-# Optimizing game size {#manuals:optimization-size}
+# Optimizing game size
 
 The size of your game can be a critical success factor for platforms such as web and mobile, while it is of less importance on desktop and consoles where disk space is cheap and often plentiful.
 
@@ -17,16 +17,16 @@ Playable ads are usually limited to between 2 and 5 MB depending on the ad netwo
 ## Size optimization strategies
 You can optimize the application size in two ways; by reducing the size of the engine and/or by reducing the size of the game assets.
 
-To see what contributes to the size of your application, [generate a bundle report](https://defold.com/llms/manuals/bundling.md). Sounds and graphics often make up most of the download.
+To see what contributes to the size of your application, [generate a bundle report](https://defold.com/llms/manuals/bundling.md#build-reports). Sounds and graphics often make up most of the download.
 
 Defold will create a dependency tree when building and bundling your application. The build system will start from the bootstrap collection specified in the *game.project* file and inspect every referenced collection, game object and component to build a list of the assets that are in use. It is only these assets that will get included in the final application bundle. Anything not directly referenced will get excluded. While it is good to know that unused assets will not be included you as a developer still needs to consider what goes into the final application and the size of the individual assets and the total size of the application bundle.
 
 ## Optimize engine size
 A quick way to reduce the engine size is to remove functionality in the engine that you do not use. This is done [application manifest file](https://defold.com/llms/manuals/app-manifest.md) where it is possible to remove engine components that you do not need. Examples:
 
-* Physics - Set [Physics 2D](https://defold.com/llms/manuals/app-manifest.md) or [Physics 3D](https://defold.com/llms/manuals/app-manifest.md) to **None** in the App Manifest for any unused simulation type.
-* GUI, particle effects and tilemaps - These components can be excluded separately with the [App Manifest component switches](https://defold.com/llms/manuals/app-manifest.md). Remove component references and API calls for any feature you exclude. Excluding particle effects also removes support for particle nodes in GUI scenes.
-* Rich text - Disable [Use Rich Text](https://defold.com/llms/manuals/app-manifest.md) if labels and GUI text only need plain text. This removes rich text parsing and style effects while retaining ordinary text rendering.
+* Physics - Set [Physics 2D](https://defold.com/llms/manuals/app-manifest.md#physics-2d) or [Physics 3D](https://defold.com/llms/manuals/app-manifest.md#physics-3d) to **None** in the App Manifest for any unused simulation type.
+* GUI, particle effects and tilemaps - These components can be excluded separately with the [App Manifest component switches](https://defold.com/llms/manuals/app-manifest.md#exclude-gui). Remove component references and API calls for any feature you exclude. Excluding particle effects also removes support for particle nodes in GUI scenes.
+* Rich text - Disable [Use Rich Text](https://defold.com/llms/manuals/app-manifest.md#use-rich-text) if labels and GUI text only need plain text. This removes rich text parsing and style effects while retaining ordinary text rendering.
 * LiveUpdate - If your game does not use LiveUpdate it can be removed
 * Image loaded - If your game does not manually load and decode images using `image.load()`
 * BasisU - If your game has few textures, compare the build size without BasisU (removed via app manifest) and without texture compression versus a build with BasisU and compressed textures. For games with limited textures, it might be more beneficial to reduce the binary size and skip texture compression. Additionally, not using the transcoder can lower the amount of memory required to run your game.
@@ -40,7 +40,7 @@ Defold supports these formats:
 * .ogg
 * .opus
 
-Defold supports 8-bit and 16-bit PCM Wave files. Ogg Vorbis and Ogg Opus use their respective compressed formats rather than a PCM bit-depth requirement. The Opus decoder is not included by default; enable **Include Sound Decoder: Opus** in the [App Manifest](https://defold.com/llms/manuals/app-manifest.md) before using `.opus` resources.
+Defold supports 8-bit and 16-bit PCM Wave files. Ogg Vorbis and Ogg Opus use their respective compressed formats rather than a PCM bit-depth requirement. The Opus decoder is not included by default; enable **Include Sound Decoder: Opus** in the [App Manifest](https://defold.com/llms/manuals/app-manifest.md#sound) before using `.opus` resources.
 Our sound decoders will up/downscale sounds sample rates as needed for the current sound device.
 
 Shorter sounds like sound effects are often compressed harder, whereas music files have less compression.
@@ -72,7 +72,7 @@ If an atlas is too large you need to either split it into several smaller atlase
 You can read more about how to optimize and manage textures in [this forum post](https://forum.defold.com/t/texture-management-in-defold/8921).
 
 ### Optimize fonts
-The size of your fonts will be smaller if you specify what symbols you are going to use and set this in [Characters](https://defold.com/llms/manuals/font.md) instead of using the All Chars checkbox.
+The size of your fonts will be smaller if you specify what symbols you are going to use and set this in [Characters](https://defold.com/llms/manuals/font.md#properties) instead of using the All Chars checkbox.
 
 ### Exclude content for download on demand
 Another way of reducing initial application size is to exclude parts of the game content from the application bundle and download it on demand. Defold provides a system called Live Update for excluding content for download on demand.
@@ -81,9 +81,9 @@ Use an [archive manifest](https://defold.com/llms/manuals/archive-manifest.md) t
 
 ## Android specific size optimizations
 
-To see what your players will actually download, enable the [Google Play download size estimate](https://defold.com/llms/manuals/android.md) when you bundle. It reports the size Google Play delivers for each CPU architecture, which is smaller than the size of the *`.aab`* file.
+To see what your players will actually download, enable the [Google Play download size estimate](https://defold.com/llms/manuals/android.md#estimating-the-google-play-download-size) when you bundle. It reports the size Google Play delivers for each CPU architecture, which is smaller than the size of the *`.aab`* file.
 
-Enable [R8 shrinking](https://defold.com/llms/manuals/android.md) to remove unused Java code. With a compatible Extender server, this also removes unused Android resources from extensions and their dependencies.
+Enable [R8 shrinking](https://defold.com/llms/manuals/android.md#shrinking-java-code-with-r8) to remove unused Java code. With a compatible Extender server, this also removes unused Android resources from extensions and their dependencies.
 
 Android builds must support both 32-bit and 64-bit CPU architectures. When you [bundle for Android](https://defold.com/llms/manuals/android.md) you can specify which CPU architectures to include:
 

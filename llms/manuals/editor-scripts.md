@@ -1,4 +1,4 @@
-# Editor scripts {#manuals:editor-scripts}
+# Editor scripts
 
 You can create custom menu items, panes, and editor lifecycle hooks using Lua files with special extension: `.editor_script`. Using this system, you can tweak editor to enhance your development workflow.
 
@@ -87,6 +87,7 @@ You can find the full editor API reference [here](https://defold.com/ref/editor/
 ## Commands
 
 If an editor script module defines `get_commands()`, it is called when extensions reload. The returned commands can appear in menu-bar menus and in the Assets, Outline, Scene, and Code context menus, depending on their `locations`. Example:
+
 ```lua
 local M = {}
 
@@ -157,6 +158,7 @@ If your script walks directories with `editor.get(path, "children")`, switch its
 The function returns an empty table (`{}`) for a folder or file with no resource children. A nonexistent path raises an error; if a path might be missing, check `editor.resource_attributes(path).exists` before querying its children. Resource children follow the *Assets* hierarchy. Game objects inside a collection are accessed through `editor.get(collection_path, "children")`.
 
 For example, save this as `list_resources.editor_script` and select **Project → Reload Editor Scripts**. Right-click a folder or a *.gltf* or *.glb* file in *Assets*, then select **List Resource Contents** to print its resource tree to the console:
+
 ```lua
 local M = {}
 
@@ -211,6 +213,7 @@ Inside the `run` handler, you can query and change the in-memory editor state. Q
 ### Use commands with the active editor view
 
 Commands in menu locations such as `"View"` can query the currently active editor view. This is useful when a command should operate on the file or scene the user is currently looking at:
+
 ```lua
 editor.command({
   label = "Print Active View",
@@ -301,6 +304,7 @@ editor.transact({
 Animation nodes expose a `frames` property containing a Lua array of one-based tile numbers in animation order. Unlike the *Frames* text field in the editor, editor scripts take an integer array, not a string such as `"2-6"`. Expand ranges into individual tile numbers in the array. Tiles can appear in any order and may be repeated.
 
 To read and modify the `walk` animation from the example above:
+
 ```lua
 local animations = editor.get("/game/world.tilesource", "animations")
 for _, animation in ipairs(animations) do
@@ -314,7 +318,7 @@ for _, animation in ipairs(animations) do
 end
 ```
 
-Changing the returned array does not update the animation until you pass it to `editor.tx.set()` and apply the transaction. See the [Tile source manual](https://defold.com/llms/manuals/tilesource.md) for tile numbering and playback settings.
+Changing the returned array does not update the animation until you pass it to `editor.tx.set()` and apply the transaction. See the [Tile source manual](https://defold.com/llms/manuals/tilesource.md#tile-source-flip-book-animations) for tile numbering and playback settings.
 
 #### Editing tilemaps
 
@@ -601,6 +605,7 @@ Editor script panes are available starting with Defold 1.14.3.
 Define `get_panes()` in an editor script module to add tabs alongside the editor's built-in panes. The editor calls this function when it loads or reloads editor scripts. Return an array of pane definitions created with `editor.pane()`.
 
 Save this example as `selected_asset.editor_script`, run **Project → Reload Editor Scripts**, and select a single file in **Assets**. The **Selected Asset** tab appears in the lower-left group and shows the selected file's project path.
+
 ```lua
 local M = {}
 
@@ -631,7 +636,7 @@ return M
 - `title` (required) — the tab title, as a string or an editor message that can be translated.
 - `location` (required) — one of `"left-top"`, `"left-bottom"`, `"right-top"`, `"right-bottom"`, or `"bottom"`.
 - `query` (optional) — uses the `selection` and `active_view` clauses described in [Commands](#commands). The matching values are passed to `render` as `opts.selection` and `opts.active_view`. A resource selection can be a node ID or a project path. Left panes use the project-wide context, including the Assets selection. Right and bottom panes try the workbench context first, then the project-wide context. The tab disappears when the query stops matching. With no query, `render` receives an empty table.
-- `render` (required) — returns an [editor UI component](https://defold.com/manuals/editor-scripts-ui/#components) or `nil` to hide the tab and discard its content and UI state. Keep this function fast, as it runs in [immediate mode](#execution-modes). To use hooks such as `editor.ui.use_state()`, return a component created with `editor.ui.component()`. If that component returns `nil`, the tab disappears and the component keeps its hook state while mounted.
+- `render` (required) — returns an [editor UI component](https://defold.com/llms/manuals/editor-scripts-ui.md#components) or `nil` to hide the tab and discard its content and UI state. Keep this function fast, as it runs in [immediate mode](#execution-modes). To use hooks such as `editor.ui.use_state()`, return a component created with `editor.ui.component()`. If that component returns `nil`, the tab disappears and the component keeps its hook state while mounted.
 
 Users can show or hide individual tabs from **View → Panes**.
 
@@ -669,11 +674,12 @@ Please note that lifecycle hooks currently are an editor-only feature, and they 
 
 ## Language servers
 
-The editor supports a subset of the [Language Server Protocol](https://microsoft.github.io/language-server-protocol/): diagnostics (lints), completions, hover information, document symbols in the Structure pane, go to definition, find references, symbol rename, and document/range formatting. Hover over a symbol to see information from the language server. With the cursor on a symbol, use `F2` to rename it, `F12` to go to its definition, or `Shift+F12` to find references. These actions are also available from the `Edit` menu. See [formatting code](https://defold.com/llms/manuals/writing-code.md) for the formatting command and format-on-save preference.
+The editor supports a subset of the [Language Server Protocol](https://microsoft.github.io/language-server-protocol/): diagnostics (lints), completions, hover information, document symbols in the Structure pane, go to definition, find references, symbol rename, and document/range formatting. Hover over a symbol to see information from the language server. With the cursor on a symbol, use `F2` to rename it, `F12` to go to its definition, or `Shift+F12` to find references. These actions are also available from the `Edit` menu. See [formatting code](https://defold.com/llms/manuals/writing-code.md#formatting-code) for the formatting command and format-on-save preference.
 
-The bundled Lua language server includes Defold type annotations for the runtime and editor scripting APIs. In `.editor_script` files, completion and diagnostics recognize `editor.*` functions and their argument and return types. See [code completion](https://defold.com/llms/manuals/writing-code.md).
+The bundled Lua language server includes Defold type annotations for the runtime and editor scripting APIs. In `.editor_script` files, completion and diagnostics recognize `editor.*` functions and their argument and return types. See [code completion](https://defold.com/llms/manuals/writing-code.md#code-completion).
 
 To register an additional language server, define your editor script's `get_language_servers` function like so:
+
 ```lua
 function M.get_language_servers()
   local command = 'build/plugins/my-ext/plugins/bin/' .. editor.platform .. '/lua-lsp'

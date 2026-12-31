@@ -1,10 +1,10 @@
-# Video recording {#manuals:recording}
+# Video recording
 
-Defold can record the game window to an H.264 video in an MP4 file through the [`recorder` Lua module](https://defold.com/ref/recorder/) or the [engine HTTP service](https://defold.com/llms/manuals/engine-service.md). Both interfaces share one recorder, so only one recording can start, run or finalize at a time.
+Defold can record the game window to an H.264 video in an MP4 file through the [`recorder` Lua module](https://defold.com/ref/recorder/) or the [engine HTTP service](https://defold.com/llms/manuals/engine-service.md#recording-endpoints). Both interfaces share one recorder, so only one recording can start, run or finalize at a time.
 
 ## Availability
 
-Recording is included in desktop **debug** engines. It is omitted from release, headless, mobile and web builds. Enabling **Exclude Record** in an [App Manifest](https://defold.com/llms/manuals/app-manifest.md) also removes the Lua module and HTTP routes.
+Recording is included in desktop **debug** engines. It is omitted from release, headless, mobile and web builds. Enabling **Exclude Record** in an [App Manifest](https://defold.com/llms/manuals/app-manifest.md#exclude-record) also removes the Lua module and HTTP routes.
 
 | Platform | Video requirements | Application audio |
 | --- | --- | --- |
@@ -23,6 +23,7 @@ Use [`recorder.start()`](https://defold.com/ref/recorder/#recorder.start) with a
 Paths use the Windows ANSI code page on Windows and UTF-8 elsewhere, as with Lua file I/O. The callback's `result.path` preserves the path passed to `recorder.start()`.
 
 This `.script` example records for five seconds after capture starts:
+
 ```lua
 local function on_recording_event(self, event, result)
     if event == recorder.EVENT_STARTED then
@@ -84,9 +85,10 @@ HTTP status can describe a Lua recording, but its `file` field is `null`: the se
 
 ## Recording through HTTP
 
-The recording routes use the engine service port printed in the game log. Discover them through `/openapi.json` as described in the [engine service manual](https://defold.com/llms/manuals/engine-service.md). A headless or release engine will not expose them.
+The recording routes use the engine service port printed in the game log. Discover them through `/openapi.json` as described in the [engine service manual](https://defold.com/llms/manuals/engine-service.md#discovering-operations-through-openapi). A headless or release engine will not expose them.
 
-The following commands use a POSIX shell, `curl` and `jq`; the download verification step also uses Python 3. Run them in the same shell and replace `` with the running engine's port. First query capabilities and retain the service identity:
+The following commands use a POSIX shell, `curl` and `jq`; the download verification step also uses Python 3. Run them in the same shell and replace `<port>` with the running engine's port. First query capabilities and retain the service identity:
+
 ```sh
 set -eu
 ENGINE_URL="http://127.0.0.1:<port>"
@@ -100,6 +102,7 @@ Proceed only if `supported` is `true`; otherwise inspect `unsupported_reason` an
 ### Start and inspect the recording
 
 Start with an optional JSON object containing `fps` and/or `audio`. The service chooses the output file; it does not accept a path, width, height or scale.
+
 ```sh
 START=$(curl -fsS -X POST \
     -H 'Content-Type: application/json' \
@@ -111,6 +114,7 @@ printf '%s\n' "$START" | jq
 ```
 
 HTTP 202 means the request was accepted. Re-run the following status command until `pending` is `false` and `active` is `true`. The check rejects a response for another operation and reports capture or file-preparation failures. If an automatic stop has already finalized the recording, continue with [finalization](#stop-and-wait-for-finalization) before downloading.
+
 ```sh
 STATUS=$(curl -fsS \
     -H "X-Recording-Instance: $INSTANCE_ID" \
@@ -127,6 +131,7 @@ Let the game run for the duration you want to capture, then request a stop. If t
 ### Stop and wait for finalization
 
 Stop the operation whose ID you retained from the start response:
+
 ```sh
 STOP_BODY=$(jq -n --argjson id "$OPERATION_ID" '{operation_id: $id}')
 STOP=$(curl -fsS -X POST \
@@ -144,6 +149,7 @@ An automated client should poll with a delay and a timeout, checking the retaine
 ### Download and release the file
 
 Use the completed file's relative URL from the status response. The check below also ensures that the response still belongs to your operation:
+
 ```sh
 FILE_URL=$(printf '%s\n' "$STATUS" | jq -er --argjson id "$OPERATION_ID" \
     'select(.operation_id == $id and .pending == false and .finalized == true and .file.state == "complete") | .file.url')
@@ -155,6 +161,7 @@ printf '%s\n' "$STATUS" > capture.json
 Keep the completed status receipt in `capture.json` with the MP4. `/recording/status` describes the current operation, so a later recording replaces the status response even while earlier HTTP files remain available.
 
 Verify the downloaded file's byte size and SHA-256 before using it or deleting the service's copy:
+
 ```sh
 python3 - <<'PY'
 import hashlib
@@ -179,6 +186,7 @@ PY
 A GET without a `Range` header downloads the whole MP4. The service also supports closed byte ranges, such as `Range: bytes=0-1023`, if a client needs partial downloads. Verify the assembled file against the same receipt.
 
 After downloading and verifying the file, you can release the service's retained copy:
+
 ```sh
 curl -fsS -X DELETE -H "X-Recording-Instance: $INSTANCE_ID" \
     "$ENGINE_URL$FILE_URL"

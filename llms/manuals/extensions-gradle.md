@@ -1,10 +1,11 @@
-# Gradle for Android {#manuals:extensions-gradle}
+# Gradle for Android
 
 Contrary to how Android applications are typically built, Defold does not use [Gradle](https://gradle.org/) for the entire build process. Instead Defold uses Android command line tools such as `aapt2` and `bundletool` directly in the local build and only leverages Gradle while resolving dependencies on the build server.
 
 ## Resolving dependencies
 
 Native extensions can include a `build.gradle` file in the `manifests/android` folder to specify the extension dependencies. Example:
+
 ```
 repositories {
     mavenCentral()

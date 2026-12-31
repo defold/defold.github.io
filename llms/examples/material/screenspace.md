@@ -12,6 +12,7 @@ We added two game objects and two models to which we assigned our new `screenspa
 - material properties: we added a new sampler to set a second texture to be used as a pattern, and user-defined uniforms to control the fragment shader.
 
 The last important thing is to pass the screen size to the shader to adjust the aspect ratio:
+
 ```lua
 local w, h = window.get_size()
 go.set("#model", "screen_size", vmath.vector4(w, h, 0, 0))

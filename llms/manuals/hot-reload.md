@@ -1,4 +1,4 @@
-# Hot reloading resources {#manuals:hot-reload}
+# Hot reloading resources
 
 Defold allows you to perform hot reloading of resources. When developing a game this feature helps speed up certain task enormously. It allows you to change code and content of a game while it is running live. Common use-cases are:
 
@@ -28,6 +28,7 @@ When you hot reload a file, the engine will print each reloaded resource file in
 ## Reloading scripts
 
 Any Lua script file that is reloaded will be re-executed in the running Lua environment.
+
 ```lua
 local my_value = 10
 
@@ -37,6 +38,7 @@ end
 ```
 
 Changing `my_value` to 11 and hot reloading the file will have immediate effect:
+
 ```text
 ...
 DEBUG:SCRIPT: 10
@@ -54,11 +56,13 @@ Note that hot reloading does not alter the execution of the lifecycle functions.
 ## Reloading Lua modules
 
 As long as you add variables to the global scope in a module file, reloading the file will alter these globals:
+
 ```lua
 --- my_module.lua
 my_module = {}
 my_module.val = 10
 ```
+
 ```lua
 -- user.script
 require "my_module"
@@ -69,12 +73,14 @@ end
 ```
 
 A common Lua module pattern is to construct a local table, populate it and then return it:
+
 ```lua
 --- my_module.lua
 local M = {} -- a new table object is created here
 M.val = 10
 return M
 ```
+
 ```lua
 -- user.script
 local mm = require "my_module"
@@ -89,6 +95,7 @@ Changing and reloading `my_module.lua` will _not_ change the behavior of `user.s
 ## The on_reload() function
 
 Every script component can define a `on_reload()` function. If it exists it will be called anytime the script is reloaded. This is useful for inspecting or changing data, sending messages and so forth:
+
 ```lua
 function on_reload(self)
     print(self.velocity)

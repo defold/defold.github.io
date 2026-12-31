@@ -1,4 +1,4 @@
-# Light component {#manuals:light}
+# Light component
 
 The Light component represents a light source in a collection. Defold currently supports four light resource types:
 
@@ -147,6 +147,7 @@ The light type is stored in `lights[i].params.x`:
 | Spot | `2` |
 
 The shader may declare a smaller `lights[]` array than `light.max_count`, but not a larger one. Always bind light loops by the declared array size:
+
 ```glsl
 vec3 apply_lights(vec3 normal)
 {
@@ -187,6 +188,7 @@ The example above shows the buffer access pattern. A real point or spot light sh
 ## Built-in lighting helper
 
 Defold includes a shader helper at `/builtins/materials/lighting.glsl`. Define `MAX_LIGHT_COUNT`, provide the varyings expected by the helper, then include it from your fragment shader:
+
 ```glsl
 #version 140
 

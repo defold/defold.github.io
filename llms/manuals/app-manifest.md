@@ -1,4 +1,4 @@
-# App manifest {#manuals:app-manifest}
+# App manifest
 
 The application manifest controls which features and backends are linked into the engine. Excluding unused features is recommended because it decreases the final binary size of your game. The application manifest also contains build-time options such as the minimum supported HTML5 browser versions and WebAssembly memory settings.
 
@@ -14,7 +14,7 @@ Select which Box2D implementation to include:
 * **Box2D (Legacy Defold version)** - Include the legacy Defold Box2D implementation. This is the default.
 * **None** - Exclude 2D physics.
 
-The Box2D solver settings are version-specific. See the [Box2D project settings](https://defold.com/llms/manuals/project-settings.md) for details.
+The Box2D solver settings are version-specific. See the [Box2D project settings](https://defold.com/llms/manuals/project-settings.md#box2d) for details.
 
 ## Physics 3D
 
@@ -24,11 +24,11 @@ Select the 3D physics engine to include.
 * **Box3D** - Include Box3D and its `b3d` Lua module.
 * **None** - Exclude 3D physics.
 
-To run a 3D simulation, set [Physics → Type](https://defold.com/llms/manuals/project-settings.md) to `3D` in `game.project`. See the [Box3D setup and migration guide](https://defold.com/llms/manuals/physics.md) for details.
+To run a 3D simulation, set [Physics → Type](https://defold.com/llms/manuals/project-settings.md#physics) to `3D` in `game.project`. See the [Box3D setup and migration guide](https://defold.com/llms/manuals/physics.md#box3d) for details.
 
 ## Rig + Model
 
-Control rig and model functionality, or select None to exclude model and rig completely. (See [`Model`](https://defold.com/llms/manuals/model.md) documentation).
+Control rig and model functionality, or select None to exclude model and rig completely. (See [`Model`](https://defold.com/llms/manuals/model.md#model-component) documentation).
 
 ## Exclude Record
 
@@ -98,7 +98,7 @@ Exclude the Basis Universal [texture compression library](https://defold.com/llm
 
 ## Use Android Support Lib
 
-Use the deprecated Android Support Library instead of Android X. [More info](https://defold.com/llms/manuals/android.md).
+Use the deprecated Android Support Library instead of Android X. [More info](https://defold.com/llms/manuals/android.md#using-androidx).
 
 ## Graphics
 
@@ -125,7 +125,7 @@ macOS uses the native Metal backend by default. The **Vulkan** choice on macOS a
 
 ## Use full text layout system
 
-If enabled (`true`), this includes the full text layout system for shaping text, including right-to-left languages. Enable this option to use runtime generation for TrueType (`.ttf`) or OpenType (`.otf`) fonts, and set *Glyph Generation* to **Dynamic** in each font resource that needs it. Dynamic generation supports both **SDF** and **Vector** modes. Read more in the [Font Manual](https://defold.com/llms/manuals/font.md).
+If enabled (`true`), this includes the full text layout system for shaping text, including right-to-left languages. Enable this option to use runtime generation for TrueType (`.ttf`) or OpenType (`.otf`) fonts, and set *Glyph Generation* to **Dynamic** in each font resource that needs it. Dynamic generation supports both **SDF** and **Vector** modes. Read more in the [Font Manual](https://defold.com/llms/manuals/font.md#enabling-runtime-fonts).
 
 ## Use Rich Text
 
@@ -140,7 +140,7 @@ The YAML fields **`minSafariVersion`**, **`minFirefoxVersion`**, and **`minChrom
 | `wasm-web` | `101000` | `40` | `45` |
 | `wasm_pthread-web` | `150000` | `79` | `75` |
 
-Specify overrides in the context for the relevant target. The threaded target also has additional [hosting requirements](https://defold.com/llms/manuals/html5.md). See the Emscripten settings reference for [`MIN_SAFARI_VERSION`](https://emscripten.org/docs/tools_reference/settings_reference.html#min-safari-version), [`MIN_FIREFOX_VERSION`](https://emscripten.org/docs/tools_reference/settings_reference.html#min-firefox-version), and [`MIN_CHROME_VERSION`](https://emscripten.org/docs/tools_reference/settings_reference.html#min-chrome-version).
+Specify overrides in the context for the relevant target. The threaded target also has additional [hosting requirements](https://defold.com/llms/manuals/html5.md#creating-html5-bundle). See the Emscripten settings reference for [`MIN_SAFARI_VERSION`](https://emscripten.org/docs/tools_reference/settings_reference.html#min-safari-version), [`MIN_FIREFOX_VERSION`](https://emscripten.org/docs/tools_reference/settings_reference.html#min-firefox-version), and [`MIN_CHROME_VERSION`](https://emscripten.org/docs/tools_reference/settings_reference.html#min-chrome-version).
 
 ## Initial memory (HTML5)
 YAML field name: **`initialMemory`**
@@ -148,7 +148,7 @@ Default value: **33554432**
 
 The initial amount of memory allocated for the web application, in bytes. The value must be a multiple of the WebAssembly page size (64 KiB). See Emscripten's [`INITIAL_MEMORY`](https://emscripten.org/docs/tools_reference/settings_reference.html#initial-memory) setting.
 
-This option supplies the compile-time default. The [`html5.heap_size`](https://defold.com/llms/manuals/html5.md) value in *game.project* overrides it at runtime.
+This option supplies the compile-time default. The [`html5.heap_size`](https://defold.com/llms/manuals/html5.md#heap-size) value in *game.project* overrides it at runtime.
 
 ## Stack size (HTML5)
 YAML field name: **`stackSize`**

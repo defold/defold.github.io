@@ -1,4 +1,4 @@
-# Editor preferences {#manuals:editor-preferences}
+# Editor preferences
 
 You can modify the settings of the editor from the Preferences window. The preferences window is opened from the `File -> Preferences` menu.
 
@@ -20,7 +20,7 @@ Track Active Tab in Asset Browser
 : The file edited in selected tab in the *Editor* pane will be selected in the Asset Browser (also known as the *Asset* pane).
 
 Lint Code on Build
-: Enables [code linting](https://defold.com/llms/manuals/writing-code.md) when the project is built. This option is disabled by default.
+: Enables [code linting](https://defold.com/llms/manuals/writing-code.md#linting-configuration) when the project is built. This option is disabled by default.
 
 Engine Arguments
 : Arguments that will be passed to the dmengine executable when the editor builds and runs.
@@ -31,7 +31,7 @@ Engine Arguments
 --graphics-adapter=vulkan
 ```
 
-From Defold 1.14.2, an explicit `--graphics-adapter` argument disables automatic fallback. The requested backend must be included in the engine and supported by the system; startup fails if it cannot initialize. Remove this argument to use automatic backend selection. Select the included backends in the [application manifest](https://defold.com/llms/manuals/app-manifest.md).
+From Defold 1.14.2, an explicit `--graphics-adapter` argument disables automatic fallback. The requested backend must be included in the engine and supported by the system; startup fails if it cannot initialize. Remove this argument to use automatic backend selection. Select the included backends in the [application manifest](https://defold.com/llms/manuals/app-manifest.md#graphics).
 
 ## Code
 
@@ -54,7 +54,7 @@ Auto-insert closing parens
 : Automatically inserts matching closing characters while editing code. This option is enabled by default.
 
 Format on save
-: Runs the language server formatter on modified open code files when saving. Disabled by default. The language server must support formatting; see [formatting code](https://defold.com/llms/manuals/writing-code.md) for formatting a document or selection manually.
+: Runs the language server formatter on modified open code files when saving. Disabled by default. The language server must support formatting; see [formatting code](https://defold.com/llms/manuals/writing-code.md#formatting-code) for formatting a document or selection manually.
 
 ### Open script files in Visual Studio Code
 

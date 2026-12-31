@@ -1,4 +1,4 @@
-# Extension, Application and Engine manifest files {#manuals:extensions-ext-manifests}
+# Extension, Application and Engine manifest files
 
 The extension manifest is a configuration file with flags and defines used when building a single extension. This configuration is combined with an application level configuration and a base level configuration for the Defold engine itself.
 
@@ -29,6 +29,7 @@ This allows the user to override the default behaviour of the engine and also ea
 Apart from the name of the extension, the manifest file can contain platform specific compile flags, link flags, libraries and frameworks. If the *ext.manifest* file does not contain a "platforms" segment, or a platform is missing from the list, the platform you bundle for will still build, but without any extra flags set.
 
 Here is an example:
+
 ```yaml
 name: "AdExtension"
 
@@ -60,9 +61,9 @@ Allowed keys are for platform specific compile flags are:
 * `linkFlags` - Flags that should be passed to the linker
 * `libs` - Additional libraries to include when linking
 * `defines` - Defines to set when building
-* `swiftFlags` - Flags that should be passed to the Swift compiler (iOS and macOS). Only a fixed set of flags is allowed, see [Swift in native extensions](https://defold.com/manuals/extensions-swift/#compiler-options).
-* `additionalSwiftIncludePaths` - Folders in the extension that the Swift compiler searches for headers and modules (iOS and macOS), see [Swift in native extensions](https://defold.com/manuals/extensions-swift/#compiler-options).
-* `additionalFrameworkSearchPaths` - Folders in the extension that are searched for frameworks when compiling and linking the extension (iOS and macOS), see [Swift in native extensions](https://defold.com/manuals/extensions-swift/#compiler-options).
+* `swiftFlags` - Flags that should be passed to the Swift compiler (iOS and macOS). Only a fixed set of flags is allowed, see [Swift in native extensions](https://defold.com/llms/manuals/extensions-swift.md#compiler-options).
+* `additionalSwiftIncludePaths` - Folders in the extension that the Swift compiler searches for headers and modules (iOS and macOS), see [Swift in native extensions](https://defold.com/llms/manuals/extensions-swift.md#compiler-options).
+* `additionalFrameworkSearchPaths` - Folders in the extension that are searched for frameworks when compiling and linking the extension (iOS and macOS), see [Swift in native extensions](https://defold.com/llms/manuals/extensions-swift.md#compiler-options).
 * `aaptExtraPackages` - Extra package name that should be generated (Android)
 * `aaptExcludePackages` - Regexp (or exact names) of packages to exclude (Android)
 * `aaptExcludeResourceDirs` - Regexp (or exact names) of resource directories to exclude (Android)

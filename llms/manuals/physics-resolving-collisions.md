@@ -1,6 +1,7 @@
-# Resolving kinematic collisions {#manuals:physics-resolving-collisions}
+# Resolving kinematic collisions
 
 Using kinematic collision objects require you to resolve collisions yourself and move the objects as a reaction. A naive implementation of separating two colliding objects looks like this:
+
 ```lua
 function on_message(self, message_id, message, sender)
   -- Handle collision
@@ -38,6 +39,7 @@ The compensation vector can be found by reducing the length of *B* by *l*. To ca
 4. Add the compensation to the accumulated correction.
 
 A complete implementation looks like this:
+
 ```lua
 function init(self)
   -- correction vector

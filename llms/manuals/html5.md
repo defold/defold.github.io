@@ -1,4 +1,4 @@
-# HTML5 development {#manuals:html5}
+# HTML5 development
 
 Defold supports building games for the HTML5 platform through the regular bundling menu, as well as for other platforms. In addition, the resulting game is embedded on a regular HTML page that can be styled through a simple template system.
 
@@ -17,16 +17,19 @@ For testing, HTML5 build needs an HTTP server. Defold creates one for you if you
 
 If you want to test your bundle, just upload it to your remote HTTP server or create a local server, for example, using python in the bundle folder.
 Python 2:
+
 ```sh
 python -m SimpleHTTPServer
 ```
 
 Python 3:
+
 ```sh
 python -m http.server
 ```
 
 or
+
 ```sh
 python3 -m http.server
 ```
@@ -44,9 +47,10 @@ HTML5 bundles support two WebAssembly architectures:
 * `wasm-web` - the regular, non-threaded WebAssembly engine.
 * `wasm_pthread-web` - a WebAssembly engine that can use threads.
 
-You can include either architecture or both. When both are included, the loader selects `wasm_pthread-web` when the browser and hosting environment support it and falls back to `wasm-web` otherwise. See the [Bob manual](https://defold.com/llms/manuals/bob.md) for the canonical target names.
+You can include either architecture or both. When both are included, the loader selects `wasm_pthread-web` when the browser and hosting environment support it and falls back to `wasm-web` otherwise. See the [Bob manual](https://defold.com/llms/manuals/bob.md#usage) for the canonical target names.
 
 The threaded engine requires `SharedArrayBuffer` in a secure, [cross-origin-isolated](https://developer.mozilla.org/en-US/docs/Web/API/Window/crossOriginIsolated) page. Serve the bundle over HTTPS (or localhost) and configure the server with compatible cross-origin isolation headers, commonly:
+
 ```txt
 Cross-Origin-Opener-Policy: same-origin
 Cross-Origin-Embedder-Policy: require-corp
@@ -60,9 +64,10 @@ When you click on the `Create bundle` button you will be prompted to select a fo
 
 ## WebGL context version
 
-Select the requested graphics context through [`graphics.webgl_version_hint`](https://defold.com/llms/manuals/project-settings.md). Its default is WebGL 2; request WebGL 1 to test or target that context on browsers that support both versions.
+Select the requested graphics context through [`graphics.webgl_version_hint`](https://defold.com/llms/manuals/project-settings.md#webgl-version-hint). Its default is WebGL 2; request WebGL 1 to test or target that context on browsers that support both versions.
 
-Since Defold 1.14.1, WebGL 1 shaders are excluded by default. Disable [Exclude GLES 2.0](https://defold.com/llms/manuals/project-settings.md) to include them, whether requesting WebGL 1 directly or allowing fallback from WebGL 2. To request WebGL 1 explicitly, set both options in *game.project*:
+Since Defold 1.14.1, WebGL 1 shaders are excluded by default. Disable [Exclude GLES 2.0](https://defold.com/llms/manuals/project-settings.md#exclude-gles-20) to include them, whether requesting WebGL 1 directly or allowing fallback from WebGL 2. To request WebGL 1 explicitly, set both options in *game.project*:
+
 ```ini
 [graphics]
 webgl_version_hint = 1
@@ -78,6 +83,7 @@ exclude_gles_sm100 = 0
 Enable *High Dpi* in the *Display* section of *game.project* to use these limits. The browser's device pixel ratio is then clamped to the enabled bounds. Both limits default to `0`, which disables that bound. Values must be finite and non-negative; if both are positive, the minimum must not exceed the maximum.
 
 For example, cap the ratio at `1.5` to limit rendering resolution on dense displays:
+
 ```ini
 [display]
 high_dpi = 1
@@ -105,19 +111,20 @@ The HTML5 loader checks the sizes of downloaded engine and archive files by defa
 The `html5.retry_time` setting controls the delay between retries in both cases.
 
 If your server, proxy or CDN intentionally rewrites served files and changes their sizes, disable size verification in *game.project*:
+
 ```ini
 [html5]
 verify_downloaded_file_size = 0
 ```
 
-Disabling **Verify Downloaded File Size** leaves any SHA-1 verification included in the bundle enabled. See the [HTML5 project settings](https://defold.com/llms/manuals/project-settings.md).
+Disabling **Verify Downloaded File Size** leaves any SHA-1 verification included in the bundle enabled. See the [HTML5 project settings](https://defold.com/llms/manuals/project-settings.md#verify-downloaded-file-size).
 
 ## Known issues and limitations
 
 * Hot Reload - Hot Reload doesn't work in HTML5 builds. Defold applications must run their own miniature web server in order to receive updates from the editor, which isn't possible in a HTML5 build.
 * Chrome
   * Slow debug builds - In debug builds on HTML5 we verify all WebGL graphics calls to detect errors. This is unfortunately very slow when testing on Chrome. It is possible to disable this by setting the *Engine Arguments* field of *game.project* to `--verify-graphics-calls=false`.
-* Gamepad support - [Refer to the Gamepad documentation](https://defold.com/llms/manuals/input-gamepads.md) for special considerations and steps you may need to take on HTML5.
+* Gamepad support - [Refer to the Gamepad documentation](https://defold.com/llms/manuals/input-gamepads.md#gamepads-in-html5) for special considerations and steps you may need to take on HTML5.
 
 ## Customizing HTML5 bundle
 
@@ -125,7 +132,7 @@ When generating an HTML5 version of your game, Defold provides a default web pag
 
 Each time the application is exported, this content is created afresh. If you wish to customize any of these elements you must make modifications to your project settings. To do so, open the *game.project* in the Defold editor and scroll to the *html5* section:
 
-More information about every option is available in [project settings manual](https://defold.com/llms/manuals/project-settings.md).
+More information about every option is available in [project settings manual](https://defold.com/llms/manuals/project-settings.md#html5).
 
 You can't modify files of the default html/css template in `builtins` folder. For applying your modifications copy/paste needed file from `builtins` and set this file in *game.project*.
 
@@ -149,18 +156,19 @@ With `No Scale` mode the canvas's CSS width and height match the *Width* and *He
 
 ## Tokens
 
-We use [Mustache template language](https://mustache.github.io/mustache.5.html) for creation of the `index.html` file. When your are building or bundling, the HTML and CSS files are passed through a compiler that is capable of replacing certain tokens with values that depend upon your project settings. These tokens are always encased in either double or triple curly braces (`{% raw %}{{TOKEN}}{% endraw %}` or `{% raw %}{{{TOKEN}}}{% endraw %}`), depending on whether character sequences should be escaped or not. This feature can be useful if you either make frequent changes to your project settings or intend for material to be reused in other projects.
+We use [Mustache template language](https://mustache.github.io/mustache.5.html) for creation of the `index.html` file. When your are building or bundling, the HTML and CSS files are passed through a compiler that is capable of replacing certain tokens with values that depend upon your project settings. These tokens are always encased in either double or triple curly braces (`{{TOKEN}}` or `{{{TOKEN}}}`), depending on whether character sequences should be escaped or not. This feature can be useful if you either make frequent changes to your project settings or intend for material to be reused in other projects.
 
 More information about Mustache template language is available in [manual](https://mustache.github.io/mustache.5.html).
 
 Any *game.project* can be a token. For example, if you want to use `Width` value from `Display` section:
 
-Open *game.project* as a text and check `[section_name]` and name of the field you want to use. Then you can use it as a token: `{% raw %}{{section_name.field}}{% endraw %}` or `{% raw %}{{{section_name.field}}}{% endraw %}`.
+Open *game.project* as a text and check `[section_name]` and name of the field you want to use. Then you can use it as a token: `{{section_name.field}}` or `{{{section_name.field}}}`.
 
 For example, in HTML template in JavaScript:
+
 ```javascript
 function doSomething() {
-    var x = {% raw %}{{display.width}}{% endraw %};
+    var x = {{display.width}};
     // ...
 }
 ```
@@ -171,9 +179,9 @@ DEFOLD_SPLASH_IMAGE
 : Writes the filename of the splash image file or `false` if `html5.splash_image` in *game.project* is empty
 
 ```css
-{% raw %}{{#DEFOLD_SPLASH_IMAGE}}{% endraw %}
-		background-image: url("{% raw %}{{DEFOLD_SPLASH_IMAGE}}{% endraw %}");
-{% raw %}{{/DEFOLD_SPLASH_IMAGE}}{% endraw %}
+{{#DEFOLD_SPLASH_IMAGE}}
+		background-image: url("{{DEFOLD_SPLASH_IMAGE}}");
+{{/DEFOLD_SPLASH_IMAGE}}
 ```
 
 exe-name
@@ -202,11 +210,11 @@ DEFOLD_CUSTOM_CSS_INLINE
 
 ```html
 <style>
-{% raw %}{{{DEFOLD_CUSTOM_CSS_INLINE}}}{% endraw %}
+{{{DEFOLD_CUSTOM_CSS_INLINE}}}
 </style>
 ```
 
-It is important that this inline block appear before the main application script is loaded. Since it includes HTML tags, this macro should appear in triple braces `{% raw %}{{{TOKEN}}}{% endraw %}` to prevent character sequences being escaped.
+It is important that this inline block appear before the main application script is loaded. Since it includes HTML tags, this macro should appear in triple braces `{{{TOKEN}}}` to prevent character sequences being escaped.
 
 DEFOLD_SCALE_MODE_IS_DOWNSCALE_FIT
 : This token is `true` if `html5.scale_mode` is `Downscale Fit`.
@@ -231,11 +239,12 @@ build-timestamp
 
 ## Extra parameters
 
-If you create a custom template, you can change parameters for the engine loader by assigning values in the global `CUSTOM_PARAMETERS` object. The built-in template provides an intentionally empty `` block for these customizations.
+If you create a custom template, you can change parameters for the engine loader by assigning values in the global `CUSTOM_PARAMETERS` object. The built-in template provides an intentionally empty `<script id="engine-setup">` block for these customizations.
 
 Keep the `engine-setup` block after the script that loads `dmloader.js` and before the `engine-start` block that calls `EngineLoader.load()`.
 
 For example:
+
 ```html
     <script id="engine-setup" type="text/javascript">
         CUSTOM_PARAMETERS.disable_context_menu = false;
@@ -246,6 +255,7 @@ For example:
 ```
 
 `CUSTOM_PARAMETERS` may contain fields including:
+
 ```
 'archive_location_filter':
     Filter function that will run for each archive path.
@@ -307,6 +317,7 @@ Assigning a new array replaces any engine arguments configured in *game.project*
 You can also add `--config=example.foo1=bar1, --config=example.foo2=bar2` to the *Engine Arguments* field in the HTML5 section of *game.project*. The comma-separated values are added to `CUSTOM_PARAMETERS.engine_arguments` in the generated `dmloader.js`.
 
 At runtime you get the values like this:
+
 ```lua
 local foo1 = sys.get_config_string("example.foo1")
 local foo2 = sys.get_config_string("example.foo2")
@@ -317,15 +328,18 @@ print(foo2) -- bar2
 ### Query arguments in the URL
 
 You can pass arguments as part of the query parameters in the page URL and read these at runtime:
+
 ```
 https://www.mygame.com/index.html?foo1=bar1&foo2=bar2
 ```
+
 ```lua
 local url = html5.run("window.location")
 print(url)
 ```
 
 A full helper function to get all query parameters as a Lua table:
+
 ```lua
 local function get_query_parameters()
     local url = html5.run("window.location")
@@ -361,6 +375,7 @@ HTML5 games usually have strict requirements on initial download size, startup t
 #### Q: Why does my HTML5-app freeze at the splash screen in Chrome?
 
 A: In some cases it is not possible to run a game in the browser locally from the filesystem. Running from the editor serves the game from a local web server. You can, for instance, use `SimpleHTTPServer` in Python:
+
 ```sh
 $ python -m SimpleHTTPServer [port]
 ```

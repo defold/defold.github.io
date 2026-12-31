@@ -1,4 +1,4 @@
-# Cameras {#manuals:camera}
+# Cameras
 
 A camera in Defold is a component that changes the viewport and projection of the game world. The camera component defines a bare bones perspective or orthographic camera that provides a view and projection matrix to the render script.
 
@@ -46,12 +46,14 @@ Orthographic Mode
 ## Using the camera
 
 All cameras are automatically enabled and updated during a frame, and the lua `camera` module is available in all script contexts. Since Defold 1.8.1 there is no longer a need to explicitly enable a camera via sending an `acquire_camera_focus` message to the camera component. The old acquire and release messages are still available, but it is recommended to instead use the `enable` and `disable` messages like for any other component that you wish to enable or disable:
+
 ```lua
 msg.post("#camera", "disable")
 msg.post("#camera", "enable")
 ```
 
 To list all currently available cameras, you can use `camera.get_cameras()`:
+
 ```lua
 -- Note: The render calls are only available in a render script.
 --       The camera.get_cameras() function can be used anywhere,
@@ -70,6 +72,7 @@ render.set_camera()
 ```
 
 The scripting `camera` module has multiple functions that can be used to manipulate the camera. Here's just a few functions that can be used, to see all of the available functions, please consult the manual at the [API docs](https://defold.com/ref/camera/)).
+
 ```lua
 camera.get_aspect_ratio(camera) -- get aspect ratio
 camera.get_far_z(camera) -- get far z
@@ -98,6 +101,7 @@ render.set_camera("main:/go#camera")
 ```
 
 Each frame, the camera component that currently has camera focus will send a `set_view_projection` message to the `@render` socket:
+
 ```lua
 -- builtins/render/default.render_script
 --
@@ -119,6 +123,7 @@ The view matrix provided by the camera defines the position and orientation of t
 When using the default render script Defold will automatically set the last enabled camera that should be used for rendering. Before this change, a script somewhere in the project needed to explicitly send the `use_camera_projection` message to the renderer to notify it that the view and projection from camera components should be used. This is no longer necessary, but it is still possible to do so for backwards compatibility purposes.
 
 Alternatively, you can set a specific camera that should be used for rendering in a render script. This could be useful in cases where you need to control more specifically which camera should be used for rendering, for example in a multiplayer game.
+
 ```lua
 -- render.set_camera will automatically use the view and projection matrices
 -- for any rendering happening until render.set_camera() is called.
@@ -126,6 +131,7 @@ render.set_camera("main:/my_go#camera")
 ```
 
 To check if a camera is active or not, you can use the `get_enabled` function from the [Camera API](https://defold.com/ref/alpha/camera/#camera.get_enabled:camera):
+
 ```lua
 if camera.get_enabled("main:/my_go#camera") then
     -- camera is enabled, use it for rendering!
@@ -145,12 +151,14 @@ You pan/move the camera around the game world by moving the game object the came
 You can zoom in and out when using a perspective camera by moving the game object the camera is attached to along the z-axis. The camera component will automatically send an updated view matrix based on the current z-position of the camera.
 
 You can zoom in and out when using an orthographic camera by changing the *Orthographic Zoom* property of the camera, either in the editor or at runtime:
+
 ```lua
 -- In Fixed mode, this is the effective zoom.
 go.set("#camera", "orthographic_zoom", 2)
 ```
 
 In `Auto Fit` and `Auto Cover` modes, *Orthographic Zoom* is applied on top of the automatically calculated zoom; it is not ignored. For example, set *Orthographic Mode* to `Auto Fit` and *Orthographic Zoom* to `1.25` in the editor to fit the design area to the window and then zoom in an additional 25%. The equivalent runtime setup is:
+
 ```lua
 camera.set_orthographic_mode("#camera", camera.ORTHO_MODE_AUTO_FIT)
 go.set("#camera", "orthographic_zoom", 1.25)
@@ -161,11 +169,13 @@ local effective_zoom = auto_zoom * zoom_multiplier
 ```
 
 `camera.get_orthographic_auto_zoom()` returns the zoom calculated from the current window and project dimensions in `Auto Fit` and `Auto Cover` modes. It returns `1.0` in `Fixed` mode. The same value is available through the read-only `orthographic_auto_zoom` component property:
+
 ```lua
 local auto_zoom = go.get("#camera", "orthographic_auto_zoom")
 ```
 
 When using an orthographic camera you can also switch how zoom is determined using the `Orthographic Mode` setting or via script:
+
 ```lua
 -- get current mode (one of camera.ORTHO_MODE_FIXED, _AUTO_FIT, _AUTO_COVER)
 local mode = camera.get_orthographic_mode("#camera")
@@ -190,6 +200,7 @@ Two common approaches to adaptive zoom are:
 2. Min zoom - Calculate a zoom value such that the content covered by the initial resolution in *game.project* will be completely contained within the screen bounds, possibly showing additional content to the sides or above and below.
 
 Example:
+
 ```lua
 local DISPLAY_WIDTH = sys.get_config_int("display.width")
 local DISPLAY_HEIGHT = sys.get_config_int("display.height")
@@ -231,6 +242,7 @@ An alternative way is to update the position of the game object the camera compo
 When a camera has panned, zoomed, or changed its projection, input coordinates no longer directly match world coordinates. Use the camera conversion functions with `action.screen_x` and `action.screen_y`. If the optional camera URL is omitted, the last enabled camera is used.
 
 For an orthographic camera, [`camera.screen_xy_to_world()`](https://defold.com/ref/camera/#camera.screen_xy_to_world:x-y-[camera]) returns the world-space point on the camera's near plane for a screen pixel:
+
 ```lua
 function on_input(self, action_id, action)
     if action_id == hash("touch") and action.pressed then
@@ -242,6 +254,7 @@ end
 ```
 
 For a perspective camera, [`camera.screen_to_world()`](https://defold.com/ref/camera/#camera.screen_to_world:pos-[camera]) takes a `vector3` whose Z component is view depth in world units measured from the camera plane:
+
 ```lua
 local depth = 10
 local world_position = camera.screen_to_world(
@@ -249,6 +262,7 @@ local world_position = camera.screen_to_world(
 ```
 
 [`camera.world_to_screen()`](https://defold.com/ref/camera/#camera.world_to_screen:world_pos-[camera]) performs the reverse conversion. It returns screen-pixel X and Y plus the same view-depth convention in Z, so its result can be passed back to `camera.screen_to_world()`:
+
 ```lua
 -- Update the cached world transform first if the object moved this frame.
 go.update_world_transform("/marker")
@@ -258,7 +272,7 @@ local screen_position = camera.world_to_screen(world_position, "#camera")
 
 Visit the [Examples page](https://defold.com/examples/render/screen_to_world/) to see coordinate conversion in action. There is also a [sample project](https://github.com/defold/sample-screen-to-world-coordinates/) showing the same APIs.
 
-The [third-party camera solutions mentioned in this manual](https://defold.com/llms/manuals/camera.md) provides functions for converting to and from screen coordinates.
+The [third-party camera solutions mentioned in this manual](https://defold.com/llms/manuals/camera.md#third-party-camera-solutions) provides functions for converting to and from screen coordinates.
 
 ## Runtime manipulation
 You can manipulate cameras in runtime through a number of different messages and properties (refer to the [API docs for usage](https://defold.com/ref/camera/)).
