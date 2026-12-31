@@ -167,7 +167,10 @@ class LocalizationTest < Minitest::Test
         assert_includes self.class.output.fetch("/sitemap.xml"), "<loc>#{ORIGIN}#{version}</loc>"
       end
     end
-    assert_includes html("/"), "Lightweight and performant."
+    assert_includes html("/"), "<h1>A lightweight game engine for 2D and 3D games</h1>"
+    assert_includes html("/"), '<a href="/manuals/script/">game logic in Lua</a>'
+    assert_includes html("/"), '<a href="/examples/movement/3d_fps/">Try a 3D example</a>'
+    assert_includes html("/showcase/"), "<h1>Games made with Defold</h1>"
     assert_includes html("/ru/")[0, 1024], '<meta charset="utf-8">'
     assert_includes html("/ru/"), "Лёгкий и быстрый."
     assert_includes html("/ru/"), 'href="/ru/download/"'
