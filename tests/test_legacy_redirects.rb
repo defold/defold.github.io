@@ -105,6 +105,19 @@ class LegacyRedirectsTest < Minitest::Test
     refute_empty entries
     assert_equal before + entries.length, site.pages.length
     assert entries.all? { |entry| entry.fetch("from").start_with?("/") }
+
+    by_url = site.pages.to_h { |page| [page.url, page.data] }
+    site.pages.each do |page|
+      target = page.data["redirect_to"]
+      next unless target&.start_with?("/ref/")
+
+      data = by_url.fetch(target)
+      assert_equal "api", data["layout"], page.url
+      refute data["noindex"], page.url
+      next if data["ref"] == "overview"
+
+      assert_equal data["ref"], File.basename(target), page.url
+    end
   end
 
   private

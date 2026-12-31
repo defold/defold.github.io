@@ -54,7 +54,7 @@ layout: base
 
 	<div id="pagecontent">
 		<div class="apimenu sidemenu dark:dark">
-			<p><a href="/learn" data-nav-link><img class="logo-hor-classic-160" src="/images/logo/defold/logo_with_text/logo-hor-classic-dark-160.png" alt="Defold Learn logo" loading="lazy" decoding="async"/></a></p>
+			<p><a href="/learn/" data-nav-link><img class="logo-hor-classic-160" src="/images/logo/defold/logo_with_text/logo-hor-classic-dark-160.png" alt="Defold Learn logo" loading="lazy" decoding="async"/></a></p>
 			<form action="/search" class="api-search-form pagefind-nav-search" data-pagefind-nav-search data-pagefind-search-instance="api-search-desktop" data-pagefind-fixed-panel data-pagefind-ignore role="search">
 				{% include catalog_search_field.html id="api-search-desktop" name="q" wrapper_class="learnnav-search-field" data_attribute_name="data-pagefind-nav-search-input" placeholder="Search..." aria_label="Search the API reference" %}
 				<div id="api-search-desktop-results" class="pagefind-nav-results-panel pagefind-nav-results-panel-left" data-pagefind-nav-search-panel hidden>
@@ -100,7 +100,7 @@ layout: base
 								{%- if page.url contains r.url -%}
 									{%- assign api_link_class = api_link_class | append: " api-nav-link-current" -%}
 								{%- endif -%}
-								<li id="{{ r.namespace }}" class="api-nav-item"><a class="{{ api_link_class }}" href="{{ r.url }}">{%- if r.api_language == "C++" or r.api_language == "C" -%}{{r.file}}{%- endif -%}{%- if r.type == "Extension" -%}{{r.name}}{%- endif -%}</a></li>
+								<li id="{{ r.namespace }}" class="api-nav-item"><a class="{{ api_link_class }}" href="{{ r.url }}/">{%- if r.api_language == "C++" or r.api_language == "C" -%}{{r.file}}{%- endif -%}{%- if r.type == "Extension" -%}{{r.name}}{%- endif -%}</a></li>
 							{%- endfor -%}
 							</ul>
 						{%- else -%}
@@ -109,7 +109,7 @@ layout: base
 								{%- if page.url contains r.url -%}
 									{%- assign api_link_class = api_link_class | append: " api-nav-link-current" -%}
 								{%- endif -%}
-								<li id="{{ r.namespace }}" class="api-nav-item"><a class="{{ api_link_class }}" href="{{ r.url }}">{{ r.namespace }}{%- if r.api_language == "C++" or r.api_language == "C" -%}&nbsp;-&nbsp;({{r.file}}){%- endif -%}{%- if r.type == "Extension" -%}&nbsp;-&nbsp;({{r.name}}){%- endif -%}</a></li>
+								<li id="{{ r.namespace }}" class="api-nav-item"><a class="{{ api_link_class }}" href="{{ r.url }}/">{{ r.namespace }}{%- if r.api_language == "C++" or r.api_language == "C" -%}&nbsp;-&nbsp;({{r.file}}){%- endif -%}{%- if r.type == "Extension" -%}&nbsp;-&nbsp;({{r.name}}){%- endif -%}</a></li>
 							{%- endfor -%}
 						{%- endif -%}
 					{%- endfor -%}
@@ -122,7 +122,7 @@ layout: base
 		<div class="apicontent lightest dark:dark" data-pagefind-body data-pagefind-weight="{{ api_search_weight }}">
 			<div class="dropdownmenu">
 				<p>
-					<a href="/learn" data-nav-link><img src="/images/logo/defold/logo_with_text/logo-hor-classic-dark-160.png" alt="Defold Learn logo" loading="lazy" decoding="async"/></a>
+					<a href="/learn/" data-nav-link><img src="/images/logo/defold/logo_with_text/logo-hor-classic-dark-160.png" alt="Defold Learn logo" loading="lazy" decoding="async"/></a>
 				</p>
 				<form action="/search" class="api-search-form pagefind-nav-search" data-pagefind-nav-search data-pagefind-search-instance="api-search-mobile" data-pagefind-ignore role="search">
 					{% include catalog_search_field.html id="api-search-mobile" name="q" wrapper_class="learnnav-search-field" data_attribute_name="data-pagefind-nav-search-input" placeholder="Search..." aria_label="Search the API reference" %}
@@ -159,7 +159,7 @@ layout: base
 								{%- if r.api_language == "C++" or r.api_language == "C" -%}&nbsp;-&nbsp;({{ r.file }}){%- endif -%}
 								{%- if r.type == "Extension" -%}&nbsp;-&nbsp;({{ r.name }}){%- endif -%}
 							{%- endcapture -%}
-					<option value="{{ r.url }}"{{ option_selected }}>{{ r.namespace }}{{ option_suffix }}</option>
+					<option value="{{ r.url }}/"{{ option_selected }}>{{ r.namespace }}{{ option_suffix }}</option>
 						{%- endfor -%}
 					{%- endfor -%}
 				</optgroup>
@@ -184,7 +184,7 @@ layout: base
 						{%- assign ref = site.data.ref[page.branch][index] -%}
 					{%- endif -%}
 
-					<td><a href="{{r.url}}">{%- if r.api_language == "C++" or r.api_language == "C" -%}{{ r.namespace }}{%- else -%}{{r.name}}{%- endif -%}</a></td>
+					<td><a href="{{ r.url }}/">{%- if r.api_language == "C++" or r.api_language == "C" -%}{{ r.namespace }}{%- else -%}{{r.name}}{%- endif -%}</a></td>
 					<td>{%- if r.api_language == "C++" or r.api_language == "C" -%}{{r.path}}{%- else -%}{{r.namespace}}{%- endif -%}</td>
 					<td>{{ ref.info.brief }}</td>
 					</tr>

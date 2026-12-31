@@ -1,5 +1,5 @@
 ---
 layout: redirect
 title: API reference
-redirect_to: /ref/dmmessage/
+redirect_to: /ref/engine-dlib-src-dmsdk-dlib-message-h/
 ---

@@ -15,9 +15,13 @@ def canonicalize_stable_pages(ref_root_dir):
         if content.startswith("---\nlayout: redirect\n"):
             continue
         (root / page.name).write_text(content, encoding="utf-8")
+        # A namespace alias already declares its canonical filename. Overviews
+        # share the "overview" ref but have distinct category filenames.
+        ref = re.search(r"^ref: (.+)$", content, re.MULTILINE)
+        target = ref[1] if ref and ref[1] != "overview" else page.stem
         page.write_text(
             "---\nlayout: redirect\ntitle: API reference\n"
-            "redirect_to: /ref/%s/\n---\n" % page.stem,
+            "redirect_to: /ref/%s/\n---\n" % target,
             encoding="utf-8")
 
 

@@ -182,6 +182,15 @@ Search results pages in every language use `noindex, follow` and stay out of the
 
 Sitemap `lastmod` values come only from an explicit `last_modified_at` front-matter date representing the last significant content update. Unknown update dates are omitted; publication dates and build timestamps are not substituted. The sitemap does not emit `priority` or `changefreq`.
 
+### Checking the Inter-app Communication API deployment
+
+The main build includes the IAC [manual](https://defold.com/extension-iac/) and [reference](https://defold.com/extension-iac/iac_api/). A separate GitHub Pages deployment from `defold/extension-iac` can take precedence over this entire path even when local tests pass.
+
+1. Before changing hosting, compare the project's published `docs/` tree with the main build. Confirm the manual, dependency archive, releases, images and any other downloads still work. Record the current Pages configuration for rollback.
+2. Run `node --test tests/test_api_links.js` against the built site. Deploy the main site first. Have the extension maintainer retire the separate project Pages deployment once coverage is confirmed. Leave the extension repository, releases and source documents in place.
+3. After the change propagates, run `CHECK_LIVE_IAC=1 node --test --test-name-pattern=IAC tests/test_api_links.js`. Check the manual, links, reference and symbol on production. Restore the previous project Pages configuration if an existing public resource stops working.
+4. Inspect the reference URL in Search Console and verify its selected canonical after recrawl. Once the live check passes, review any temporary IAC exclusion in the machine documentation generator.
+
 ## Site localization
 
 English keeps its existing URLs. Jekyll builds translated pages at the same paths under the language prefix, for example `/ru/`, `/ru/download/`, and `/ru/manuals/`. The language menu links to published versions of the current page. When a page has no translations, the menu explicitly offers the available homepages instead.

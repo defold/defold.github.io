@@ -12,8 +12,8 @@ title: Learn
 {%- endcapture -%}
 
 {%- capture page_hero_actions -%}
-{% include primary_button.html link="/manuals" target="_blank" text=page.t.learn.manuals.heading %}
-{% include secondary_button.html link="/tutorials" text=page.t.learn.tutorials.heading %}
+{% include primary_button.html link="/manuals/" target="_blank" text=page.t.learn.manuals.heading %}
+{% include secondary_button.html link="/tutorials/" text=page.t.learn.tutorials.heading %}
 {%- endcapture -%}
 
 {% include page_hub_hero.html hero_class="learn-hub-hero" title=page.t.learn.hero.heading copy=page_hero_copy panel=page_hero_panel aria_label=page.t.learn.hero.label %}
@@ -116,7 +116,7 @@ title: Learn
 		</div>
 		<div class="row">
 			<div class="center">
-				{%- include primary_button.html text=page.t.learn.manuals.more link="/manuals" -%}
+				{%- include primary_button.html text=page.t.learn.manuals.more link="/manuals/" -%}
 			</div>
 		</div>
 	</div>
@@ -141,7 +141,7 @@ title: Learn
 		</div>
 		<div class="row">
 			<div class="center">
-				{%- include primary_button.html text=page.t.learn.tutorials.more link="/tutorials" -%}
+				{%- include primary_button.html text=page.t.learn.tutorials.more link="/tutorials/" -%}
 			</div>
 		</div>
 	</div>
@@ -165,7 +165,7 @@ title: Learn
 		</div>
 		<div class="row">
 			<div class="center">
-				{%- include primary_button.html text=page.t.learn.videos.more link="/videos" -%}
+				{%- include primary_button.html text=page.t.learn.videos.more link="/videos/" -%}
 			</div>
 		</div>
 	</div>
@@ -190,7 +190,7 @@ title: Learn
 		</div>
 		<div class="row">
 			<div class="center">
-				{%- include primary_button.html text=page.t.learn.courses.more link="/courses" -%}
+				{%- include primary_button.html text=page.t.learn.courses.more link="/courses/" -%}
 			</div>
 		</div>
 	</div>
@@ -203,9 +203,9 @@ title: Learn
 			</div>
 		</div>
 		<div class="page-feature-grid">
-			{% include page_feature_card.html title=page.t.learn.resources.examples body=page.t.learn.resources.examples_body link="/examples" icon="/images/icons/ic-64-2d3d.svg" card_class="page-feature-card-examples" %}
-			{% include page_feature_card.html title=page.t.learn.resources.api body=page.t.learn.resources.api_body link="/ref/overview_defoldlua" icon="/images/icons/icons-learn-export_ic-learn-apiref.svg" card_class="page-feature-card-reference" %}
-			{% include page_feature_card.html title=page.t.learn.resources.faq body=page.t.learn.resources.faq_body link="/faq/faq" icon="/images/icons/icons-learn-export_ic-learn-faq.svg" card_class="page-feature-card-faq" %}
+			{% include page_feature_card.html title=page.t.learn.resources.examples body=page.t.learn.resources.examples_body link="/examples/" icon="/images/icons/ic-64-2d3d.svg" card_class="page-feature-card-examples" %}
+			{% include page_feature_card.html title=page.t.learn.resources.api body=page.t.learn.resources.api_body link="/ref/overview_defoldlua/" icon="/images/icons/icons-learn-export_ic-learn-apiref.svg" card_class="page-feature-card-reference" %}
+			{% include page_feature_card.html title=page.t.learn.resources.faq body=page.t.learn.resources.faq_body link="/faq/faq/" icon="/images/icons/icons-learn-export_ic-learn-faq.svg" card_class="page-feature-card-faq" %}
 		</div>
 		<div class="page-text-panel page-surface-panel">
 			<h3>{{ page.t.learn.collections.heading }}</h3>

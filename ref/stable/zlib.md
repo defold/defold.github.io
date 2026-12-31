@@ -1,5 +1,5 @@
 ---
 layout: redirect
 title: API reference
-redirect_to: /ref/zlib/
+redirect_to: /ref/zlib-lua/
 ---

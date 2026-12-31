@@ -1,5 +1,5 @@
 ---
 layout: redirect
 title: API reference
-redirect_to: /ref/b2d.world/
+redirect_to: /ref/b2d.world-lua/
 ---

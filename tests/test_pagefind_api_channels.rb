@@ -134,11 +134,11 @@ class PagefindApiChannelsTest < Minitest::Test
 
   def test_api_navigation_uses_the_current_channel_and_switches_to_the_matching_reference
     content = html("/ref/beta/fixture-lua/")
-    assert_includes content, 'class="api-nav-link api-nav-link-current" href="/ref/beta/fixture-lua"'
-    assert_includes content, '<option value="/ref/beta/fixture-lua" selected>fixture</option>'
+    assert_includes content, 'class="api-nav-link api-nav-link-current" href="/ref/beta/fixture-lua/"'
+    assert_includes content, '<option value="/ref/beta/fixture-lua/" selected>fixture</option>'
     assert_includes content, 'href="/ref/fixture-lua/" data-api-channel="stable" data-preserve-fragment="true"'
     assert_includes content, 'href="/ref/alpha/fixture-lua/" data-api-channel="alpha" data-preserve-fragment="true"'
-    assert_includes html("/ref/beta/overview_defoldlua/"), '<td><a href="/ref/beta/fixture-lua">Fixture</a></td>'
+    assert_includes html("/ref/beta/overview_defoldlua/"), '<td><a href="/ref/beta/fixture-lua/">Fixture</a></td>'
     assert_includes html("/ref/fixture-cpp/"), 'href="/ref/beta/overview_defoldcpp/" data-api-channel="beta" data-preserve-fragment="false"'
   end
 

@@ -1,5 +1,5 @@
 ---
 layout: redirect
 title: API reference
-redirect_to: /ref/bullet3d.shape/
+redirect_to: /ref/bullet3d.shape-lua/
 ---

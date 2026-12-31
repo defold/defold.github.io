@@ -1,5 +1,5 @@
 ---
 layout: redirect
 title: API reference
-redirect_to: /ref/dmutf8/
+redirect_to: /ref/engine-dlib-src-dmsdk-dlib-utf8-h/
 ---

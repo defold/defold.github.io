@@ -1,5 +1,5 @@
 ---
 layout: redirect
 title: API reference
-redirect_to: /ref/extension/
+redirect_to: /ref/extension-c/
 ---

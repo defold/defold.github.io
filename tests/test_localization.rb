@@ -171,7 +171,12 @@ class LocalizationTest < Minitest::Test
     assert_includes html("/ru/")[0, 1024], '<meta charset="utf-8">'
     assert_includes html("/ru/"), "Лёгкий и быстрый."
     assert_includes html("/ru/"), 'href="/ru/download/"'
-    assert_includes html("/ru/"), 'href="/blog"'
+    %w[/ /ru/].each do |path|
+      assert_includes html(path), 'href="/blog/"'
+      assert_includes html(path), 'href="/assets/"'
+      assert_includes html(path), 'href="/ref/overview_defoldlua/"'
+      refute_match %r{href="/ref/go/?"}, html(path)
+    end
     assert_includes html("/ru/download/"), "<title>Скачать Defold</title>"
     assert_includes html("/ru/download/"), '<meta name="description" content="Скачайте'
     assert_includes html("/ru/download/"), 'property="og:locale" content="ru_RU"'

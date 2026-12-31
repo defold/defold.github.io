@@ -1,5 +1,5 @@
 ---
 layout: redirect
 title: API reference
-redirect_to: /ref/dmgameobject/
+redirect_to: /ref/engine-gameobject-src-dmsdk-gameobject-script-h/
 ---
