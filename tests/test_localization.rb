@@ -209,6 +209,52 @@ class LocalizationTest < Minitest::Test
     refute_includes html("/manuals/tools/"), 'http-equiv="refresh"'
   end
 
+  def test_graphics_notices_skip_retired_intermediate_pages_and_protect_restored_guides
+    page = Struct.new(:url, :data, :content)
+    manual = lambda do |path, text|
+      locale = path.split("/")[1]
+      page.new(path, { "layout" => "manual", "locale" => locale == "manuals" ? "en" : locale }, text)
+    end
+    pages = [
+      manual.call("/manuals/importing-graphics/", "Current guide"),
+      manual.call("/pl/manuals/importing-graphics/", "Polish guide"),
+      manual.call("/pl/manuals/2dgraphics/", "# Grafika 2D\n\n[Moved](/pl/manuals/graphics)"),
+      manual.call("/gr/manuals/2dgraphics/", "# 2D\n\n[Moved](/manuals/graphics)"),
+      manual.call("/pl/manuals/graphics/", "Deprecated\n\n* [Import](/pl/manuals/importing-graphics)\n" \
+                                          "* [Filter](/pl/manuals/texture-filtering)\n* [Material](/pl/manuals/material)"),
+      manual.call("/manuals/2dgraphics/", "# Restored\n\nA complete tutorial.\n\n[See also](/manuals/graphics)"),
+      manual.call("/manuals/graphics/", "New guide\n\n* [Import](/manuals/importing-graphics)")
+    ]
+    data = { "manual_redirects" => JSON.parse(File.read(File.join(ROOT, "_data/manual_redirects.json"))) }
+    Defold::ManualRedirects.new.generate(Struct.new(:pages, :data).new(pages, data))
+
+    assert_equal({
+      "/pl/manuals/2dgraphics" => "/pl/manuals/importing-graphics/",
+      "/gr/manuals/2dgraphics" => "/manuals/importing-graphics/",
+      "/pl/manuals/graphics" => "/pl/manuals/importing-graphics/"
+    }, data["manual_redirect_targets"])
+  end
+
+  def test_chinese_duplicate_only_redirects_while_the_articles_match
+    page = Struct.new(:url, :data, :content)
+    data = { "manual_redirects" => JSON.parse(File.read(File.join(ROOT, "_data/manual_redirects.json"))) }
+    metadata = { "layout" => "manual", "locale" => "zh" }
+    source = page.new("/zh/manuals/web-monetization/", metadata.dup, "# 示例 {#示例}\n\n![Demo](/manuals/images/img.png)")
+    target = page.new("/extension-webmonetization/zh/", metadata.dup, "# 示例\n\n![Demo](../images/img.png)")
+    site = Struct.new(:pages, :data).new([source, target], data)
+    generator = Defold::ManualRedirects.new
+
+    target.content += "\n\nNew section"
+    generator.generate(site)
+    assert_equal "manual", source.data["layout"]
+    target.content = target.content.delete_suffix("\n\nNew section")
+    generator.generate(site)
+    assert_equal target.url, source.data["redirect_to"]
+    assert_equal target.url + "?v=1#示例", Defold::LocalizedLinks.resolve(data, "/manuals/web-monetization?v=1#示例", "zh")
+    assert_equal false, source.data["sitemap"]
+    assert source.data["pagefind_exclude"]
+  end
+
   def test_search_pages_keep_language_links_but_stay_out_of_web_indexes
     versions = SITE_LANGUAGES.to_h { |lang| [lang, lang == "en" ? "/search/" : "/#{lang}/search/"] }
     versions.each do |lang, path|
