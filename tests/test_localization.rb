@@ -71,6 +71,17 @@ class LocalizationTest < Minitest::Test
           file.puts "\n[Read more](/manuals/moved/?item=1#setup)"
         end
       end
+      File.open(File.join(source, "ru/manuals/intro.md"), "a") do |file|
+        file.puts <<~MARKDOWN
+
+          [Tutorial](/ru/tutorials/demo?from=nav#settings)
+          [Greek](https://defold.com/gr/manuals/intro#setup)
+          [Extension](/extension-demo/zh#section)
+          [Missing](/ru/manuals/missing)
+          [Asset](/ru/manuals/image.png)
+          [External](https://elsewhere.com/ru/manuals/intro)
+        MARKDOWN
+      end
       write(source, "manuals/tools.md", "manual", "en", "Tools")
       write(source, "ru/manuals/tools.md", "manual", "ru", "Инструменты", "noindex: true")
       write(source, "zh/manuals/legacy.md", "manual", "zh", "旧版手册")
@@ -286,7 +297,7 @@ class LocalizationTest < Minitest::Test
     refute_includes html("/search/"), "data-pagefind-translations"
     assert_includes html(path), 'data-pagefind-filter="section">Manuals'
     assert_includes russian, 'href="/ru/download/?os=linux#install"'
-    assert_includes russian, 'href="/manuals/tools"'
+    assert_includes russian, 'href="/manuals/tools/"'
     refute_includes russian, 'href="/ru/manuals/tools/'
     assert_includes russian, 'href="//forum.defold.com"'
     assert_includes russian, 'href="/ru/product/">Product</a>'
@@ -297,6 +308,17 @@ class LocalizationTest < Minitest::Test
     assert_includes html("/ru/manuals/"), "Начало работы"
     assert_includes html("/ru/tutorials/"), 'href="/ru/tutorials/demo/"'
     assert_includes html("/ru/tutorials/"), "Пример"
+  end
+
+  def test_document_links_use_published_urls_across_languages
+    assert_includes html("/manuals/intro/"), 'href="/manuals/tools/">Tools</a>'
+    assert_includes html("/ru/manuals/intro/"), 'href="/manuals/tools/">Tools</a>'
+    assert_includes html("/ru/manuals/intro/"), 'href="/ru/tutorials/demo/?from=nav#settings"'
+    assert_includes html("/ru/manuals/intro/"), 'href="/gr/manuals/intro/#setup"'
+    assert_includes html("/ru/manuals/intro/"), 'href="/extension-demo/zh/#section"'
+    assert_includes html("/ru/manuals/intro/"), 'href="/ru/manuals/missing"'
+    assert_includes html("/ru/manuals/intro/"), 'href="/ru/manuals/image.png"'
+    assert_includes html("/ru/manuals/intro/"), 'href="https://elsewhere.com/ru/manuals/intro"'
   end
 
   def test_notices_and_alternates_for_imported_manuals
@@ -544,7 +566,7 @@ class LocalizationTest < Minitest::Test
       translation = "ru/manuals/intro.md"
       self.class.write(source, translation, "manual", "ru", "Введение")
       Jekyll::Site.new(config).process
-      assert_equal "2 | /manuals/intro | Intro | Basics", File.read(english).strip
+      assert_equal "2 | /manuals/intro/ | Intro | Basics", File.read(english).strip
       assert_equal "0 | /ru/manuals/intro/ | Введение | Basics", File.read(tools).strip
       assert_includes File.read(sitemap), "/ru/manuals/intro/"
 
@@ -565,8 +587,8 @@ class LocalizationTest < Minitest::Test
       assert_equal "0 | /ru/manuals/intro/ | Начало | Guides", File.read(tools).strip
       FileUtils.mv(File.join(source, translation), File.join(dir, "draft.md"))
       Jekyll::Site.new(config).process
-      assert_equal "0 | /manuals/intro | Intro | Guides", File.read(english).strip
-      assert_equal "0 | /manuals/intro | Intro (English) | Guides", File.read(tools).strip
+      assert_equal "0 | /manuals/intro/ | Intro | Guides", File.read(english).strip
+      assert_equal "0 | /manuals/intro/ | Intro (English) | Guides", File.read(tools).strip
       refute_includes File.read(sitemap), "/ru/manuals/intro/"
       assert_equal 0, File.mtime(other).to_i
     end

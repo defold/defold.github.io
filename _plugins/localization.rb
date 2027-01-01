@@ -6,8 +6,7 @@ require "set"
 require_relative "document_sections"
 
 module Defold
-  # Only link to translations that Jekyll is actually publishing. Leave external
-  # links, English fallbacks and already localized URLs untouched.
+  # Resolve internal links against the translations and documents Jekyll publishes.
   module LocalizedLinks
     SITE_ORIGIN = %r{\A(?:https?:)?//(?:www\.)?defold\.com(?=[/?#]|\z)}i
 
@@ -28,7 +27,6 @@ module Defold
         return "#{destination}#{question}#{query}#{hash}#{anchor}" if destination
       end
       override = data.dig("manual_fragments", "#{key}/##{anchor}") unless anchor.empty?
-      return url if locale == "en" && !override
 
       # Some older links point to sections that have moved to their own page.
       if override && override["path"]
@@ -37,7 +35,10 @@ module Defold
       elsif override
         anchor = override[locale] || override["default"] || anchor
       end
-      target = data.dig("localized_urls", locale, key)
+      # A link may already include a language prefix or fall back to English.
+      # Use the published URL in either case, without guessing from the path.
+      target = data.dig("localized_urls", locale, key) unless locale == "en" && !override
+      target ||= data.dig("document_urls", key)
       return url unless target
 
       "#{target}#{question}#{query}#{hash}#{anchor}"
@@ -214,6 +215,7 @@ module Defold
     def index_pages(site, languages)
       urls = site.data["localized_urls"] = {}
       docs = site.data["localized_docs"] = {}
+      documents = site.data["document_urls"] = {}
       groups = {}
       pages = site.pages.select do |page|
         (page.data["i18n"] || DOC_LAYOUTS.include?(page.data["layout"])) && indexable?(page)
@@ -237,6 +239,9 @@ module Defold
           page.data["default_url"] = original
           key = original.delete_suffix("/")
           urls[locale][key] = page.url
+          if DOC_LAYOUTS.include?(page.data["layout"]) || %w[manuals tutorials].include?(page.data["i18n"])
+            documents[page.url.delete_suffix("/")] = page.url
+          end
           if DOC_LAYOUTS.include?(page.data["layout"])
             docs[locale][key] = page.data.slice("title", "brief", "excerpt", "difficulty").merge("url" => page.url)
           end

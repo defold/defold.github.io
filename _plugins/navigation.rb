@@ -116,7 +116,9 @@ module Defold
       label = manual["name"]
       if locale != "en"
         english = data.dig("i18n", locale, "docs", "english") || "English"
-        label = link == path ? "#{label} (#{english})" : title
+        # Canonicalizing a trailing slash does not change the document language.
+        fallback = url.delete_suffix("/") == path.split("#", 2).first.delete_suffix("/")
+        label = fallback ? "#{label} (#{english})" : title
       end
       manual.merge(
         "section" => section, "locales" => locales,
