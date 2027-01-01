@@ -49,11 +49,8 @@ layout: page_with_learnnav
 					</div>
 					<!-- the canvas is intentionally moved outside of the app-container to
 					not be affected by any scaling options set in game.project -->
-					<canvas id="canvas" class="canvas-app-canvas" tabindex="1" width="680" height="680"></canvas>
-					<script id='engine-loader' type='text/javascript' src="dmloader.js"></script>
-					<script id='engine-start' type='text/javascript'>
-						EngineLoader.load("canvas", "Defoldexamples");
-					</script>
+					<canvas id="canvas" class="canvas-app-canvas" tabindex="0" width="680" height="680"></canvas>
+					<script id="engine-loader" src="dmloader.js" defer onload="EngineLoader.load('canvas', 'Defoldexamples')"></script>
 					<br/>
 					<h4>Description</h4>
 
