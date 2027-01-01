@@ -314,6 +314,9 @@
 <!-- end CSS -->
 
 {%- if page.layout == "example" -%}
+{%- if page.example_wasm -%}
+<link rel="preload" as="fetch" type="application/wasm" href="{{ page.example_wasm | escape }}" crossorigin="anonymous" fetchpriority="low">
+{%- endif -%}
 <script type="module">
 {% include example_search.js %}
 </script>
