@@ -14,13 +14,15 @@ on:
 
 concurrency:
   group: generated-site-update
-  cancel-in-progress: false
+  # A pending extension import must survive an unrelated docs or asset update.
+  queue: max
 
 jobs:
   update_site:
     runs-on: ubuntu-latest
     outputs:
       artifact_id: ${{ steps.upload.outputs.artifact_id }}
+      source_sha: ${{ steps.commit.outputs.source_sha }}
     if: ${{ !contains(github.event.head_commit.message || '', 'skip-ci') }}
     env:
       ACTION: ${{ github.event.action || github.event.inputs.action }}
@@ -132,7 +134,19 @@ jobs:
         run: python3 -m pagefind
 
       - name: Commit generated site
-        run: python update.py commit
+        id: commit
+        run: |
+          # update.py may rebase the generated changes onto a concurrent push.
+          git add -A
+          built_tree=$(git write-tree)
+          python update.py commit
+          if [[ $(git rev-parse 'HEAD^{tree}') != "$built_tree" ]]; then
+            echo "Rebuilding the site and search index after a rebase"
+            python -m scripts.strip_asmjs
+            bundle exec jekyll build
+            python3 -m pagefind
+          fi
+          echo "source_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
       - if: github.ref == 'refs/heads/master'
         name: Upload Pages artifact
@@ -146,8 +160,10 @@ jobs:
     if: github.ref == 'refs/heads/master'
     permissions:
       actions: read
+      contents: read
       pages: write
       id-token: write
     uses: ./.github/workflows/deploy_pages.yml
     with:
       artifact_id: ${{ needs.update_site.outputs.artifact_id }}
+      source_sha: ${{ needs.update_site.outputs.source_sha }}

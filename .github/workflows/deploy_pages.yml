@@ -6,10 +6,17 @@ on:
       artifact_id:
         required: true
         type: string
+      source_sha:
+        required: true
+        type: string
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    # Both workflows publish here. A late, stale build must not evict a newer one.
+    concurrency:
+      group: production-pages
+      queue: max
     steps:
       - name: Wait for the uploaded Pages artifact
         env:
@@ -27,5 +34,21 @@ jobs:
           echo "::error::Pages artifact $ARTIFACT_ID is missing from the artifact list for run $GITHUB_RUN_ID"
           exit 1
 
+      - name: Check that the artifact still matches master
+        id: revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_SHA: ${{ inputs.source_sha }}
+        run: |
+          test -n "$SOURCE_SHA"
+          latest=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/master" --jq .object.sha)
+          test -n "$latest"
+          if [[ "$SOURCE_SHA" == "$latest" ]]; then
+            echo "current=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Skipping Pages artifact for $SOURCE_SHA because master is now $latest"
+          fi
+
       - name: Deploy to GitHub Pages
+        if: steps.revision.outputs.current == 'true'
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
