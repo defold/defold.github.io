@@ -2,6 +2,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const { test } = require('node:test');
+const vm = require('node:vm');
 
 const origin = 'https://defold.com';
 const sitemap = fs.readFileSync('_site/sitemap.xml', 'utf8');
@@ -47,6 +48,22 @@ test('moved manuals use current destinations without entering language menus or 
 	}
 	assert.ok(html('/manuals/bundling/').includes('href="/extension-fbinstant/"'));
 	assert.ok(html('/assets/facebook/').includes('href="/extension-facebook/"'));
+});
+
+test('legacy section redirects preserve queries and point to real headings', () => {
+	const entries = require('../_data/legacy_redirects.json').filter(entry => entry.fragment);
+	assert.ok(entries.length > 0);
+	for (const { from, to, fragment } of entries) {
+		const page = html(from);
+		assert.ok(html(to).includes('id="' + fragment + '"'), to + '#' + fragment);
+		assert.ok(page.includes('rel="canonical" href="' + origin + to + '"'), from);
+		assert.ok(page.includes('content="0; url=' + to + '#' + fragment + '"'), from);
+		const location = new URL(from + '?q=test#old-section', origin);
+		let destination;
+		location.replace = url => { destination = url; };
+		vm.runInNewContext(page.match(/<script>([\s\S]*?)<\/script>/)[1], { URL, window: { location } });
+		assert.equal(destination, origin + to + '?q=test#' + fragment, from);
+	}
 });
 
 test('Markdown section links reach headings in the rendered guides', () => {
