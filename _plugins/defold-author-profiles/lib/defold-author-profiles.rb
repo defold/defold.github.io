@@ -268,9 +268,9 @@ module Defold
     private
 
     def generate_legacy_redirects(site, registry)
-      registry.profiles.each do |profile|
+      site.data.fetch("author_directory").each do |profile|
         Array(profile["legacy_ids"]).each do |legacy_id|
-          site.pages << LegacyAuthorRedirectPage.new(site, legacy_id, "/authors/#{profile['id']}/")
+          site.pages << LegacyAuthorRedirectPage.new(site, legacy_id, profile.fetch("url"))
         end
       end
 
