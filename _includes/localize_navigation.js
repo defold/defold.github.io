@@ -44,7 +44,7 @@
 		const menu = header.querySelector(".topnav-language");
 		const code = language.toUpperCase();
 		menu.querySelector(".topnav-mobile-trigger-label").textContent = code;
-		menu.querySelector("summary").setAttribute("aria-label", `${labels.language} (${code})`);
+		menu.querySelector("summary").setAttribute("aria-label", `${code} (${labels.language})`);
 		for (const link of menu.querySelectorAll("a[hreflang]")) {
 			link.classList.toggle("active", link.hreflang === language);
 		}

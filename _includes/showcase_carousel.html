@@ -23,7 +23,7 @@
 		</div>
 		{%- endif -%}
 	</div>
-	<div id="frontpage-showcase-carousel" class="frontpage-showcase-carousel {% if include.carousel_class %}{{ include.carousel_class }}{% else %}frontpage-hero-carousel{% endif %} game" aria-label="{{ include.aria_label | default: carousel_text.label | escape }}">
+	<div id="frontpage-showcase-carousel" class="frontpage-showcase-carousel {% if include.carousel_class %}{{ include.carousel_class }}{% else %}frontpage-hero-carousel{% endif %} game" role="group" aria-label="{{ include.aria_label | default: carousel_text.label | escape }}">
 		<div class="frontpage-showcase-viewport">
 			<div class="frontpage-showcase-track">
 				<div class="frontpage-showcase-page">
@@ -37,8 +37,8 @@
 									{%- assign game_image_path = "/images/games/" | append: game_image_src -%}
 									{%- assign game_image_loading = "eager" -%}
 									{%- assign game_image_fetchpriority = "high" -%}
-									<a href="{{ showcase_url }}#{{ game.id }}" class="frontpage-showcase-card game-banner-link" data-game-id="{{ game.id }}" aria-label="{{ game.name }}">
-										<span class="frontpage-showcase-card-media">
+									<a href="{{ showcase_url }}#{{ game.id }}" class="frontpage-showcase-card game-banner-link" data-game-id="{{ game.id }}">
+										<span class="frontpage-showcase-card-media" aria-hidden="true">
 											{% if game_image_src and game_image_src != "" %}
 											{%- assign game_image_srcset = site.data.responsive_images[game_image_path] -%}
 											{%- include webp_picture.html src=game_image_path srcset=game_image_srcset sizes=carousel_image_sizes alt=game.name loading=game_image_loading fetchpriority=game_image_fetchpriority -%}
@@ -61,8 +61,8 @@
 							{%- assign game_image_path = "/images/games/" | append: game_image_src -%}
 							{%- assign game_image_loading = "eager" -%}
 							{%- assign game_image_fetchpriority = "high" -%}
-							<a href="{{ showcase_url }}#{{ game.id }}" class="frontpage-showcase-card game-banner-link" data-game-id="{{ game.id }}" aria-label="{{ game.name }}">
-								<span class="frontpage-showcase-card-media">
+							<a href="{{ showcase_url }}#{{ game.id }}" class="frontpage-showcase-card game-banner-link" data-game-id="{{ game.id }}">
+								<span class="frontpage-showcase-card-media" aria-hidden="true">
 									{% if game_image_src and game_image_src != "" %}
 									{%- assign game_image_srcset = site.data.responsive_images[game_image_path] -%}
 									{%- include webp_picture.html src=game_image_path srcset=game_image_srcset sizes=carousel_image_sizes alt=game.name loading=game_image_loading fetchpriority=game_image_fetchpriority -%}
@@ -78,7 +78,7 @@
 				</div>
 			</div>
 		</div>
-		<div id="game-carousel-dots" class="game-carousel-dots frontpage-showcase-dots" aria-label="{{ carousel_text.pagination | escape }}"></div>
+		<div id="game-carousel-dots" class="game-carousel-dots frontpage-showcase-dots" role="group" aria-label="{{ carousel_text.pagination | escape }}"></div>
 	</div>
 </div>
 

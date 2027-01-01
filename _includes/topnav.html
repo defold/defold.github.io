@@ -34,7 +34,7 @@
 				</ul>
 			</nav>
 
-			<div class="topnav-actions" data-nav-aria="quick_links" aria-label="{{ nav.quick_links | escape }}">
+			<div class="topnav-actions" data-nav-aria="quick_links" role="group" aria-label="{{ nav.quick_links | escape }}">
 				<ul>
 					<li><a href="{{ '/ref/overview_defoldlua/' | localize_url: page }}">API</a></li>
 					<li><a href="{{ '/open/' | localize_url: page }}" data-nav-label="open">{{ nav.open | escape }}</a></li>
@@ -71,7 +71,7 @@
 
 			{%- if language_options.size > 1 -%}
 			<details class="topnav-mobile-menu topnav-language" name="topnav" data-pagefind-ignore{% if page.alternates and page.i18n != 'search' %} data-sync-language-links{% endif %}>
-				<summary class="topnav-mobile-trigger" aria-label="{{ nav.language | escape }} ({{ page.lang | upcase | escape }})">
+				<summary class="topnav-mobile-trigger" aria-label="{{ page.lang | upcase | escape }} ({{ nav.language | escape }})">
 					{% include site_icon.html name="globe" %}
 					<span class="topnav-mobile-trigger-label">{{ page.lang | upcase | escape }}</span>
 				</summary>

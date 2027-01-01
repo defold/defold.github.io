@@ -211,7 +211,6 @@
 			card.dataset.gameId = game.id;
 			card.dataset.loopCopy = String(copyIndex);
 			card.dataset.baseIndex = String(baseIndex);
-			card.setAttribute('aria-label', game.name);
 			card.addEventListener('click', function() {
 				trackCardClick(game.id);
 				lastFrameTime = 0;
@@ -221,6 +220,7 @@
 
 			const media = document.createElement('span');
 			media.className = 'frontpage-showcase-card-media';
+			media.setAttribute('aria-hidden', 'true');
 
 			const img = document.createElement('img');
 			if (imageData.src) {

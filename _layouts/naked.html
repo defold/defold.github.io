@@ -6,10 +6,10 @@
 <body>
 {% include cookie_consent.html %}
 <div id="page">
-	<div id="pagecontent">
+	<main id="pagecontent">
 	{{ content | defer_external_embeds: page }}
 	<button type="button" data-cookie-settings data-pagefind-ignore lang="{{ page.ui_lang }}" hidden>{{ page.t.nav.cookie_settings | escape }}</button>
-	</div>
+	</main>
 </div>
 </body>
 </html>
