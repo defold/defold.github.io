@@ -52,7 +52,6 @@ const { createChannelFilter, channelLabel } = await import(`./pagefind-channel-f
 		input.inputEl = input;
 		input.setAttribute("autocomplete", "off");
 		input.setAttribute("aria-controls", panel.id);
-		input.setAttribute("aria-expanded", "false");
 		instance.registerInput(input, { keyboardNavigation: true });
 
 		let searchTimer = null;
@@ -92,7 +91,6 @@ const { createChannelFilter, channelLabel } = await import(`./pagefind-channel-f
 
 		const setPanelOpen = (isOpen) => {
 			panel.hidden = !isOpen;
-			input.setAttribute("aria-expanded", isOpen ? "true" : "false");
 			form.classList.toggle("pagefind-nav-search-open", isOpen);
 			if (isOpen) {
 				syncFixedPanelPosition();

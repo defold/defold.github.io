@@ -71,7 +71,7 @@
 
 			{%- if language_options.size > 1 -%}
 			<details class="topnav-mobile-menu topnav-language" name="topnav" data-pagefind-ignore{% if page.alternates and page.i18n != 'search' %} data-sync-language-links{% endif %}>
-				<summary class="topnav-mobile-trigger" aria-label="{{ nav.language | escape }} ({{ page.lang | upcase | escape }})">
+				<summary class="topnav-mobile-trigger" aria-label="{{ page.lang | upcase | escape }} ({{ nav.language | escape }})">
 					{% include site_icon.html name="globe" %}
 					<span class="topnav-mobile-trigger-label">{{ page.lang | upcase | escape }}</span>
 				</summary>

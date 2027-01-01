@@ -4,10 +4,10 @@ layout: base
 <div id="page">
 	{% include topnav.html style=page.nav %}
 
-	<div id="pagecontent" {%- if page.background.size > 0 -%} style='background-image: url("{{ page.background }}");' {%- endif -%}>
+	<main id="pagecontent" {%- if page.background.size > 0 -%} style='background-image: url("{{ page.background }}");' {%- endif -%}>
 	{% include alerts.html %}
 	{{ content }}
-	</div>
+	</main>
 
 	{% include footer.html %}
 </div>
