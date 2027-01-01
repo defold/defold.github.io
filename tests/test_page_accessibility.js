@@ -34,3 +34,12 @@ test('homepage, asset and example headings do not skip levels', () => {
 		}
 	}
 });
+
+test('carousel and pagination labels belong to named groups', () => {
+	const home = page('');
+	for (const id of ['frontpage-showcase-carousel', 'game-carousel-dots']) {
+		const group = home.match(new RegExp(`<div id="${id}"[^>]*>`))[0];
+		assert.match(group, /role="group"/);
+		assert.match(group, /aria-label="[^"]+"/);
+	}
+});

@@ -203,7 +203,7 @@ layout: page
 				</section>
 				{%- endif -%}
 
-				<div class="asset-detail-badges{% if has_release_panel %} asset-detail-badges-after-releases{% endif %}" aria-label="Asset status">
+				<div class="asset-detail-badges{% if has_release_panel %} asset-detail-badges-after-releases{% endif %}" role="group" aria-label="Asset status">
 					{%- if asset.stars.size > 0 -%}
 					<span class="asset-card-stars">
 						{% include site_icon.html name="star" class="asset-card-stars-icon" %}

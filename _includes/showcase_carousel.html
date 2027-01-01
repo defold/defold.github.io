@@ -23,7 +23,7 @@
 		</div>
 		{%- endif -%}
 	</div>
-	<div id="frontpage-showcase-carousel" class="frontpage-showcase-carousel {% if include.carousel_class %}{{ include.carousel_class }}{% else %}frontpage-hero-carousel{% endif %} game" aria-label="{{ include.aria_label | default: carousel_text.label | escape }}">
+	<div id="frontpage-showcase-carousel" class="frontpage-showcase-carousel {% if include.carousel_class %}{{ include.carousel_class }}{% else %}frontpage-hero-carousel{% endif %} game" role="group" aria-label="{{ include.aria_label | default: carousel_text.label | escape }}">
 		<div class="frontpage-showcase-viewport">
 			<div class="frontpage-showcase-track">
 				<div class="frontpage-showcase-page">
@@ -78,7 +78,7 @@
 				</div>
 			</div>
 		</div>
-		<div id="game-carousel-dots" class="game-carousel-dots frontpage-showcase-dots" aria-label="{{ carousel_text.pagination | escape }}"></div>
+		<div id="game-carousel-dots" class="game-carousel-dots frontpage-showcase-dots" role="group" aria-label="{{ carousel_text.pagination | escape }}"></div>
 	</div>
 </div>
 
