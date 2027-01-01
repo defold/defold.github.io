@@ -14,4 +14,4 @@ twitter_image: https://www.defold.com/examples/sprite/bunnymark/bunnymark_thumb.
 
 ---
 
-The example spawns game objects and animates them using go.animate(). An alternative bunnymark test with more options can be found [here](https://github.com/britzl/defold-bunnymark).
+The example spawns game objects and animates them using go.animate(). For more options, try the [alternative Bunnymark benchmark](https://github.com/britzl/defold-bunnymark).
