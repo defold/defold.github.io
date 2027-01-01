@@ -46,6 +46,14 @@ module Defold
         fail_map("entry #{index}: duplicate source #{source}") unless sources.add?(source)
         fail_map("entry #{index}: target does not exist: #{target}") unless urls.include?(target)
 
+        if entry.key?("fragment")
+          fragment = entry["fragment"]
+          unless fragment.is_a?(String) && /\A[A-Za-z0-9][A-Za-z0-9_-]*\z/.match?(fragment)
+            fail_map("entry #{index}: invalid fragment #{fragment.inspect}")
+          end
+          target = "#{target}##{fragment}"
+        end
+
         page = LegacyRedirectPage.new(site, source, target)
         destination = page.destination(site.dest)
         collision = destinations.any? do |other|

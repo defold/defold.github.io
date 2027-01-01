@@ -39,6 +39,23 @@ class LegacyRedirectsTest < Minitest::Test
     assert_includes output, 'window.location.hash'
   end
 
+  def test_fragment_only_applies_to_the_redirect_destination
+    site = make_site([{ "from" => "/old/", "to" => "/ref/dmengine/", "fragment" => "section-1" }])
+    generate(site)
+    site.render
+    site.write
+    output = File.read(File.join(site.dest, "old/index.html"))
+    assert_includes output, 'content="0; url=/ref/dmengine/#section-1"'
+    assert_includes output, '<a href="/ref/dmengine/#section-1">'
+    assert_includes output, 'rel="canonical" href="https://defold.com/ref/dmengine/"'
+  end
+
+  def test_invalid_fragments_are_rejected
+    [nil, 1, "", "#keymap", "a?b", "a/b", "a b"].each do |fragment|
+      assert_invalid([{ "from" => "/old/", "to" => "/ref/dmengine/", "fragment" => fragment }], "invalid fragment")
+    end
+  end
+
   def test_missing_target_stops_generation
     assert_invalid([{ "from" => "/old/", "to" => "/missing/" }], "target does not exist")
   end
