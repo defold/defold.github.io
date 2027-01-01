@@ -81,7 +81,7 @@ Our solution to this problem is to [perform the build process on a cloud server]
 
 The fact that Defold uses Lua for scripting game logic will likely never change. If Lua really isn't your thing, then there are options to use other languages and transpile the code to Lua before compilation. The community has created support for [Haxe](https://github.com/hxdefold/hxdefold) and [TypeScript](https://github.com/ts-defold).
 
-It is also possible, with some effort, to create an entire game using C++ and the [Defold SDK](https://defold.com/ref/stable/dmGameObject/). We will gradually expand on the Defold SDK, but it is unlikely that it will expose all aspects of the engine any time soon.
+It is also possible, with some effort, to create an entire game using C++ and the [Defold SDK](https://defold.com/ref/overview_defoldcpp/). We will gradually expand on the Defold SDK, but it is unlikely that it will expose all aspects of the engine any time soon.
 
 We also have [a task in our backlog](https://github.com/defold/defold/issues/6398) to explore the use of a typed Lua dialect such as [Luau](https://luau-lang.org/) (used in Roblox).
 

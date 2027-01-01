@@ -62,3 +62,29 @@ test('imported manual links and archived posts resolve directly', () => {
 	assert.ok(article.includes('href="https://github.com/defold/defold"'));
 	assert.doesNotMatch(built('/2020/08/04/Defold-Newsletter-44/'), /href="[^"]*assets\/defold-colors/);
 });
+
+test('links to API pages use the exact published paths', () => {
+	// Reading directory entries catches case errors even on a case-insensitive filesystem.
+	const targets = new Set();
+	for (const file of fs.readdirSync('_site/ref', { recursive: true })) {
+		const path = file.replaceAll('\\', '/');
+		if (path.endsWith('/index.html')) targets.add('/ref/' + path.replace(/index\.html$/, ''));
+	}
+	// A local build may fold two differently cased redirect directories into one.
+	for (const { from } of require('../_data/legacy_redirects.json')) {
+		if (from.startsWith('/ref/')) targets.add(from);
+	}
+
+	const sitemap = fs.readFileSync('_site/sitemap.xml', 'utf8');
+	const missing = new Set();
+	const pages = [...sitemap.matchAll(/<loc>https:\/\/defold\.com([^<]+)<\/loc>/g)].map(match => match[1]);
+	assert.ok(pages.includes('/faq/faq/'));
+	for (const path of pages) {
+		if (!path.endsWith('/')) continue;
+		for (const [, href] of built(path).matchAll(/href=["'](?:https?:\/\/defold\.com)?(\/ref\/[^#?"']*)/g)) {
+			const target = href.replace(/\/(?:index\.html)?$/, '') + '/';
+			if (!targets.has(target)) missing.add(path + ' → ' + href);
+		}
+	}
+	assert.deepEqual([...missing], []);
+});
