@@ -126,6 +126,26 @@ class AuthorProfilesTest < Minitest::Test
                  directory.map { |profile| profile.fetch("name").downcase }
   end
 
+  def test_legacy_redirects_require_a_generated_author_page
+    catalog = Jekyll::Site.new(site.config)
+    catalog.data["authors"] = [
+      { "id" => "alice", "name" => "Alice", "legacy_ids" => ["a" * 32] },
+      { "id" => "bob", "name" => "Bob", "legacy_ids" => ["b" * 32] }
+    ]
+    catalog.data["assets"] = { "game" => { "author_id" => "alice" } }
+    catalog.data["examplesindex"] = []
+    catalog.data["author_legacy_redirects"] = [{ "legacy_id" => "c" * 32, "target" => "/authors/" }]
+
+    Defold::AuthorProfilesGenerator.new.generate(catalog)
+    pages = catalog.pages.to_h { |page| [page.url, page] }
+
+    assert pages.key?("/authors/alice/")
+    assert_includes pages.fetch("/authors/#{"a" * 32}/").content, 'href="/authors/alice/"'
+    refute pages.key?("/authors/bob/")
+    refute pages.key?("/authors/#{"b" * 32}/")
+    assert_includes pages.fetch("/authors/#{"c" * 32}/").content, 'href="/authors/"'
+  end
+
   def test_only_stable_author_routes_are_generated
     author_pages = site.pages.select { |page| page.data["layout"] == "author" }
     urls = author_pages.map(&:url)
