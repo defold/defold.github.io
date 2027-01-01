@@ -411,18 +411,18 @@ var FileLoader = {
 var EngineLoader = {
     arc_sha1: "",
     wasm_sha1: "",
-    wasm_size: 3896106,
+    wasm_size: 3263582,
     wasmjs_sha1: "",
-    wasmjs_size: 274569,
+    wasmjs_size: 259834,
     wasm_pthread_sha1: "",
-    wasm_pthread_size: 3896106,
+    wasm_pthread_size: 3263582,
     wasmjs_pthread_sha1: "",
-    wasmjs_pthread_size: 274569,
+    wasmjs_pthread_size: 259834,
 
-    wasm_file: "/examples/wasm/dc6353613ea8e7b31d024adbb6fc877e.wasm",
-    wasm_pthread_file: "/examples/wasm/dc6353613ea8e7b31d024adbb6fc877e.wasm",
-    wasmjs_file: "/examples/wasm/4410f12a033e2a3cbeb8fc85cafcab3b.wasm.js",
-    wasmjs_pthread_file: "/examples/wasm/4410f12a033e2a3cbeb8fc85cafcab3b.wasm.js",
+    wasm_file: "/examples/wasm/17f7a0f3e45b18ed252167bce9bc98de.wasm",
+    wasm_pthread_file: "/examples/wasm/17f7a0f3e45b18ed252167bce9bc98de.wasm",
+    wasmjs_file: "/examples/wasm/ef7aaebf5d234bd98ebf44e82700ee04.wasm.js",
+    wasmjs_pthread_file: "/examples/wasm/ef7aaebf5d234bd98ebf44e82700ee04.wasm.js",
     stream_wasm: "false" === "true",
 
     // Capture the variant once so every request and verification uses the same metadata.

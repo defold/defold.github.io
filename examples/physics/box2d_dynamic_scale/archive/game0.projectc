@@ -29,6 +29,8 @@ clear_color_red = 0.160156
 clear_color_green = 0.164063
 clear_color_blue = 0.183594
 clear_color_alpha = 1
+gpu_driven_instancing = 1
+vector_font_bands = 8
 
 [physics]
 max_collision_object_count = 128
@@ -52,10 +54,15 @@ trigger_overlap_capacity = 16
 velocity_threshold = 1
 max_fixed_timesteps = 2
 
+[box3d]
+sub_step_count = 2
+worker_count = 0
+
 [box2d]
 velocity_iterations = 10
 position_iterations = 10
 sub_step_count = 4
+worker_count = 0
 
 [bootstrap]
 main_collection = /example/box2d_dynamic_scale.collectionc
@@ -66,10 +73,12 @@ debug_init_script =
 default_texture_min_filter = linear
 default_texture_mag_filter = linear
 max_draw_calls = 1024
+max_render_commands = 1024
 max_characters = 8192
 max_font_batches = 128
 max_debug_vertices = 10000
 texture_profiles = /builtins/graphics/default.texture_profiles
+depth_stencil_enable = 1
 verify_graphics_calls = 1
 webgl_version_hint = 2
 opengl_version_hint = 33
@@ -152,6 +161,7 @@ max_count = 128
 
 [ios]
 home_indicator_mode = deferred
+use_high_refresh_rate = 0
 launch_screen = /builtins/manifests/ios/LaunchScreen.storyboardc
 pre_renderered_icons = 0
 bundle_identifier = example.unnamed
@@ -185,6 +195,7 @@ bundle_name =
 bundle_version = 1
 infoplist = /builtins/manifests/osx/Info.plist
 privacymanifest = /builtins/manifests/osx/PrivacyInfo.xcprivacy
+entitlements = 
 default_language = en
 localizations = en
 
@@ -236,6 +247,9 @@ sleep_between_server_updates = 0
 performance_timeline_enabled = 0
 max_sample_count = 4096
 
+[archive]
+manifest = 
+
 [liveupdate]
 enabled = 1
 settings = /liveupdate.settings
@@ -245,6 +259,7 @@ max_count = 16
 max_tile_count = 2048
 
 [engine]
+datastore = 0
 run_while_iconified = 0
 fixed_update_frequency = 60
 max_time_step = 0.033333

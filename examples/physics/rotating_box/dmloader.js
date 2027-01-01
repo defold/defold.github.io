@@ -96,7 +96,8 @@ var CUSTOM_PARAMETERS = {
         var dpi = Module["getPixelRatio"](true);
         var fullscreen = !!(document.fullscreenElement || document.fullScreen || document.mozFullScreen ||
                             document.webkitIsFullScreen || document.msIsFullScreen);
-        if (innerWidth <= 0 || innerHeight <= 0) {
+        if (!Number.isFinite(innerWidth) || !Number.isFinite(innerHeight) || !Number.isFinite(dpi) ||
+            innerWidth <= 0 || innerHeight <= 0 || dpi <= 0) {
             return;
         }
         if (CUSTOM_PARAMETERS.resize_window_prev_inner_width == innerWidth &&
@@ -106,12 +107,10 @@ var CUSTOM_PARAMETERS = {
         {
             return;
         }
-        CUSTOM_PARAMETERS.resize_window_prev_inner_width = innerWidth;
-        CUSTOM_PARAMETERS.resize_window_prev_inner_height = innerHeight;
-        CUSTOM_PARAMETERS.resize_window_prev_pixel_ratio = dpi;
-        CUSTOM_PARAMETERS.resize_window_prev_fullscreen = fullscreen;
         var width = 720;
         var height = 720;
+        var margin_left;
+        var margin_top;
         var targetRatio = width / height;
         var actualRatio = innerWidth / innerHeight;
     
@@ -119,18 +118,27 @@ var CUSTOM_PARAMETERS = {
     
     
         //No scale
-        var margin_left = ((innerWidth - width) / 2);
+        margin_left = ((innerWidth - width) / 2);
         margin_left = margin_left > 0 ? margin_left : 0;
-        var margin_top = ((innerHeight - height) / 2);
+        margin_top = ((innerHeight - height) / 2);
         margin_top = margin_top > 0 ? margin_top : 0;
-        app_container.style.marginLeft = margin_left + "px";
-        app_container.style.marginTop = margin_top + "px";
     
+        // Fullscreen uses the whole viewport, matching the browser backend.
+        var canvasWidth = Math.floor((fullscreen ? window.innerWidth : width) * dpi);
+        var canvasHeight = Math.floor((fullscreen ? window.innerHeight : height) * dpi);
+        if (!Number.isFinite(canvasWidth) || !Number.isFinite(canvasHeight) || canvasWidth <= 0 || canvasHeight <= 0) {
+            return;
+        }
+        if (margin_left !== undefined) {
+            app_container.style.marginLeft = margin_left + "px";
+            app_container.style.marginTop = margin_top + "px";
+        }
+        CUSTOM_PARAMETERS.resize_window_prev_inner_width = innerWidth;
+        CUSTOM_PARAMETERS.resize_window_prev_inner_height = innerHeight;
+        CUSTOM_PARAMETERS.resize_window_prev_pixel_ratio = dpi;
+        CUSTOM_PARAMETERS.resize_window_prev_fullscreen = fullscreen;
         app_container.style.width = width + "px";
         app_container.style.height = height + buttonHeight + "px";
-        // Fullscreen uses the whole viewport, matching the browser backend.
-        var canvasWidth = Math.max(1, Math.floor((fullscreen ? window.innerWidth : width) * dpi));
-        var canvasHeight = Math.max(1, Math.floor((fullscreen ? window.innerHeight : height) * dpi));
         if (game_canvas.width != canvasWidth) game_canvas.width = canvasWidth;
         if (game_canvas.height != canvasHeight) game_canvas.height = canvasHeight;
     }
@@ -403,18 +411,18 @@ var FileLoader = {
 var EngineLoader = {
     arc_sha1: "",
     wasm_sha1: "",
-    wasm_size: 3852680,
+    wasm_size: 3335311,
     wasmjs_sha1: "",
-    wasmjs_size: 320655,
+    wasmjs_size: 312651,
     wasm_pthread_sha1: "",
-    wasm_pthread_size: 3852680,
+    wasm_pthread_size: 3335311,
     wasmjs_pthread_sha1: "",
-    wasmjs_pthread_size: 320655,
+    wasmjs_pthread_size: 312651,
 
-    wasm_file: "/examples/wasm/c9e339e092fa10fb1acfaabd81477bb7.wasm",
-    wasm_pthread_file: "/examples/wasm/c9e339e092fa10fb1acfaabd81477bb7.wasm",
-    wasmjs_file: "/examples/wasm/9b8250b6f45997d93df42c813b1e6e03.wasm.js",
-    wasmjs_pthread_file: "/examples/wasm/9b8250b6f45997d93df42c813b1e6e03.wasm.js",
+    wasm_file: "/examples/wasm/e77694c921798d7b8c679710e5bebdf7.wasm",
+    wasm_pthread_file: "/examples/wasm/e77694c921798d7b8c679710e5bebdf7.wasm",
+    wasmjs_file: "/examples/wasm/33a7737d2ea2b20af4b1aa63df8f5e2a.wasm.js",
+    wasmjs_pthread_file: "/examples/wasm/33a7737d2ea2b20af4b1aa63df8f5e2a.wasm.js",
     stream_wasm: "false" === "true",
 
     // Capture the variant once so every request and verification uses the same metadata.
@@ -1126,8 +1134,8 @@ var Progress = {
 /* ********************************************************************* */
 
 var Module = {
-    engineVersion: "1.14.2",
-    engineSdkSha1: "2b80413f9f97fdff3a24dd7774fcd7ff662c1d3d",
+    engineVersion: "1.14.3",
+    engineSdkSha1: "78851c70ad22ec5249e0777e65799fa5358f61fe",
     noInitialRun: true,
 
     // Shared with the browser backend so fullscreen and display scale use the same rendering ratio.
@@ -1475,11 +1483,26 @@ var Module = {
                 // previously saved data before boot.
                 FS.mount(IDBFS, {}, dir);
             }
-            // Patch FS.close so it will try to sync MEM->IDB
+            // Patch FS.close so it will try to sync MEM->IDB. Atomic saves write a temporary file and rename it into
+            // place, so defer their sync until the rename: IDBFS reads file contents asynchronously after the initial
+            // close-triggered sync starts, and the temporary path no longer exists by then.
+            var isSaveTemporaryPath = function(path) {
+                return typeof path === "string" && /\.defoldtmp_[0-9a-f]+_\d+$/.test(path);
+            };
             var _close = FS.close;
             FS.close = function(stream) {
                 var r = _close(stream);
-                Module.persistentSync();
+                if (!isSaveTemporaryPath(stream.path)) {
+                    Module.persistentSync();
+                }
+                return r;
+            };
+            var _rename = FS.rename;
+            FS.rename = function(oldPath, newPath) {
+                var r = _rename(oldPath, newPath);
+                if (isSaveTemporaryPath(oldPath)) {
+                    Module.persistentSync();
+                }
                 return r;
             };
         }
