@@ -1,19 +1,18 @@
 ---
 brief: This manual covers how to use various hashing and encoding algorithms in Defold.
 github: https://github.com/defold/extension-crypt
-language: en
 layout: manual
+locale: en
 title: Defold Crypt documentation
 toc:
 - Defold Crypt documentation
 - Installation
 - Usage
 - Source code
-- API reference
 ---
 
 # Defold Crypt documentation
-This extension provides functions for interacting with various hash and encode/decode algorithms. The extension wraps the [dmCrypt API](https://defold.com/ref/stable/dmCrypt/) from the Defold SDK to Lua.
+This extension provides functions for interacting with various hash and encode/decode algorithms. The extension wraps the [dmCrypt API](https://defold.com/ref/engine-dlib-src-dmsdk-dlib-crypt-h/) from the Defold SDK to Lua.
 
 
 ## Installation
@@ -40,6 +39,5 @@ The API provides the following functions:
 ## Source code
 
 The source code is available on [GitHub](https://github.com/defold/extension-crypt)
-
-
-## API reference[API Reference - crypt](/extension-crypt/crypt_api)
+## API reference
+[API Reference - crypt](/extension-crypt/crypt_api)
