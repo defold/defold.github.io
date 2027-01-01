@@ -9,13 +9,13 @@ on:
       - master
   pull_request: {}
 
-concurrency:
-  group: pages-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
   build_site:
     runs-on: ubuntu-latest
+    # Supersede builds for the same ref without interrupting an active deployment.
+    concurrency:
+      group: pages-${{ github.ref }}
+      cancel-in-progress: true
     outputs:
       artifact_id: ${{ steps.upload.outputs.artifact_id }}
     steps:
@@ -79,8 +79,10 @@ jobs:
     if: github.event_name == 'push' && github.ref == 'refs/heads/master'
     permissions:
       actions: read
+      contents: read
       pages: write
       id-token: write
     uses: ./.github/workflows/deploy_pages.yml
     with:
       artifact_id: ${{ needs.build_site.outputs.artifact_id }}
+      source_sha: ${{ github.sha }}
