@@ -1,17 +1,26 @@
 # frozen_string_literal: true
 
 module Defold
-  # Convert imported, single-line handoffs in place before localization builds
-  # its language groups. A restored manual must never be replaced by a redirect.
+  # Retire imported notices before localization builds the language groups.
+  # Keep a restored manual if its content no longer matches the old handoff.
   class ManualRedirects < Jekyll::Generator
     safe true
     priority :high
+
+    # These notices point to more notices or list several related guides.
+    # Check the source links, but send readers straight to the current guide.
+    NOTICE_LINKS = {
+      "/manuals/2dgraphics" => %w[/manuals/graphics],
+      "/manuals/3dgraphics" => %w[/manuals/graphics],
+      "/manuals/graphics" => %w[/manuals/importing-graphics /manuals/texture-filtering /manuals/material],
+      "/manuals/models" => %w[/manuals/3dgraphics /manuals/model /manuals/model-animation]
+    }.freeze
 
     def generate(site)
       redirects = site.data.fetch("manual_redirects", {})
       return if redirects.empty?
 
-      published = site.pages.to_h { |page| [page.url, page.data] }
+      published = site.pages.to_h { |page| [page.url, page] }
       targets = site.data["manual_redirect_targets"] = {}
       site.pages.each do |page|
         next unless page.data["layout"] == "manual"
@@ -19,19 +28,20 @@ module Defold
         key = page.url.delete_suffix("/")
         locale = page.data["locale"]
         prefix = locale && locale != "en" ? "/#{locale}" : ""
-        destination = redirects[key.delete_prefix(prefix)]
+        path = key.delete_prefix(prefix)
+        destination = redirects[key] || redirects[path]
         next unless destination
 
         localized = prefix + destination
         destination = localized if published.key?(localized)
-        notice = page.content.strip
-        next if notice.include?("\n")
-
-        links = notice.scan(/\]\(([^)]+)\)/).flatten
-        next unless links.size == 1 && links.first.delete_suffix("/") == destination.delete_suffix("/")
-
         target = published[destination]
-        unless target && target["layout"] == "manual" && !target["noindex"] && !target["redirect_to"]
+        if key == "/zh/manuals/web-monetization"
+          next unless target && article(page) == article(target)
+        else
+          next unless retired_notice?(page.content, path, prefix, destination)
+        end
+
+        unless target && target.data["layout"] == "manual" && !target.data["noindex"] && !target.data["redirect_to"]
           raise Jekyll::Errors::FatalException, "Invalid manual redirect #{page.url} -> #{destination}"
         end
 
@@ -39,6 +49,27 @@ module Defold
         page.data.merge!("layout" => "redirect", "redirect_to" => destination,
                          "pagefind_exclude" => true, "sitemap" => false)
       end
+    end
+
+    private
+
+    def retired_notice?(content, path, prefix, destination)
+      notice = content.strip
+      links = notice.scan(/\]\(([^)]+)\)/).flatten.map { |link| link.delete_suffix("/") }
+      expected = NOTICE_LINKS[path]
+      return !notice.include?("\n") && links == [destination.delete_suffix("/")] unless expected
+
+      lines = notice.lines.map(&:strip).reject(&:empty?)
+      lines.shift if lines.first&.start_with?("# ")
+      return false unless links.map { |link| link.delete_prefix(prefix) } == expected
+      return lines.size == 1 if expected.size == 1
+
+      lines.size == 1 + expected.size && lines.drop(1).all? { |line| line.match?(/\A[*-] /) }
+    end
+
+    # The two importers use different image paths, link prefixes and heading IDs.
+    def article(page)
+      page.content.strip.gsub(/\]\([^)]+\)/, "]").gsub(/ \{#[^}]+\}$/, "")
     end
   end
 
