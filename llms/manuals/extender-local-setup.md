@@ -4,6 +4,8 @@ There are two variants how to run local build server (aka 'Extender'):
 1. Run local build server with preconfigured artifacts.
 2. Run local build server with locally built artifacts.
 
+If you need an older SDK, check which [Extender Docker image](https://defold.com/llms/manuals/extender-docker-images.md) includes it.
+
 ## How to run local Extender with preconfigured artifacts
 
 Before you can run a local cloud builder you need to install the following software:

@@ -185,6 +185,7 @@ These are per-manual files generated for LLM usage.
 
 ## Debugging
 
+- [Debugging overview](https://defold.com/llms/manuals/debugging.md)
 - [Debugging game logic](https://defold.com/llms/manuals/debugging-game-logic.md)
 - [Debugging native code](https://defold.com/llms/manuals/debugging-native-code.md)
 - [Debugging native code on Android](https://defold.com/llms/manuals/debugging-native-code-android.md)
@@ -289,7 +290,6 @@ These are per-manual files generated for LLM usage.
 
 ## Additional manuals
 
-- [Debugging](https://defold.com/llms/manuals/debugging.md)
 - [The design of Defold](https://defold.com/llms/manuals/design.md)
 - [Scripting Live Update](https://defold.com/llms/manuals/live-update-scripting.md)
 - [Video ads](https://defold.com/llms/manuals/extension-crazygames/ad.md)

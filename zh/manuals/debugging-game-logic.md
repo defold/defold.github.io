@@ -3,7 +3,7 @@ brief: 本手册解释了 Defold 中提供的调试功能。
 github: https://github.com/defold/doc
 layout: manual
 locale: zh
-title: Defold 中的调试
+title: 调试游戏逻辑
 toc:
 - anchor: debugging-game-logic
   title: 调试游戏逻辑
@@ -34,6 +34,8 @@ toc:
 # 调试游戏逻辑 {#debugging-game-logic}
 
 Defold 包含一个带有检查功能的集成 Lua 调试器。与内置的[分析工具](/zh/manuals/profiling)一起，它是一个强大的工具，可以帮助您找到游戏逻辑中错误的原因或帮助分析性能问题。
+
+有关调试原生代码和录制屏幕的方法，请参阅[调试概述](/zh/manuals/debugging/)。
 
 ## 打印和可视化调试 {#print-and-visual-debugging}
 

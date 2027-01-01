@@ -3,7 +3,7 @@ brief: 이 매뉴얼은 Defold에서 제공하는 디버깅 기능을 설명합�
 github: https://github.com/defold/doc
 layout: manual
 locale: ko
-title: Defold에서 디버깅
+title: 게임 로직 디버깅
 toc:
 - 게임 로직 디버깅
 - 출력과 시각적 디버깅
@@ -28,6 +28,8 @@ toc:
 # 게임 로직 디버깅
 
 Defold에는 검사 기능을 갖춘 통합 Lua 디버거가 포함되어 있습니다. 내장 [프로파일링 도구](/ko/manuals/profiling)와 함께 사용하면 게임 로직의 버그 원인을 찾거나 성능 문제를 분석하는 데 도움이 되는 강력한 도구입니다.
+
+네이티브 코드 디버깅 및 화면 녹화에 대해서는 [디버깅 개요](/ko/manuals/debugging/)를 참고하세요.
 
 ## 출력과 시각적 디버깅
 

@@ -3,7 +3,7 @@ brief: Este manual explica os recursos de depuração presentes no Defold.
 github: https://github.com/defold/doc
 layout: manual
 locale: pt
-title: Depuração no Defold
+title: Depurando lógica de jogo
 toc:
 - Depurando lógica de jogo
 - Depuração com print e visual
@@ -28,6 +28,8 @@ toc:
 # Depurando lógica de jogo
 
 O Defold contém um depurador Lua integrado com recurso de inspeção. Junto com as [ferramentas de profiling](/pt/manuals/profiling) integradas, ele é uma ferramenta poderosa que pode ajudar a encontrar a causa de bugs na lógica do seu jogo ou a analisar problemas de desempenho.
+
+Para depurar código nativo ou gravar a tela, veja a [visão geral da depuração](/pt/manuals/debugging/).
 
 ## Depuração com print e visual
 

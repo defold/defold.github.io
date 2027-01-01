@@ -3,7 +3,7 @@ brief: This manual explains the debugging facilities present in Defold.
 github: https://github.com/defold/doc
 layout: manual
 locale: en
-title: Debugging in Defold
+title: Debugging game logic
 toc:
 - Debugging game logic
 - Print and visual debugging
@@ -22,6 +22,8 @@ toc:
 # Debugging game logic
 
 Defold contains an integrated Lua debugger with an inspection facility. Together with the built-in [profiling tools](/manuals/profiling) it is a powerful tool that can help finding the cause of bugs in your game logic or help analyze performance issues.
+
+For native code debugging and screen recording, see the [debugging overview](/manuals/debugging/).
 
 ## Print and visual debugging
 

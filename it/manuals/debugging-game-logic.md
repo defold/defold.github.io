@@ -3,7 +3,7 @@ brief: Questo manuale spiega gli strumenti di debug disponibili in Defold.
 github: https://github.com/defold/doc
 layout: manual
 locale: it
-title: Debug in Defold
+title: Debug della logica di gioco
 toc:
 - anchor: debugging-game-logic
   title: Debug della logica di gioco
@@ -34,6 +34,8 @@ toc:
 # Debug della logica di gioco {#debugging-game-logic}
 
 Defold include un debugger Lua integrato con funzioni di ispezione. Insieme agli [strumenti di profilazione](/it/manuals/profiling) integrati, è uno strumento potente che può aiutarti a trovare la causa dei bug nella logica di gioco o ad analizzare problemi di prestazioni.
+
+Per il debug del codice nativo e la registrazione dello schermo, consulta la [panoramica sul debug](/it/manuals/debugging/).
 
 ## Debug con stampe e visualizzazioni {#print-and-visual-debugging}
 
