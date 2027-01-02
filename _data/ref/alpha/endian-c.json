@@ -33,6 +33,70 @@
             "type": "FUNCTION"
         },
         {
+            "brief": "convert a 16-bit value between big-endian and host byte order",
+            "description": "convert a 16-bit value between big-endian and host byte order",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "EndianSwap16BE",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "Value to convert",
+                    "is_optional": "False",
+                    "name": "x",
+                    "types": [
+                        "uint16_t"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [
+                {
+                    "doc": "Unchanged on big-endian hosts, byte-swapped otherwise",
+                    "name": "value",
+                    "types": [
+                        "uint16_t"
+                    ]
+                }
+            ],
+            "tparams": [],
+            "type": "FUNCTION"
+        },
+        {
+            "brief": "convert a 16-bit value between little-endian and host byte order",
+            "description": "convert a 16-bit value between little-endian and host byte order",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "EndianSwap16LE",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "Value to convert",
+                    "is_optional": "False",
+                    "name": "x",
+                    "types": [
+                        "uint16_t"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [
+                {
+                    "doc": "Unchanged on little-endian hosts, byte-swapped otherwise",
+                    "name": "value",
+                    "types": [
+                        "uint16_t"
+                    ]
+                }
+            ],
+            "tparams": [],
+            "type": "FUNCTION"
+        },
+        {
             "brief": "swap bytes in a 32-bit value",
             "description": "swap bytes in a 32-bit value",
             "error": "",
@@ -65,6 +129,70 @@
             "type": "FUNCTION"
         },
         {
+            "brief": "convert a 32-bit value between big-endian and host byte order",
+            "description": "convert a 32-bit value between big-endian and host byte order",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "EndianSwap32BE",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "Value to convert",
+                    "is_optional": "False",
+                    "name": "x",
+                    "types": [
+                        "uint32_t"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [
+                {
+                    "doc": "Unchanged on big-endian hosts, byte-swapped otherwise",
+                    "name": "value",
+                    "types": [
+                        "uint32_t"
+                    ]
+                }
+            ],
+            "tparams": [],
+            "type": "FUNCTION"
+        },
+        {
+            "brief": "convert a 32-bit value between little-endian and host byte order",
+            "description": "convert a 32-bit value between little-endian and host byte order",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "EndianSwap32LE",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "Value to convert",
+                    "is_optional": "False",
+                    "name": "x",
+                    "types": [
+                        "uint32_t"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [
+                {
+                    "doc": "Unchanged on little-endian hosts, byte-swapped otherwise",
+                    "name": "value",
+                    "types": [
+                        "uint32_t"
+                    ]
+                }
+            ],
+            "tparams": [],
+            "type": "FUNCTION"
+        },
+        {
             "brief": "swap bytes in a 64-bit value",
             "description": "swap bytes in a 64-bit value",
             "error": "",
@@ -87,6 +215,70 @@
             "returnvalues": [
                 {
                     "doc": "Byte-swapped value",
+                    "name": "value",
+                    "types": [
+                        "uint64_t"
+                    ]
+                }
+            ],
+            "tparams": [],
+            "type": "FUNCTION"
+        },
+        {
+            "brief": "convert a 64-bit value between big-endian and host byte order",
+            "description": "convert a 64-bit value between big-endian and host byte order",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "EndianSwap64BE",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "Value to convert",
+                    "is_optional": "False",
+                    "name": "x",
+                    "types": [
+                        "uint64_t"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [
+                {
+                    "doc": "Unchanged on big-endian hosts, byte-swapped otherwise",
+                    "name": "value",
+                    "types": [
+                        "uint64_t"
+                    ]
+                }
+            ],
+            "tparams": [],
+            "type": "FUNCTION"
+        },
+        {
+            "brief": "convert a 64-bit value between little-endian and host byte order",
+            "description": "convert a 64-bit value between little-endian and host byte order",
+            "error": "",
+            "examples": "",
+            "language": "",
+            "members": [],
+            "name": "EndianSwap64LE",
+            "notes": [],
+            "parameters": [
+                {
+                    "doc": "Value to convert",
+                    "is_optional": "False",
+                    "name": "x",
+                    "types": [
+                        "uint64_t"
+                    ]
+                }
+            ],
+            "replaces": "",
+            "returnvalues": [
+                {
+                    "doc": "Unchanged on little-endian hosts, byte-swapped otherwise",
                     "name": "value",
                     "types": [
                         "uint64_t"
