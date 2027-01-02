@@ -551,6 +551,10 @@
 
 	.frontpage-hero-copy h1 {
 		font-size: clamp(2.84rem, 11.34vw, 4.02rem);
+	}
+
+	/* The longer English heading needs the normal line height on narrow screens. */
+	.frontpage-hero-copy h1:not(:lang(en)) {
 		line-height: 0.87;
 	}
 
